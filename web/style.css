@@ -76,7 +76,7 @@ button:disabled {
   background: #573cc9;
   color: white;
 }
-svg {
+svg:not(:where(.react-flow svg)) {
   width: 17px;
   height: 17px;
   flex-shrink: 0;
@@ -838,10 +838,6 @@ input[type="checkbox"] {
 }
 .node label {
   margin-top: 12px;
-}
-.steps {
-  border-left: 2px solid #e3ddf7;
-  padding-left: 14px;
 }
 .toast {
   position: fixed;

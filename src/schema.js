@@ -76,7 +76,23 @@ const tool = z.strictObject({
   code: js.optional(),
   locale: z.partialRecord(z.enum(["zh-CN", "en-US"]), z.string()).optional(),
 });
-const workflow = z.strictObject({ ...named, steps: z.array(step).min(1) });
+const workflow = z.strictObject({
+  ...named,
+  steps: z.array(step).min(1, "请至少添加一个工作流节点"),
+  layout: z
+    .record(
+      z
+        .string()
+        .regex(
+          /^(start|end|steps\.\d+(?:\.(?:body|then|else)\.\d+)*(?:\.join)?)$/,
+        ),
+      z.strictObject({
+        x: z.number().min(-1000000).max(1000000),
+        y: z.number().min(-1000000).max(1000000),
+      }),
+    )
+    .optional(),
+});
 const skill = z.strictObject({
   ...named,
   version: z.string().max(64),

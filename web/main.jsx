@@ -23,6 +23,7 @@ import {
   Check,
 } from "lucide-react";
 import { Editor, labels, Modal } from "./editors";
+import { Workflows } from "./workflows";
 import { Designer, Debug, Trace } from "./design";
 import { newAgent } from "../src/example";
 import "./style.css";
@@ -70,7 +71,6 @@ const nav = {
 };
 const tips = {
   tools: "使用 JavaScript，或引用工作流与其他工具。",
-  workflows: "按顺序编排节点，通过工具暴露给智能体。",
   skills: "管理当前智能体可选的 SKILL.md 与版本。",
   libraries: "独立维护 Q&A 数据，使用 Embedding 向量检索。",
   models: "管理 OpenAI 兼容的对话模型和向量模型。",
@@ -81,7 +81,8 @@ function App() {
   const [state, setState] = useState(),
     [project, setP] = useState(),
     [key, setKey] = useState(),
-    [page, go] = useState("design"),
+    [page, setPage] = useState("design"),
+    [flowName, setFlowName] = useState(""),
     [form, edit] = useState(),
     [dirty, mark] = useState(false),
     [msg, notify] = useState(""),
@@ -97,22 +98,45 @@ function App() {
     timer.current = setTimeout(() => notify(""), 4500);
   };
   const fail = (e) => toast(e.message);
+  function go(k) {
+    setPage(k);
+    history.replaceState(
+      null,
+      "",
+      location.pathname +
+        location.search +
+        (k === "workflows" ? "#workflows" : ""),
+    );
+  }
   function select(p, name = p?.agents[0].name) {
     setP(structuredClone(p));
     setKey(name);
     show(null);
     mark(false);
+    setFlowName("");
     go(p ? "design" : "projects");
   }
   async function refresh(initial = false) {
     const s = await api("state");
     setState(s);
-    if (initial) select(s.projects[0]);
+    if (initial) {
+      const canvas = location.hash === "#workflows";
+      select(s.projects[0]);
+      if (canvas && s.projects.length) go("workflows");
+    }
     return s;
   }
   useEffect(() => {
     refresh(true).catch(fail);
   }, []);
+  useEffect(() => {
+    function warn(e) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+    if (dirty) window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
   if (!state) return <div className="loading">{msg || "Atlas Studio"}</div>;
   function change() {
     setP({ ...project });
@@ -148,6 +172,7 @@ function App() {
     if (kind === "switch") {
       if (busy) return;
       setKey(old);
+      setFlowName("");
       show(null);
       return;
     }
@@ -194,6 +219,7 @@ function App() {
     if (old) list[list.findIndex((v) => v.name === old.name)] = item;
     else list.push(kind === "agents" ? newAgent(item.name) : item);
     await save(p);
+    if (kind === "workflows") setFlowName(item.name);
     if (kind === "agents") {
       setKey(item.name);
       show(null);
@@ -367,7 +393,13 @@ function App() {
             )}
           </div>
         </header>
-        {page === "design" && a ? (
+        {page === "workflows" && a ? (
+          <Workflows
+            agent={a}
+            {...{ flowName, setFlowName, open, remove, change, toast }}
+            save={() => save().catch(fail)}
+          />
+        ) : page === "design" && a ? (
           <div className="workspace">
             <Designer
               key={key}

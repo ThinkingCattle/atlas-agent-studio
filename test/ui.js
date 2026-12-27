@@ -39,14 +39,73 @@ try {
     page.getByText(text, { exact: true }).first().waitFor();
   await wait("开始调试 Atlas-Agent");
   await click("工作流");
+  const node = (type) => page.locator('[data-kind="' + type + '"]');
+  await node("script").waitFor();
+  const move = async (source, target) => {
+    await page.mouse.move(
+      source.x + source.width / 2,
+      source.y + source.height / 2,
+    );
+    await page.mouse.down();
+    await page.mouse.move(
+      target.x + target.width / 2,
+      target.y + target.height / 2,
+      { steps: 12 },
+    );
+    await page.mouse.up();
+  };
+  // Wait for the initial viewport animation to finish before pointer gestures.
+  await page.waitForFunction(() =>
+    document
+      .querySelector(".react-flow__viewport")
+      ?.style.transform.includes("scale"),
+  );
+  await page.waitForTimeout(320);
+  const box = await node("script").boundingBox();
+  await move(box, { ...box, y: box.y - 115 });
+  assert.ok((await node("script").boundingBox()).y < box.y - 75);
+  await move(
+    await node("start").locator(".source").boundingBox(),
+    await node("tool").locator(".target").boundingBox(),
+  );
+  await page.locator(".wf-inspector").waitFor();
+  assert.equal(
+    await page.locator(".wf-node").nth(1).getAttribute("data-kind"),
+    "tool",
+  );
+  await click("撤销");
+  await click("保存");
+  await page.locator(".saved").getByText("已保存").waitFor();
+  await page.reload();
+  await node("script").waitFor();
+  await page.waitForTimeout(350);
+  assert.ok(
+    (await node("script").boundingBox()).y <
+      (await node("start").boundingBox()).y - 70,
+  );
   await click("新建工作流");
   await page.locator(".modal input").first().fill("flow2");
-  await page.locator(".steps select").first().selectOption("branch");
-  await click("添加节点");
-  await wait("条件成立");
-  await page.locator(".modal footer .primary").click();
-  await wait("flow2");
-  await click("工具");
+  await click("创建并打开画布");
+  await page.waitForFunction(
+    () => document.querySelector(".wf-switch select").value === "flow2",
+  );
+  await page.locator(".wf-edge-label button").last().click();
+  await page.locator(".wf-picker").getByText("条件分支").click();
+  await click("在「条件成立」中添加");
+  await page.locator(".wf-picker").getByText("循环").click();
+  await click("在「循环体」中添加");
+  await page.locator(".wf-picker").getByText("JS 脚本").click();
+  await page.locator(".wf-inspector textarea").fill("return input + index;");
+  await click("完成");
+  await click("保存");
+  await page.locator(".saved").getByText("已保存").waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.ok((await page.locator(".wf-stage").boundingBox()).height > 300);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page
+    .locator("nav")
+    .getByRole("button", { name: "工具", exact: true })
+    .click();
   await click("新建工具");
   await page.locator(".modal input").first().fill("tool2");
   await page.locator(".modal select").first().selectOption("workflow");
@@ -63,15 +122,19 @@ try {
   await click("导出");
   const path = await (await dl).path();
   const data = await readFile(path);
-  assert.ok(unpack(data).agents[0].useTools.includes("tool2"));
+  const agent = unpack(data).agents[0];
+  assert.ok(agent.useTools.includes("tool2"));
+  assert.ok(agent.workflows[0].layout["steps.0"].y < -70);
+  assert.equal(
+    agent.workflows[1].steps[1].then[0].body[0].code,
+    "return input + index;",
+  );
   await click("资产包管理");
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "project.zip",
-      mimeType: "application/zip",
-      buffer: data,
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "project.zip",
+    mimeType: "application/zip",
+    buffer: data,
+  });
   await wait("导入成功");
   await click("知识库");
   await click("检索");

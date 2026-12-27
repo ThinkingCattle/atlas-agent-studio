@@ -1,19 +1,5 @@
 import React, { useState } from "react";
-import {
-  Plus,
-  Trash2,
-  ArrowUp,
-  ArrowDown,
-  X,
-  Code2,
-  Workflow,
-  Database,
-  BrainCircuit,
-  Split,
-  Repeat,
-  Blocks,
-  Upload,
-} from "lucide-react";
+import { Plus, Trash2, X, Upload } from "lucide-react";
 
 export function Field({
   title,
@@ -103,117 +89,7 @@ export function Pick({ list, selected, change }) {
   );
 }
 
-const types = {
-  script: ["JS 脚本", Code2],
-  knowledge: ["知识检索", Database],
-  tool: ["工具", Blocks],
-  workflow: ["子工作流", Workflow],
-  llm: ["LLM", BrainCircuit],
-  branch: ["条件分支", Split],
-  loop: ["循环", Repeat],
-};
-function nodes(type) {
-  return {
-    type,
-    ...({
-      script: { code: "return input;" },
-      loop: { times: 2, body: [] },
-      branch: { condition: "return Boolean(input);", then: [], else: [] },
-      llm: { prompt: "请总结用户的输入" },
-    }[type] ?? { ref: "" }),
-  };
-}
-function Steps({ steps, change, refs }) {
-  const [type, set] = useState("script");
-  return (
-    <div className="steps">
-      {steps.map((s, i) => {
-        const [title, Icon] = types[s.type];
-        const field = (k, title, kind = "code") => (
-          <Field {...{ k, title, kind, change }} obj={s} rows={3} />
-        );
-        function move(to) {
-          steps.splice(to, 0, ...steps.splice(i, 1));
-          change();
-        }
-        return (
-          <article className="node" key={i}>
-            <header>
-              <Icon />
-              <b>
-                {i + 1} · {title}
-              </b>
-              <span className="grow" />
-              <button
-                className="icon"
-                disabled={!i}
-                onClick={() => move(i - 1)}
-              >
-                <ArrowUp />
-              </button>
-              <button
-                className="icon"
-                disabled={i === steps.length - 1}
-                onClick={() => move(i + 1)}
-              >
-                <ArrowDown />
-              </button>
-              <button
-                className="icon"
-                onClick={() => {
-                  steps.splice(i, 1);
-                  change();
-                }}
-              >
-                <Trash2 />
-              </button>
-            </header>
-            {s.type === "script" && field("code", "JavaScript")}
-            {s.type === "llm" && field("prompt", "系统指令", "area")}
-            {s.type === "branch" && field("condition", "判断条件 · JavaScript")}
-            {s.type === "loop" && field("times", "重复次数（1–100）", "number")}
-            {refs[s.type] && (
-              <Field
-                title="引用资源"
-                obj={s}
-                change={change}
-                k="ref"
-                options={refs[s.type]}
-              />
-            )}
-            {["body", "then", "else"].map(
-              (k, j) =>
-                s[k] && (
-                  <section key={k}>
-                    <h4>{["循环体", "条件成立", "条件不成立"][j]}</h4>
-                    <Steps steps={s[k]} {...{ change, refs }} />
-                  </section>
-                ),
-            )}
-          </article>
-        );
-      })}
-      <div className="row">
-        <select value={type} onChange={(e) => set(e.target.value)}>
-          {Object.keys(types).map((k) => (
-            <option key={k} value={k}>
-              {types[k][0]}
-            </option>
-          ))}
-        </select>
-        <button
-          onClick={() => {
-            steps.push(nodes(type));
-            change();
-          }}
-        >
-          <Plus />
-          添加节点
-        </button>
-      </div>
-    </div>
-  );
-}
+const toolKinds = { script: "JS 脚本", workflow: "工作流", tool: "工具" };
 export const labels = {
   tools: "工具",
   workflows: "工作流",
@@ -237,10 +113,7 @@ export function Editor({ form, agent, state, close, commit, fail }) {
   );
   const refs = {
     tool: agent?.tools.filter((t) => kind !== "tools" || t.name !== item.name),
-    workflow: agent?.workflows.filter(
-      (t) => kind !== "workflows" || t.name !== item.name,
-    ),
-    knowledge: agent?.knowledge,
+    workflow: agent?.workflows,
   };
   async function save() {
     if (busy) return;
@@ -259,7 +132,13 @@ export function Editor({ form, agent, state, close, commit, fail }) {
       title={(old ? "编辑" : "新建") + labels[kind]}
       close={close}
       save={save}
-      action={busy ? "保存中…" : "保存"}
+      action={
+        busy
+          ? "保存中…"
+          : kind === "workflows" && !old
+            ? "创建并打开画布"
+            : "保存"
+      }
     >
       {field(
         "name",
@@ -287,7 +166,7 @@ export function Editor({ form, agent, state, close, commit, fail }) {
             >
               {["script", "workflow", "tool"].map((k) => (
                 <option value={k} key={k}>
-                  {types[k][0]}
+                  {toolKinds[k]}
                 </option>
               ))}
             </select>
@@ -307,13 +186,6 @@ export function Editor({ form, agent, state, close, commit, fail }) {
         <>
           {field("version", "版本")}
           {field("markdown", "SKILL.md", "code", null, 12)}
-        </>
-      )}
-      {kind === "workflows" && (
-        <>
-          <h3>执行流程</h3>
-          <small>上一步的返回值作为下一步的 input。循环内可读取 index。</small>
-          <Steps steps={item.steps} {...{ change, refs }} />
         </>
       )}
       {kind === "models" && (
