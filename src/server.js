@@ -27,6 +27,8 @@ const state = existsSync(file)
       libraries: [await indexLibrary(policy, demo)],
       runs: [],
     };
+// Migrate loaded data in memory. The next normal save persists the new fields.
+state.projects = state.projects.map((p) => project.parse(p));
 function save() {
   writeFileSync(file + ".new", JSON.stringify(state), { mode: 0o600 });
   renameSync(file + ".new", file);

@@ -1,9 +1,9 @@
 export function newAgent(name) {
   return {
     name,
+    coreRules: "帮助用户查证信息并整理答案。",
     systemPrompt:
       "你是一个严谨的业务助手。请使用简洁的中文回答，无法确定时说明原因。",
-    mainPrompt: "帮助用户查证信息并整理答案。",
     model: "demo",
     hook: "// 生命周期：beforeRun、afterRun、beforeTool、afterTool\nconst result: unknown = input;\nreturn result;",
     contextLimit: 32000,
@@ -33,7 +33,7 @@ export const sample = {
   agents: [
     {
       ...newAgent("Atlas-Agent"),
-      mainPrompt:
+      coreRules:
         "查询产品知识库，解答客户关于订单、物流和退换货的问题。优先调用 support 工具，引用检索到的政策。",
       tools: [
         {

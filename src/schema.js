@@ -123,39 +123,56 @@ const list = (s) =>
       (a) => new Set(a.map((v) => v.name)).size === a.length,
       "名称不能重复",
     );
-export const agent = z.strictObject({
-  controls: controls.optional(),
-  name: id,
-  systemPrompt: code,
-  mainPrompt: code,
-  hook: syntax(true),
-  model: id,
-  contextLimit: z.int().min(1024).max(2000000),
-  compactAt: z.int().min(256),
-  compress: js,
-  sandbox: z.strictObject({
-    min: z.int().min(0).max(8),
-    max: z.int().min(1).max(20),
+// v1 assets, saved projects and release snapshots used mainPrompt for the
+// first text. Do not concatenate both aliases or discard conflicting edits.
+function upgradePrompt(value) {
+  if (
+    !value ||
+    typeof value !== "object" ||
+    !Object.hasOwn(value, "mainPrompt")
+  )
+    return value;
+  const { mainPrompt, ...rest } = value;
+  if (Object.hasOwn(rest, "coreRules") && rest.coreRules !== mainPrompt)
+    return value;
+  return { ...rest, coreRules: mainPrompt };
+}
+export const agent = z.preprocess(
+  upgradePrompt,
+  z.strictObject({
+    controls: controls.optional(),
+    name: id,
+    coreRules: code,
+    systemPrompt: code,
+    hook: syntax(true),
+    model: id,
+    contextLimit: z.int().min(1024).max(2000000),
+    compactAt: z.int().min(256),
+    compress: js,
+    sandbox: z.strictObject({
+      min: z.int().min(0).max(8),
+      max: z.int().min(1).max(20),
+    }),
+    tools: list(tool),
+    workflows: list(workflow),
+    skills: list(skill),
+    useTools: ids,
+    useSkills: ids,
+    knowledge: ids,
+    subagents: ids,
+    permissions: z.strictObject({
+      tools: z.boolean(),
+      skills: z.boolean(),
+      knowledge: z.boolean(),
+      subagents: z.boolean(),
+      llm: z.boolean(),
+      deniedTools: ids,
+    }),
+    bindings: z
+      .array(z.strictObject({ input: id, tool: id, param: id }))
+      .max(100),
   }),
-  tools: list(tool),
-  workflows: list(workflow),
-  skills: list(skill),
-  useTools: ids,
-  useSkills: ids,
-  knowledge: ids,
-  subagents: ids,
-  permissions: z.strictObject({
-    tools: z.boolean(),
-    skills: z.boolean(),
-    knowledge: z.boolean(),
-    subagents: z.boolean(),
-    llm: z.boolean(),
-    deniedTools: ids,
-  }),
-  bindings: z
-    .array(z.strictObject({ input: id, tool: id, param: id }))
-    .max(100),
-});
+);
 export const project = z
   .strictObject({
     name: id,

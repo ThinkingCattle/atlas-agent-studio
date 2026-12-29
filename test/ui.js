@@ -38,6 +38,28 @@ try {
   const wait = (text) =>
     page.getByText(text, { exact: true }).first().waitFor();
   await wait("开始调试 Atlas-Agent");
+  const editors = page.locator(".fields textarea");
+  assert.equal(await editors.count(), 2);
+  const rules = "核对业务范围。\n禁止更改订单。";
+  const persona = "你是客服助手。";
+  const coreField = page.getByLabel("核心能力与规则配置");
+  const systemField = page.getByLabel("系统提示词");
+  await coreField.fill(rules);
+  await systemField.fill(persona);
+  assert.equal(await editors.nth(0).inputValue(), rules);
+  assert.equal(await editors.nth(1).inputValue(), persona);
+  await page.locator(".prompt-preview summary").click();
+  assert.equal(
+    await page.locator(".prompt-preview pre").textContent(),
+    rules + "\n\n" + persona,
+  );
+  await click("保存");
+  await page.locator(".saved").getByText("已保存").waitFor();
+  await page.reload();
+  await wait("开始调试 Atlas-Agent");
+  assert.equal(await coreField.inputValue(), rules);
+  assert.equal(await systemField.inputValue(), persona);
+
   await click("工作流");
   const node = (type) => page.locator('[data-kind="' + type + '"]');
   await node("script").waitFor();
@@ -123,6 +145,8 @@ try {
   const path = await (await dl).path();
   const data = await readFile(path);
   const agent = unpack(data).agents[0];
+  assert.equal(agent.coreRules, rules);
+  assert.equal(agent.systemPrompt, persona);
   assert.ok(agent.useTools.includes("tool2"));
   assert.ok(agent.workflows[0].layout["steps.0"].y < -70);
   assert.equal(

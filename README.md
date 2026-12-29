@@ -1,6 +1,8 @@
-# Atlas Agent Studio 2.0
+# Atlas Agent Studio 2.0.1
 
 面向业务智能体的中文设计器。每个工程可以维护多个智能体，通过 ZIP 迁移提示词、TypeScript Hook、Skills、工具与工作流。运行时在隔离的 Docker 容器中启动原生 OpenCode，模型连接和知识库由服务端单独管理。
+
+智能体的「基础配置」只编辑两段提示词。先填写「核心能力与规则配置」，再填写「系统提示词」。展开「预览 SystemPrompt」可检查合并结果。每次 Agent 请求仅发送一条 system 消息。导入旧工程时自动沿用原 mainPrompt 的内容作为第一段。
 
 ![智能体设计与沙箱调试](docs/studio.png)
 

@@ -134,13 +134,6 @@ export function choose(agent, message, role) {
         : []),
     ];
     a.permissions.subagents = false;
-    const { id, title, grain, unit, exclude, goals } = match;
-    a.mainPrompt +=
-      "\n本轮已核准能力 " +
-      JSON.stringify({ id, title, grain, unit, exclude, goals }) +
-      "。只调用指定业务工具 " +
-      match.tool +
-      "，保留完整原问。";
   }
   return {
     agent: a,

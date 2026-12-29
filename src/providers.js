@@ -1,3 +1,4 @@
+import { buildSystemPrompt } from "../sandbox/prompt.js";
 import { query } from "./schema.js";
 export const demo = {
   name: "demo",
@@ -150,6 +151,17 @@ export function bridge(agents, { libraries, models }, { meter, card } = {}) {
       );
     }
     if (op === "chat") {
+      // Agent calls always carry the filtered tools array, even if empty.
+      // Workflow LLM nodes have their own instructions and do not pass tools.
+      if (Object.hasOwn(args, "tools")) {
+        const [first, ...rest] = args.messages;
+        if (
+          first?.role !== "system" ||
+          first.content !== buildSystemPrompt(config) ||
+          rest.some((m) => m.role === "system" || m.role === "developer")
+        )
+          throw Error("SystemPrompt 与基础配置不一致，请重新构建沙箱镜像");
+      }
       const model = models.find((m) => m.name === config.model);
       meter?.before(model, args);
       return chat(

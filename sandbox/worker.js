@@ -1,3 +1,4 @@
+import { agentMessages, buildSystemPrompt } from "./prompt.js";
 import { createGuard, proposal, argumentsFor } from "./guard.js";
 import { createServer } from "node:http";
 import { createInterface } from "node:readline";
@@ -105,10 +106,8 @@ async function run(job, name, message, depth = 0) {
       );
   if (enabled.subagents)
     for (const child of agent.subagents)
-      add(
-        "agent_" + child,
-        job.agents.find((a) => a.name === child).mainPrompt,
-        (args) => run(job, child, args.query, depth + 1),
+      add("agent_" + child, "委派任务给子智能体 " + child, (args) =>
+        run(job, child, args.query, depth + 1),
       );
   const allowed = new Set(tools.map((t) => "atlas_" + t.name));
   let fatal;
@@ -153,12 +152,12 @@ async function run(job, name, message, depth = 0) {
       }
       if (req.url !== "/v1/chat/completions")
         throw Error("未知请求 " + req.url);
-      const { messages } = body;
+      const history = body.messages;
       const filtered = (body.tools || []).filter((t) =>
         allowed.has(t.function.name),
       );
-      const turn = messages.findLast((m) => m.role === "user");
-      const auxiliary = messages.some(
+
+      const auxiliary = history.some(
         (m) =>
           m.role === "system" &&
           /title generator|generating a title/i.test(JSON.stringify(m.content)),
@@ -168,6 +167,8 @@ async function run(job, name, message, depth = 0) {
       if (auxiliary) answer = { content: "Atlas" };
       else {
         trace("opencode", name);
+        const turn = history.findLast((m) => m.role === "user");
+        const messages = agentMessages(agent, card, history);
         const size = () =>
           messages.reduce((total, m) => total + JSON.stringify(m).length, 0);
         if (!card && size() >= agent.compactAt) {
@@ -204,12 +205,7 @@ async function run(job, name, message, depth = 0) {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   try {
     const url = "http://127.0.0.1:" + server.address().port;
-    const skills = agent.skills
-      .filter((s) => enabled.skills && agent.useSkills.includes(s.name))
-      .map((s) => "## " + s.name + "\n" + s.markdown);
-    const system = [agent.systemPrompt, agent.mainPrompt, ...skills].join(
-      "\n\n",
-    );
+    const system = buildSystemPrompt(agent);
     const config = {
       model: "atlas/business",
       small_model: "atlas/business",

@@ -9,9 +9,9 @@ Atlas/
 └── agents/Atlas-Agent/
     ├── berf.json                          名称和图标
     ├── AGENT/
-    │   ├── prompt/system-prompt.prompt    运行时的系统提示词
+    │   ├── prompt/system-prompt.prompt    第二段系统提示词原文
     │   ├── Atlas-Agent.ts                 Hook 函数体
-    │   ├── pesesionzation.json            基础配置、展示提示词和直接引用
+    │   ├── pesesionzation.json            核心能力与规则、基础配置和直接引用
     │   ├── used-tools.json
     │   ├── used-skill.json
     │   └── used-workflow.json
@@ -34,7 +34,9 @@ Atlas/
 
 `used-*.json` 记录全部可编辑资产，包括被其他工具和工作流间接调用的资源。只有 `useTools` 中显式选择、且未被禁用的工具才注册为 MCP 工具。`permissions.deniedTools` 会同时阻止间接调用。工作流没有直接注册通道。
 
-`system-prompt.prompt` 是系统提示词来源，配置中的 `systemPrompt` 用于展示，导出时同步。运行前依次合并系统提示词、`mainPrompt`、获准加载的 `useSkills` 文本，生成 OpenCode 会话目录中的 `AGENTS.md`。Skills 在会话启动时注入。子智能体引用同工程中的其他智能体，各自使用自己的模型、权限、Hook 与资产。
+「基础配置」只有两段可编辑提示词。第一段「核心能力与规则配置」写入 `coreRules`，第二段「系统提示词」以 `AGENT/prompt/system-prompt.prompt` 为准。配置内的 `systemPrompt` 是第二段的同步副本，导入时不会重复拼接。旧工程、旧快照和 ZIP 的 `mainPrompt` 自动迁移为 `coreRules`。两个字段同时存在且值不同时拒绝导入，避免静默覆盖。
+
+两段非空原文按顺序以一个空行分隔，纯空白段跳过。界面预览、OpenCode 的 `AGENTS.md` 与最终唯一的 `role=system` 消息复用同一合并逻辑。用户问题单独传递。按权限加载的 Skill 和能力卡以独立的 `atlasContext` JSON 资料发送，使用 user 级别，避免向系统指令追加内容。子智能体在自己的轮次使用自己的两段提示词，父智能体工具描述只包含委派对象的名称。
 
 `contextLimit` 与 `compactAt` 以字符计，应用于消息内容和序列化消息的长度。压缩脚本接收字符串 `input` 并返回压缩文本。达到阈值时处理当前输入或工具消息，保留系统提示词和调用结构。压缩后仍超限会报错。每次调试从一个新会话开始，不自动带入历史调试记录。
 

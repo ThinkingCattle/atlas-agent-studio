@@ -347,7 +347,7 @@ function App() {
         <div className="profile">
           <b>A</b>
           <div>
-            Atlas Studio<small>v2.0.0</small>
+            Atlas Studio<small>v2.0.1</small>
           </div>
         </div>
       </nav>

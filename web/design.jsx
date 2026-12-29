@@ -19,6 +19,7 @@ import {
   Minimize2,
 } from "lucide-react";
 import { Field, Modal, Pick } from "./editors";
+import { buildSystemPrompt } from "../sandbox/prompt";
 
 export function Designer({ agent: a, project, state, change, open, remove }) {
   const [draft, setDraft] = useState([]);
@@ -37,6 +38,7 @@ export function Designer({ agent: a, project, state, change, open, remove }) {
       project.agents.filter((v) => v.name !== a.name),
     ],
   };
+  const system = buildSystemPrompt(a);
   const pool = state.pools[project.name + "/" + a.name];
   return (
     <section className="design">
@@ -93,6 +95,30 @@ export function Designer({ agent: a, project, state, change, open, remove }) {
       <div className="fields">
         {tab === 0 && (
           <>
+            {field(
+              "coreRules",
+              <span className="fieldTitle">
+                核心能力与规则配置{" "}
+                <i aria-hidden="true">{a.coreRules.length} 字</i>
+              </span>,
+              "area",
+              4,
+            )}
+            {field(
+              "systemPrompt",
+              <span className="fieldTitle">
+                系统提示词 <i aria-hidden="true">{a.systemPrompt.length} 字</i>
+              </span>,
+              "area",
+              4,
+            )}
+            <details className="prompt-preview">
+              <summary>
+                预览 SystemPrompt{" "}
+                <small>按上方顺序合并 · {system.length} 字</small>
+              </summary>
+              <pre>{system || "尚未填写内容"}</pre>
+            </details>
             <label>
               运行模型
               <div className="row model">
@@ -122,25 +148,7 @@ export function Designer({ agent: a, project, state, change, open, remove }) {
                 </button>
               </div>
             </label>
-            {field(
-              "systemPrompt",
-              <span className="fieldTitle">
-                系统提示词 <small>System Prompt</small>
-                <i>{a.systemPrompt.length}</i>
-              </span>,
-              "area",
-              4,
-            )}
-            {field(
-              "mainPrompt",
-              <span className="fieldTitle">
-                主提示词 <small>Main Prompt</small>
-                <i>{a.mainPrompt.length}</i>
-              </span>,
-              "area",
-              3,
-            )}
-            <h3 className="spaced">能力配置</h3>
+            <h3 className="spaced">关联资源</h3>
             <div className="abilities">
               {Object.entries(options).map(([key, [title, Icon]]) => (
                 <button
