@@ -1,3 +1,4 @@
+import { controls, checkPolicy } from "./contracts.js";
 import { compileFunction } from "node:vm";
 import { stripTypeScriptTypes } from "node:module";
 import { z } from "zod";
@@ -47,6 +48,22 @@ const script = { type: z.literal("script"), code: js };
 const reference = (type) => z.strictObject({ type: z.literal(type), ref: id });
 export const step = z.discriminatedUnion("type", [
   z.strictObject(script),
+  z.strictObject({ type: z.literal("business") }),
+  z.strictObject({
+    type: z.literal("assert"),
+    condition: js,
+    reason: z.string().trim().min(1).max(100),
+  }),
+  z.strictObject({
+    type: z.literal("parallel"),
+    refs: ids.refine(
+      (v) => v.length >= 2 && v.length <= 4,
+      "并行节点需要 2 至 4 个工具",
+    ),
+  }),
+  ...["save", "load", "checkpoint"].map((type) =>
+    z.strictObject({ type: z.literal(type), key: id }),
+  ),
   reference("tool"),
   reference("workflow"),
   reference("knowledge"),
@@ -107,6 +124,7 @@ const list = (s) =>
       "名称不能重复",
     );
 export const agent = z.strictObject({
+  controls: controls.optional(),
   name: id,
   systemPrompt: code,
   mainPrompt: code,
@@ -117,7 +135,7 @@ export const agent = z.strictObject({
   compress: js,
   sandbox: z.strictObject({
     min: z.int().min(0).max(8),
-    max: z.int().min(1).max(8),
+    max: z.int().min(1).max(20),
   }),
   tools: list(tool),
   workflows: list(workflow),
@@ -149,6 +167,11 @@ export const project = z
     const fail = (message) => ctx.addIssue({ code: "custom", message });
     const edges = new Map();
     for (const a of p.agents) {
+      try {
+        checkPolicy(a);
+      } catch (e) {
+        fail(e.message);
+      }
       if (a.sandbox.min > a.sandbox.max || a.compactAt > a.contextLimit)
         fail("沙箱下限或压缩阈值越界");
       function check(items, key) {
@@ -177,6 +200,8 @@ export const project = z
         for (const n of nodes) {
           if (n.type === "workflow") check(a.workflows, n.ref);
           if (n.type === "tool") check(a.tools, n.ref);
+          if (n.type === "parallel")
+            n.refs.forEach((name) => check(a.tools, name));
           if (n.type === "knowledge" && !a.knowledge.includes(n.ref))
             fail("工作流需要先关联知识库 " + n.ref);
           for (const k of ["body", "then", "else"])
@@ -222,6 +247,14 @@ export const query = z.strictObject({
   k: z.int().min(1).max(20).default(3),
 });
 export const job = z.strictObject({
+  sessionId: z
+    .string()
+    .regex(/^[a-zA-Z0-9_-]{1,80}$/)
+    .optional(),
+  revision: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/)
+    .optional(),
   message: z.string().trim().min(1).max(64000),
   params: z.record(id, z.unknown()).default({}),
 });

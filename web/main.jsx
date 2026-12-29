@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  ShieldCheck,
+  Activity,
   Bot,
   Blocks,
   Workflow,
@@ -27,6 +29,7 @@ import { Workflows } from "./workflows";
 import { Designer, Debug, Trace } from "./design";
 import { newAgent } from "../src/example";
 import "./style.css";
+import { Policies, Monitor } from "./runtime";
 
 async function api(path, method = "GET", data, zip = false) {
   const headers = {
@@ -64,9 +67,11 @@ const nav = {
   tools: ["工具", Blocks],
   workflows: ["工作流", Workflow],
   skills: ["Skills", BookOpen],
+  policies: ["能力与策略", ShieldCheck],
   libraries: ["知识库", Database],
   models: ["模型配置", Cpu],
   projects: ["资产包管理", Boxes],
+  monitor: ["运行中心", Activity],
   runs: ["运行记录", History],
 };
 const tips = {
@@ -322,14 +327,14 @@ function App() {
         </div>
         {Object.entries(nav).map(([k, [label, I]], i) => (
           <React.Fragment key={k}>
-            {[0, 4, 6].includes(i) && (
+            {[0, 5, 7].includes(i) && (
               <div className="group">
-                {{ 0: "智能体开发", 4: "资源管理", 6: "工作空间" }[i]}
+                {{ 0: "智能体开发", 5: "资源管理", 7: "工作空间" }[i]}
               </div>
             )}
             <button
               title={label}
-              disabled={!a && i < 4}
+              disabled={!a && (i < 5 || k === "monitor")}
               className={page === k ? "active" : ""}
               onClick={() => go(k)}
             >
@@ -342,7 +347,7 @@ function App() {
         <div className="profile">
           <b>A</b>
           <div>
-            Atlas Studio<small>v0.1.0</small>
+            Atlas Studio<small>v2.0.0</small>
           </div>
         </div>
       </nav>
@@ -393,7 +398,14 @@ function App() {
             )}
           </div>
         </header>
-        {page === "workflows" && a ? (
+        {page === "policies" && a ? (
+          <Policies key={project.name + key} agent={a} change={change} />
+        ) : page === "monitor" && project ? (
+          <Monitor
+            key={project.name}
+            {...{ project, dirty, api, refresh, select, fail, toast }}
+          />
+        ) : page === "workflows" && a ? (
           <Workflows
             agent={a}
             {...{ flowName, setFlowName, open, remove, change, toast }}
@@ -406,6 +418,8 @@ function App() {
               {...{ agent: a, project, state, change, open, remove }}
             />
             <Debug
+              key={project.name + "/" + a.name}
+              local={state.runtime.engine === "quickjs"}
               agent={a}
               {...{ busy, record, run }}
               clear={() => show(null)}

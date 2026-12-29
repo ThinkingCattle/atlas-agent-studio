@@ -55,6 +55,22 @@ const kinds = {
   llm: ["LLM", BrainCircuit, "#8857df", "使用智能体模型"],
   branch: ["条件分支", Split, "#db648e", "按条件选择路径"],
   loop: ["循环", Repeat, "#0c9bb3", "重复执行循环体"],
+  business: [
+    "受控读取",
+    Database,
+    "#2b6e95",
+    "按宿主的只读授权读取一次已核验结果，不接受动态地址或查询语句",
+  ],
+  parallel: [
+    "并行工具",
+    Split,
+    "#3782c1",
+    "同一输入调用 2 至 4 个工具，按工具名合并结果",
+  ],
+  assert: ["结果断言", Check, "#168474", "仅返回 true 时继续，否则结束本轮"],
+  save: ["暂存结果", Database, "#177b81", "将当前输入复制到本工作流的临时变量"],
+  load: ["读取暂存", Database, "#177b81", "将变量值作为本节点的输出"],
+  checkpoint: ["轨迹标记", Flag, "#c37737", "只将标记名写入执行轨迹"],
   join: ["合并分支", Merge, "#db648e", "传递选中分支的结果"],
   repeat: ["循环结束", Repeat, "#0c9bb3", "返回最后一轮结果"],
   end: ["结束", Flag, "#7955d9", "返回工作流结果"],
@@ -67,6 +83,12 @@ const choices = [
   "llm",
   "branch",
   "loop",
+  "business",
+  "parallel",
+  "assert",
+  "save",
+  "load",
+  "checkpoint",
 ];
 const refNames = { tool: "工具", workflow: "工作流", knowledge: "知识库" };
 function SymbolIcon({ type }) {
@@ -79,6 +101,9 @@ function SymbolIcon({ type }) {
 }
 function summary(type, s) {
   if (type === "script") return s.code.trim() || "编辑脚本";
+  if (type === "parallel") return s.refs.join(" + ") || "选择并行工具";
+  if (type === "assert") return s.reason;
+  if (s?.key) return s.key;
   if (type === "branch") return "条件成立 / 不成立";
   if (type === "loop") return "重复执行 " + s.times + " 次";
   if (type === "llm") return s.prompt || "填写系统指令";
@@ -273,6 +298,45 @@ function Inspector({ node, flow, agent, update, drop, insert, close }) {
         {type === "script" && field("code", "JavaScript")}
         {type === "branch" && field("condition", "分支条件 · JavaScript")}
         {type === "loop" && field("times", "循环次数（1–100）", "number")}
+        {type === "parallel" &&
+          refs.tool.map((v) => (
+            <label key={v}>
+              <input
+                type="checkbox"
+                checked={step.refs.includes(v)}
+                onChange={(e) =>
+                  update(
+                    "refs",
+                    e.target.checked
+                      ? [...step.refs, v]
+                      : step.refs.filter((t) => t !== v),
+                  )
+                }
+              />{" "}
+              {v}
+            </label>
+          ))}
+        {type === "assert" && (
+          <>
+            {field("condition", "条件 · JavaScript")}
+            <label>
+              失败原因
+              <input
+                value={step.reason}
+                onChange={(e) => update("reason", e.target.value)}
+              />
+            </label>
+          </>
+        )}
+        {["save", "load", "checkpoint"].includes(type) && (
+          <label>
+            标识符
+            <input
+              value={step.key}
+              onChange={(e) => update("key", e.target.value)}
+            />
+          </label>
+        )}
         {type === "llm" && field("prompt", "系统指令", "area")}
         {refs[type] && (
           <label>

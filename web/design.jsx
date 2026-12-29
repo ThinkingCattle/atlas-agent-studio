@@ -218,10 +218,12 @@ export function Designer({ agent: a, project, state, change, open, remove }) {
         )}
         {tab === 2 && (
           <>
-            <h3>Docker 沙箱池</h3>
+            <h3>执行实例池</h3>
             <small>
-              每次运行使用独立容器，完成后销毁。当前就绪 {pool?.ready ?? 0}{" "}
-              个，运行中 {pool?.busy ?? 0} 个。
+              {state.runtime.engine === "quickjs"
+                ? "本地验证使用一次性子进程。"
+                : "Docker 容器运行后销毁。"}
+              当前就绪 {pool?.ready ?? 0} 个，运行中 {pool?.busy ?? 0} 个。
             </small>
             <div className="grid">
               {field("min", "最小实例数", "number", 1, a.sandbox)}
@@ -300,6 +302,20 @@ export function Trace({ run }) {
               : JSON.stringify(run.output),
           )}
       </p>
+      {run.id && (
+        <div className="trace-meta">
+          {run.status}　{run.route}　{run.capability}　{run.engine}
+          <br />
+          排队 {run.queueMs} ms　模型 {run.modelCalls} 次　Token{" "}
+          {run.tokens ?? "未知"}
+          <br />
+          Trace ID　{run.id}
+          <br />
+          Session ID　{run.sessionId}
+          <br />
+          版本　{run.revision?.slice(0, 12)}　角色　{run.role}
+        </div>
+      )}
       <details>
         <summary>
           执行轨迹 · {run.trace.length} 步 · {(run.duration / 1000).toFixed(1)}{" "}
@@ -307,7 +323,10 @@ export function Trace({ run }) {
         </summary>
         {run.trace.map((t, i) => (
           <div className="line" key={i}>
-            <small>{t.type}</small>
+            <small>
+              {t.ms !== undefined ? t.ms + " ms · " : ""}
+              {t.type}
+            </small>
             {t.name}
           </div>
         ))}
@@ -315,7 +334,7 @@ export function Trace({ run }) {
     </div>
   );
 }
-export function Debug({ agent, run, busy, record, clear }) {
+export function Debug({ local, agent, run, busy, record, clear }) {
   const [text, set] = useState(""),
     [params, setParams] = useState("{}"),
     [expanded, expand] = useState(false);
@@ -357,7 +376,9 @@ export function Debug({ agent, run, busy, record, clear }) {
           <div className="center">
             <span className="spinner" />
             <h3>正在沙箱中运行</h3>
-            <small>首次启动容器可能需要一些时间</small>
+            <small>
+              {local ? "正在验证本地调用链" : "首次启动容器可能需要一些时间"}
+            </small>
           </div>
         ) : record ? (
           <Trace run={record} />
@@ -376,6 +397,19 @@ export function Debug({ agent, run, busy, record, clear }) {
             </div>
             <h2>开始调试 {agent.name}</h2>
             <small>输入一条消息，测试智能体的实际表现</small>
+            {agent.controls?.cards.length > 0 && (
+              <div className="suggest">
+                {agent.controls.cards
+                  .filter((c) => c.enabled && c.phrases[0])
+                  .slice(0, 3)
+                  .map((c, i) => (
+                    <button key={i} onClick={() => set(c.phrases[0])}>
+                      {c.title}
+                      <ArrowUpRight />
+                    </button>
+                  ))}
+              </div>
+            )}
             {agent.knowledge.includes("policy") && (
               <div className="suggest">
                 {["如何申请退货？", "订单什么时候发货？"].map((q) => (
@@ -416,7 +450,7 @@ export function Debug({ agent, run, busy, record, clear }) {
         />
         <div className="row">
           <small>
-            <Box /> 独立沙箱
+            <Box /> {local ? "QuickJS 本地验证" : "Docker · OpenCode"}
           </small>
           <button
             className="primary"

@@ -13,6 +13,12 @@ export function makeStep(type) {
       script: { code: "return input;" },
       branch: { condition: "return Boolean(input);", then: [], else: [] },
       loop: { times: 2, body: [] },
+      business: {},
+      parallel: { refs: [] },
+      assert: { condition: "return input != null;", reason: "结果为空" },
+      save: { key: "source" },
+      load: { key: "source" },
+      checkpoint: { key: "verified" },
       llm: { prompt: "请总结用户的输入" },
     }[type] ?? { ref: "" }),
   };

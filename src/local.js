@@ -1,0 +1,3 @@
+process.env.ATLAS_ENGINE = "quickjs";
+process.env.HOST = "127.0.0.1";
+await import("./server.js");

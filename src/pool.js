@@ -1,33 +1,43 @@
+import { fileURLToPath } from "node:url";
 import { spawn, execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
 
 function launch(onExit) {
   const name = "atlas-" + randomUUID();
-  const child = spawn("docker", [
-    "run",
-    "--name",
-    name,
-    "--rm",
-    "-i",
-    "--network",
-    "none",
-    "--read-only",
-    "--tmpfs",
-    "/tmp:rw,size=256m,mode=1777",
-    "--memory",
-    "1g",
-    "--cpus",
-    "1",
-    "--pids-limit",
-    "128",
-    "--cap-drop",
-    "ALL",
-    "--security-opt",
-    "no-new-privileges",
-    "--user",
-    "1000:1000",
-    process.env.ATLAS_IMAGE || "atlas-sandbox:local",
-  ]);
+  const local = process.env.ATLAS_ENGINE === "quickjs";
+  const child = local
+    ? spawn(
+        process.execPath,
+        [fileURLToPath(new URL("../sandbox/worker.js", import.meta.url))],
+        {
+          env: { ATLAS_QUICKJS: "1", SystemRoot: process.env.SystemRoot || "" },
+        },
+      )
+    : spawn("docker", [
+        "run",
+        "--name",
+        name,
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--read-only",
+        "--tmpfs",
+        "/tmp:rw,size=256m,mode=1777",
+        "--memory",
+        "1g",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "128",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "1000:1000",
+        process.env.ATLAS_IMAGE || "atlas-sandbox:local",
+      ]);
   let error = "",
     buffer = "",
     total = 0,
@@ -44,7 +54,8 @@ function launch(onExit) {
     child.stdin.end();
     if (err) {
       task?.reject(err);
-      execFile("docker", ["rm", "-f", name], () => {});
+      if (local) child.kill();
+      else execFile("docker", ["rm", "-f", name], () => {});
     } else task?.resolve(value);
   }
   child.on("error", finish);
@@ -91,8 +102,11 @@ function launch(onExit) {
     run(job, rpc, trace) {
       return new Promise((resolve, reject) => {
         task = { rpc, trace, resolve, reject };
-        timeout = setTimeout(() => finish(Error("沙箱运行超时")), 120000);
-        send({ job });
+        timeout = setTimeout(
+          () => finish(Error("沙箱运行超时")),
+          job.timeoutMs || 120000,
+        );
+        send({ job: { ...job, local } });
       });
     },
   };

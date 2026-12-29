@@ -1,15 +1,25 @@
-# Atlas Agent Studio
+# Atlas Agent Studio 2.0
 
 面向业务智能体的中文设计器。每个工程可以维护多个智能体，通过 ZIP 迁移提示词、TypeScript Hook、Skills、工具与工作流。运行时在隔离的 Docker 容器中启动原生 OpenCode，模型连接和知识库由服务端单独管理。
 
 ![智能体设计与沙箱调试](docs/studio.png)
 
-## 本地启动
+## 2.0 快速验证
+
+[设计与运行协议](docs/Studio-2.0.md) · [4.3 账务演示资产](examples/Atlas43Lab.zip) · [资产规范](docs/assets.md)
+
+- Windows 安装 Node.js 24 LTS，双击 `Start-Local.cmd`。源码版首次安装和构建需要 npm 联网。其他系统运行 `npm ci`、`npm run build`、`npm run local`。本地模式在一次性子进程里运行 QuickJS 和 demo，适合验证可信资产。完整模型和子智能体链路请选 Docker。
+- 打开 http://127.0.0.1:3000 ，左上角切换到 **Atlas43Lab**，选「单期直达」，点击「创建并运行」，合成账本应返回 `215.77` 元。已有数据目录不会自动添加示例，可以手动导入。旧版同名样例请用副本名并调整调用地址。
+- 在「能力与策略」设角色、路由、Skill 和单轮预算。在「运行中心」检查沙箱队列、创建快照、按 Trace ID 回查。工作流继续通过画布编辑。
+- 批跑、金标、经验库、候选策略和评分均由独立工具维护。平台没有优化器依赖。外部批跑只需使用目标查询和单轮运行两个接口。
+- 这是单机验证版本。管理权限允许编辑执行资产，请保护管理令牌、数据目录和只读配置。
+
+## 完整 Docker 启动
 
 使用 Node.js 24、npm、支持 Linux x86-64 容器的 Docker 与 BuildKit。运行服务的用户需要使用 Docker 的权限。镜像锁定了 Linux x64 的 OpenCode 二进制，其他架构需要兼容的运行环境。
 
 ```sh
-git clone https://github.com/ThinkingCattle/atlas-agent-studio.git
+git clone -b feature/studio-v2-runtime https://github.com/ThinkingCattle/atlas-agent-studio.git
 cd atlas-agent-studio
 npm ci
 npm run setup
@@ -35,7 +45,7 @@ npm start
 ## 运行架构
 
 - 前端为 React 和 Vite，后端为 Express。`src/schema.js` 校验工程结构、直接引用、脚本语法、参数映射和资源上限。工程导入只在内存里解包，不向平台文件系统释放上传的脚本。
-- `src/pool.js` 按工程和智能体分别管理预热与最大并发。请求优先消耗未使用的预热容器，达到上限时返回满载错误。任务完成销毁容器并补足最小实例数。子智能体在同一容器内使用独立的 OpenCode 会话和工作目录。
+- `src/pool.js` 按工程和智能体分别管理预热与最大并发。请求优先消耗未使用的预热容器，达到上限时进入有界队列，队列已满返回 HTTP 429。任务完成销毁容器并补足最小实例数。子智能体在同一容器内使用独立的 OpenCode 会话和工作目录。
 - `sandbox/worker.js` 生成 `AGENTS.md` 及 OpenCode 配置，运行 `opencode run --format json`。默认禁用原生工具，`sandbox/mcp.js` 通过本地 MCP 提供允许的工具、知识检索和子智能体。模型请求再次过滤工具列表。工作流没有模型直连入口。
 - 脚本通过 QuickJS WASM 执行。容器没有外网、宿主目录挂载或模型凭据。容器只通过标准输入输出向服务端请求模型或向量检索。外部模型可以收到提示词、工具结果与知识库内容，请使用可信服务。
 - `src/providers.js` 通过 `/chat/completions` 和 `/embeddings` 调用模型。只按归一化向量点积进行余弦相似度排序，采用内存线性扫描，适合小规模知识库。每个库最多 5000 条。
@@ -66,7 +76,7 @@ curl http://127.0.0.1:3000/api/libraries/policy/search \
 
 ## 部署边界
 
-当前为单机、单进程、可信管理员使用的版本。默认监听回环地址，数据写入 `.data/store.json`，文件权限为 0600。模型密钥以明文保存在本机该文件中。文件还包含知识库和运行输入输出，请保护存储与备份。不要将服务直接暴露到公网。多租户部署前需要独立的身份与权限体系、密钥托管、审计、出站地址限制和持久化服务。
+当前为单机、单进程、可信管理员使用的版本。默认监听回环地址，数据写入 `.data/store.json` 和 `.data/runtime.sqlite`，文件权限为 0600。模型密钥以明文保存在本机该文件中。文件还包含知识库和运行输入输出，请保护存储与备份。不要将服务直接暴露到公网。多租户部署前需要独立的身份与权限体系、密钥托管、审计、出站地址限制和持久化服务。
 
 | 变量 | 默认值 | 含义 |
 | --- | --- | --- |
@@ -86,4 +96,4 @@ npm run test:sandbox
 npm run test:ui
 ```
 
-单元与 API 测试使用本地兼容服务，覆盖密钥脱敏、ZIP、权限、工作流、Hook、向量检索等。后两组需要已构建镜像。UI 测试还需要生产构建和 Chromium，默认路径 `/usr/bin/chromium`，可用 `CHROME` 指定。测试使用独立的临时数据目录。Node.js 部分版本会打印 TypeScript 类型擦除的实验性提示。
+单元与 API 测试使用本地兼容服务，覆盖密钥脱敏、ZIP、权限、工作流、Hook、向量检索等。沙箱测试需要已构建镜像。可设置 `ATLAS_ENGINE=quickjs` 单独进行 UI 测试。UI 测试还需要生产构建和 Chromium，默认路径 `/usr/bin/chromium`，可用 `CHROME` 指定。测试使用独立的临时数据目录。Node.js 部分版本会打印 TypeScript 类型擦除的实验性提示。

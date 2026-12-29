@@ -1,3 +1,4 @@
+import { createGuard, proposal, argumentsFor } from "./guard.js";
 import { createServer } from "node:http";
 import { createInterface } from "node:readline";
 import { execFile } from "node:child_process";
@@ -47,20 +48,44 @@ async function run(job, name, message, depth = 0) {
   const rpc = (op, args) => request(name, op, args);
   const rt = runtime(agent, job.params, rpc, trace);
   const enabled = agent.permissions;
+  const card = depth === 0 ? job.card : null;
+  const guard = card ? createGuard(card, message, rt, trace) : null;
+  if (process.env.ATLAS_QUICKJS === "1") {
+    if (agent.model !== "demo" || !job.local)
+      throw Error("本地轻量模式仅允许 demo 模型");
+    const q = await rt.compact(String(await rt.hook("beforeRun", message)));
+    if (card && q !== message) throw Error("原问已改变");
+    let v;
+    if (guard) v = await guard.call(card.tool, proposal(card, message));
+    else {
+      const t = agent.tools.find(
+        (t) =>
+          enabled.tools &&
+          agent.useTools.includes(t.name) &&
+          !enabled.deniedTools.includes(t.name),
+      );
+      if (!t) throw Error("本地模式需要启用至少一个直接工具");
+      v = await rt.tool(t.name, { query: q });
+    }
+    const done = await rt.hook("afterRun", v);
+    return guard ? guard.result() : done;
+  }
   const tools = [],
     actions = new Map();
   function add(name, description, action) {
     tools.push({
       name,
       description,
-      inputSchema: {
-        type: "object",
-        required: ["query"],
-        properties: {
-          query: { type: "string", description: "用户问题或任务" },
-          data: { type: "string", description: "可选的 JSON 对象参数" },
-        },
-      },
+      inputSchema: card
+        ? argumentsFor(card, name.slice(5))
+        : {
+            type: "object",
+            required: ["query"],
+            properties: {
+              query: { type: "string", description: "用户问题或任务" },
+              data: { type: "string", description: "可选的 JSON 对象参数" },
+            },
+          },
     });
     actions.set(name, action);
   }
@@ -70,8 +95,10 @@ async function run(job, name, message, depth = 0) {
         agent.useTools.includes(t.name) &&
         !enabled.deniedTools.includes(t.name)
       )
-        add("tool_" + t.name, t.description, (args) => rt.tool(t.name, args));
-  if (enabled.knowledge)
+        add("tool_" + t.name, t.description, (args) =>
+          guard ? guard.call(t.name, args) : rt.tool(t.name, args),
+        );
+  if (enabled.knowledge && !card)
     for (const key of agent.knowledge)
       add("kb_" + key, "检索知识库 " + key, (args) =>
         rt.lookup(key, args.query),
@@ -102,15 +129,24 @@ async function run(job, name, message, depth = 0) {
         const action = actions.get(body.name);
         if (!action) throw Error("未授权操作");
         const { query, data } = body.arguments;
-        const value = await action({
-          ...(data ? JSON.parse(data) : {}),
-          query,
-        });
+        const value = await action(
+          card
+            ? body.arguments
+            : {
+                ...(data ? JSON.parse(data) : {}),
+                query,
+              },
+        );
         return json({
           content: [
             {
               type: "text",
-              text: typeof value === "string" ? value : JSON.stringify(value),
+              text:
+                card && value?.status !== "CATALOG"
+                  ? JSON.stringify({ status: value.status })
+                  : typeof value === "string"
+                    ? value
+                    : JSON.stringify(value),
             },
           ],
         });
@@ -134,7 +170,7 @@ async function run(job, name, message, depth = 0) {
         trace("opencode", name);
         const size = () =>
           messages.reduce((total, m) => total + JSON.stringify(m).length, 0);
-        if (size() >= agent.compactAt) {
+        if (!card && size() >= agent.compactAt) {
           for (const m of messages)
             if (
               (m.role === "tool" || m === turn) &&
@@ -209,6 +245,7 @@ async function run(job, name, message, depth = 0) {
     await writeFile(cwd + "/AGENTS.md", system);
     await writeFile(cwd + "/opencode.json", JSON.stringify(config));
     const input = await rt.compact(String(await rt.hook("beforeRun", message)));
+    if (card && input !== message) throw Error("原问已改变");
     const pendingRun = promisify(execFile)(
       "/opt/atlas/node_modules/opencode-linux-x64/bin/opencode",
       ["run", "--format", "json", "--model", "atlas/business", "--", input],
@@ -234,7 +271,8 @@ async function run(job, name, message, depth = 0) {
       .map((e) => e.part.text)
       .join("\n");
     if (!result) throw Error(stderr.slice(-800) || "OpenCode 没有返回文本");
-    return await rt.hook("afterRun", result);
+    const final = await rt.hook("afterRun", result);
+    return guard ? guard.result() : final;
   } catch (e) {
     throw fatal || e;
   } finally {

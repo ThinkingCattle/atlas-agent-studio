@@ -1,0 +1,10 @@
+{
+  "target": "MyBilling/CompanyCare",
+  "url": "https://billing.example.invalid/v1/approved-read",
+  "tenant": "demo",
+  "subject": "analyst1",
+  "role": "finance",
+  "snapshot": "test-2026-11",
+  "policy": "read-v1",
+  "allow": ["bill.total"]
+}

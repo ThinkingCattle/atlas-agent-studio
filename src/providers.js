@@ -79,7 +79,12 @@ export async function search(library, model, input) {
     .sort((a, b) => b.score - a.score)
     .slice(0, k);
 }
-export async function chat(model, { messages, tools }) {
+export async function chat(
+  model,
+  { messages, tools },
+  account = () => {},
+  card,
+) {
   if (!model) throw Error("请先配置 Agent 使用的模型");
   if (model.name === "demo") {
     const last = messages.at(-1);
@@ -89,6 +94,8 @@ export async function chat(model, { messages, tools }) {
         : last.content.map((p) => p.text).join("");
     if (last.role === "tool") return { content: text };
     const first =
+      (card &&
+        tools?.find((t) => t.function.name === "atlas_tool_" + card.tool)) ??
       tools?.find((t) => t.function.name.startsWith("atlas_tool_")) ??
       tools?.[0];
     if (!first) return { content: "离线演示 · " + text };
@@ -99,23 +106,32 @@ export async function chat(model, { messages, tools }) {
           type: "function",
           function: {
             name: first.function.name,
-            arguments: JSON.stringify({ query: text }),
+            arguments: JSON.stringify(
+              card?.goals.length
+                ? {
+                    query: card.phrases[0],
+                    mode: card.goals.length === 1 ? "single" : "separate",
+                    goals: card.goals,
+                  }
+                : { query: card?.phrases[0] ?? text },
+            ),
           },
         },
       ],
     };
   }
-  const { choices } = await api(model, "/chat/completions", {
+  const { choices, usage } = await api(model, "/chat/completions", {
     model: model.chat,
     messages,
     ...(tools?.length ? { tools } : {}),
     stream: false,
   });
+  account(usage);
   const answer = choices?.[0]?.message;
   if (!answer) throw Error("模型没有返回消息");
   return answer;
 }
-export function bridge(agents, { libraries, models }) {
+export function bridge(agents, { libraries, models }, { meter, card } = {}) {
   let count = 0;
   return async ({ agent, op, args }) => {
     if (++count > 80) throw Error("超过模型及知识库调用上限");
@@ -133,11 +149,16 @@ export function bridge(agents, { libraries, models }) {
         { query: args.query, k: args.k },
       );
     }
-    if (op === "chat")
+    if (op === "chat") {
+      const model = models.find((m) => m.name === config.model);
+      meter?.before(model, args);
       return chat(
         models.find((m) => m.name === config.model),
         args,
+        (usage) => meter?.after(usage),
+        agent === agents[0].name ? card : null,
       );
+    }
     throw Error("请求未获授权");
   };
 }

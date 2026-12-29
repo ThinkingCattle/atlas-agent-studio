@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { newQuickJSAsyncWASMModule } from "quickjs-emscripten";
 import { stripTypeScriptTypes } from "node:module";
 
@@ -46,9 +47,9 @@ export async function execute(code, vars, lookup) {
 }
 export function runtime(agent, params, rpc, trace) {
   const perm = agent.permissions;
-  let budget = 200;
+  let budget = agent.controls?.maxSteps ?? 200;
   const tick = () => {
-    if (--budget < 0) throw Error("超过 200 步执行上限");
+    if (--budget < 0) throw Error("超过工作流步数上限");
   };
   const lookup = (name, query, k = 3) => {
     tick();
@@ -76,7 +77,7 @@ export function runtime(agent, params, rpc, trace) {
     trace(...key.split(":"));
     return [...path, key];
   }
-  async function tool(name, input, path = []) {
+  async function tool(name, input, path = [], frozen) {
     if (
       !perm.tools ||
       perm.deniedTools.includes(name) ||
@@ -93,22 +94,60 @@ export function runtime(agent, params, rpc, trace) {
         };
       }
     input = await hook("beforeTool", input, name);
+    if (frozen && !isDeepStrictEqual(input, frozen))
+      throw Error("Hook 不可替换原问或计划");
     const output = await (def.kind === "script"
       ? script(def.code, input)
       : def.kind === "tool"
         ? tool(def.ref, input, next)
         : flow(def.ref, input, next));
-    return hook("afterTool", output, name);
+    const final = await hook("afterTool", output, name);
+    if (frozen && !isDeepStrictEqual(final, output))
+      throw Error("Hook 不可替换已核验终态");
+    return final;
   }
   function flow(name, input, path) {
     const def = agent.workflows.find((f) => f.name === name);
     return steps(def.steps, input, enter(path, "workflow:" + name));
   }
-  async function steps(nodes, input, path, index = 0) {
+  async function steps(nodes, input, path, index = 0, scratch = new Map()) {
     for (const node of nodes) {
       tick();
       trace("node", node.type);
       switch (node.type) {
+        case "business":
+          input = await rpc("read", {});
+          break;
+        case "checkpoint":
+          trace("checkpoint", node.key);
+          break;
+        case "save":
+          if (!scratch.has(node.key) && scratch.size >= 16)
+            throw Error("临时变量超限");
+          if (Buffer.byteLength(JSON.stringify(input)) > 65536)
+            throw Error("临时变量过大");
+          scratch.set(node.key, structuredClone(input));
+          break;
+        case "load":
+          if (!scratch.has(node.key)) throw Error("临时变量未设置 " + node.key);
+          input = structuredClone(scratch.get(node.key));
+          break;
+        case "assert":
+          if ((await script(node.condition, input, { index })) !== true)
+            throw Error("断言失败 " + node.reason);
+          break;
+        case "parallel": {
+          if (path.includes("parallel")) throw Error("不支持嵌套并行");
+          const values = await Promise.all(
+            node.refs.map((name) =>
+              tool(name, structuredClone(input), [...path, "parallel"]),
+            ),
+          );
+          input = Object.fromEntries(
+            node.refs.map((name, i) => [name, values[i]]),
+          );
+          break;
+        }
         case "script":
           input = await script(node.code, input, { index });
           break;
@@ -140,11 +179,12 @@ export function runtime(agent, params, rpc, trace) {
             input,
             path,
             index,
+            scratch,
           );
           break;
         case "loop":
           for (let i = 0; i < node.times; i++)
-            input = await steps(node.body, input, path, i);
+            input = await steps(node.body, input, path, i, scratch);
           break;
         default:
           throw Error("未知节点");

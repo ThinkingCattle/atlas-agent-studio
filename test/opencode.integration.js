@@ -66,3 +66,24 @@ test("delegation runs a separate OpenCode session with child hook", async (t) =>
   assert.match(value, /child-output/);
   assert.ok(trace.some((e) => e.type === "opencode" && e.name === "child"));
 });
+import { lab } from "../src/demos.js";
+import { choose } from "../src/contracts.js";
+test("v2 Docker OpenCode guards exact two-goal proposal and returns the actual receipt", async (t) => {
+  const p = new Pool();
+  t.after(() => p.close());
+  const message = lab.agents[0].controls.cards.find((c) => c.goals.length)
+    .phrases[0];
+  const { agent, card } = choose(lab.agents[0], message, "finance");
+  const agents = [agent],
+    events = [];
+  const rpc = bridge(agents, { models: [demo], libraries: [] }, { card });
+  const result = await p.run(
+    { agents, card, message, params: {}, agent: agent.name },
+    rpc,
+    (e) => events.push(e),
+  );
+  assert.equal(result.status, "COMPLETE");
+  assert.equal(result.items[0].amount, "215.77");
+  assert.equal(result.items[1].count, 2);
+  assert.equal(events.filter((e) => e.name === "readPeriod").length, 1);
+});

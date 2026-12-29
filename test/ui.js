@@ -154,9 +154,45 @@ try {
     .locator(".result")
     .getByText(/签收后 7 天内/)
     .waitFor({ timeout: 135000 });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.getByLabel("当前工程").selectOption("Atlas43Lab");
+  await click("能力与策略");
+  await wait("单轮预算");
+  await page.getByLabel("显示名称").fill("对账验证");
+  await click("保存");
+  await page.locator(".saved").getByText("已保存").waitFor();
+  await click("运行中心");
+  await page.getByPlaceholder("版本说明").fill("能力调整前");
+  await click("创建快照");
+  await wait("当前内容");
+  await click("能力与策略");
+  await page.getByLabel("显示名称").fill("另一个名称");
+  await click("保存");
+  await page.locator(".saved").getByText("已保存").waitFor();
+  await click("运行中心");
+  await click("恢复");
+  await wait("开始调试 EnterpriseCare43");
+  await click("单期直达");
+  await click("创建并运行");
+  await page.locator(".trace-meta").waitFor({ timeout: 135000 });
+  assert.match(await page.locator(".result").innerText(), /215\.77/);
+  const trace = (await page.locator(".trace-meta").innerText()).match(
+    /Trace ID\s+([\w-]+)/,
+  )[1];
+  await click("运行中心");
+  await page.getByPlaceholder("输入批跑报告中的 Trace ID").fill(trace);
+  await click("查看轨迹");
+  await page.locator(".trace-meta").waitFor();
+  await click("能力与策略");
+  assert.equal(await page.getByLabel("显示名称").inputValue(), "对账验证");
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+    390,
+  );
   assert.deepEqual(errors, []);
   console.log(
-    "UI passed: workflow, tool, assignment, ZIP roundtrip, Q&A search, mobile sandbox run",
+    "UI passed: workflow, tool, assignment, ZIP roundtrip, Q&A, mobile run, policy edit, restore, receipt and trace search",
   );
 } finally {
   await browser?.close();

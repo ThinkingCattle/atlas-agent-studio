@@ -1,3 +1,5 @@
+import { installTurns } from "./turns.js";
+import { lab } from "./demos.js";
 import express from "express";
 import {
   readFileSync,
@@ -6,11 +8,11 @@ import {
   renameSync,
   existsSync,
 } from "node:fs";
-import { randomUUID } from "node:crypto";
+
 import { ZodError } from "zod";
 import { sample, policy } from "./example.js";
-import { project, model, library, job, id } from "./schema.js";
-import { demo, indexLibrary, search, bridge } from "./providers.js";
+import { project, model, library } from "./schema.js";
+import { demo, indexLibrary, search } from "./providers.js";
 import { pack, unpack } from "./archive.js";
 import { Pool } from "./pool.js";
 
@@ -20,7 +22,7 @@ const file = dir + "/store.json";
 const state = existsSync(file)
   ? JSON.parse(readFileSync(file, "utf8"))
   : {
-      projects: [sample],
+      projects: [sample, lab],
       models: [demo],
       libraries: [await indexLibrary(policy, demo)],
       runs: [],
@@ -70,9 +72,25 @@ const token = process.env.ATLAS_TOKEN;
 const host = process.env.HOST || "127.0.0.1";
 if (!token && !["127.0.0.1", "localhost", "::1"].includes(host))
   throw Error("对外监听必须设置 ATLAS_TOKEN");
+if (
+  process.env.ATLAS_RUN_TOKEN &&
+  (!token ||
+    token === process.env.ATLAS_RUN_TOKEN ||
+    !process.env.ATLAS_RUN_TARGET)
+)
+  throw Error("独立运行令牌需要不同的管理令牌和 ATLAS_RUN_TARGET");
 app.use("/api", (req, res, next) => {
   res.set("Cache-Control", "no-store");
-  if (
+  req.runner =
+    !!process.env.ATLAS_RUN_TOKEN &&
+    req.get("Authorization") === "Bearer " + process.env.ATLAS_RUN_TOKEN;
+  if (req.runner) {
+    if (!(
+      (req.method === "GET" && /^\/targets\/[^/]+\/[^/]+$/.test(req.path)) ||
+      (req.method === "POST" && /^\/run\/[^/]+\/[^/]+$/.test(req.path))
+    ))
+      return res.sendStatus(403);
+  } else if (
     token
       ? req.get("Authorization") !== "Bearer " + token
       : !["127.0.0.1", "localhost", "[::1]"].includes(req.hostname)
@@ -82,9 +100,18 @@ app.use("/api", (req, res, next) => {
   next();
 });
 app.use(express.json({ limit: "12mb" }));
+const turns = installTurns(app, {
+  dir,
+  state,
+  pools,
+  save,
+  checkCapacity,
+  sync,
+});
 app.get("/api/state", (_, res) =>
   res.json({
     projects: state.projects,
+    runtime: turns.stats(),
     models: state.models.map(({ apiKey, ...m }) => ({
       ...m,
       hasKey: !!apiKey,
@@ -163,51 +190,11 @@ app.delete("/api/:kind/:key", (req, res) => {
   )
     throw Error("资源仍被智能体引用");
   const list = state[kind];
+  if (kind === "projects") turns.removeHistory(key);
   list.splice(list.indexOf(find(list, key)), 1);
   save();
   sync();
   res.json({ ok: true });
-});
-app.post("/api/run/:project/:agent", async (req, res) => {
-  const p = find(state.projects, req.params.project);
-  const root = find(p.agents, id.parse(req.params.agent));
-  const args = job.parse(req.body);
-  for (const k of Object.keys(args.params))
-    if (!root.bindings.some((b) => b.input === k))
-      throw Error("未声明的外部参数 " + k);
-  const agents = [];
-  function visit(a) {
-    if (agents.includes(a)) return;
-    agents.push(a);
-    find(state.models, a.model);
-    if (a.permissions.knowledge)
-      a.knowledge.forEach((n) => find(state.libraries, n));
-    if (a.permissions.subagents)
-      a.subagents.forEach((n) => visit(find(p.agents, n)));
-  }
-  visit(root);
-  const key = p.name + "/" + root.name;
-  const record = {
-    id: randomUUID(),
-    key,
-    start: Date.now(),
-    trace: [],
-    message: args.message,
-  };
-  try {
-    record.output = await pools
-      .get(key)
-      .run({ ...args, agents, agent: root.name }, bridge(agents, state), (e) =>
-        record.trace.push(e),
-      );
-  } catch (e) {
-    record.error = e.message;
-  }
-  record.duration = Date.now() - record.start;
-  state.runs.unshift(record);
-  state.runs.length = Math.min(50, state.runs.length);
-  save();
-  res.json(record);
 });
 app.use(express.static("dist"));
 app.use((e, req, res, next) => {
@@ -215,7 +202,7 @@ app.use((e, req, res, next) => {
     e instanceof ZodError
       ? e.issues.map((v) => v.path.join(".") + " " + v.message).join("\n")
       : e.message;
-  res.status(400).json({ error });
+  res.status(e.http || 400).json({ error });
 });
 const server = app.listen(Number(process.env.PORT || 3000), host, () =>
   console.log("Atlas http://" + host + ":" + server.address().port),
