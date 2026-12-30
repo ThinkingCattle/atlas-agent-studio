@@ -325,6 +325,16 @@ export function Trace({ run }) {
             </>
           )}
           <br />
+          {run.resolution && (
+            <>
+              <span>
+                语义解析　{run.resolveMs} ms　
+                {run.resolution.code || run.resolution.capability}　
+                {run.resolution.period}　{run.resolution.subjectSource}
+              </span>
+              <br />
+            </>
+          )}
           Session ID　{run.sessionId}
           <br />
           版本　{run.revision?.slice(0, 12)}　角色　{run.role}

@@ -1,4 +1,4 @@
-import { readConfig, reader } from "./reader.js";
+import { readConfig, reader, resolveTurn } from "./reader.js";
 import { randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import { choose, Governor, digest } from "./contracts.js";
@@ -96,7 +96,7 @@ export function installTurns(
       models,
       libs,
       readPolicy?.target === key ? readPolicy : null,
-      "studio-2.1.0",
+      "studio-2.2.0",
     ]);
     return { p, a, key, role, revision };
   }
@@ -204,7 +204,20 @@ export function installTurns(
     const deadline = start + (a.controls?.timeoutMs || 120000);
     trace({ type: "turn", name: "open" });
     try {
-      const { agent, card, stop } = choose(a, args.message, role);
+      if (a.controls?.resolve) {
+        const before = performance.now();
+        const decision = await resolveTurn(readPolicy, record, deadline);
+        record.resolveMs = Math.round((performance.now() - before) * 100) / 100;
+        record.resolution = decision;
+        trace({ type: "resolve", name: decision.capability || decision.code });
+      } else if (readPolicy?.target === key && readPolicy.resolve)
+        throw Error("解析服务与工程策略不一致");
+      const { agent, card, stop } = choose(
+        a,
+        args.message,
+        role,
+        record.resolution,
+      );
       if (card) {
         record.capability = card.id;
         record.route = card.route;

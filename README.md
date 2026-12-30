@@ -1,4 +1,4 @@
-# Atlas Agent Studio 2.1.0
+# Atlas Agent Studio 2.2.0
 
 面向业务智能体的中文设计器。每个工程可以维护多个智能体，通过 ZIP 迁移提示词、TypeScript Hook、Skills、工具与工作流。运行时在隔离的 Docker 容器中启动原生 OpenCode，模型连接和知识库由服务端单独管理。
 
@@ -6,13 +6,13 @@
 
 ![智能体设计与沙箱调试](docs/studio.png)
 
-## 2.1 快速验证
+## 2.2 快速验证
 
-[对接 agent-eval 批跑平台](docs/agent-eval.md) · [设计与运行协议](docs/Studio-2.0.md) · [4.3 账务演示资产](examples/Atlas43Lab.zip) · [资产规范](docs/assets.md)
+[按业务含义选能力](docs/semantic-routing.md) · [对接 agent-eval 批跑平台](docs/agent-eval.md) · [设计与运行协议](docs/Studio-2.0.md) · [4.3 账务演示资产](examples/Atlas43Lab.zip) · [资产规范](docs/assets.md)
 
 - Windows 安装 Node.js 24 LTS，双击 `Start-Local.cmd`。源码版首次安装和构建需要 npm 联网。其他系统运行 `npm ci`、`npm run build`、`npm run local`。本地模式在一次性子进程里运行 QuickJS 和 demo，适合验证可信资产。完整模型和子智能体链路请选 Docker。
 - 打开 http://127.0.0.1:3000 ，左上角切换到 **Atlas43Lab**，选「单期直达」，点击「创建并运行」，合成账本应返回 `215.77` 元。已有数据目录不会自动添加示例，可以手动导入。旧版同名样例请用副本名并调整调用地址。
-- 在「能力与策略」设角色、路由、Skill 和单轮预算。在「运行中心」检查沙箱队列、创建快照、按 Trace ID 回查。工作流继续通过画布编辑。
+- 在「能力与策略」设角色、路由、Skill 和单轮预算。需要支持自然问法时，可在严格模式启用「受信语义解析」，并由管理员配置对应的解析与只读服务。默认保留精确匹配。在「运行中心」检查沙箱队列、创建快照、按 Trace ID 回查。工作流继续通过画布编辑。
 - 独立评测客户端向 agent-eval 提交任务，worker 调用 Studio 的专用批跑入口。Studio 保留运行轨迹。用例、评分、候选对照和经验库由外部系统维护。
 - 这是单机验证版本。管理权限允许编辑执行资产，请保护管理令牌、数据目录和只读配置。
 

@@ -165,12 +165,13 @@ export function Policies({ agent: a, change }) {
                 <div className="rt-tags">
                   {[
                     ["strict", "严格匹配"],
+                    ["resolve", "受信语义解析"],
                     ["es5", "ES5 校验"],
                   ].map(([k, v]) => (
                     <label key={k}>
                       <input
                         type="checkbox"
-                        checked={p[k]}
+                        checked={!!p[k]}
                         onChange={(e) => update(p, k, e.target.checked)}
                       />{" "}
                       {v}
@@ -193,9 +194,11 @@ export function Policies({ agent: a, change }) {
                 ))}
               </div>
               <small>
-                {p.strict
-                  ? "原问须精确匹配。未命中转复核，角色不符则拒绝。"
-                  : "未匹配将进入通用模式，可调用其他已授权工具。"}{" "}
+                {p.resolve
+                  ? "受信服务解析完整原问，按能力 ID 和角色校验。需启用严格匹配，并配置只读服务。"
+                  : p.strict
+                    ? "原问须精确匹配。未命中转复核，角色不符则拒绝。"
+                    : "未匹配将进入通用模式，可调用其他已授权工具。"}{" "}
                 Token 按模型返回的实际用量校验。
               </small>
             </section>
@@ -276,7 +279,10 @@ export function Policies({ agent: a, change }) {
                       </select>
                     </label>
                     {lines("授权角色", "roles")}
-                    {lines("触发原问", "phrases")}
+                    {lines(
+                      p.resolve ? "示例问法（仅展示）" : "触发原问",
+                      "phrases",
+                    )}
                     {!c.tool ? (
                       <>
                         <label>

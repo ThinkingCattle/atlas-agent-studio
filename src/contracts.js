@@ -25,6 +25,7 @@ const card = z.strictObject({
 });
 export const controls = z.strictObject({
   strict: z.boolean(),
+  resolve: z.boolean().optional(),
   es5: z.boolean(),
   maxSkills: z.int().min(0).max(10),
   modelCalls: z.int().min(1).max(32),
@@ -36,6 +37,11 @@ export const controls = z.strictObject({
 export function checkPolicy(a) {
   const p = a.controls;
   if (!p) return;
+  if (
+    p.resolve &&
+    (!p.strict || p.cards.some((c) => !c.tool || c.goals.length))
+  )
+    throw Error("受信语义解析仅支持严格模式下的单项工具能力");
   const ids = new Set(),
     phrases = new Set();
   for (const c of p.cards) {
@@ -97,11 +103,22 @@ export function checkPolicy(a) {
 }
 export const digest = (data) =>
   createHash("sha256").update(JSON.stringify(data)).digest("hex");
-export function choose(agent, message, role) {
+export function choose(agent, message, role, resolution) {
   const a = structuredClone(agent),
     p = a.controls;
   if (!p) return { agent: a };
-  const match = p.cards.find((c) => c.enabled && c.phrases.includes(message));
+  // Only the host-configured resolver can nominate a card. Unrecognized or
+  // disabled IDs cannot fall through to exact matching or generic tools.
+  if (p.resolve && !resolution) throw Error("缺少受信解析结果");
+  if (p.resolve && resolution.status) return { stop: resolution };
+  const match = p.cards.find(
+    (c) =>
+      c.enabled &&
+      (p.resolve
+        ? c.id === resolution.capability
+        : c.phrases.includes(message)),
+  );
+  if (p.resolve && !match) throw Error("所选能力已停用或不存在");
   const allowed = (c) =>
     c.roles.includes(role) &&
     (!c.tool ||

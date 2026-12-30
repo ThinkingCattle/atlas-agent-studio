@@ -315,3 +315,110 @@ test("agent-eval ingress requires runner, frozen revision, strict single-turn re
     409,
   );
 });
+test("trusted resolution requires a strict single-goal capability, role and enabled tool", () => {
+  const a = structuredClone(base);
+  a.controls.resolve = true;
+  assert.equal(project.safeParse({ ...lab, agents: [a] }).success, false);
+  a.controls.cards = [
+    { ...card, id: "approved", goals: [], tool: "atlas_query" },
+  ];
+  assert.throws(() => choose(a, message, "finance"), /受信/);
+  const decision = { capability: "approved" };
+  assert.equal(choose(a, "new", "reader", decision).stop.status, "DENY");
+  a.permissions.deniedTools.push("atlas_query");
+  assert.equal(choose(a, "new", "finance", decision).stop.status, "DENY");
+  a.controls.cards[0].enabled = false;
+  assert.throws(() => choose(a, message, "finance", decision), /停用/);
+  a.controls.strict = false;
+  assert.equal(project.safeParse({ ...lab, agents: [a] }).success, false);
+});
+test("semantic routing preserves the original, validates decision, forbids fallback and rechecks the read receipt", async (t) => {
+  let reads = 0,
+    request;
+  const plan = { capability: "approved", period: "2026-12" };
+  const service = createServer(async (req, res) => {
+    let raw = "";
+    for await (const s of req) raw += s;
+    const body = JSON.parse(raw);
+    assert.equal(req.headers.authorization, "Bearer read-test");
+    const { at, message, goals, ...receipt } = body;
+    if (body.schema === "atlas.resolve.v1") {
+      request = structuredClone(body);
+      let decision = plan;
+      if (message === "ask")
+        decision = { status: "CLARIFY", code: "WHO", message: "请选择对象" };
+      if (message === "read") decision = { capability: "other" };
+      if (message === "rewrite") body.message = "read";
+      if (message === "inject") decision = { ...plan, amount: 17 };
+      if (message === "offline") {
+        res.writeHead(503);
+        res.end();
+        return;
+      }
+      res.end(JSON.stringify({ receipt: body, decision }));
+      return;
+    }
+    reads++;
+    assert.equal(message, request.message);
+    assert.equal(at, request.at);
+    assert.equal(request.turn, receipt.turn);
+    assert.equal(receipt.schema, "atlas.read.v1");
+    assert.deepEqual(receipt.resolution, plan);
+    assert.deepEqual(goals, []);
+    if (message === "swap") receipt.resolution.period = "2025-11";
+    res.end(
+      JSON.stringify({
+        receipt,
+        result: { status: "COMPLETE", value: "8.80" },
+      }),
+    );
+  });
+  service.listen(0, "127.0.0.1");
+  await once(service, "listening");
+  t.after(() => service.close());
+  const target = "Test/resolve";
+  const api = await serve(t, {
+    url: "http://127.0.0.1:" + service.address().port,
+    target,
+    role: "finance",
+    subject: "subject1",
+    tenant: "lab",
+    snapshot: "one",
+    policy: "v1",
+    allow: ["approved"],
+    resolve: true,
+  });
+  const p = structuredClone(lab),
+    a = p.agents[0];
+  p.name = "Test";
+  a.name = "resolve";
+  a.controls.resolve = true;
+  a.controls.cards = [
+    {
+      ...card,
+      id: "approved",
+      phrases: ["read"],
+      tool: "atlas_query",
+      goals: [],
+      required: ["value"],
+    },
+  ];
+  a.workflows.find((w) => w.name === "directBill").steps = [
+    { type: "business" },
+  ];
+  assert.deepEqual(unpack(pack(p)), p);
+  assert.equal((await api("projects", p, true)).status, 200);
+  const run = async (message) =>
+    (await api("run/" + target, { message }, true)).json();
+  const success = await run("完全不同的问法");
+  assert.equal(request.message, "完全不同的问法");
+  assert.equal(success.output.value, "8.80");
+  assert.deepEqual(success.resolution, plan);
+  assert.ok(success.resolveMs >= 0);
+  assert.equal((await run("ask")).status, "CLARIFY");
+  for (const q of ["rewrite", "read", "inject", "offline"])
+    assert.equal((await run(q)).status, "FAILED");
+  assert.equal(reads, 1);
+  assert.equal((await run("swap")).status, "FAILED");
+  assert.equal(reads, 2);
+});

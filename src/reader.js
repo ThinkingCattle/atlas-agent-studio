@@ -12,6 +12,7 @@ const definition = z.strictObject({
   snapshot: id,
   policy: id,
   allow: z.array(id).min(1),
+  resolve: z.boolean().optional(),
 });
 export function readConfig(file = process.env.ATLAS_READ_CONFIG) {
   if (!file) return null;
@@ -32,9 +33,100 @@ export function readConfig(file = process.env.ATLAS_READ_CONFIG) {
   if (!process.env.ATLAS_READ_TOKEN) throw Error("需设置 ATLAS_READ_TOKEN");
   return config;
 }
+async function request(config, body, deadline, limit) {
+  const res = await fetch(config.url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + process.env.ATLAS_READ_TOKEN,
+    },
+    redirect: "error",
+    signal: AbortSignal.timeout(
+      Math.max(1, Math.min(deadline - Date.now(), limit)),
+    ),
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw Error("只读服务 HTTP " + res.status);
+  const chunks = [];
+  let size = 0;
+  for await (const bytes of res.body) {
+    size += bytes.length;
+    if (size > 16384) throw Error("只读回执超限");
+    chunks.push(bytes);
+  }
+  let data;
+  try {
+    data = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch {
+    throw Error("只读回执格式错误");
+  }
+
+  return data;
+}
+
+const decision = z.union([
+  z.strictObject({
+    capability: id,
+    period: id.optional(),
+    subjectSource: id.optional(),
+    periodSource: id.optional(),
+    concept: id.optional(),
+  }),
+  z.strictObject({
+    status: z.enum(["CLARIFY", "REVIEW", "DENY"]),
+    code: id,
+    message: z.string().trim().min(1).max(300),
+  }),
+]);
+// Read-only routing is a separate operation. No user-controlled URL, identity,
+// query rewrite, free-form tool argument or result can be supplied by an asset.
+export async function resolveTurn(config, turn, deadline) {
+  if (!config?.resolve || config.target !== turn.key)
+    throw Error("当前目标未配置受信语义解析服务");
+  if (config.role !== turn.role)
+    return {
+      status: "DENY",
+      code: "ROLE",
+      message: "当前角色无权访问该服务。",
+    };
+  const { key, id: turnId, role, revision, start, message } = turn;
+  const { tenant, subject, policy, snapshot } = config;
+  const receipt = {
+    schema: "atlas.resolve.v1",
+    turn: turnId,
+    key,
+    role,
+    revision,
+    tenant,
+    subject,
+    policy,
+    snapshot,
+    at: new Date(start).toISOString(),
+    message,
+  };
+  const reply = await request(config, receipt, deadline, 3000);
+  if (!isDeepStrictEqual(reply?.receipt, receipt))
+    throw Error("解析回执与原问、授权或快照不符");
+  const parsed = decision.safeParse(reply.decision);
+  if (!parsed.success) throw Error("语义解析结果格式错误");
+  if (parsed.data.capability && !config.allow.includes(parsed.data.capability))
+    throw Error("所选能力未在服务授权清单内");
+  return parsed.data;
+}
 export function reader(
   config,
-  { key, role, revision, id, start, message, card, deadline, trace },
+  {
+    key,
+    role,
+    revision,
+    id,
+    start,
+    message,
+    card,
+    deadline,
+    trace,
+    resolution,
+  },
 ) {
   let called = false,
     value;
@@ -60,39 +152,20 @@ export function reader(
         snapshot,
         policy,
         capability: card.id,
+        ...(config.resolve ? { resolution } : {}),
       };
       trace({ type: "read", name: card.id });
-      const res = await fetch(config.url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + process.env.ATLAS_READ_TOKEN,
-        },
-        redirect: "error",
-        signal: AbortSignal.timeout(
-          Math.max(1, Math.min(deadline - Date.now(), 30000)),
-        ),
-        body: JSON.stringify({
+      const data = await request(
+        config,
+        {
           ...envelope,
           at: new Date(start).toISOString(),
           message,
           goals: card.goals,
-        }),
-      });
-      if (!res.ok) throw Error("只读服务 HTTP " + res.status);
-      const chunks = [];
-      let size = 0;
-      for await (const bytes of res.body) {
-        size += bytes.length;
-        if (size > 16384) throw Error("只读回执超限");
-        chunks.push(bytes);
-      }
-      let data;
-      try {
-        data = JSON.parse(Buffer.concat(chunks).toString("utf8"));
-      } catch {
-        throw Error("只读回执格式错误");
-      }
+        },
+        deadline,
+        30000,
+      );
       if (!isDeepStrictEqual(data?.receipt, envelope) || !data.result?.status)
         throw Error("只读回执与授权或快照不符");
       trace({ type: "receipt", name: card.id });
