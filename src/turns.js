@@ -96,7 +96,7 @@ export function installTurns(
       models,
       libs,
       readPolicy?.target === key ? readPolicy : null,
-      "studio-2.0.1",
+      "studio-2.1.0",
     ]);
     return { p, a, key, role, revision };
   }
@@ -176,6 +176,7 @@ export function installTurns(
     const record = {
       schema: "atlas.turn.v2",
       id: runId,
+      ...(req.evaluation ? { evaluation: req.evaluation } : {}),
       sessionId: args.sessionId || randomUUID(),
       key,
       start,
@@ -315,7 +316,38 @@ export function installTurns(
     save();
     return record;
   }
-  app.post("/api/run/:project/:agent", async (req, res) => {
+  // agent-eval normally stringifies numeric variables. Transport the parameters
+  // as one JSON string so IDs, booleans and numeric tool arguments survive.
+  app.post(
+    "/api/eval/:project/:agent",
+    (req, res, next) => {
+      if (!req.runner) fail(403, "批跑专用入口需要目标运行令牌");
+      const ref = req.get("Idempotency-Key");
+      if (!/^ae-[a-f0-9]{16}-exec-\d+-r\d+-t1$/.test(ref || ""))
+        fail(400, "缺少有效的单轮执行编号");
+      const { paramsJson, ...input } = req.body || {};
+      if (
+        !input.revision ||
+        !input.message ||
+        typeof paramsJson !== "string" ||
+        paramsJson.length > 16384 ||
+        Object.keys(input).some((k) => !["revision", "message"].includes(k))
+      )
+        fail(400, "无效的批跑请求");
+      let params;
+      try {
+        params = JSON.parse(paramsJson);
+      } catch {
+        fail(400, "无效的批跑参数 JSON");
+      }
+      req.body = { ...input, params };
+      req.evaluation = { ref, inputHash: digest([input.message, paramsJson]) };
+      next();
+    },
+    run,
+  );
+  app.post("/api/run/:project/:agent", run);
+  async function run(req, res) {
     const ctx = lookup(req);
     const args = job.parse(req.body);
     if (args.revision && args.revision !== ctx.revision)
@@ -328,7 +360,13 @@ export function installTurns(
     const rid = req.get("Idempotency-Key");
     if (!rid) return res.json(await execute(req, ctx, args, randomUUID()));
     if (!/^[a-zA-Z0-9._-]{1,128}$/.test(rid)) fail(400, "无效幂等键");
-    const key = digest([ctx.key, ctx.role, req.runner === true, rid]),
+    const key = digest([
+        ctx.key,
+        ctx.role,
+        req.runner === true,
+        rid,
+        ...(req.evaluation ? ["agent-eval"] : []),
+      ]),
       fp = digest([ctx.revision, args]);
     const seen = db.prepare("SELECT * FROM requests WHERE key=?").get(key);
     if (seen) {
@@ -356,6 +394,6 @@ export function installTurns(
     } finally {
       pending.delete(key);
     }
-  });
+  }
   return { stats, snapshot, removeHistory };
 }

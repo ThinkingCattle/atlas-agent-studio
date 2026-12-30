@@ -1,4 +1,4 @@
-# Atlas Agent Studio 2.0.1
+# Atlas Agent Studio 2.1.0
 
 面向业务智能体的中文设计器。每个工程可以维护多个智能体，通过 ZIP 迁移提示词、TypeScript Hook、Skills、工具与工作流。运行时在隔离的 Docker 容器中启动原生 OpenCode，模型连接和知识库由服务端单独管理。
 
@@ -6,14 +6,14 @@
 
 ![智能体设计与沙箱调试](docs/studio.png)
 
-## 2.0 快速验证
+## 2.1 快速验证
 
-[设计与运行协议](docs/Studio-2.0.md) · [4.3 账务演示资产](examples/Atlas43Lab.zip) · [资产规范](docs/assets.md)
+[对接 agent-eval 批跑平台](docs/agent-eval.md) · [设计与运行协议](docs/Studio-2.0.md) · [4.3 账务演示资产](examples/Atlas43Lab.zip) · [资产规范](docs/assets.md)
 
 - Windows 安装 Node.js 24 LTS，双击 `Start-Local.cmd`。源码版首次安装和构建需要 npm 联网。其他系统运行 `npm ci`、`npm run build`、`npm run local`。本地模式在一次性子进程里运行 QuickJS 和 demo，适合验证可信资产。完整模型和子智能体链路请选 Docker。
 - 打开 http://127.0.0.1:3000 ，左上角切换到 **Atlas43Lab**，选「单期直达」，点击「创建并运行」，合成账本应返回 `215.77` 元。已有数据目录不会自动添加示例，可以手动导入。旧版同名样例请用副本名并调整调用地址。
 - 在「能力与策略」设角色、路由、Skill 和单轮预算。在「运行中心」检查沙箱队列、创建快照、按 Trace ID 回查。工作流继续通过画布编辑。
-- 批跑、金标、经验库、候选策略和评分均由独立工具维护。平台没有优化器依赖。外部批跑只需使用目标查询和单轮运行两个接口。
+- 独立评测客户端向 agent-eval 提交任务，worker 调用 Studio 的专用批跑入口。Studio 保留运行轨迹。用例、评分、候选对照和经验库由外部系统维护。
 - 这是单机验证版本。管理权限允许编辑执行资产，请保护管理令牌、数据目录和只读配置。
 
 ## 完整 Docker 启动
@@ -69,6 +69,8 @@ curl http://127.0.0.1:3000/api/libraries/policy/search \
 
 | 接口 | 用途 |
 | --- | --- |
+| `GET /api/targets/:project/:agent` | 查询目标角色、运行引擎和版本摘要 |
+| `POST /api/eval/:project/:agent` | agent-eval 单轮执行，强制使用限定目标的运行令牌、版本和执行编号 |
 | `GET /api/state` | 工程、模型摘要、知识库、沙箱状态与最近 50 条运行记录 |
 | `POST /api/import` | 提交 `application/zip` 原始字节，校验并返回工程，需另行保存 |
 | `POST /api/projects`、`PUT /api/projects/:key` | 新建、更新完整工程 |
@@ -84,6 +86,7 @@ curl http://127.0.0.1:3000/api/libraries/policy/search \
 | --- | --- | --- |
 | `HOST`、`PORT` | `127.0.0.1`、`3000` | 非本机监听必须配置 `ATLAS_TOKEN`，建议使用 TLS 反向代理 |
 | `ATLAS_TOKEN` | 空 | 可选管理员令牌，界面保存在当前标签页会话中 |
+| `ATLAS_RUN_TOKEN`、`ATLAS_RUN_TARGET`、`ATLAS_RUN_ROLE` | 关闭，默认角色 reader | 外部单轮执行令牌、工程/智能体和固定角色，必须与管理令牌不同 |
 | `ATLAS_DATA` | `.data` | 数据文件夹 |
 | `ATLAS_IMAGE` | `atlas-sandbox:local` | 可信沙箱镜像 |
 | `ATLAS_WARM_LIMIT` | 8 | 全部工程的最小实例数之和上限 |

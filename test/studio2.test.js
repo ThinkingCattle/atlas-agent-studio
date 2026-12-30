@@ -285,3 +285,33 @@ test("only the configured service receives identity, a different snapshot fails 
   assert.equal(r.status, "FAILED");
   assert.match(r.error, /快照/);
 });
+test("agent-eval ingress requires runner, frozen revision, strict single-turn reference and typed input", async (t) => {
+  const api = await serve(t);
+  const key = "Atlas43Lab/EnterpriseCare43",
+    path = "eval/" + key;
+  const { revision } = await (await api("targets/" + key)).json();
+  const msg = { message, paramsJson: "{}", revision },
+    ref = "ae-1111222233334444-exec-35-r0-t1";
+  assert.equal((await api(path, msg, true, ref)).status, 403);
+  assert.equal((await api(path, msg, false)).status, 400);
+  assert.equal(
+    (await api(path, { ...msg, paramsJson: "[]" }, false, ref)).status,
+    400,
+  );
+  assert.equal(
+    (await api(path, { ...msg, paramsJson: '{"org":3}' }, false, ref)).status,
+    400,
+  );
+  assert.equal(
+    (await api(path, { ...msg, revision: "0".repeat(64) }, false, ref)).status,
+    409,
+  );
+  const a = await (await api(path, msg, false, ref)).json();
+  assert.equal(a.status, "COMPLETE");
+  assert.equal(a.evaluation.ref, ref);
+  assert.equal(a.id, (await (await api(path, msg, false, ref)).json()).id);
+  assert.equal(
+    (await api(path, { ...msg, message: "changed" }, false, ref)).status,
+    409,
+  );
+});

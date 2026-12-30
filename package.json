@@ -1,6 +1,6 @@
 {
   "name": "atlas-agent-studio",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -16,6 +16,7 @@
     "format": "prettier --write src sandbox/*.js web test *.js package.json",
     "test:ui": "node test/ui.js",
     "setup": "npm run build && npm run sandbox:build",
+    "eval:register": "node integrations/agent-eval/register.mjs",
     "local": "node src/local.js"
   },
   "dependencies": {

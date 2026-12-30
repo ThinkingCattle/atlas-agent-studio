@@ -89,7 +89,7 @@ app.use("/api", (req, res, next) => {
   if (req.runner) {
     if (!(
       (req.method === "GET" && /^\/targets\/[^/]+\/[^/]+$/.test(req.path)) ||
-      (req.method === "POST" && /^\/run\/[^/]+\/[^/]+$/.test(req.path))
+      (req.method === "POST" && /^\/(?:run|eval)\/[^/]+\/[^/]+$/.test(req.path))
     ))
       return res.sendStatus(403);
   } else if (

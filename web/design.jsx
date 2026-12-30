@@ -318,6 +318,12 @@ export function Trace({ run }) {
           {run.tokens ?? "未知"}
           <br />
           Trace ID　{run.id}
+          {run.evaluation && (
+            <>
+              <br />
+              agent-eval　{run.evaluation.ref}
+            </>
+          )}
           <br />
           Session ID　{run.sessionId}
           <br />
