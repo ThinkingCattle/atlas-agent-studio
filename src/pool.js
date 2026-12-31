@@ -4,7 +4,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const LOCAL = /^(1|true|yes)$/i.test(process.env.ATLAS_SANDBOX_LOCAL || "");
+const LOCAL =
+  process.env.ATLAS_SANDBOX_LOCAL !== undefined
+    ? /^(1|true|yes)$/i.test(process.env.ATLAS_SANDBOX_LOCAL)
+    : process.platform === "win32";
 
 function launch(onExit) {
   const name = "atlas-" + randomUUID();
