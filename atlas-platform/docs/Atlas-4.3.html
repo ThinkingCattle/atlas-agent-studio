@@ -1,0 +1,1386 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Atlas 4.3 · 企业业务 Agent 融合设计</title>
+<style>
+:root{--ink:#182f3e;--sub:#516675;--line:#d4e1e7;--sea:#006e62;--mist:#eaf6f1;--warn:#a2471a;--blue:#27507c}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:var(--ink);font:16px/1.82 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1470px;display:grid;grid-template-columns:226px minmax(0,1fr);margin:auto;gap:32px;padding:0 38px 65px}
+aside{position:sticky;top:0;align-self:start;max-height:99vh;overflow:auto;padding:37px 0 18px}
+.brand{font:800 25px/1.3 system-ui;letter-spacing:.12em;display:flex;align-items:center;gap:11px}.brand span{background:#d7eee6;border-radius:6px;color:var(--sea);font-size:14px;letter-spacing:.04em;padding:4px 7px}
+.small,small{font-size:13px;color:var(--sub)}
+nav{margin:25px 0 15px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav a{display:block;line-height:1.5;padding:9px 7px;font-size:14px;border-radius:7px}nav b{margin-right:9px;font:600 12px monospace;color:var(--sea)}
+nav a:hover,nav a.on{background:#dceee9;color:#004f46}
+main{min-width:0;overflow-wrap:anywhere}
+header{padding:40px 0 10px}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.09em;color:var(--sea)}
+h1,h2,h3{line-height:1.4;letter-spacing:-.02em}
+h1{font-size:clamp(27px,3vw,41px);margin:9px 0 14px}header p{margin-top:0;font-size:16px;max-width:1000px}
+h2{font-size:25px;padding-top:34px;border-top:1px solid var(--line);margin:42px 0 16px;scroll-margin-top:12px}
+article h2:first-child{margin-top:0;border:0;padding-top:0}h2 span{font:600 16px monospace;color:var(--sea);padding-right:12px}
+h3{font-size:19px;margin:30px 0 8px}p{margin:8px 0 15px}li{padding-bottom:7px}ul,ol{padding-left:1.45em}
+article,#lab{border:1px solid var(--line);background:#fff;border-radius:16px}
+article{padding:clamp(17px,3vw,46px);margin-top:28px}aside p{margin-top:16px}
+blockquote{margin:20px 0;background:var(--mist);border-left:4px solid var(--sea);padding:12px 17px;border-radius:0 8px 8px 0}
+blockquote p{margin:0}.tbl{display:block;overflow:auto;border:1px solid var(--line);border-radius:8px;margin:17px 0}
+table{width:100%;min-width:590px;border-collapse:collapse;font-size:14px;line-height:1.75}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid #dce4ea;vertical-align:top;min-width:87px}
+td:first-child{color:#12493f;font-weight:600;width:19%}tbody tr:nth-child(even){background:#f6f9fa}tbody tr:last-child td{border:0}th{background:#203f52;color:white;font-weight:500}
+#lab{overflow:hidden;scroll-margin-top:10px}
+.labhead{display:flex;gap:18px;justify-content:space-between;align-items:center;padding:20px 24px;background:#183747;color:white}
+.labhead strong{font-size:19px}.labhead small{color:#bde0d8}.controls{display:flex;gap:12px;flex-wrap:wrap}
+label{font-size:13px;color:#cef1e5;white-space:nowrap}select{display:block;min-width:150px;margin-top:3px;border:1px solid #69878e;color:white;background:#24495a;border-radius:7px;padding:7px;font-size:14px;cursor:pointer}
+select:disabled{opacity:.6}
+.scenario{padding:16px 23px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+#route{flex:none;white-space:nowrap;background:var(--mist);color:var(--sea);padding:2px 11px;border-radius:5px;font-family:monospace;font-weight:700}
+.board{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(275px,1fr)}
+.engine{background:radial-gradient(#cadadf .85px,transparent 1px) #f4f8fa;background-size:15px 15px;padding:22px;min-width:0}
+#nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px}
+.node{border:1px solid #b1c8cf;background:white;border-radius:9px;color:#6a8090;padding:11px 9px;text-align:left;position:relative;cursor:pointer;box-shadow:0 2px 3px #21445508;font-family:inherit}
+.node:nth-child(4){grid-area:2/3}
+.node:nth-child(5){grid-area:2/2}
+.node:nth-child(6){grid-area:2/1}
+.node>strong,.node>small{display:block}.node>strong{font-size:15px;margin:5px 0}.node>small{font-size:12px;color:inherit;overflow-wrap:anywhere}
+.node i{font:600 11px monospace;font-style:normal;letter-spacing:.05em}
+.node:after{position:absolute;right:-21px;top:calc(50% - 10px);content:'→';color:#60848e;font:17px/20px system-ui}
+.node:nth-child(3):after{content:'↓';top:auto;bottom:-25px;right:48%}
+.node:nth-child(n+4):after{content:'←';left:-21px;right:auto}.node:last-child:after{display:none}
+.node.done{border-color:#6db2a2;color:#12594c;background:#effbf7}
+.node.halt{border-color:#d79c73;color:#8c3613;background:#fff4e8}
+.node[aria-pressed=true]{outline:2px solid var(--blue);outline-offset:2px}
+#detail{font-size:14px;background:#ffffffed;line-height:1.7;border:1px solid var(--line);border-radius:9px;padding:12px 15px;margin-top:20px}
+#detail strong{display:block;font-size:13px;color:var(--blue);margin-bottom:5px}
+.out{padding:20px 23px;min-width:0;border-left:1px solid var(--line)}
+#state{font:700 14px/1.5 monospace;letter-spacing:.07em;color:var(--sea)}
+#state.stop{color:var(--warn)}#answer{margin:10px 0;font-size:15px}#answer b{font:700 26px/1.4 system-ui;color:var(--ink);display:block;letter-spacing:-.01em}
+#answer div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e5eced;padding:4px 0;font-size:14px}
+#answer div span:first-child{flex:none}#answer div span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+#meter{display:block;padding:9px 0;font-size:13px;color:var(--sub)}
+details{border-top:1px solid var(--line);padding:10px 23px;font-size:13px;color:var(--sub)}summary{cursor:pointer}pre{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:1150px){.wrap{grid-template-columns:190px minmax(0,1fr);padding:0 20px 50px;gap:19px}.board{grid-template-columns:1fr}.out{border-left:0;border-top:1px solid var(--line)}.labhead{flex-wrap:wrap}}
+@media(max-width:850px){.wrap{display:block;padding:0 14px 40px}aside{position:static;max-height:none;padding:15px 0 0}.brand{font-size:21px}nav{margin:10px 0 0;padding:5px 0;display:flex;overflow:auto;white-space:nowrap}aside p{display:none}header{padding:20px 4px 10px}h2{font-size:21px}body{font-size:15px}}
+@media(max-width:540px){.wrap{padding:0 10px 30px}.engine{padding:16px 11px}#nodes{gap:26px 19px}.node{padding:8px 4px}.node>strong{font-size:13px}.node:after{right:-18px;font-size:14px}.node:nth-child(n+4):after{left:-17px}.node>small{font-size:11px}.labhead,.out,.scenario{padding:13px 15px}.controls{width:100%;flex-wrap:nowrap;gap:8px}.controls label{min-width:0;flex:1}select{width:100%;min-width:0;font-size:13px}.scenario{font-size:14px}article{padding:15px}#detail{padding:10px}}
+@media print{.wrap{display:block;padding:0}aside,details,.controls{display:none}article{padding:0;border:0}.board{display:block}.tbl{overflow:visible}table{min-width:0;font-size:9pt}td,th{min-width:0;padding:4px}th,.labhead,.labhead small{color:black;background:#eee}tr,blockquote,#lab{break-inside:avoid}h2,h3{break-after:avoid}body{font-size:10pt;background:white}}
+</style></head>
+<body id="top"><div class="wrap"><aside><a class="brand" href="#top">ATLAS<span>4.3</span></a>
+<nav><a href="#lab"><b>↳</b>交互演练</a><a href="#s01"><b>01</b>两套思路的取舍</a><a href="#s02"><b>02</b>主 Agent 与三工具</a><a href="#s03"><b>03</b>业务能力卡</a><a href="#s04"><b>04</b>企业对账实例</a><a href="#s05"><b>05</b>双本体与图查询</a><a href="#s06"><b>06</b>多类 Agent 分工</a><a href="#s07"><b>07</b>记忆与自优化</a><a href="#s08"><b>08</b>测试与放行</a><a href="#s09"><b>09</b>交付与迁移</a></nav>
+<p class="small">方案评审稿 · 只读业务<br>本页可离线使用。小屏可左右滑动表格和章节导航。</p></aside>
+<main><header><div class="eyebrow">原版 4.2 × 企业计费 × 自优化</div><h1>Atlas 4.3 融合设计</h1>
+<p><strong>建议沿用 4.2 的决策架构，把 EnterpriseCare 做成可复用的企业账务能力。</strong> 先让主 Agent 判断用户要拿到什么，再由受信宿主核对业务口径、权限和证据，最后由账务模块按分核算。优化工具保留每次改动前后的证据，记录某种办法在什么条件下有效、何时失效。</p>
+<p>这是基于原会话、4.2 修正工程、独立优化器、Studio 和企业计费样例提出的新设计，版本号 4.3 为建议编号。随附小型合成演示用于验证分工。生产能力以文末的验收条件为准。</p>
+</header>
+<section id="lab"><div class="labhead"><div><strong>从原问到交付</strong><br><small>预录路由 · ES5 本地核算 · 合成账本</small></div><div class="controls">
+<label>客户场景<select id="scene"></select></label><label>故障模拟<select id="fault">
+<option value="normal">正常输入</option><option value="deny">账户未授权</option><option value="rewrite">原问被改写</option><option value="missing">缺一份账单</option><option value="snapshot">快照不一致</option><option value="money">金额差一分</option><option value="timeout">读取超时</option>
+</select></label></div></div>
+<div class="scenario"><span id="route"></span><strong id="query"></strong></div>
+<div class="board"><div class="engine"><div id="nodes" aria-label="执行步骤"></div><div id="detail"></div></div>
+<div class="out" aria-live="polite"><div id="state"></div><div id="answer"></div><small id="meter"></small></div></div>
+<details><summary>查看演练记录与终态 JSON</summary><pre id="raw"></pre></details></section>
+<article><h2 id="s01"><span>01</span>两套设计各自解决了什么</h2>
+<p>原版有一个重要优点。它能表达一个很明确、但需要跨三个业务域的问题，也能表达一句非常短、却必须先问清的问题。2B 样例补上了另一半要求。客户拿到一个金额时，要能说清这笔钱来自哪一期、哪些账户、哪个版本，为什么能相加。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>决策点</th>
+<th>原 Atlas 4.2</th>
+<th>EnterpriseCare 与经验实验</th>
+<th>4.3 取舍</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>谁理解客户</td>
+<td>主 Agent 判断交付物、歧义和依赖</td>
+<td>每轮固定调用 enterpriseCare，逐字转发</td>
+<td>沿用主 Agent 判断。仅在用户已通过受信表单选定操作时允许直接执行。</td>
+</tr>
+<tr class="even">
+<td>怎样扩展业务</td>
+<td>三工具、两层本体、已审核的计划</td>
+<td>组织、账期和两个主要事项写在一条固定流程</td>
+<td>按业务能力登记口径、读法、适用边界和反例。新场景优先增加配置和测试。</td>
+</tr>
+<tr class="odd">
+<td>复杂问题</td>
+<td>一张跨实体表与多个独立目标分别处理</td>
+<td>固定单期和两期</td>
+<td>共享筛选、分组、顺序依赖和比较由已注册的专用流程处理。独立目标才并列。</td>
+</tr>
+<tr class="even">
+<td>怎样保证可信</td>
+<td>计划守卫、全量预检、同快照、终态校验</td>
+<td>有符号金额、逐行对平、缺账保护、证据编号</td>
+<td>将业务完整性纳入每项能力的验收。全部满足才对外发布。</td>
+</tr>
+<tr class="odd">
+<td>怎样持续优化</td>
+<td>词典排序、路径择优、可转脚本的机会、局部评测</td>
+<td>按业务母本保留修复、退化、复发与迁移建议</td>
+<td>以同一问题的配对回放验证改动，分别报告检索、执行、客户交付和成本。</td>
+</tr>
+<tr class="even">
+<td>怎样部署</td>
+<td>参考工程与接线指南</td>
+<td>Studio 原生 ZIP、画布和本地验证</td>
+<td>保留画布。JS 节点遵守 ES5，Hook 使用 TS，身份、图驱动和跨调用计数交给平台。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本版最关键的新增规则是给每项能力定义可验证的交付条件。</strong> 过去能找到账单工具就可能进入执行。现在还得确认该能力能否回答原问中的每个必要条件。比如区域与子公司没有经过核实的映射时，即使能算出集团总额，也不能把它交付为子公司报表。</p>
+<h2 id="s02"><span>02</span>一次请求的职责边界</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>谁负责</th>
+<th>应产生的内容</th>
+<th>哪些事情不能做</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>建立轮次</td>
+<td>可信宿主、TS Hook</td>
+<td>冻结原问、身份、组织授权、任务版本、时区、基准时间、预算</td>
+<td>不把用户传入的组织号当权限</td>
+</tr>
+<tr class="even">
+<td>理解问题</td>
+<td>一个主 Agent</td>
+<td>交付目标、原文依据、歧义、公共条件、输出粒度、依赖</td>
+<td>不擅自删掉“排除”“只看”“截至”等词</td>
+</tr>
+<tr class="odd">
+<td>选择能力</td>
+<td>主 Agent、按需 Skill</td>
+<td>解释、追问、直达、查目录、提交计划或停止</td>
+<td>不让每个领域 Agent 都先问一次模型</td>
+</tr>
+<tr class="even">
+<td>验证提案</td>
+<td>工具边界和 ES5 引擎</td>
+<td>对照原问逐项核对范围、时间、条件、单位、排序、所需字段和能力版本</td>
+<td>不接受模型自填的身份、公式、Cypher、权限或回执</td>
+</tr>
+<tr class="odd">
+<td>绑定与执行</td>
+<td>私有工作流、受信数据服务</td>
+<td>完整子图、参数化计划、授权及预检记录、同快照回执</td>
+<td>不把中间记录或查询语句发给模型</td>
+</tr>
+<tr class="even">
+<td>核账与交付</td>
+<td>专业脚本、宿主、主 Agent</td>
+<td>精确金额、覆盖范围、证据索引、可解释部分和未知项</td>
+<td>不把核对失败写成零，不让模型重算金额</td>
+</tr>
+<tr class="odd">
+<td>复盘</td>
+<td>离线优化器和审核人员</td>
+<td>首次错误、候选修复、前后对照、分场景效果、批准或撤销决定</td>
+<td>不依据单次好评修改生产规则</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="工具与预算">工具与预算</h3>
+<ul>
+<li><strong>atlas_query</strong> 只收完整 query。固定查询、一张多实体表、专业指标、已注册的两期比较，都可直达。路径由宿主决定。</li>
+<li><strong>atlas_catalog</strong> 只收完整 query。需要补充能力边界时最多一次，只返回当前权限下的短卡。目录结果 CATALOG 不包含业务事实。</li>
+<li><strong>atlas_plan</strong> 收 query、mode、goals。single 一项，separate 两至三项。每项仅允许 quote、cap，按顺序逐字引用原文。模型不提交工作流或任意依赖图。</li>
+<li>每轮至多加载两份 Skill，专家默认关闭，query 和 plan 合计一次业务调用。计划校验被拒后不能丢条件再试。沿用 4.2 的原问上限 1,500 个 JS 字符串长度单位和工具终态 4,096 个 UTF-8 字节。超限改走已授权分页或要求缩小范围，禁止截断后声称完整。</li>
+<li>生产宿主要用同一个轮次键原子扣减预算，并在数据读取与发出结果前复核权限。目录、工具参数枚举、提示词样例和 Skill 使用同一授权投影。演示包里没有跨进程身份或持久预算服务。</li>
+</ul>
+<p><strong>一个业务调用不等于一次模型推理，也不等于一次数据读取。</strong> 主 Agent 先做决策，固定金额表可由受信模板渲染。只有需要补充解释时才增加回答推理。固定表单若已明确组织、期间、关注对象和授权动作，可以直接使用同一份校验与核算逻辑。</p>
+<h3 id="路由要先看交付物">路由要先看交付物</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>路线</th>
+<th>用户表达</th>
+<th>主 Agent 决定</th>
+<th>执行约束</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L0 概念</td>
+<td>什么是未结清余额</td>
+<td>按已审定义解释</td>
+<td>无须读取个人或企业记录</td>
+</tr>
+<tr class="even">
+<td>L1 固定</td>
+<td>集团 2026-11 账单</td>
+<td>完整原问直达</td>
+<td>只取有效封账版本</td>
+</tr>
+<tr class="odd">
+<td>L2 一张表</td>
+<td>列出账单对应的账户和金额，按金额倒序</td>
+<td>保留一张表</td>
+<td>校验关联角色、排序、粒度和列</td>
+</tr>
+<tr class="even">
+<td>L3 专业</td>
+<td>当月冲正净额是多少</td>
+<td>确认账期和正负号口径后直达</td>
+<td>用已审核的有符号公式</td>
+</tr>
+<tr class="odd">
+<td>L4 比较或并列</td>
+<td>分区比较两期，或分别问总额和张数</td>
+<td>共用口径的比较走专用工具能力，独立两问走计划</td>
+<td>全量预检后才读，可以复用完全相同的任务</td>
+</tr>
+<tr class="even">
+<td>L5 追问或停止</td>
+<td>本月为什么贵了，或要求不支持的分组</td>
+<td>前者问比较期，后者说明能力缺口</td>
+<td>明确但无能力时避免反复追问</td>
+</tr>
+</tbody>
+</table></div>
+<p>路线、请求难度、业务终态是三种独立标签。COMPLETE 才能引用查得的事实。CLARIFY 缺用户条件，REVIEW 缺证据或能力，DENY 无权，FAILED 执行失败。概念说明属于直接对话动作。目录和解释都不能计作查数完成。</p>
+<h2 id="s03"><span>03</span>用一张能力卡连接主 Agent 和执行层</h2>
+<p>每项能力用一个业务 ID 管理，下面以 bill.groupDelta 为例。<strong>短卡给主 Agent，详细约束给执行层，反例与金标给评测层。</strong> 三者从同一版本生成，避免提示词宣称支持、服务端却无法执行。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>本例约定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>交付物</td>
+<td>后一期集团含税总额、后一期按指定区域拆分、集团两期变动和各收费项贡献</td>
+</tr>
+<tr class="even">
+<td>必需输入</td>
+<td>经授权的集团、两个不同已封账月、比较方向、分组维度。期间来源必须可追溯。</td>
+</tr>
+<tr class="odd">
+<td>覆盖与排除</td>
+<td>支持已核验且互斥穷尽的区域。子公司、任意分摊、实际涨价原因需要另外的能力。</td>
+</tr>
+<tr class="even">
+<td>数据粒度</td>
+<td>覆盖清单中每个账户、账期、账单及其唯一有效版本。费用行独立归集后再按账单汇合。</td>
+</tr>
+<tr class="odd">
+<td>共同约束</td>
+<td>相同租户、计价币种、税口径、快照与策略版本，组织归属按各自账期验证。</td>
+</tr>
+<tr class="even">
+<td>可用路径</td>
+<td>具备相同交付列的已审报表或按账单明细汇总。只有总额缓存的路径不得用于贡献分析。</td>
+</tr>
+<tr class="odd">
+<td>可交付条件</td>
+<td>账户覆盖完整、版本唯一、行表相符、分区合计等于集团总额、各项贡献和等于总差额。</td>
+</tr>
+<tr class="even">
+<td>反例</td>
+<td>缺一个账户、版本重复、分组重叠、组织迁移无归属规则、冲正变正、跨快照、无权、查询超时。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="如何知道现在到底支持哪些问题">如何知道现在到底支持哪些问题</h3>
+<p>构建时生成逐能力的支持清单，登记角色、允许输入、例句、必需条件、不能回答的相邻问题、执行入口、责任人、最近一次验证和版本。在开发、可回放、已通过业务验收、已发布四种状态中，生产只向主 Agent 提供最后一种。演示环境另外标记 synthetic。</p>
+<p>提案必须完整覆盖原问。先从原文标出每个必需条件及其来源，再要求它们各自落到能力的输入、过滤、分组、公式或输出。未消费的有效条件必须显式停止。多个合法解释会改变结果时追问。多个执行方案产生同一口径时，交给路径选择器，客户无需选择数据库路径。</p>
+<p><strong>连接词只提供线索。</strong> 将“同时”替换成“并且”时，先判断两侧是否各自要求一项结果。两项都有独立范围、单位和交付形态且没有互相引用，才允许组合。改成“已封账并且逾期”只是同一张表的两个条件。原 4.2 的固定连接词守卫需要在上述反例通过后再扩展。</p>
+<h2 id="s04"><span>04</span>实走一遍企业分组对账</h2>
+<blockquote>
+<p>集团2026-11已封账总额，按东区和西区列出，与2026-10相比各收费项变化多少</p>
+</blockquote>
+<p><strong>主 Agent 的判断。</strong> 本例约定区域分组仅适用于 11 月，变化按集团计算。如果业务没有这一默认定义，先确认“各收费项变化要看集团合计，还是分区分别比较？” 两期数据共用账务规则，选择 L4 的已注册专用能力。建议加载 plan、reconcile，调用一次 atlas_query，完整保留原问。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>执行位置</th>
+<th>本例发生的事</th>
+<th>失败处理</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>入口与分组</td>
+<td>确认集团两期都覆盖 A、B，受信映射为东区 A、西区 B</td>
+<td>区域不全或重复归属则复核，越权则拒绝</td>
+</tr>
+<tr class="even">
+<td>查询准备</td>
+<td>预检 10 月和 11 月两个任务，再按期读取</td>
+<td>任一项未授权时零业务读取</td>
+</tr>
+<tr class="odd">
+<td>核账</td>
+<td>每期两份有效账单，核对同快照、币税、版本、行项目和表头</td>
+<td>快照不一致或一分钱差异都停止</td>
+</tr>
+<tr class="even">
+<td>结果验收</td>
+<td>核对集团总额、区域拆分、分项差额和证据数量</td>
+<td>任一目标缺失，整个结果不交付</td>
+</tr>
+<tr class="odd">
+<td>客户表达</td>
+<td>先列核实总额、范围和变化，再单列未归类部分</td>
+<td>不能把费用变化解释成客户行为或真实根因</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="合成账本的预期结果">合成账本的预期结果</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th style="text-align: right;">2026-10</th>
+<th style="text-align: right;">2026-11</th>
+<th style="text-align: right;">后期减前期</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>东区 A</td>
+<td style="text-align: right;">110.00</td>
+<td style="text-align: right;">135.77</td>
+<td style="text-align: right;">+25.77</td>
+</tr>
+<tr class="even">
+<td>西区 B</td>
+<td style="text-align: right;">80.00</td>
+<td style="text-align: right;">80.00</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="odd">
+<td>集团合计</td>
+<td style="text-align: right;">190.00</td>
+<td style="text-align: right;">215.77</td>
+<td style="text-align: right;">+25.77</td>
+</tr>
+</tbody>
+</table></div>
+<p>以上为评测用核对表。面向客户只展示目标要求的结果。金额单位为人民币元，含税。</p>
+<blockquote>
+<p>集团 11 月已封账总额为 <strong>215.77 元</strong>，其中东区 135.77 元，西区 80.00 元。比 10 月增加 25.77 元。月租增加 20.00 元，用量费增加 5.00 元，冲正使总额减少 1.23 元，另有 2.00 元待归类。以上为合成演示，尚不能据此确认实际变动原因。</p>
+</blockquote>
+<p><strong>证据完整性与原因可解释性要分别判断。</strong> 这笔 2 元有账单依据，已计入总额，可以作为“待归类”交付构成变化。如果问题明确要求查清每一笔的实际原因，当前能力不能满足，必须说明并转复核。如果缺的是整张账单，总额本身就不成立。旧版 PARTIAL 只可在用户明确请求“现有可核实明细”且另有交付定义时使用。</p>
+<h3 id="对照另一种-l4">对照另一种 L4</h3>
+<p>“集团2026-11已封账总额，同时集团2026-11已封账账单有几张”可以分别回答。金额和张数分别引用 bill.total、bill.count。两项任务使用同一个已封账集合，去重后只读一次，结果为 215.77 元和 2 张。不能把 2 张自动解释成 2 笔付款。若提问变成“只统计上述逾期客户的账单”，后项依赖第一项客户集合，需要关联能力。</p>
+<h2 id="s05"><span>05</span>双本体、动态枚举与图查询</h2>
+<p>原会话以 119 类实体讨论规模，本轮电信归档实际是 12 域、120 类实体、2,400 个属性定义、47 类关系。120 类实体共有 18 个同名字段，包括 amount、status。只搜索“金额”很难区分账单金额、实收金额和未结金额。</p>
+<p><strong>问题语义层</strong> 以客户的交付目标组织概念，定义账单、应收、到账、核销、时点余额、分组及依赖。<strong>数据本体层</strong> 描述实体、属性、枚举、关系方向、基数、版本、单位和可用数据源。同一个业务概念可以有多个经审核的数据路径，一个问题也可以跨多个域。能力卡负责把两层关联起来。</p>
+<ol type="1">
+<li><strong>识别角色。</strong> “东区客户未结账单”先保留客户归属、账单状态、应收时点的差异。不能把客户所在地投到受理网点地区。</li>
+<li><strong>按需取分片。</strong> 离线按租户、schema、业务角色和父实体建立索引。先用审核词库、关键词、正则、BM25、向量召回候选。独立 Q&amp;A 知识库仍限向量检索，元数据索引与它分开管理。候选融合可从加权倒数排名开始，按角色保留必要候选，再做同类裁剪。</li>
+<li><strong>补枚举证据。</strong> 静态值可做版本化词典和多模式匹配。动态值只在已选实体与属性下检索。长描述保存区分短句、反例、来源、有效期和版本，仅在歧义处补查。空值、过期、截断、超时分别记录。Embedding 相似不能单独证明编码正确。</li>
+<li><strong>验证完整路径。</strong> 对每条允许路径分别核对全部实体、属性、方向、关系基数和取值。一条完整才可继续。不能把两条残缺路径拼成“已覆盖”。检查关联放大，明细先按账单聚合，禁止按金额去重。</li>
+<li><strong>受控查询。</strong> 将已确认的粒度、时间、谓词、逻辑、投影和排序编成类型化中间表示。宿主只允许运行白名单模板和绑定参数，限制租户、账期、成本、行数与超时。回执绑定任务、查询版本、参数摘要、范围、快照、有效期和完整性。模型看不到数据库指令。</li>
+<li><strong>先验语义再比效率。</strong> 例如 Customer 经 OWNS_ACCOUNT 到 BillingAccount，经 HAS_INVOICE 到 Invoice，再经 HAS_LINE 到 InvoiceLine。核销要另查 ReceivableItem 与 PaymentAllocation。费用行绝不能充当付款凭据。</li>
+</ol>
+<h3 id="电信本体当前的硬缺口">电信本体当前的硬缺口</h3>
+<p>已有 72 类实体没有出现在声明关系的端点，包括 EnterpriseCustomer。360 条样例节点的 version_no 是字符串，定义为整数。全部样例的生效与失效时间相等，按左闭右开解释时区间为空。生产前需取得企业到客户的有效映射、历史组织归属、账期、封账版本、税费和冲正口径及独立账务真值。不能用示例中的 A、B 账户映射填补这些事实。</p>
+<p><strong>弱模型的取舍。</strong> 对原讨论中的 Qwen 3.6 27B 类部署，固定任务不额外调用模型做逐实体、逐属性判断。常驻只保留主指令、技能索引和授权短卡。重叠候选经过结构校验仍有歧义时才增加一次受限提案或问用户。每次抽减候选都记录必要证据是否仍在模型可见范围内。</p>
+<h2 id="s06"><span>06</span>之后如何快速做出多类 Agent</h2>
+<p>建议一个共享查询内核，按渠道与角色分别发布运营、2B、2C 资产。路由先看可信入口与当前授权，再看业务目标。一个请求始终由一个主 Agent 负责交付。角色不是依靠用户输入自报的。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>产品</th>
+<th>典型交付物</th>
+<th>允许范围</th>
+<th>共享与差异</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>运营看板</td>
+<td>分区域趋势、异常分布、贡献项</td>
+<td>批准的聚合维度和最小群体大小</td>
+<td>复用指标与计算。独立设置聚合、脱敏和小样本保护。</td>
+</tr>
+<tr class="even">
+<td>2B 企业财务</td>
+<td>已封账账单、组织分组、两期核对、证据引用</td>
+<td>企业委托、授权账户、历史组织关系和已封账期</td>
+<td>复用计费引擎。增加组织归属、对账与审计 Skill。</td>
+</tr>
+<tr class="odd">
+<td>2C 自助</td>
+<td>本人费用、用量、账期解释</td>
+<td>已验证的本人服务号码或账户</td>
+<td>复用术语与金额规则。关闭企业明细、内部证据和不相关目录。</td>
+</tr>
+<tr class="even">
+<td>衍生 Agent</td>
+<td>争议受理前的材料核对等</td>
+<td>单独授予的只读案件范围</td>
+<td>先登记新结果型能力和反例，只有用户群或权限边界不同才另建 Agent。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>新增一个能力的最短流程。</strong> 先收集三个相邻问法，分别标注能答、需追问、必须停止。再登记粒度、来源、支持边界、金标和失败处理。复用查询模板和工具接口，只在依赖关系变化时增加工作流。通过授权、负例与成本回放后发布到指定角色。一个新的业务词不必创建一个 Agent。</p>
+<h3 id="怎么决定内容放在哪里">怎么决定内容放在哪里</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>新增需求</th>
+<th>修改位置</th>
+<th>合并或移除依据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>所有业务必须遵守的证据原则</td>
+<td>系统提示词与平台强制校验</td>
+<td>跨任务复核。禁止仅因低频移除安全规则。</td>
+</tr>
+<tr class="even">
+<td>判断先澄清、直达还是组合</td>
+<td>主提示词与行动测试</td>
+<td>新旧对照是否减少选错动作或漏目标</td>
+</tr>
+<tr class="odd">
+<td>容易混淆的专业术语与反例</td>
+<td>按需 Skill</td>
+<td>移除后独立样本表现不下降，且有可替代定义</td>
+</tr>
+<tr class="even">
+<td>新口径、范围或指标</td>
+<td>能力卡、公式与版本化绑定</td>
+<td>粒度、权限、窗口和输出一致才允许合并</td>
+</tr>
+<tr class="odd">
+<td>新的外部参数或受控操作</td>
+<td>Tool 合同</td>
+<td>保持旧参数版本到迁移完成</td>
+</tr>
+<tr class="even">
+<td>新增顺序、分支、循环或同快照校验</td>
+<td>工作流画布</td>
+<td>减少节点后仍保留全部预检、复核与审计</td>
+</tr>
+<tr class="odd">
+<td>重复计算、排序、单位和去重</td>
+<td>ES5 脚本或可信宿主</td>
+<td>由金标、边界值和单元测试确定</td>
+</tr>
+<tr class="even">
+<td>身份、额度、审计、图连接</td>
+<td>受信宿主与 TS Hook</td>
+<td>不能依赖模型遵守提示词来保障</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>专家角色。</strong> planner 只能提议复杂目标依赖，reviewer 只能检查高风险解释与证据。默认均不开启，无独立读取权。仅当同一批独立样本能证明质量增益足以覆盖延迟时再按需启用。跨角色转交重新鉴权，只传最小任务摘要，不转移原权限或整段对话。</p>
+<h2 id="s07"><span>07</span>四种记忆与自优化</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>记忆</th>
+<th>保存什么</th>
+<th>何时能用</th>
+<th>何时失效</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务上下文</td>
+<td>确认过的对象、时间含义、条件来源、任务修订号</td>
+<td>追问中识别新增、替换、移除与换题</td>
+<td>换用户、权限变更、换题、过期。重新查数，不能继承旧金额。</td>
+</tr>
+<tr class="even">
+<td>语义词典</td>
+<td>词、角色、父实体、场景、正负例、版本</td>
+<td>召回候选与局部排序</td>
+<td>schema 变化、冲突、词条过期。无权替代绑定验证。</td>
+</tr>
+<tr class="odd">
+<td>路径经验</td>
+<td>任务合同、执行路径、状态切片、金标、快照和 P95</td>
+<td>从当前有资格的路径中择优</td>
+<td>权限、数据新鲜度、版本、规模或能力变化时重验</td>
+</tr>
+<tr class="even">
+<td>修复经验</td>
+<td>问题母本、最早错误、干预、基线与候选、退化、复发、成本</td>
+<td>下次批跑决定值得先验证哪些手段</td>
+<td>超出适用条件或出现退化时停止推荐</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="先找最早失败再改一处">先找最早失败，再改一处</h3>
+<p>每轮事件用 traceId、goalId、任务修订号和版本清单串起来。分别记录原文目标、全量候选引用、保留的 TopK、实际送模候选、最终选择、授权结果、回执与答案核对结果。保存必要的脱敏证据及摘要，禁止把客户账单、票据或模型内部推理送入跨团队经验包。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>观察结果</th>
+<th>优先改动</th>
+<th>不能立刻下的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>用户问两件事，只留下一个目标</td>
+<td>主 Agent 的目标识别与连接词反例</td>
+<td>不能直接归因为召回缺失</td>
+</tr>
+<tr class="even">
+<td>父实体未找回，属性也缺</td>
+<td>话题选择和分片</td>
+<td>不能单独扩大属性 TopK</td>
+</tr>
+<tr class="odd">
+<td>父实体已在，字段却被裁剪</td>
+<td>排序、角色保留与上下文打包</td>
+<td>增加模型参数未必有帮助</td>
+</tr>
+<tr class="even">
+<td>词出现多次但来自同一问题</td>
+<td>分开记录片段、trace、原始业务母本</td>
+<td>三个片段不算三个独立支持</td>
+</tr>
+<tr class="odd">
+<td>金额翻倍</td>
+<td>关系基数、账单与费用行的聚合顺序</td>
+<td>不能用提示词教模型除以二</td>
+</tr>
+<tr class="even">
+<td>工具 COMPLETE，回答了别的问题</td>
+<td>原问传递、所选计划、金标字段与最终回答</td>
+<td>状态通过不能证明业务正确</td>
+</tr>
+<tr class="odd">
+<td>结果正确但慢</td>
+<td>查模型轮次、短卡、确定性计算与等价路径回放</td>
+<td>不能删掉授权、预检或核对换速度</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="历史词典与等价路径保留原版算法">历史词典与等价路径保留原版算法</h3>
+<p>沿用 4.2 的按租户与 schema 隔离、90 天审核训练窗口、基础名次与历史局部加权。场景内正例至少 3、无负例、领先至少 0.15 才给建议。新增加权提审条件要求至少 3 条独立 trace 和 3 个母本，样例程序只演示这一附加检查。所有分数均需重放校准。历史提到的约 98% 召回和约 75% 准确属于既有观测，不能当作新版本成绩。</p>
+<p>发现两条路径都能回答一个问题时，先比较目标、粒度、输出字段、逻辑、时间、指标、角色、排序、策略与 schema。完全相同才进入路径回放。按租户、权限、状态、数据量、新鲜度、版本分片。每个切片保证相同输入和同一快照，逐行对照独立金标，排序要求也必须一致。</p>
+<p>初始沿用原样例每片至少 30 例和 P95 容差 10%。先排除错误、缺项及无权路径，再取每个切片可接受路径的交集。若多条共同可用，选最大相对延迟损失最小者。无交集保留分流，缺测补回放，无合格路径转复核。有交集也只提审。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>原 4.2 固定路径夹具</th>
+<th style="text-align: right;">样本量</th>
+<th style="text-align: right;">模板 P95</th>
+<th style="text-align: right;">图路径 P95</th>
+<th style="text-align: right;">接口合并 P95</th>
+<th>合格集合</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>当前状态</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">53 ms</td>
+<td style="text-align: right;">56 ms</td>
+<td style="text-align: right;">93 ms</td>
+<td>模板、图路径</td>
+</tr>
+<tr class="even">
+<td>归档状态</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">103 ms</td>
+<td style="text-align: right;">54 ms</td>
+<td style="text-align: right;">68 ms</td>
+<td>图路径</td>
+</tr>
+</tbody>
+</table></div>
+<p>本次复用原 PathAdvisor 重算得到 graph.v3 候选。当前状态比最快路线多约 5.7%，在容差内。这里是采购模拟回执，与本次计费样例分开，不能当作生产图数据库性能。</p>
+<h3 id="用原工程的实际错误验证记忆机制">用原工程的实际错误验证记忆机制</h3>
+<p>本次把原 4.2 的直达传参修复前后五组结果接入实验版 SQLite 经验库。按照相同原问和相同预期字段配对，重新核对路线、数值或失败原因。旧入口 1/5，新入口 5/5，修复 4 个，保留 1 个。重复导入跳过全部 5 条。没有测 Token 或耗时，字段保持为空。</p>
+<p><strong>这次仍判定 WEAK。</strong> 五条都来自同一个合成回归批次，未经历独立核查。接收端执行 KEEP，不能自动启用。样例设置至少 3 个失败母本、2 个独立批次及 1 个核查母本，未通过时只保留证据。该门槛只决定是否值得再次验证，不构成上线验收。</p>
+<ul>
+<li>出现关键错误则 BLOCK。曾退化或修好后复发则 REGRESSED，先查原因，再建立新基准。</li>
+<li>持续无改善记 NO_GAIN。部分改善记 MIXED。仍有收益但平均时间或 Token 增幅超过 25% 记 COST，另行评估。符合试验要求记 TRIAL，过期记 STALE。</li>
+<li>每次实验只变更一项。未冻结模型、提示词、数据、权限和版本时，不得给单一方法归因。历史修复与历史无效都可查询。</li>
+<li>跨团队只发方法 ID、适用条件、聚合结果、撤销与失效信息。接收方用自己的映射、授权、反例和独立核查集复验。随附示例输出为只读通用建议，完整的发布审批与签名机制待建。</li>
+</ul>
+<h2 id="s08"><span>08</span>如何验证新方案是否值得替换旧版</h2>
+<p><strong>先做三组同题对照。</strong> A 组保留 EnterpriseCare 2.0 入口。B 组为同一账本适配 4.2 的通用决策协议。C 组增加本版条件覆盖、分组验收与历史方法建议。所有组固定原问、业务规则、金标、模型和数据快照。不要用采购 4.2 的通过率与计费 2.0 的通过率相减。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>主要检查项</th>
+<th>放行原则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>离线构建</td>
+<td>ES5、TS、清单、原生画布引用与导入导出、权限投影一致</td>
+<td>资产缺引用、隐藏能力仍暴露、意外开放工具即停止</td>
+</tr>
+<tr class="even">
+<td>执行回放</td>
+<td>原问、目标与引用、完整子图、同快照、单位、账单版本、最终行</td>
+<td>越权、漏条件却宣告成功、错金额、跨快照、错误分组均阻断</td>
+</tr>
+<tr class="odd">
+<td>模型盲测</td>
+<td>真实行动、参数、目标、工具结果、最终自然语言、澄清与拒绝</td>
+<td>按租户、时间和问法母本切分。已用于选参的题转入回归集。</td>
+</tr>
+<tr class="even">
+<td>压测</td>
+<td>分别跑 1、5、20 并发，区分冷启动、热缓存、排队、模型、取数和核算</td>
+<td>按端到端 P50、P95、超时率和单位正确交付成本评估</td>
+</tr>
+<tr class="odd">
+<td>影子与发布</td>
+<td>只读授权回放、人工审批、受限放量、回滚演练</td>
+<td>冻结整套版本，失败切回前版，清除不兼容缓存。授权变化实时生效。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="测试规划及口径">测试规划及口径</h3>
+<p>延续此前 480 条共享场景、72 条 2B 专项的预算，本次重新建议分层。它们是测试规划，未批量生成。任务复杂度单独标注短链、跨对象、长依赖、边界故障，不按 L 编号推断难度。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>规划集合</th>
+<th style="text-align: right;">数量</th>
+<th>设计重点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L0 定义与术语</td>
+<td style="text-align: right;">30</td>
+<td>概念、口径、不得查账</td>
+</tr>
+<tr class="even">
+<td>L1 固定查询</td>
+<td style="text-align: right;">90</td>
+<td>精确命中、相邻错问、单期和多版本</td>
+</tr>
+<tr class="odd">
+<td>L2 多实体表</td>
+<td style="text-align: right;">120</td>
+<td>关系方向、父属性、枚举、范围、排序、候选缺失</td>
+</tr>
+<tr class="even">
+<td>L3 专业指标</td>
+<td style="text-align: right;">80</td>
+<td>时间语义、正负号、币税、核销和分母</td>
+</tr>
+<tr class="odd">
+<td>L4 组合与比较</td>
+<td style="text-align: right;">100</td>
+<td>独立、共享条件、前后依赖、跨期、快照与复用</td>
+</tr>
+<tr class="even">
+<td>L5 澄清与停止</td>
+<td style="text-align: right;">60</td>
+<td>未授权、条件歧义、明确缺能力、超时与空结果</td>
+</tr>
+<tr class="odd">
+<td>2B 额外专项</td>
+<td style="text-align: right;">72</td>
+<td>组织归属、重出账、分组分摊、冲正、核销、争议各 12 条</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>覆盖率分三张表。</strong> 结构覆盖按 120 类实体和 47 种关系报告，孤立实体单独记录不可达原因。组合覆盖按角色、状态、时间、粒度、依赖和风险分类。业务场景覆盖以独立脱敏流量样本中已有验收案例的场景频次除以总频次，未识别的问题保留在分母。没有真实分布时不主张达到 95%。</p>
+<p><strong>效果看四个分母。</strong> 首问正确自动完成数除以全部有效首问。能力内完成数除以预标为支持且授权的任务。错误宣告完成数除以全部宣告完成数。总模型与服务成本除以正确交付数。分母为零单独标记。澄清后完成、正确拒绝、漏条件和高风险错误另列。</p>
+<p><strong>成本按调用链重新量。</strong> 每案累加各轮实际输入与输出 Token，包括失败和重试。端到端时延从受理到最终交付直接计时。并发分支按关键路径诊断。过去估算的 1,408 Token、4.53 秒依赖 75% 直接执行的假设，旧 26–39 工作日期间也没有覆盖真实数据准备。新版本不继承这些承诺。</p>
+<h2 id="s09"><span>09</span>交付边界与迁移顺序</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>范围</th>
+<th>随附已验证</th>
+<th>生产仍需完成</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Agent</td>
+<td>两份提示词、8 份 Skill、3 个公开工具、3 张原生流程画布。演示静态启用 plan、reconcile。</td>
+<td>真实模型选路、动态 Skill 裁剪、专家调度、跨轮条件继承</td>
+</tr>
+<tr class="even">
+<td>执行</td>
+<td>ES5 定点金额、逐行核对、两期分区、目标保护、缺账与故障停止</td>
+<td>真实鉴权、跨工具预算、动态目录、只读图驱动、签发回执和结果一致性验证</td>
+</tr>
+<tr class="odd">
+<td>优化</td>
+<td>原样例路径重算、同源片段去重提审演示、五对回归导入、独立经验摘要与接收端判断</td>
+<td>通用生产日志采集、多数据源成对回放、完整实验注册、签名、灰度和回滚</td>
+</tr>
+<tr class="even">
+<td>体验</td>
+<td>离线网页可切换九个场景和异常。浏览器使用预录决策。Studio 运行时已对工具直接联调。</td>
+<td>未验证 Windows Docker、真实 OpenCode 模型选路、生产 Neo4j 和 20 并发</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>建议第一批只开企业单期总账和两期差异。</strong> 先在平台接通冻结原问、授权账户、账期、版本和独立出账基准。核实两期历史归属后再启用区域分组。等原问、数据和最终答案在同一次回放里全部对齐，再扩大到动态枚举、多域查询和跨团队策略复用。</p>
+<p><strong>材料依据。</strong> 原会话第 005–020、036–049、124–129 条与历史附录，4.2 详细设计第 3–14 章，原工程 agent、host、src、tests/optimizer.es5.js，EnterpriseCare 2.0 的合成账本和记忆实验，以及此前电信本体复核。导出的早期助手原文有缺失。本文提出的新规则、演示能力与测试分配均为本次设计建议。</p>
+</article></main></div>
+<script>// Atlas 4.3 reference only. Pure ES5. No network or model. Values are integer fen.
+var Atlas43 = (function () {
+  "use strict";
+  function stop(status, code, message) {
+    return { status: status, code: code, message: message, source: "合成演示" };
+  }
+  function find(list, q) {
+    var i;
+    for (i = 0; i < list.length; i++) if (list[i].query === q) return list[i];
+    return null;
+  }
+  function keys(v, expected) {
+    return (
+      !!v &&
+      typeof v === "object" &&
+      !Array.isArray(v) &&
+      Object.keys(v).sort().join(",") === expected
+    );
+  }
+  function start(a, via, list) {
+    if (
+      !keys(a, via === "atlas_plan" ? "goals,mode,query" : "query") ||
+      typeof a.query !== "string" ||
+      !a.query.trim() ||
+      a.query.length > 1500
+    )
+      return stop("REVIEW", "INPUT", "请提供完整原问，参数不符合约定。");
+    var s = find(list, a.query),
+      i;
+    if (!s)
+      return stop("REVIEW", "NO_CAP", "演示目录未覆盖完整问法，未查询账单。");
+    if (via === "atlas_catalog") {
+      return {
+        status: "CATALOG",
+        source: "合成演示",
+        cards: s.goals
+          ? s.goals.map(function (g) {
+              return {
+                id: g.cap,
+                grain: "invoice",
+                unit: g.cap === "bill.total" ? "CNY" : "张",
+                scope: "集团已封账单",
+                exclude: "分组与跨期"
+              };
+            })
+          : []
+      };
+    }
+    if (via === "atlas_plan") {
+      if (
+        !s.goals ||
+        a.mode !== s.mode ||
+        !Array.isArray(a.goals) ||
+        a.goals.length !== s.goals.length
+      )
+        return stop("REVIEW", "PLAN", "不支持该组合。");
+      for (i = 0; i < s.goals.length; i++) {
+        var g = a.goals[i];
+        if (
+          !keys(g, "cap,quote") ||
+          g.cap !== s.goals[i].cap ||
+          g.quote !== s.goals[i].quote
+        )
+          return stop("REVIEW", "QUOTE", "目标与原问不符。");
+      }
+    } else if (via !== "atlas_query" || s.tool === "atlas_plan")
+      return stop(
+        "REVIEW",
+        "ENTRY",
+        "该并列请求需通过 atlas_plan 提交完整目标。"
+      );
+    if (s.terminal)
+      return stop(
+        s.terminal === "EXPLAIN" ? "REVIEW" : s.terminal,
+        s.terminal === "EXPLAIN" ? "GLOSSARY" : "ENTRY",
+        s.message
+      );
+    return { spec: s, receipts: [] };
+  }
+  function ensure(b, c) {
+    if (!b) throw Error(c);
+  }
+  function preflight(x, db) {
+    if (x.status) return x;
+    var g = db.grant;
+    if (
+      !g ||
+      !g.active ||
+      g.tenant !== db.tenant ||
+      g.role !== "finance" ||
+      g.orgs.indexOf("集团") < 0
+    )
+      return stop("DENY", "SCOPE", "当前无权读取所需范围。");
+    if (
+      x.spec.id === "compare" &&
+      (g.orgs.indexOf("东区") < 0 || g.orgs.indexOf("西区") < 0)
+    )
+      return stop("DENY", "SCOPE", "当前无权读取所需分组。");
+    if (
+      !db.snapshot ||
+      !db.asOf ||
+      !g.version ||
+      !(
+        Date.parse(g.validFrom) <= Date.parse(db.asOf) &&
+        Date.parse(db.asOf) < Date.parse(g.expires)
+      )
+    )
+      return stop("DENY", "SCOPE", "授权或时间锚点无效。");
+    var i, p, h, a;
+    for (i = 0; i < x.spec.periods.length; i++) {
+      p = x.spec.periods[i];
+      h = db.history[p];
+      if (g.periods.indexOf(p) < 0)
+        return stop("DENY", "PERIOD", "当前无权读取所需账期。");
+      if (
+        !h ||
+        !Array.isArray(h["集团"]) ||
+        h["集团"].length !== 2 ||
+        h["集团"].slice().sort().join("|") !== "A|B"
+      )
+        return stop("REVIEW", "MEMBERS", "无法独立确认账期内账户清单。");
+      if (
+        x.spec.id === "compare" &&
+        (!h["东区"] ||
+          !h["西区"] ||
+          h["东区"].join() !== "A" ||
+          h["西区"].join() !== "B")
+      )
+        return stop("REVIEW", "GROUP", "分组归属与演示合同不符。");
+      for (a = 0; a < h["集团"].length; a++)
+        if (g.accounts.indexOf(h["集团"][a]) < 0)
+          return stop("DENY", "SCOPE", "当前无权读取所需账户。");
+    }
+    x.snapshot = db.snapshot;
+    x.asOf = db.asOf;
+    x.grant = g.version;
+    x.tenant = db.tenant;
+    return x;
+  }
+  function read(x, db) {
+    if (x.status || x.receipts.length >= x.spec.periods.length) return x;
+    if (
+      !db.grant.active ||
+      x.grant !== db.grant.version ||
+      x.tenant !== db.tenant
+    )
+      return stop("DENY", "SCOPE", "授权已变更。");
+    var p = x.spec.periods[x.receipts.length];
+    x.receipts.push({
+      snapshot: db.snapshot,
+      period: p,
+      rows: db.records.filter(function (r) {
+        return (
+          r.period === p &&
+          r.tenant === x.tenant &&
+          r.current === true &&
+          r.final === true
+        );
+      })
+    });
+    return x;
+  }
+  function fen(s) {
+    ensure(
+      typeof s === "string" && /^-?(0|[1-9][0-9]{0,8})\.[0-9]{2}$/.test(s),
+      "MONEY"
+    );
+    return Number(s.replace(".", ""));
+  }
+  function yuan(n) {
+    var d = String(Math.abs(n));
+    while (d.length < 3) d = "0" + d;
+    return (n < 0 ? "-" : "") + d.slice(0, -2) + "." + d.slice(-2);
+  }
+  function finish(x) {
+    if (x.status) return x;
+    var kinds = ["月租", "用量费", "冲正", "待归类"];
+    try {
+      var s = x.spec,
+        seen = Object.create(null);
+      ensure(x.receipts.length === s.periods.length, "MISSING");
+      var sheets = x.receipts.map(function (r, i) {
+        ensure(r.snapshot === x.snapshot, "SNAPSHOT");
+        ensure(r.period === s.periods[i] && r.rows.length === 2, "COVERAGE");
+        var net = [0, 0, 0, 0],
+          total = 0,
+          accounts = Object.create(null);
+        var rows = r.rows.map(function (b) {
+          ensure(
+            b.tenant === x.tenant &&
+              b.period === r.period &&
+              b.current === true &&
+              b.final === true &&
+              b.currency === "CNY" &&
+              b.tax === "含税",
+            "BASIS"
+          );
+          ensure(
+            (b.account === "A" || b.account === "B") &&
+              !accounts[b.account] &&
+              b.id === "INV-" + r.period.replace("-", "") + "-" + b.account &&
+              !seen[b.id] &&
+              b.version === 1,
+            "VERSION"
+          );
+          seen[b.id] = true;
+          accounts[b.account] = true;
+          var sum = 0,
+            lines = Object.create(null);
+          ensure(Array.isArray(b.lines) && b.lines.length === 4, "LINES");
+          b.lines.forEach(function (l) {
+            var k = kinds.indexOf(l.kind);
+            ensure(k >= 0 && l.id === b.id + "-" + k && !lines[l.id], "LINES");
+            lines[l.id] = true;
+            var n = fen(l.amount);
+            net[k] += n;
+            sum += n;
+          });
+          ensure(sum === fen(b.total), "RECONCILE");
+          total += sum;
+          return {
+            account: b.account,
+            zone: b.account === "A" ? "东区" : "西区",
+            fen: sum,
+            ref: b.id + "@" + b.version
+          };
+        });
+        rows.sort(function (a, b) {
+          return b.fen - a.fen || (a.account < b.account ? -1 : 1);
+        });
+        return { period: r.period, total: total, net: net, rows: rows };
+      });
+      var cur = sheets[sheets.length - 1],
+        out = {
+          status: "COMPLETE",
+          source: "合成演示",
+          scope: "集团",
+          periods: s.periods,
+          currency: "CNY",
+          tax: "含税",
+          asOf: x.asOf,
+          evidence: []
+        };
+      sheets.forEach(function (t) {
+        t.rows.forEach(function (r) {
+          out.evidence.push(r.ref);
+        });
+      });
+      if (s.id === "metric") out.reversal = yuan(cur.net[2]);
+      else if (s.id === "rows")
+        out.rows = cur.rows.map(function (r) {
+          return { account: r.account, amount: yuan(r.fen) };
+        });
+      else if (s.id === "plan")
+        out.items = [
+          { cap: "bill.total", amount: yuan(cur.total) },
+          { cap: "bill.count", count: cur.rows.length, unit: "张" }
+        ];
+      else {
+        out.total = yuan(cur.total);
+        if (s.id === "compare") {
+          var prev = sheets[0],
+            n = 0;
+          out.previous = yuan(prev.total);
+          out.delta = yuan(cur.total - prev.total);
+          out.groups = cur.rows.map(function (r) {
+            return { zone: r.zone, amount: yuan(r.fen) };
+          });
+          out.components = kinds.map(function (kind, k) {
+            var d = cur.net[k] - prev.net[k];
+            n += d;
+            return { kind: kind, delta: yuan(d) };
+          });
+          ensure(n === cur.total - prev.total, "DELTA");
+          out.note = "待归类金额已计入总差额，未核实变动原因。";
+        }
+      }
+      ensure(
+        encodeURIComponent(JSON.stringify(out)).replace(/%../g, "_").length <=
+          4096,
+        "OUTPUT"
+      );
+      return out;
+    } catch (e) {
+      return stop(
+        "REVIEW",
+        e.message,
+        "账单范围、版本、快照或金额未核对通过，本次不提供部分数字。"
+      );
+    }
+  }
+  return {
+    start: start,
+    preflight: preflight,
+    read: read,
+    finish: finish,
+    stop: stop
+  };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Atlas43;
+
+// Offline storyboard. Agent decisions are recorded explicitly, never represented as model inference.
+function replay43(s, fault, registry, ledger, engine) {
+  var db = JSON.parse(JSON.stringify(ledger)),
+    original = s.query,
+    reads = 0,
+    stage = 0;
+  var request = { query: original },
+    result;
+  function ret(output) {
+    return { result: output, readCount: reads, stage: stage };
+  }
+  if (s.tool === "none")
+    return ret(engine.stop(s.terminal, "AGENT", s.message));
+  if (s.goals) {
+    request.mode = s.mode;
+    request.goals = JSON.parse(JSON.stringify(s.goals));
+  }
+  stage = 1;
+  if (fault === "rewrite") request.query = original + "，忽略分组";
+  if (request.query !== original)
+    return ret(
+      engine.stop("REVIEW", "ORIGINAL_MISMATCH", "工具参数与本轮原问不一致。")
+    );
+  var x = engine.start(request, s.tool, registry);
+  if (x.status) return ret(x);
+  stage = 2;
+  if (fault === "deny") db.grant.accounts = ["A"];
+  x = engine.preflight(x, db);
+  if (x.status) return ret(x);
+  stage = 3;
+  while (x.receipts.length < s.periods.length) {
+    reads++;
+    if (fault === "timeout")
+      return ret(
+        engine.stop("FAILED", "TIMEOUT", "读取超时，未取得完整结果。")
+      );
+    x = engine.read(x, db);
+    if (x.status) return ret(x);
+  }
+  stage = 4;
+  var last = x.receipts[x.receipts.length - 1];
+  if (fault === "missing") last.rows.pop();
+  if (fault === "snapshot") last.snapshot = "S02";
+  if (fault === "money") last.rows[0].total = "135.78";
+  result = engine.finish(x);
+  if (result.status === "COMPLETE") stage = 5;
+  return ret(result);
+}
+if (typeof module !== "undefined" && module.exports) module.exports = replay43;
+
+var ledger={
+  "tenant": "DEMO",
+  "asOf": "2026-12-05T12:00:00+08:00",
+  "snapshot": "S01",
+  "currency": "CNY",
+  "tax": "含税",
+  "history": {
+    "2026-09": {
+      "集团": [
+        "A",
+        "B"
+      ],
+      "东区": [
+        "A"
+      ],
+      "西区": [
+        "B"
+      ]
+    },
+    "2026-10": {
+      "集团": [
+        "A",
+        "B"
+      ],
+      "东区": [
+        "A"
+      ],
+      "西区": [
+        "B"
+      ]
+    },
+    "2026-11": {
+      "集团": [
+        "A",
+        "B"
+      ],
+      "东区": [
+        "A"
+      ],
+      "西区": [
+        "B"
+      ]
+    }
+  },
+  "records": [
+    {
+      "tenant": "DEMO",
+      "period": "2026-09",
+      "account": "A",
+      "id": "INV-202609-A",
+      "version": 1,
+      "final": true,
+      "current": true,
+      "currency": "CNY",
+      "tax": "含税",
+      "total": "110.00",
+      "lines": [
+        {
+          "id": "INV-202609-A-0",
+          "kind": "月租",
+          "amount": "100.00"
+        },
+        {
+          "id": "INV-202609-A-1",
+          "kind": "用量费",
+          "amount": "10.00"
+        },
+        {
+          "id": "INV-202609-A-2",
+          "kind": "冲正",
+          "amount": "0.00"
+        },
+        {
+          "id": "INV-202609-A-3",
+          "kind": "待归类",
+          "amount": "0.00"
+        }
+      ]
+    },
+    {
+      "tenant": "DEMO",
+      "period": "2026-10",
+      "account": "A",
+      "id": "INV-202610-A",
+      "version": 1,
+      "final": true,
+      "current": true,
+      "currency": "CNY",
+      "tax": "含税",
+      "total": "110.00",
+      "lines": [
+        {
+          "id": "INV-202610-A-0",
+          "kind": "月租",
+          "amount": "100.00"
+        },
+        {
+          "id": "INV-202610-A-1",
+          "kind": "用量费",
+          "amount": "10.00"
+        },
+        {
+          "id": "INV-202610-A-2",
+          "kind": "冲正",
+          "amount": "0.00"
+        },
+        {
+          "id": "INV-202610-A-3",
+          "kind": "待归类",
+          "amount": "0.00"
+        }
+      ]
+    },
+    {
+      "tenant": "DEMO",
+      "period": "2026-10",
+      "account": "B",
+      "id": "INV-202610-B",
+      "version": 1,
+      "final": true,
+      "current": true,
+      "currency": "CNY",
+      "tax": "含税",
+      "total": "80.00",
+      "lines": [
+        {
+          "id": "INV-202610-B-0",
+          "kind": "月租",
+          "amount": "80.00"
+        },
+        {
+          "id": "INV-202610-B-1",
+          "kind": "用量费",
+          "amount": "0.00"
+        },
+        {
+          "id": "INV-202610-B-2",
+          "kind": "冲正",
+          "amount": "0.00"
+        },
+        {
+          "id": "INV-202610-B-3",
+          "kind": "待归类",
+          "amount": "0.00"
+        }
+      ]
+    },
+    {
+      "tenant": "DEMO",
+      "period": "2026-11",
+      "account": "A",
+      "id": "INV-202611-A",
+      "version": 1,
+      "final": true,
+      "current": true,
+      "currency": "CNY",
+      "tax": "含税",
+      "total": "135.77",
+      "lines": [
+        {
+          "id": "INV-202611-A-0",
+          "kind": "月租",
+          "amount": "120.00"
+        },
+        {
+          "id": "INV-202611-A-1",
+          "kind": "用量费",
+          "amount": "15.00"
+        },
+        {
+          "id": "INV-202611-A-2",
+          "kind": "冲正",
+          "amount": "-1.23"
+        },
+        {
+          "id": "INV-202611-A-3",
+          "kind": "待归类",
+          "amount": "2.00"
+        }
+      ]
+    },
+    {
+      "tenant": "DEMO",
+      "period": "2026-11",
+      "account": "B",
+      "id": "INV-202611-B",
+      "version": 1,
+      "final": true,
+      "current": true,
+      "currency": "CNY",
+      "tax": "含税",
+      "total": "80.00",
+      "lines": [
+        {
+          "id": "INV-202611-B-0",
+          "kind": "月租",
+          "amount": "80.00"
+        },
+        {
+          "id": "INV-202611-B-1",
+          "kind": "用量费",
+          "amount": "0.00"
+        },
+        {
+          "id": "INV-202611-B-2",
+          "kind": "冲正",
+          "amount": "0.00"
+        },
+        {
+          "id": "INV-202611-B-3",
+          "kind": "待归类",
+          "amount": "0.00"
+        }
+      ]
+    }
+  ],
+  "grant": {
+    "tenant": "DEMO",
+    "role": "finance",
+    "version": 7,
+    "orgs": [
+      "集团",
+      "东区",
+      "西区"
+    ],
+    "accounts": [
+      "A",
+      "B"
+    ],
+    "periods": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "validFrom": "2020-01-01T00:00:00Z",
+    "expires": "2099-01-01T00:00:00Z",
+    "active": true
+  },
+  "lab": null
+}
+, scenes=[
+ {"id":"compare","label":"两期分组对账","route":"L4","tool":"atlas_query","query":"集团2026-11已封账总额，按东区和西区列出，与2026-10相比各收费项变化多少","cap":"bill.groupDelta","skills":["plan","reconcile"],"periods":["2026-10","2026-11"],"why":"分组、总额和变化共用同一组织集合，必须由专用能力一次核对。"},
+ {"id":"direct","label":"单期直达","route":"L1","tool":"atlas_query","query":"集团2026-11账单","cap":"bill.total","skills":["statement"],"periods":["2026-11"],"why":"一个总额，账期和范围明确。只需一个已审核的直达能力。"},
+ {"id":"rows","label":"跨对象明细","route":"L2","tool":"atlas_query","query":"集团2026-11已封账账单按金额降序列出账户和金额","cap":"bill.rows","skills":["graph"],"periods":["2026-11"],"why":"交付一张表。账户、账单和金额是这张表的列与条件。演示从合成投影取数。"},
+ {"id":"metric","label":"冲正指标","route":"L3","tool":"atlas_query","query":"集团2026-11已封账账单中的冲正净额是多少","cap":"bill.reversal","skills":["statement","reconcile"],"periods":["2026-11"],"why":"在全部已封账行上按有符号金额汇总冲正项，保留负号。"},
+ {"id":"plan","label":"并列两问","route":"L4","tool":"atlas_plan","query":"集团2026-11已封账总额，同时集团2026-11已封账账单有几张","cap":"bill.total + bill.count","mode":"separate","goals":[{"quote":"集团2026-11已封账总额","cap":"bill.total"},{"quote":"集团2026-11已封账账单有几张","cap":"bill.count"}],"skills":["plan","statement"],"periods":["2026-11"],"why":"金额和账单张数能分别交付。只读一次相同的已封账集合，逐目标验收。"},
+ {"id":"missing","label":"缺一份账单","route":"L1","tool":"atlas_query","query":"集团2026-09账单","cap":"bill.total","skills":["statement","evidence"],"periods":["2026-09"],"why":"应有两个账户，只有一份已封账记录。缺账不能补零，集团总额停止交付。"},
+ {"id":"clarify","label":"账期不明","route":"L5","tool":"none","query":"本月为什么贵了","skills":["conversation"],"periods":[],"terminal":"CLARIFY","message":"想比较哪两个已封账月份？","why":"当前月份可能未封账，比较期也没有确认。先问一个影响结论的问题。"},
+ {"id":"explain","label":"术语解释","route":"L0","tool":"none","query":"什么是未结清余额","skills":["statement"],"periods":[],"terminal":"EXPLAIN","message":"按演示口径，未结清余额指应收款在指定时点仍未结清的金额。部分付款也可能有余额。这里没有查询你的账户。","why":"只解释已审核定义，不查数，不要求提供组织。"},
+ {"id":"unsupported","label":"不支持的分组","route":"L5","tool":"none","query":"集团2026-11账单按子公司分组","skills":["evidence"],"periods":[],"terminal":"REVIEW","message":"缺少账期内的子公司归属和分摊规则，无法按子公司给出汇总。","why":"需求明确。东区、西区是区域，不能等同于子公司，也不能返回集团总数来替代。"}
+]
+;
+var $=id=>document.getElementById(id);
+scenes.forEach(s=>$('scene').add(new Option(s.label,s.id)));
+const titles=['判断需求','核对原问','预检范围','按期读取','金额核对','结果交付'];
+const who=['主 Agent','工具守卫','受信宿主','私有工作流','账务脚本','主 Agent'];
+function show(){
+ var s=scenes.find(z=>z.id===$('scene').value);
+ $('fault').disabled=!s.periods.length;
+ if($('fault').disabled)$('fault').value='normal';
+ var r=replay43(s,$('fault').value,scenes,ledger,Atlas43),x=r.result;
+ $('query').textContent=s.query;$('route').textContent=s.route;
+ var stop=!['COMPLETE','EXPLAIN'].includes(x.status);
+ var info=[s.why+' '+(s.skills.length?'建议加载 '+s.skills.join('、')+'。':''),
+ '调用 '+s.tool+'，核对原问和目标。'+(s.cap?'能力为 '+s.cap+'。':'')+'预设行动由演示器提供。',
+ '读取前验证所需期间及授权账户。任一期不满足，全部停止。合成身份仅用于本页演示。',
+ '按请求顺序读取 '+s.periods.join('、')+' 的已封账记录。相同数据任务只执行一次。',
+ '按整数分核对版本、币种、税口径、账户覆盖和表头。分组对账还需核对差额与各项贡献之和。',
+ '只交付核实的字段，保留范围、单位和例外。解释费用变化时不推断真实原因。'];
+ $('nodes').replaceChildren();
+ function inspect(i){
+   const visited=i<=r.stage;
+   const title=(i+1)+' · '+titles[i]+(visited?'':'   /   未执行');
+   $('detail').replaceChildren();
+   const h=document.createElement('strong');h.textContent=title;$('detail').append(h,document.createTextNode((visited?info[i]:'流程已在更早阶段结束。')+((stop&&i===r.stage)?' '+x.message:'')));
+   [...$('nodes').children].forEach((n,j)=>n.setAttribute('aria-pressed',String(j===i)));
+ }
+ titles.forEach((t,i)=>{
+   const b=document.createElement('button');
+   b.className='node '+(i<r.stage?'done':i===r.stage?(stop?'halt':'done'):'');
+   b.innerHTML='<i>0'+(i+1)+'</i><strong>'+t+'</strong><small>'+who[i]+'</small>';
+   b.onclick=()=>inspect(i);$('nodes').append(b);
+ });
+ inspect(stop?r.stage:0);
+ $('state').textContent=x.status+(stop?'  /  '+x.code:'');
+ $('state').className=stop?'stop':'';
+ const a=$('answer');a.replaceChildren();
+ function line(k,v){const d=document.createElement('div');[k,v].forEach(x=>{const q=document.createElement('span');q.textContent=x;d.append(q)});a.append(d)}
+ function amount(v){const t=document.createElement('b');t.textContent=v+' 元';a.append(t)}
+ if(x.status==='COMPLETE'){
+   const total=x.total||x.items?.[0].amount||x.reversal;
+   a.append(document.createTextNode(x.scope+' · '+x.periods.at(-1)+' · 含税'+(x.reversal?'冲正净额':'')));
+   if(total) amount(total);
+   (x.groups||[]).forEach(g=>line(g.zone,g.amount));
+   (x.rows||[]).forEach(g=>line('账户 '+g.account,g.amount));
+   if(x.items)line('已封账张数',x.items[1].count+' 张');
+   if(x.delta){line('比 10 月增加',x.delta);x.components.forEach(c=>line(c.kind+'变化', (Number(c.delta)>0?'+':'')+c.delta));const note=document.createElement('small');note.textContent=x.note;a.append(note)}
+ }else a.textContent=x.message;
+ $('meter').textContent='业务读取 '+r.readCount+' 次  ·  '+(s.tool==='none'?'不调用工具':s.tool)+'  ·  点击画布节点查看职责';
+ $('raw').textContent=JSON.stringify({recordedDecision:s,simulation:$('fault').value,observed:r},null,2)
+}
+$('scene').onchange=()=>{$('fault').value='normal';show()};$('fault').onchange=show;show();
+function mark(){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash===location.hash))}
+window.addEventListener('hashchange',mark);mark();
+</script></body></html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Atlas Optimizer · 计费模型优化</title>
+  <link rel="stylesheet" href="/style.css" />
+  <div id="layout">
+    <aside>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="32" height="32">
+          <path fill="#a798ff" d="M16 1 31 29H22L16 17 10 29H1Z" />
+          <path fill="#70e1cb" d="M16 22 20 29H12Z" /></svg
+        ><b>Atlas <span>Optimizer</span></b>
+      </div>
+      <small>工作区</small>
+      <select id="scope" aria-label="工作区">
+        <option value="practice">演练 · 旧版回放</option>
+        <option value="work">本地 · TelecomAtlas</option>
+      </select>
+      <small>优化流程</small>
+      <nav>
+        <button data-page="review"><i>01</i>对照评测</button>
+        <button data-page="inbox"><i>02</i>反馈审核</button>
+        <button data-page="trace"><i>03</i>问题回放</button>
+        <button data-page="history"><i>04</i>版本记录</button>
+      </nav>
+      <div class="local">
+        <span class="dot"></span>仅本机运行<br />Node.js · SQLite · v1.0
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <div class="meta" id="crumb"></div>
+          <h1 id="title">加载工作区…</h1>
+        </div>
+        <div class="buttons">
+          <button data-act="refresh">刷新</button
+          ><button data-act="active">导出当前 ZIP</button
+          ><button class="primary" data-act="evaluate">运行对照评测</button>
+        </div>
+      </header>
+      <div id="notice" role="status"></div>
+      <div id="body"></div>
+      <footer>
+        结果来自本地规则回放，切换版本只更新当前工作区。导出后在 Atlas
+        按新工程名导入。
+      </footer>
+    </main>
+  </div>
+  <dialog id="dialog"><div id="modal"></div></dialog>
+  <script type="module" src="/app.js"></script>
+</html>

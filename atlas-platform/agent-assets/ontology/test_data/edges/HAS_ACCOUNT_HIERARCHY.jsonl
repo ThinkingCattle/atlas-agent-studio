@@ -1,0 +1,2 @@
+{"_type": "HAS_ACCOUNT_HIERARCHY", "_source_label": "BillingAccount", "_source_id": "BIL_001", "_target_label": "AccountHierarchy", "_target_id": "ACC_001", "rel_id": "REL_HAS_AC_07_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "HAS_ACCOUNT_HIERARCHY", "_source_label": "BillingAccount", "_source_id": "BIL_002", "_target_label": "AccountHierarchy", "_target_id": "ACC_002", "rel_id": "REL_HAS_AC_07_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

@@ -1,0 +1,2 @@
+{"_type": "CONTAINS_CHARGE", "_source_label": "InvoiceLine", "_source_id": "INV_001", "_target_label": "ChargeItem", "_target_id": "CHA_001", "rel_id": "REL_CONTAI_13_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "CONTAINS_CHARGE", "_source_label": "InvoiceLine", "_source_id": "INV_002", "_target_label": "ChargeItem", "_target_id": "CHA_002", "rel_id": "REL_CONTAI_13_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

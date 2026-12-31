@@ -1,0 +1,2 @@
+{"_type": "OWNS_ACCOUNT", "_source_label": "Customer", "_source_id": "CUS_001", "_target_label": "BillingAccount", "_target_id": "BIL_001", "rel_id": "REL_OWNS_A_01_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "OWNS_ACCOUNT", "_source_label": "Customer", "_source_id": "CUS_002", "_target_label": "BillingAccount", "_target_id": "BIL_002", "rel_id": "REL_OWNS_A_01_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

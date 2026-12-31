@@ -1,0 +1,120 @@
+{
+  "envs": {
+    "BN": 1,
+    "AR": 2,
+    "OD": 3
+  },
+  "runs": [
+    {
+      "id": 12,
+      "name": "本体测试 · BillingNavigator 9 条",
+      "status": "COMPLETED",
+      "metrics": {
+        "task_id": 12,
+        "status": "COMPLETED",
+        "control_state": "FINISHED",
+        "total_cases": 9,
+        "finished_cases": 9,
+        "progress": 100,
+        "status_distribution": {
+          "PASS": 7,
+          "FAIL": 2,
+          "ERROR": 0,
+          "MAX_TURNS_EXCEEDED": 0,
+          "REPETITION_ABORT": 0,
+          "ABORTED": 0,
+          "RUNNING": 0,
+          "PENDING": 0
+        },
+        "pass_rate": 77.78,
+        "avg_score": 79.22,
+        "avg_ttft_ms": 5800.47,
+        "avg_latency_ms": 5854.64,
+        "p95_latency_ms": 8733.67,
+        "avg_turns": 1,
+        "simulator_tokens": 0,
+        "judge_tokens": 15657,
+        "total_tokens": 15657,
+        "env_retry_count": 0,
+        "retry_count": 0,
+        "eta_seconds": null,
+        "elapsed_seconds": 59.93,
+        "throughput_per_minute": 9.01
+      }
+    },
+    {
+      "id": 13,
+      "name": "本体测试 · OntologyDesk 3 条",
+      "status": "COMPLETED",
+      "metrics": {
+        "task_id": 13,
+        "status": "COMPLETED",
+        "control_state": "FINISHED",
+        "total_cases": 3,
+        "finished_cases": 3,
+        "progress": 100,
+        "status_distribution": {
+          "PASS": 3,
+          "FAIL": 0,
+          "ERROR": 0,
+          "MAX_TURNS_EXCEEDED": 0,
+          "REPETITION_ABORT": 0,
+          "ABORTED": 0,
+          "RUNNING": 0,
+          "PENDING": 0
+        },
+        "pass_rate": 100,
+        "avg_score": 100,
+        "avg_ttft_ms": 4895.44,
+        "avg_latency_ms": 4935.91,
+        "p95_latency_ms": 5237.34,
+        "avg_turns": 1,
+        "simulator_tokens": 0,
+        "judge_tokens": 3469,
+        "total_tokens": 3469,
+        "env_retry_count": 0,
+        "retry_count": 0,
+        "eta_seconds": null,
+        "elapsed_seconds": 24.23,
+        "throughput_per_minute": 7.43
+      }
+    },
+    {
+      "id": 14,
+      "name": "本体测试 · AmountReview 2 条",
+      "status": "COMPLETED",
+      "metrics": {
+        "task_id": 14,
+        "status": "COMPLETED",
+        "control_state": "FINISHED",
+        "total_cases": 2,
+        "finished_cases": 2,
+        "progress": 100,
+        "status_distribution": {
+          "PASS": 2,
+          "FAIL": 0,
+          "ERROR": 0,
+          "MAX_TURNS_EXCEEDED": 0,
+          "REPETITION_ABORT": 0,
+          "ABORTED": 0,
+          "RUNNING": 0,
+          "PENDING": 0
+        },
+        "pass_rate": 100,
+        "avg_score": 96,
+        "avg_ttft_ms": 4842.61,
+        "avg_latency_ms": 4883.95,
+        "p95_latency_ms": 4963.86,
+        "avg_turns": 1,
+        "simulator_tokens": 0,
+        "judge_tokens": 2732,
+        "total_tokens": 2732,
+        "env_retry_count": 0,
+        "retry_count": 0,
+        "eta_seconds": null,
+        "elapsed_seconds": 18.39,
+        "throughput_per_minute": 6.52
+      }
+    }
+  ]
+}

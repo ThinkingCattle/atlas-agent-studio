@@ -1,0 +1,2 @@
+{"_type": "WRITTEN_OFF_BY", "_source_label": "ReceivableItem", "_source_id": "REC_001", "_target_label": "WriteOffRecord", "_target_id": "WRI_001", "rel_id": "REL_WRITTE_20_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "WRITTEN_OFF_BY", "_source_label": "ReceivableItem", "_source_id": "REC_002", "_target_label": "WriteOffRecord", "_target_id": "WRI_002", "rel_id": "REL_WRITTE_20_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

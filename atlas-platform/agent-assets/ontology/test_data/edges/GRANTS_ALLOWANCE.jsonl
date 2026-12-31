@@ -1,0 +1,2 @@
+{"_type": "GRANTS_ALLOWANCE", "_source_label": "ProductOffering", "_source_id": "PRO_001", "_target_label": "AllowanceSpec", "_target_id": "ALL_001", "rel_id": "REL_GRANTS_25_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "GRANTS_ALLOWANCE", "_source_label": "ProductOffering", "_source_id": "PRO_002", "_target_label": "AllowanceSpec", "_target_id": "ALL_002", "rel_id": "REL_GRANTS_25_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

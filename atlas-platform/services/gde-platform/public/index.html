@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GDE 批跑平台 · 当前资产包</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="aurora"></div>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">G</div>
+        <div>
+          <h1>GDE 批跑平台</h1>
+          <p id="platform-desc">本地资产包总览与批跑控制台</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="server-time" class="muted mono"></span>
+        <a id="runtime-link" class="btn runtime-btn" href="http://127.0.0.1:3000/" target="_blank" rel="noopener">Atlas Studio（3000）↗</a>
+        <a id="eval-link" class="btn runtime-btn" href="http://127.0.0.1:5173/" target="_blank" rel="noopener">agent-eval 批跑平台 ↗</a>
+        <button id="refresh-btn" class="btn ghost">刷新</button>
+        <button id="run-all-btn" class="btn primary">批跑全部</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <span class="eyebrow">CURRENT ASSETS · LOCAL ONLY</span>
+          <h2>当前资产包</h2>
+          <p class="hero-desc">
+            展示 <code>D:\Atlas</code> 与本地平台当前可用的 Agent 资产包、本体测试套件和自优化实验结果。
+            点击卡片上的“开始批跑”可执行对应套件并查看实时日志与报告。
+          </p>
+        </div>
+        <div id="stats" class="stats"></div>
+      </section>
+
+      <div id="banner" class="banner hidden"></div>
+      <section id="runtime-strip" class="runtime-strip hidden"></section>
+
+      <section id="assets" class="grid" aria-live="polite"></section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">RECENT JOBS</span>
+            <h3>最近批跑任务</h3>
+          </div>
+          <button id="refresh-jobs-btn" class="btn small ghost">刷新任务</button>
+        </div>
+        <div id="jobs" class="jobs"></div>
+      </section>
+
+      <footer class="footer">
+        <span>GDE 批跑平台 v1.0.0</span>
+        <span class="dot">·</span>
+        <span>只监听 127.0.0.1，离线本地运行</span>
+        <span class="dot">·</span>
+        <span id="footer-node" class="mono"></span>
+      </footer>
+    </main>
+
+    <dialog id="report-dialog" class="dialog">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow" id="report-label">REPORT</span>
+          <h3 id="report-title"></h3>
+        </div>
+        <button id="dialog-close" class="btn small ghost">关闭</button>
+      </div>
+      <div id="report-meta" class="dialog-meta"></div>
+      <pre id="report-body" class="report-body"></pre>
+    </dialog>
+
+    <div id="toast" class="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

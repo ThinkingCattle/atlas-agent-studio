@@ -1,0 +1,10 @@
+{
+  "name": "telecom-cypher-service",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "本地只读 Cypher 模拟执行服务（加载 telecom_billing_ontology_neo4j 样例图数据）",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

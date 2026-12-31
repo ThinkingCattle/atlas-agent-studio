@@ -1,0 +1,237 @@
+{
+  "node": "v24.22.3",
+  "synthetic": true,
+  "tests": 26,
+  "passed": [
+    "两期总额、分区与收费项分别核对",
+    "单期总额",
+    "明细排序与金额",
+    "专业指标保留负号",
+    "两项目标复用同一次读取",
+    "9 月缺账不交付部分金额",
+    "explain 主 Agent 预录行动",
+    "clarify 主 Agent 预录行动",
+    "unsupported 主 Agent 预录行动",
+    "deny 异常时停止",
+    "rewrite 异常时停止",
+    "timeout 异常时停止",
+    "missing 异常时停止",
+    "snapshot 异常时停止",
+    "money 异常时停止",
+    "账单重复",
+    "金额精度不符",
+    "行缺失",
+    "错误币种",
+    "分区迁移未提供规则",
+    "第二期无权限",
+    "受信时间失效",
+    "并列请求不可丢失后一目标",
+    "模型伪造额外作用域无效",
+    "目录无账务事实",
+    "拒绝混用张数与金额"
+  ],
+  "scenarios": [
+    {
+      "id": "compare",
+      "result": {
+        "status": "COMPLETE",
+        "source": "合成演示",
+        "scope": "集团",
+        "periods": [
+          "2026-10",
+          "2026-11"
+        ],
+        "currency": "CNY",
+        "tax": "含税",
+        "asOf": "2026-12-05T12:00:00+08:00",
+        "evidence": [
+          "INV-202610-A@1",
+          "INV-202610-B@1",
+          "INV-202611-A@1",
+          "INV-202611-B@1"
+        ],
+        "total": "215.77",
+        "previous": "190.00",
+        "delta": "25.77",
+        "groups": [
+          {
+            "zone": "东区",
+            "amount": "135.77"
+          },
+          {
+            "zone": "西区",
+            "amount": "80.00"
+          }
+        ],
+        "components": [
+          {
+            "kind": "月租",
+            "delta": "20.00"
+          },
+          {
+            "kind": "用量费",
+            "delta": "5.00"
+          },
+          {
+            "kind": "冲正",
+            "delta": "-1.23"
+          },
+          {
+            "kind": "待归类",
+            "delta": "2.00"
+          }
+        ],
+        "note": "待归类金额已计入总差额，未核实变动原因。"
+      },
+      "readCount": 2,
+      "stage": 5
+    },
+    {
+      "id": "direct",
+      "result": {
+        "status": "COMPLETE",
+        "source": "合成演示",
+        "scope": "集团",
+        "periods": [
+          "2026-11"
+        ],
+        "currency": "CNY",
+        "tax": "含税",
+        "asOf": "2026-12-05T12:00:00+08:00",
+        "evidence": [
+          "INV-202611-A@1",
+          "INV-202611-B@1"
+        ],
+        "total": "215.77"
+      },
+      "readCount": 1,
+      "stage": 5
+    },
+    {
+      "id": "rows",
+      "result": {
+        "status": "COMPLETE",
+        "source": "合成演示",
+        "scope": "集团",
+        "periods": [
+          "2026-11"
+        ],
+        "currency": "CNY",
+        "tax": "含税",
+        "asOf": "2026-12-05T12:00:00+08:00",
+        "evidence": [
+          "INV-202611-A@1",
+          "INV-202611-B@1"
+        ],
+        "rows": [
+          {
+            "account": "A",
+            "amount": "135.77"
+          },
+          {
+            "account": "B",
+            "amount": "80.00"
+          }
+        ]
+      },
+      "readCount": 1,
+      "stage": 5
+    },
+    {
+      "id": "metric",
+      "result": {
+        "status": "COMPLETE",
+        "source": "合成演示",
+        "scope": "集团",
+        "periods": [
+          "2026-11"
+        ],
+        "currency": "CNY",
+        "tax": "含税",
+        "asOf": "2026-12-05T12:00:00+08:00",
+        "evidence": [
+          "INV-202611-A@1",
+          "INV-202611-B@1"
+        ],
+        "reversal": "-1.23"
+      },
+      "readCount": 1,
+      "stage": 5
+    },
+    {
+      "id": "plan",
+      "result": {
+        "status": "COMPLETE",
+        "source": "合成演示",
+        "scope": "集团",
+        "periods": [
+          "2026-11"
+        ],
+        "currency": "CNY",
+        "tax": "含税",
+        "asOf": "2026-12-05T12:00:00+08:00",
+        "evidence": [
+          "INV-202611-A@1",
+          "INV-202611-B@1"
+        ],
+        "items": [
+          {
+            "cap": "bill.total",
+            "amount": "215.77"
+          },
+          {
+            "cap": "bill.count",
+            "count": 2,
+            "unit": "张"
+          }
+        ]
+      },
+      "readCount": 1,
+      "stage": 5
+    },
+    {
+      "id": "missing",
+      "result": {
+        "status": "REVIEW",
+        "code": "COVERAGE",
+        "message": "账单范围、版本、快照或金额未核对通过，本次不提供部分数字。",
+        "source": "合成演示"
+      },
+      "readCount": 1,
+      "stage": 4
+    },
+    {
+      "id": "clarify",
+      "result": {
+        "status": "CLARIFY",
+        "code": "AGENT",
+        "message": "想比较哪两个已封账月份？",
+        "source": "合成演示"
+      },
+      "readCount": 0,
+      "stage": 0
+    },
+    {
+      "id": "explain",
+      "result": {
+        "status": "EXPLAIN",
+        "code": "AGENT",
+        "message": "按演示口径，未结清余额指应收款在指定时点仍未结清的金额。部分付款也可能有余额。这里没有查询你的账户。",
+        "source": "合成演示"
+      },
+      "readCount": 0,
+      "stage": 0
+    },
+    {
+      "id": "unsupported",
+      "result": {
+        "status": "REVIEW",
+        "code": "AGENT",
+        "message": "缺少账期内的子公司归属和分摊规则，无法按子公司给出汇总。",
+        "source": "合成演示"
+      },
+      "readCount": 0,
+      "stage": 0
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+{"_type": "SETTLED_IN_BATCH", "_source_label": "FinancialTransaction", "_source_id": "FIN_001", "_target_label": "SettlementBatch", "_target_id": "SET_001", "rel_id": "REL_SETTLE_33_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "SETTLED_IN_BATCH", "_source_label": "FinancialTransaction", "_source_id": "FIN_002", "_target_label": "SettlementBatch", "_target_id": "SET_002", "rel_id": "REL_SETTLE_33_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

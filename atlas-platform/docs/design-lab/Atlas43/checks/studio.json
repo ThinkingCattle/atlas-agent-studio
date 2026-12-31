@@ -1,0 +1,45 @@
+{
+  "node": "v24.22.3",
+  "studio": "Atlas43Lab",
+  "es5": 15,
+  "acorn": "8.15.0",
+  "roundTrip": true,
+  "checks": [
+    {
+      "id": "compare",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "direct",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "rows",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "metric",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "plan",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "missing",
+      "status": "REVIEW"
+    },
+    {
+      "id": "catalog",
+      "status": "CATALOG"
+    },
+    {
+      "id": "dropped-goal",
+      "status": "REVIEW"
+    },
+    {
+      "id": "internal-tool",
+      "status": "rejected"
+    }
+  ]
+}

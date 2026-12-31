@@ -1,0 +1,2 @@
+{"_type": "HAS_TAX_PROFILE", "_source_label": "BillingAccount", "_source_id": "BIL_001", "_target_label": "TaxProfile", "_target_id": "TAX_001", "rel_id": "REL_HAS_TA_09_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "HAS_TAX_PROFILE", "_source_label": "BillingAccount", "_source_id": "BIL_002", "_target_label": "TaxProfile", "_target_id": "TAX_002", "rel_id": "REL_HAS_TA_09_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

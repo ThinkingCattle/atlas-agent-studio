@@ -1,0 +1,2 @@
+{"_type": "BELONGS_TO_SEGMENT", "_source_label": "Customer", "_source_id": "CUS_001", "_target_label": "CustomerSegment", "_target_id": "CUS_001", "rel_id": "REL_BELONG_06_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "BELONGS_TO_SEGMENT", "_source_label": "Customer", "_source_id": "CUS_002", "_target_label": "CustomerSegment", "_target_id": "CUS_002", "rel_id": "REL_BELONG_06_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

@@ -1,0 +1,676 @@
+[
+  {
+    "name": "TelecomOntology",
+    "model": "demo",
+    "items": [
+      {
+        "question": "客户 Customer 的主键、所属域和字段是什么？",
+        "answer": "D01 客户域，主键 customer_id，字段：customer_id:STRING*, customer_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D01_Customer/Customer.json"
+      },
+      {
+        "question": "个人客户 IndividualCustomer 的主键、所属域和字段是什么？",
+        "answer": "D01 客户域，主键 individual_customer_id，字段：individual_customer_id:STRING*, individual_customer_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D01_Customer/IndividualCustomer.json"
+      },
+      {
+        "question": "企业客户 EnterpriseCustomer 的主键、所属域和字段是什么？",
+        "answer": "D01 客户域，主键 enterprise_customer_id，字段：enterprise_customer_id:STRING*, enterprise_customer_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D01_Customer/EnterpriseCustomer.json"
+      },
+      {
+        "question": "客户层级 CustomerHierarchy 的主键、所属域和字段是什么？",
+        "answer": "D01 客户域，主键 customer_hierarchy_id，字段：customer_hierarchy_id:STRING*, customer_hierarchy_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D01_Customer/CustomerHierarchy.json"
+      },
+      {
+        "question": "联系人 CustomerContact 的主键、所属域和字段是什么？",
+        "answer": "D01 客户域，主键 customer_contact_id，字段：customer_contact_id:STRING*, customer_contact_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D01_Customer/CustomerContact.json"
+      },
+      {
+        "question": "客户地址 CustomerAddress 的主键、所属域和字段是什么？",
+        "answer": "D01 客户域，主键 customer_address_id，字段：customer_address_id:STRING*, customer_address_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D01_Customer/CustomerAddress.json"
+      },
+      {
+        "question": "身份证件 CustomerIdentity 的主键、所属域和字段是什么？",
+        "answer": "D01 客户域，主键 customer_identity_id，字段：customer_identity_id:STRING*, customer_identity_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D01_Customer/CustomerIdentity.json"
+      },
+      {
+        "question": "客户分群 CustomerSegment 的主键、所属域和字段是什么？",
+        "answer": "D01 客户域，主键 customer_segment_id，字段：customer_segment_id:STRING*, customer_segment_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D01_Customer/CustomerSegment.json"
+      },
+      {
+        "question": "客户偏好 CustomerPreference 的主键、所属域和字段是什么？",
+        "answer": "D01 客户域，主键 customer_preference_id，字段：customer_preference_id:STRING*, customer_preference_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D01_Customer/CustomerPreference.json"
+      },
+      {
+        "question": "客户授权 CustomerConsent 的主键、所属域和字段是什么？",
+        "answer": "D01 客户域，主键 customer_consent_id，字段：customer_consent_id:STRING*, customer_consent_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D01_Customer/CustomerConsent.json"
+      },
+      {
+        "question": "计费账户 BillingAccount 的主键、所属域和字段是什么？",
+        "answer": "D02 账户域，主键 billing_account_id，字段：billing_account_id:STRING*, billing_account_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D02_Account/BillingAccount.json"
+      },
+      {
+        "question": "账户层级 AccountHierarchy 的主键、所属域和字段是什么？",
+        "answer": "D02 账户域，主键 account_hierarchy_id，字段：account_hierarchy_id:STRING*, account_hierarchy_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D02_Account/AccountHierarchy.json"
+      },
+      {
+        "question": "支付方式 PaymentMethod 的主键、所属域和字段是什么？",
+        "answer": "D02 账户域，主键 payment_method_id，字段：payment_method_id:STRING*, payment_method_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D02_Account/PaymentMethod.json"
+      },
+      {
+        "question": "银行代扣 BankMandate 的主键、所属域和字段是什么？",
+        "answer": "D02 账户域，主键 bank_mandate_id，字段：bank_mandate_id:STRING*, bank_mandate_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D02_Account/BankMandate.json"
+      },
+      {
+        "question": "税务档案 TaxProfile 的主键、所属域和字段是什么？",
+        "answer": "D02 账户域，主键 tax_profile_id，字段：tax_profile_id:STRING*, tax_profile_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D02_Account/TaxProfile.json"
+      },
+      {
+        "question": "账户组 AccountGroup 的主键、所属域和字段是什么？",
+        "answer": "D02 账户域，主键 account_group_id，字段：account_group_id:STRING*, account_group_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D02_Account/AccountGroup.json"
+      },
+      {
+        "question": "计费安排 BillingArrangement 的主键、所属域和字段是什么？",
+        "answer": "D02 账户域，主键 billing_arrangement_id，字段：billing_arrangement_id:STRING*, billing_arrangement_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D02_Account/BillingArrangement.json"
+      },
+      {
+        "question": "币种配置 CurrencyConfig 的主键、所属域和字段是什么？",
+        "answer": "D02 账户域，主键 currency_config_id，字段：currency_config_id:STRING*, currency_config_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D02_Account/CurrencyConfig.json"
+      },
+      {
+        "question": "账户状态历史 AccountStatusHistory 的主键、所属域和字段是什么？",
+        "answer": "D02 账户域，主键 account_status_history_id，字段：account_status_history_id:STRING*, account_status_history_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D02_Account/AccountStatusHistory.json"
+      },
+      {
+        "question": "合账关系 CoBillingRelation 的主键、所属域和字段是什么？",
+        "answer": "D02 账户域，主键 co_billing_relation_id，字段：co_billing_relation_id:STRING*, co_billing_relation_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D02_Account/CoBillingRelation.json"
+      },
+      {
+        "question": "账期 BillCycle 的主键、所属域和字段是什么？",
+        "answer": "D03 账单域，主键 bill_cycle_id，字段：bill_cycle_id:STRING*, bill_cycle_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D03_Billing/BillCycle.json"
+      },
+      {
+        "question": "出账批次 BillRun 的主键、所属域和字段是什么？",
+        "answer": "D03 账单域，主键 bill_run_id，字段：bill_run_id:STRING*, bill_run_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D03_Billing/BillRun.json"
+      },
+      {
+        "question": "账单 Invoice 的主键、所属域和字段是什么？",
+        "answer": "D03 账单域，主键 invoice_id，字段：invoice_id:STRING*, invoice_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D03_Billing/Invoice.json"
+      },
+      {
+        "question": "账单行 InvoiceLine 的主键、所属域和字段是什么？",
+        "answer": "D03 账单域，主键 invoice_line_id，字段：invoice_line_id:STRING*, invoice_line_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D03_Billing/InvoiceLine.json"
+      },
+      {
+        "question": "费用项 ChargeItem 的主键、所属域和字段是什么？",
+        "answer": "D03 账单域，主键 charge_item_id，字段：charge_item_id:STRING*, charge_item_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D03_Billing/ChargeItem.json"
+      },
+      {
+        "question": "税费行 TaxLine 的主键、所属域和字段是什么？",
+        "answer": "D03 账单域，主键 tax_line_id，字段：tax_line_id:STRING*, tax_line_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D03_Billing/TaxLine.json"
+      },
+      {
+        "question": "折扣分摊 DiscountAllocation 的主键、所属域和字段是什么？",
+        "answer": "D03 账单域，主键 discount_allocation_id，字段：discount_allocation_id:STRING*, discount_allocation_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D03_Billing/DiscountAllocation.json"
+      },
+      {
+        "question": "账单格式规则 BillFormattingRule 的主键、所属域和字段是什么？",
+        "answer": "D03 账单域，主键 bill_formatting_rule_id，字段：bill_formatting_rule_id:STRING*, bill_formatting_rule_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D03_Billing/BillFormattingRule.json"
+      },
+      {
+        "question": "账单投递 BillDeliveryLog 的主键、所属域和字段是什么？",
+        "answer": "D03 账单域，主键 bill_delivery_log_id，字段：bill_delivery_log_id:STRING*, bill_delivery_log_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D03_Billing/BillDeliveryLog.json"
+      },
+      {
+        "question": "账单摘要 StatementSummary 的主键、所属域和字段是什么？",
+        "answer": "D03 账单域，主键 statement_summary_id，字段：statement_summary_id:STRING*, statement_summary_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D03_Billing/StatementSummary.json"
+      },
+      {
+        "question": "按比例计费规则 ProrationRule 的主键、所属域和字段是什么？",
+        "answer": "D03 账单域，主键 proration_rule_id，字段：proration_rule_id:STRING*, proration_rule_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D03_Billing/ProrationRule.json"
+      },
+      {
+        "question": "计费异常 BillingException 的主键、所属域和字段是什么？",
+        "answer": "D03 账单域，主键 billing_exception_id，字段：billing_exception_id:STRING*, billing_exception_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D03_Billing/BillingException.json"
+      },
+      {
+        "question": "应收项 ReceivableItem 的主键、所属域和字段是什么？",
+        "answer": "D04 应收域，主键 receivable_item_id，字段：receivable_item_id:STRING*, receivable_item_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D04_Receivables/ReceivableItem.json"
+      },
+      {
+        "question": "未清项 OpenItem 的主键、所属域和字段是什么？",
+        "answer": "D04 应收域，主键 open_item_id，字段：open_item_id:STRING*, open_item_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D04_Receivables/OpenItem.json"
+      },
+      {
+        "question": "账龄 AgingBucket 的主键、所属域和字段是什么？",
+        "answer": "D04 应收域，主键 aging_bucket_id，字段：aging_bucket_id:STRING*, aging_bucket_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D04_Receivables/AgingBucket.json"
+      },
+      {
+        "question": "核销分摊 PaymentAllocation 的主键、所属域和字段是什么？",
+        "answer": "D04 应收域，主键 payment_allocation_id，字段：payment_allocation_id:STRING*, payment_allocation_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D04_Receivables/PaymentAllocation.json"
+      },
+      {
+        "question": "呆账核销 WriteOffRecord 的主键、所属域和字段是什么？",
+        "answer": "D04 应收域，主键 write_off_record_id，字段：write_off_record_id:STRING*, write_off_record_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D04_Receivables/WriteOffRecord.json"
+      },
+      {
+        "question": "坏账准备 BadDebtProvision 的主键、所属域和字段是什么？",
+        "answer": "D04 应收域，主键 bad_debt_provision_id，字段：bad_debt_provision_id:STRING*, bad_debt_provision_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D04_Receivables/BadDebtProvision.json"
+      },
+      {
+        "question": "退款记录 RefundRecord 的主键、所属域和字段是什么？",
+        "answer": "D04 应收域，主键 refund_record_id，字段：refund_record_id:STRING*, refund_record_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D04_Receivables/RefundRecord.json"
+      },
+      {
+        "question": "贷项通知 CreditNote 的主键、所属域和字段是什么？",
+        "answer": "D04 应收域，主键 credit_note_id，字段：credit_note_id:STRING*, credit_note_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D04_Receivables/CreditNote.json"
+      },
+      {
+        "question": "借项通知 DebitNote 的主键、所属域和字段是什么？",
+        "answer": "D04 应收域，主键 debit_note_id，字段：debit_note_id:STRING*, debit_note_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D04_Receivables/DebitNote.json"
+      },
+      {
+        "question": "对账批次 ReconciliationBatch 的主键、所属域和字段是什么？",
+        "answer": "D04 应收域，主键 reconciliation_batch_id，字段：reconciliation_batch_id:STRING*, reconciliation_batch_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D04_Receivables/ReconciliationBatch.json"
+      },
+      {
+        "question": "套餐 ProductOffering 的主键、所属域和字段是什么？",
+        "answer": "D05 Offering，主键 product_offering_id，字段：product_offering_id:STRING*, product_offering_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D05_Offering/ProductOffering.json"
+      },
+      {
+        "question": "组合套餐 BundleOffering 的主键、所属域和字段是什么？",
+        "answer": "D05 Offering，主键 bundle_offering_id，字段：bundle_offering_id:STRING*, bundle_offering_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D05_Offering/BundleOffering.json"
+      },
+      {
+        "question": "资费计划 RatePlan 的主键、所属域和字段是什么？",
+        "answer": "D05 Offering，主键 rate_plan_id，字段：rate_plan_id:STRING*, rate_plan_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D05_Offering/RatePlan.json"
+      },
+      {
+        "question": "价格组件 PriceComponent 的主键、所属域和字段是什么？",
+        "answer": "D05 Offering，主键 price_component_id，字段：price_component_id:STRING*, price_component_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D05_Offering/PriceComponent.json"
+      },
+      {
+        "question": "阶梯规则 TieredPricingRule 的主键、所属域和字段是什么？",
+        "answer": "D05 Offering，主键 tiered_pricing_rule_id，字段：tiered_pricing_rule_id:STRING*, tiered_pricing_rule_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D05_Offering/TieredPricingRule.json"
+      },
+      {
+        "question": "套内额度 AllowanceSpec 的主键、所属域和字段是什么？",
+        "answer": "D05 Offering，主键 allowance_spec_id，字段：allowance_spec_id:STRING*, allowance_spec_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D05_Offering/AllowanceSpec.json"
+      },
+      {
+        "question": "资格规则 EligibilityRule 的主键、所属域和字段是什么？",
+        "answer": "D05 Offering，主键 eligibility_rule_id，字段：eligibility_rule_id:STRING*, eligibility_rule_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D05_Offering/EligibilityRule.json"
+      },
+      {
+        "question": "兼容规则 OfferCompatibilityRule 的主键、所属域和字段是什么？",
+        "answer": "D05 Offering，主键 offer_compatibility_rule_id，字段：offer_compatibility_rule_id:STRING*, offer_compatibility_rule_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D05_Offering/OfferCompatibilityRule.json"
+      },
+      {
+        "question": "促销活动 PromotionCampaign 的主键、所属域和字段是什么？",
+        "answer": "D05 Offering，主键 promotion_campaign_id，字段：promotion_campaign_id:STRING*, promotion_campaign_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D05_Offering/PromotionCampaign.json"
+      },
+      {
+        "question": "税码映射 TaxCodeMapping 的主键、所属域和字段是什么？",
+        "answer": "D05 Offering，主键 tax_code_mapping_id，字段：tax_code_mapping_id:STRING*, tax_code_mapping_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D05_Offering/TaxCodeMapping.json"
+      },
+      {
+        "question": "目录版本 CatalogVersion 的主键、所属域和字段是什么？",
+        "answer": "D05 Offering，主键 catalog_version_id，字段：catalog_version_id:STRING*, catalog_version_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D05_Offering/CatalogVersion.json"
+      },
+      {
+        "question": "附加包 AddonSpec 的主键、所属域和字段是什么？",
+        "answer": "D05 Offering，主键 addon_spec_id，字段：addon_spec_id:STRING*, addon_spec_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D05_Offering/AddonSpec.json"
+      },
+      {
+        "question": "用户号码 Subscriber 的主键、所属域和字段是什么？",
+        "answer": "D06 用量，主键 subscriber_id，字段：subscriber_id:STRING*, subscriber_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D06_Usage/Subscriber.json"
+      },
+      {
+        "question": "用量汇总 UsageSummary 的主键、所属域和字段是什么？",
+        "answer": "D06 用量，主键 usage_summary_id，字段：usage_summary_id:STRING*, usage_summary_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D06_Usage/UsageSummary.json"
+      },
+      {
+        "question": "详单批次 CDRBatchRef 的主键、所属域和字段是什么？",
+        "answer": "D06 用量，主键 cdr_batch_ref_id，字段：cdr_batch_ref_id:STRING*, cdr_batch_ref_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D06_Usage/CDRBatchRef.json"
+      },
+      {
+        "question": "计费会话 RatingSession 的主键、所属域和字段是什么？",
+        "answer": "D06 用量，主键 rating_session_id，字段：rating_session_id:STRING*, rating_session_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D06_Usage/RatingSession.json"
+      },
+      {
+        "question": "漫游上下文 RoamingContext 的主键、所属域和字段是什么？",
+        "answer": "D06 用量，主键 roaming_context_id，字段：roaming_context_id:STRING*, roaming_context_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D06_Usage/RoamingContext.json"
+      },
+      {
+        "question": "切片上下文 APNOrSliceContext 的主键、所属域和字段是什么？",
+        "answer": "D06 用量，主键 apn_or_slice_context_id，字段：apn_or_slice_context_id:STRING*, apn_or_slice_context_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D06_Usage/APNOrSliceContext.json"
+      },
+      {
+        "question": "用量阈值 UsageThresholdRule 的主键、所属域和字段是什么？",
+        "answer": "D06 用量，主键 usage_threshold_rule_id，字段：usage_threshold_rule_id:STRING*, usage_threshold_rule_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D06_Usage/UsageThresholdRule.json"
+      },
+      {
+        "question": "超套事件 OverageEvent 的主键、所属域和字段是什么？",
+        "answer": "D06 用量，主键 overage_event_id，字段：overage_event_id:STRING*, overage_event_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D06_Usage/OverageEvent.json"
+      },
+      {
+        "question": "零计费策略 ZeroRatingPolicy 的主键、所属域和字段是什么？",
+        "answer": "D06 用量，主键 zero_rating_policy_id，字段：zero_rating_policy_id:STRING*, zero_rating_policy_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D06_Usage/ZeroRatingPolicy.json"
+      },
+      {
+        "question": "用量调整 UsageAdjustment 的主键、所属域和字段是什么？",
+        "answer": "D06 用量，主键 usage_adjustment_id，字段：usage_adjustment_id:STRING*, usage_adjustment_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D06_Usage/UsageAdjustment.json"
+      },
+      {
+        "question": "资金交易 FinancialTransaction 的主键、所属域和字段是什么？",
+        "answer": "D07 交易，主键 financial_transaction_id，字段：financial_transaction_id:STRING*, financial_transaction_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D07_Transaction/FinancialTransaction.json"
+      },
+      {
+        "question": "支付交易 PaymentTransaction 的主键、所属域和字段是什么？",
+        "answer": "D07 交易，主键 payment_transaction_id，字段：payment_transaction_id:STRING*, payment_transaction_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D07_Transaction/PaymentTransaction.json"
+      },
+      {
+        "question": "充值订单 TopUpOrder 的主键、所属域和字段是什么？",
+        "answer": "D07 交易，主键 top_up_order_id，字段：top_up_order_id:STRING*, top_up_order_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D07_Transaction/TopUpOrder.json"
+      },
+      {
+        "question": "结算批次 SettlementBatch 的主键、所属域和字段是什么？",
+        "answer": "D07 交易，主键 settlement_batch_id，字段：settlement_batch_id:STRING*, settlement_batch_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D07_Transaction/SettlementBatch.json"
+      },
+      {
+        "question": "清算记录 ClearingRecord 的主键、所属域和字段是什么？",
+        "answer": "D07 交易，主键 clearing_record_id，字段：clearing_record_id:STRING*, clearing_record_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D07_Transaction/ClearingRecord.json"
+      },
+      {
+        "question": "拒付事件 ChargebackEvent 的主键、所属域和字段是什么？",
+        "answer": "D07 交易，主键 chargeback_event_id，字段：chargeback_event_id:STRING*, chargeback_event_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D07_Transaction/ChargebackEvent.json"
+      },
+      {
+        "question": "网关响应 GatewayResponse 的主键、所属域和字段是什么？",
+        "answer": "D07 交易，主键 gateway_response_id，字段：gateway_response_id:STRING*, gateway_response_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D07_Transaction/GatewayResponse.json"
+      },
+      {
+        "question": "汇率转换 FXConversionLog 的主键、所属域和字段是什么？",
+        "answer": "D07 交易，主键 fx_conversion_log_id，字段：fx_conversion_log_id:STRING*, fx_conversion_log_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D07_Transaction/FXConversionLog.json"
+      },
+      {
+        "question": "代金券核销 VoucherRedemption 的主键、所属域和字段是什么？",
+        "answer": "D07 交易，主键 voucher_redemption_id，字段：voucher_redemption_id:STRING*, voucher_redemption_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D07_Transaction/VoucherRedemption.json"
+      },
+      {
+        "question": "手续费扣减 FeeDeductionLog 的主键、所属域和字段是什么？",
+        "answer": "D07 交易，主键 fee_deduction_log_id，字段：fee_deduction_log_id:STRING*, fee_deduction_log_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D07_Transaction/FeeDeductionLog.json"
+      },
+      {
+        "question": "余额账本 BalanceBucket 的主键、所属域和字段是什么？",
+        "answer": "D08 Balance，主键 balance_bucket_id，字段：balance_bucket_id:STRING*, balance_bucket_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D08_Balance/BalanceBucket.json"
+      },
+      {
+        "question": "账本类型 BucketTypeSpec 的主键、所属域和字段是什么？",
+        "answer": "D08 Balance，主键 bucket_type_spec_id，字段：bucket_type_spec_id:STRING*, bucket_type_spec_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D08_Balance/BucketTypeSpec.json"
+      },
+      {
+        "question": "抵扣优先级 ConsumptionPriorityRule 的主键、所属域和字段是什么？",
+        "answer": "D08 Balance，主键 consumption_priority_rule_id，字段：consumption_priority_rule_id:STRING*, consumption_priority_rule_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D08_Balance/ConsumptionPriorityRule.json"
+      },
+      {
+        "question": "结转策略 RolloverPolicy 的主键、所属域和字段是什么？",
+        "answer": "D08 Balance，主键 rollover_policy_id，字段：rollover_policy_id:STRING*, rollover_policy_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D08_Balance/RolloverPolicy.json"
+      },
+      {
+        "question": "到期计划 ExpirySchedule 的主键、所属域和字段是什么？",
+        "answer": "D08 Balance，主键 expiry_schedule_id，字段：expiry_schedule_id:STRING*, expiry_schedule_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D08_Balance/ExpirySchedule.json"
+      },
+      {
+        "question": "转赠记录 TransferRecord 的主键、所属域和字段是什么？",
+        "answer": "D08 Balance，主键 transfer_record_id，字段：transfer_record_id:STRING*, transfer_record_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D08_Balance/TransferRecord.json"
+      },
+      {
+        "question": "预占 ReserveHold 的主键、所属域和字段是什么？",
+        "answer": "D08 Balance，主键 reserve_hold_id，字段：reserve_hold_id:STRING*, reserve_hold_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D08_Balance/ReserveHold.json"
+      },
+      {
+        "question": "余额快照 BalanceSnapshot 的主键、所属域和字段是什么？",
+        "answer": "D08 Balance，主键 balance_snapshot_id，字段：balance_snapshot_id:STRING*, balance_snapshot_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D08_Balance/BalanceSnapshot.json"
+      },
+      {
+        "question": "共享池 SharedPool 的主键、所属域和字段是什么？",
+        "answer": "D08 Balance，主键 shared_pool_id，字段：shared_pool_id:STRING*, shared_pool_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D08_Balance/SharedPool.json"
+      },
+      {
+        "question": "成员配额 PoolMemberQuota 的主键、所属域和字段是什么？",
+        "answer": "D08 Balance，主键 pool_member_quota_id，字段：pool_member_quota_id:STRING*, pool_member_quota_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D08_Balance/PoolMemberQuota.json"
+      },
+      {
+        "question": "合同 Contract 的主键、所属域和字段是什么？",
+        "answer": "D09 里程碑与合同，主键 contract_id，字段：contract_id:STRING*, contract_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D09_MilestonesAndContract/Contract.json"
+      },
+      {
+        "question": "合同条款 ContractTerm 的主键、所属域和字段是什么？",
+        "answer": "D09 里程碑与合同，主键 contract_term_id，字段：contract_term_id:STRING*, contract_term_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D09_MilestonesAndContract/ContractTerm.json"
+      },
+      {
+        "question": "合同订购 Subscription 的主键、所属域和字段是什么？",
+        "answer": "D09 里程碑与合同，主键 subscription_id，字段：subscription_id:STRING*, subscription_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D09_MilestonesAndContract/Subscription.json"
+      },
+      {
+        "question": "承诺计划 CommitmentSchedule 的主键、所属域和字段是什么？",
+        "answer": "D09 里程碑与合同，主键 commitment_schedule_id，字段：commitment_schedule_id:STRING*, commitment_schedule_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D09_MilestonesAndContract/CommitmentSchedule.json"
+      },
+      {
+        "question": "里程碑 Milestone 的主键、所属域和字段是什么？",
+        "answer": "D09 里程碑与合同，主键 milestone_id，字段：milestone_id:STRING*, milestone_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D09_MilestonesAndContract/Milestone.json"
+      },
+      {
+        "question": "违约金规则 PenaltyRule 的主键、所属域和字段是什么？",
+        "answer": "D09 里程碑与合同，主键 penalty_rule_id，字段：penalty_rule_id:STRING*, penalty_rule_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D09_MilestonesAndContract/PenaltyRule.json"
+      },
+      {
+        "question": "续约策略 RenewalPolicy 的主键、所属域和字段是什么？",
+        "answer": "D09 里程碑与合同，主键 renewal_policy_id，字段：renewal_policy_id:STRING*, renewal_policy_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D09_MilestonesAndContract/RenewalPolicy.json"
+      },
+      {
+        "question": "终止记录 TerminationRecord 的主键、所属域和字段是什么？",
+        "answer": "D09 里程碑与合同，主键 termination_record_id，字段：termination_record_id:STRING*, termination_record_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D09_MilestonesAndContract/TerminationRecord.json"
+      },
+      {
+        "question": "服务等级义务 SLAObligation 的主键、所属域和字段是什么？",
+        "answer": "D09 里程碑与合同，主键 sla_obligation_id，字段：sla_obligation_id:STRING*, sla_obligation_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D09_MilestonesAndContract/SLAObligation.json"
+      },
+      {
+        "question": "信用档案 CreditProfile 的主键、所属域和字段是什么？",
+        "answer": "D10 信用，主键 credit_profile_id，字段：credit_profile_id:STRING*, credit_profile_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D10_Credit/CreditProfile.json"
+      },
+      {
+        "question": "信用额度 CreditLimit 的主键、所属域和字段是什么？",
+        "answer": "D10 信用，主键 credit_limit_id，字段：credit_limit_id:STRING*, credit_limit_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D10_Credit/CreditLimit.json"
+      },
+      {
+        "question": "信用评分快照 CreditScoreSnapshot 的主键、所属域和字段是什么？",
+        "answer": "D10 信用，主键 credit_score_snapshot_id，字段：credit_score_snapshot_id:STRING*, credit_score_snapshot_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D10_Credit/CreditScoreSnapshot.json"
+      },
+      {
+        "question": "信用敞口 CreditExposure 的主键、所属域和字段是什么？",
+        "answer": "D10 信用，主键 credit_exposure_id，字段：credit_exposure_id:STRING*, credit_exposure_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D10_Credit/CreditExposure.json"
+      },
+      {
+        "question": "保证金 DepositRecord 的主键、所属域和字段是什么？",
+        "answer": "D10 信用，主键 deposit_record_id，字段：deposit_record_id:STRING*, deposit_record_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D10_Credit/DepositRecord.json"
+      },
+      {
+        "question": "担保凭证 GuaranteeInstrument 的主键、所属域和字段是什么？",
+        "answer": "D10 信用，主键 guarantee_instrument_id，字段：guarantee_instrument_id:STRING*, guarantee_instrument_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D10_Credit/GuaranteeInstrument.json"
+      },
+      {
+        "question": "信用调整 CreditAdjustment 的主键、所属域和字段是什么？",
+        "answer": "D10 信用，主键 credit_adjustment_id，字段：credit_adjustment_id:STRING*, credit_adjustment_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D10_Credit/CreditAdjustment.json"
+      },
+      {
+        "question": "信用预警 CreditAlertEvent 的主键、所属域和字段是什么？",
+        "answer": "D10 信用，主键 credit_alert_event_id，字段：credit_alert_event_id:STRING*, credit_alert_event_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D10_Credit/CreditAlertEvent.json"
+      },
+      {
+        "question": "风险黑名单 RiskBlackListFlag 的主键、所属域和字段是什么？",
+        "answer": "D10 信用，主键 risk_black_list_flag_id，字段：risk_black_list_flag_id:STRING*, risk_black_list_flag_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D10_Credit/RiskBlackListFlag.json"
+      },
+      {
+        "question": "催缴案件 DunningCase 的主键、所属域和字段是什么？",
+        "answer": "D11 催缴域，主键 dunning_case_id，字段：dunning_case_id:STRING*, dunning_case_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D11_Dunning/DunningCase.json"
+      },
+      {
+        "question": "催缴场景 DunningScenario 的主键、所属域和字段是什么？",
+        "answer": "D11 催缴域，主键 dunning_scenario_id，字段：dunning_scenario_id:STRING*, dunning_scenario_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D11_Dunning/DunningScenario.json"
+      },
+      {
+        "question": "催缴步骤 DunningStep 的主键、所属域和字段是什么？",
+        "answer": "D11 催缴域，主键 dunning_step_id，字段：dunning_step_id:STRING*, dunning_step_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D11_Dunning/DunningStep.json"
+      },
+      {
+        "question": "催缴动作 DunningActionLog 的主键、所属域和字段是什么？",
+        "answer": "D11 催缴域，主键 dunning_action_log_id，字段：dunning_action_log_id:STRING*, dunning_action_log_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D11_Dunning/DunningActionLog.json"
+      },
+      {
+        "question": "承诺付款 PromiseToPay 的主键、所属域和字段是什么？",
+        "answer": "D11 催缴域，主键 promise_to_pay_id，字段：promise_to_pay_id:STRING*, promise_to_pay_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D11_Dunning/PromiseToPay.json"
+      },
+      {
+        "question": "停机事件 BarServiceEvent 的主键、所属域和字段是什么？",
+        "answer": "D11 催缴域，主键 bar_service_event_id，字段：bar_service_event_id:STRING*, bar_service_event_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D11_Dunning/BarServiceEvent.json"
+      },
+      {
+        "question": "复机事件 ReconnectionEvent 的主键、所属域和字段是什么？",
+        "answer": "D11 催缴域，主键 reconnection_event_id，字段：reconnection_event_id:STRING*, reconnection_event_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D11_Dunning/ReconnectionEvent.json"
+      },
+      {
+        "question": "委外催收 CollectionAgencyCase 的主键、所属域和字段是什么？",
+        "answer": "D11 催缴域，主键 collection_agency_case_id，字段：collection_agency_case_id:STRING*, collection_agency_case_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D11_Dunning/CollectionAgencyCase.json"
+      },
+      {
+        "question": "催缴豁免 DunningExemption 的主键、所属域和字段是什么？",
+        "answer": "D11 催缴域，主键 dunning_exemption_id，字段：dunning_exemption_id:STRING*, dunning_exemption_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D11_Dunning/DunningExemption.json"
+      },
+      {
+        "question": "争议案件 DisputeCase 的主键、所属域和字段是什么？",
+        "answer": "D12 争议，主键 dispute_case_id，字段：dispute_case_id:STRING*, dispute_case_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D12_Dispute/DisputeCase.json"
+      },
+      {
+        "question": "争议明细 DisputeLineItem 的主键、所属域和字段是什么？",
+        "answer": "D12 争议，主键 dispute_line_item_id，字段：dispute_line_item_id:STRING*, dispute_line_item_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D12_Dispute/DisputeLineItem.json"
+      },
+      {
+        "question": "争议原因 DisputeReasonCode 的主键、所属域和字段是什么？",
+        "answer": "D12 争议，主键 dispute_reason_code_id，字段：dispute_reason_code_id:STRING*, dispute_reason_code_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D12_Dispute/DisputeReasonCode.json"
+      },
+      {
+        "question": "调查任务 InvestigationTask 的主键、所属域和字段是什么？",
+        "answer": "D12 争议，主键 investigation_task_id，字段：investigation_task_id:STRING*, investigation_task_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D12_Dispute/InvestigationTask.json"
+      },
+      {
+        "question": "证据附件 EvidenceAttachment 的主键、所属域和字段是什么？",
+        "answer": "D12 争议，主键 evidence_attachment_id，字段：evidence_attachment_id:STRING*, evidence_attachment_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D12_Dispute/EvidenceAttachment.json"
+      },
+      {
+        "question": "调账审批 AdjustmentApproval 的主键、所属域和字段是什么？",
+        "answer": "D12 争议，主键 adjustment_approval_id，字段：adjustment_approval_id:STRING*, adjustment_approval_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D12_Dispute/AdjustmentApproval.json"
+      },
+      {
+        "question": "退款履约 RefundFulfillment 的主键、所属域和字段是什么？",
+        "answer": "D12 争议，主键 refund_fulfillment_id，字段：refund_fulfillment_id:STRING*, refund_fulfillment_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D12_Dispute/RefundFulfillment.json"
+      },
+      {
+        "question": "根因标签 RootCauseTag 的主键、所属域和字段是什么？",
+        "answer": "D12 争议，主键 root_cause_tag_id，字段：root_cause_tag_id:STRING*, root_cause_tag_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D12_Dispute/RootCauseTag.json"
+      },
+      {
+        "question": "争议时限 DisputeSLA 的主键、所属域和字段是什么？",
+        "answer": "D12 争议，主键 dispute_sla_id，字段：dispute_sla_id:STRING*, dispute_sla_no:STRING*, name:STRING, domain_code:STRING*, status:ENUM*, category:ENUM, source_system:ENUM*, tenant_id:STRING*, region_code:STRING, currency_code:STRING, amount:DECIMAL, quantity:DECIMAL, priority:INTEGER, version_no:INTEGER*, is_deleted:BOOLEAN*, eff_date:DATETIME*, exp_date:DATETIME, created_at:DATETIME*, updated_at:DATETIME*, remarks:STRING。来源 ontology/entities/D12_Dispute/DisputeSLA.json"
+      },
+      {
+        "question": "拥有账户 OWNS_ACCOUNT 的起点、终点、方向和基数是什么？",
+        "answer": "Customer 通过 OWNS_ACCOUNT 关联 BillingAccount（拥有账户）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/OWNS_ACCOUNT.json"
+      },
+      {
+        "question": "客户层级 HAS_HIERARCHY_CUSTOMER 的起点、终点、方向和基数是什么？",
+        "answer": "Customer 通过 HAS_HIERARCHY_CUSTOMER 关联 CustomerHierarchy（客户层级）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_HIERARCHY_CUSTOMER.json"
+      },
+      {
+        "question": "客户联系人 HAS_CONTACT 的起点、终点、方向和基数是什么？",
+        "answer": "Customer 通过 HAS_CONTACT 关联 CustomerContact（客户联系人）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_CONTACT.json"
+      },
+      {
+        "question": "客户地址 HAS_ADDRESS 的起点、终点、方向和基数是什么？",
+        "answer": "Customer 通过 HAS_ADDRESS 关联 CustomerAddress（客户地址）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_ADDRESS.json"
+      },
+      {
+        "question": "客户证件 HAS_IDENTITY 的起点、终点、方向和基数是什么？",
+        "answer": "Customer 通过 HAS_IDENTITY 关联 CustomerIdentity（客户证件）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_IDENTITY.json"
+      },
+      {
+        "question": "客户分群 BELONGS_TO_SEGMENT 的起点、终点、方向和基数是什么？",
+        "answer": "Customer 通过 BELONGS_TO_SEGMENT 关联 CustomerSegment（客户分群）；方向 OUTGOING，基数 N:1。来源 ontology/relationships/BELONGS_TO_SEGMENT.json"
+      },
+      {
+        "question": "账户层级 HAS_ACCOUNT_HIERARCHY 的起点、终点、方向和基数是什么？",
+        "answer": "BillingAccount 通过 HAS_ACCOUNT_HIERARCHY 关联 AccountHierarchy（账户层级）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_ACCOUNT_HIERARCHY.json"
+      },
+      {
+        "question": "支付方式 USES_PAYMENT_METHOD 的起点、终点、方向和基数是什么？",
+        "answer": "BillingAccount 通过 USES_PAYMENT_METHOD 关联 PaymentMethod（支付方式）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/USES_PAYMENT_METHOD.json"
+      },
+      {
+        "question": "税务档案 HAS_TAX_PROFILE 的起点、终点、方向和基数是什么？",
+        "answer": "BillingAccount 通过 HAS_TAX_PROFILE 关联 TaxProfile（税务档案）；方向 OUTGOING，基数 1:1。来源 ontology/relationships/HAS_TAX_PROFILE.json"
+      },
+      {
+        "question": "所属账期 HAS_BILL_CYCLE 的起点、终点、方向和基数是什么？",
+        "answer": "BillingAccount 通过 HAS_BILL_CYCLE 关联 BillCycle（所属账期）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_BILL_CYCLE.json"
+      },
+      {
+        "question": "产生账单 HAS_INVOICE 的起点、终点、方向和基数是什么？",
+        "answer": "BillingAccount 通过 HAS_INVOICE 关联 Invoice（产生账单）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_INVOICE.json"
+      },
+      {
+        "question": "账单明细行 HAS_LINE 的起点、终点、方向和基数是什么？",
+        "answer": "Invoice 通过 HAS_LINE 关联 InvoiceLine（账单明细行）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_LINE.json"
+      },
+      {
+        "question": "包含费用项 CONTAINS_CHARGE 的起点、终点、方向和基数是什么？",
+        "answer": "InvoiceLine 通过 CONTAINS_CHARGE 关联 ChargeItem（包含费用项）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/CONTAINS_CHARGE.json"
+      },
+      {
+        "question": "税费行 HAS_TAX_LINE 的起点、终点、方向和基数是什么？",
+        "answer": "Invoice 通过 HAS_TAX_LINE 关联 TaxLine（税费行）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_TAX_LINE.json"
+      },
+      {
+        "question": "折扣分摊 HAS_DISCOUNT_ALLOC 的起点、终点、方向和基数是什么？",
+        "answer": "Invoice 通过 HAS_DISCOUNT_ALLOC 关联 DiscountAllocation（折扣分摊）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_DISCOUNT_ALLOC.json"
+      },
+      {
+        "question": "生成应收 GENERATES_RECEIVABLE 的起点、终点、方向和基数是什么？",
+        "answer": "Invoice 通过 GENERATES_RECEIVABLE 关联 ReceivableItem（生成应收）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/GENERATES_RECEIVABLE.json"
+      },
+      {
+        "question": "未清项 HAS_OPEN_ITEM 的起点、终点、方向和基数是什么？",
+        "answer": "ReceivableItem 通过 HAS_OPEN_ITEM 关联 OpenItem（未清项）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_OPEN_ITEM.json"
+      },
+      {
+        "question": "账龄归属 IN_AGING_BUCKET 的起点、终点、方向和基数是什么？",
+        "answer": "ReceivableItem 通过 IN_AGING_BUCKET 关联 AgingBucket（账龄归属）；方向 OUTGOING，基数 N:1。来源 ontology/relationships/IN_AGING_BUCKET.json"
+      },
+      {
+        "question": "核销分摊 ALLOCATED_BY 的起点、终点、方向和基数是什么？",
+        "answer": "ReceivableItem 通过 ALLOCATED_BY 关联 PaymentAllocation（核销分摊）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/ALLOCATED_BY.json"
+      },
+      {
+        "question": "呆账核销 WRITTEN_OFF_BY 的起点、终点、方向和基数是什么？",
+        "answer": "ReceivableItem 通过 WRITTEN_OFF_BY 关联 WriteOffRecord（呆账核销）；方向 OUTGOING，基数 0:1。来源 ontology/relationships/WRITTEN_OFF_BY.json"
+      },
+      {
+        "question": "组合包含 INCLUDES_BUNDLE 的起点、终点、方向和基数是什么？",
+        "answer": "ProductOffering 通过 INCLUDES_BUNDLE 关联 BundleOffering（组合包含）；方向 OUTGOING，基数 N:M。来源 ontology/relationships/INCLUDES_BUNDLE.json"
+      },
+      {
+        "question": "资费计划 HAS_RATE_PLAN 的起点、终点、方向和基数是什么？",
+        "answer": "ProductOffering 通过 HAS_RATE_PLAN 关联 RatePlan（资费计划）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_RATE_PLAN.json"
+      },
+      {
+        "question": "定价组件 HAS_PRICE_COMPONENT 的起点、终点、方向和基数是什么？",
+        "answer": "RatePlan 通过 HAS_PRICE_COMPONENT 关联 PriceComponent（定价组件）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_PRICE_COMPONENT.json"
+      },
+      {
+        "question": "阶梯规则 HAS_TIER_RULE 的起点、终点、方向和基数是什么？",
+        "answer": "PriceComponent 通过 HAS_TIER_RULE 关联 TieredPricingRule（阶梯规则）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_TIER_RULE.json"
+      },
+      {
+        "question": "赠送额度 GRANTS_ALLOWANCE 的起点、终点、方向和基数是什么？",
+        "answer": "ProductOffering 通过 GRANTS_ALLOWANCE 关联 AllowanceSpec（赠送额度）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/GRANTS_ALLOWANCE.json"
+      },
+      {
+        "question": "兼容互斥规则 COMPATIBLE_WITH 的起点、终点、方向和基数是什么？",
+        "answer": "ProductOffering 通过 COMPATIBLE_WITH 关联 OfferCompatibilityRule（兼容互斥规则）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/COMPATIBLE_WITH.json"
+      },
+      {
+        "question": "订购套餐 SUBSCRIBED_TO 的起点、终点、方向和基数是什么？",
+        "answer": "Subscriber 通过 SUBSCRIBED_TO 关联 ProductOffering（订购套餐）；方向 OUTGOING，基数 N:M。来源 ontology/relationships/SUBSCRIBED_TO.json"
+      },
+      {
+        "question": "用量汇总 AGGREGATES_USAGE 的起点、终点、方向和基数是什么？",
+        "answer": "Subscriber 通过 AGGREGATES_USAGE 关联 UsageSummary（用量汇总）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/AGGREGATES_USAGE.json"
+      },
+      {
+        "question": "详单批次 HAS_CDR_BATCH 的起点、终点、方向和基数是什么？",
+        "answer": "UsageSummary 通过 HAS_CDR_BATCH 关联 CDRBatchRef（详单批次）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_CDR_BATCH.json"
+      },
+      {
+        "question": "超套事件 HAS_OVERAGE 的起点、终点、方向和基数是什么？",
+        "answer": "UsageSummary 通过 HAS_OVERAGE 关联 OverageEvent（超套事件）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_OVERAGE.json"
+      },
+      {
+        "question": "代付号码 PAYS_FOR_SUBSCRIBER 的起点、终点、方向和基数是什么？",
+        "answer": "BillingAccount 通过 PAYS_FOR_SUBSCRIBER 关联 Subscriber（代付号码）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/PAYS_FOR_SUBSCRIBER.json"
+      },
+      {
+        "question": "资金交易 EXECUTES_TXN 的起点、终点、方向和基数是什么？",
+        "answer": "BillingAccount 通过 EXECUTES_TXN 关联 FinancialTransaction（资金交易）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/EXECUTES_TXN.json"
+      },
+      {
+        "question": "结算批次 SETTLED_IN_BATCH 的起点、终点、方向和基数是什么？",
+        "answer": "FinancialTransaction 通过 SETTLED_IN_BATCH 关联 SettlementBatch（结算批次）；方向 OUTGOING，基数 N:1。来源 ontology/relationships/SETTLED_IN_BATCH.json"
+      },
+      {
+        "question": "持有账本 HOLDS_BUCKET 的起点、终点、方向和基数是什么？",
+        "answer": "BillingAccount 通过 HOLDS_BUCKET 关联 BalanceBucket（持有账本）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HOLDS_BUCKET.json"
+      },
+      {
+        "question": "抵扣优先级 FOLLOWS_PRIORITY 的起点、终点、方向和基数是什么？",
+        "answer": "BalanceBucket 通过 FOLLOWS_PRIORITY 关联 ConsumptionPriorityRule（抵扣优先级）；方向 OUTGOING，基数 N:1。来源 ontology/relationships/FOLLOWS_PRIORITY.json"
+      },
+      {
+        "question": "共享池归属 IN_SHARED_POOL 的起点、终点、方向和基数是什么？",
+        "answer": "BalanceBucket 通过 IN_SHARED_POOL 关联 SharedPool（共享池归属）；方向 OUTGOING，基数 N:M。来源 ontology/relationships/IN_SHARED_POOL.json"
+      },
+      {
+        "question": "合同约束 GOVERNED_BY_CONTRACT 的起点、终点、方向和基数是什么？",
+        "answer": "BillingAccount 通过 GOVERNED_BY_CONTRACT 关联 Contract（合同约束）；方向 OUTGOING，基数 N:M。来源 ontology/relationships/GOVERNED_BY_CONTRACT.json"
+      },
+      {
+        "question": "合同订购 HAS_SUBSCRIPTION 的起点、终点、方向和基数是什么？",
+        "answer": "Contract 通过 HAS_SUBSCRIPTION 关联 Subscription（合同订购）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_SUBSCRIPTION.json"
+      },
+      {
+        "question": "合同里程碑 HAS_MILESTONE 的起点、终点、方向和基数是什么？",
+        "answer": "Contract 通过 HAS_MILESTONE 关联 Milestone（合同里程碑）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_MILESTONE.json"
+      },
+      {
+        "question": "信用档案 HAS_CREDIT_PROFILE 的起点、终点、方向和基数是什么？",
+        "answer": "Customer 通过 HAS_CREDIT_PROFILE 关联 CreditProfile（信用档案）；方向 OUTGOING，基数 1:1。来源 ontology/relationships/HAS_CREDIT_PROFILE.json"
+      },
+      {
+        "question": "信用额度 HAS_CREDIT_LIMIT 的起点、终点、方向和基数是什么？",
+        "answer": "CreditProfile 通过 HAS_CREDIT_LIMIT 关联 CreditLimit（信用额度）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_CREDIT_LIMIT.json"
+      },
+      {
+        "question": "信用敞口 HAS_EXPOSURE 的起点、终点、方向和基数是什么？",
+        "answer": "CreditProfile 通过 HAS_EXPOSURE 关联 CreditExposure（信用敞口）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_EXPOSURE.json"
+      },
+      {
+        "question": "触发催缴 TRIGGERS_DUNNING 的起点、终点、方向和基数是什么？",
+        "answer": "ReceivableItem 通过 TRIGGERS_DUNNING 关联 DunningCase（触发催缴）；方向 OUTGOING，基数 N:M。来源 ontology/relationships/TRIGGERS_DUNNING.json"
+      },
+      {
+        "question": "催缴步骤 HAS_DUNNING_STEP 的起点、终点、方向和基数是什么？",
+        "answer": "DunningCase 通过 HAS_DUNNING_STEP 关联 DunningStep（催缴步骤）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/HAS_DUNNING_STEP.json"
+      },
+      {
+        "question": "争议账单 DISPUTES_INVOICE 的起点、终点、方向和基数是什么？",
+        "answer": "DisputeCase 通过 DISPUTES_INVOICE 关联 Invoice（争议账单）；方向 OUTGOING，基数 N:M。来源 ontology/relationships/DISPUTES_INVOICE.json"
+      },
+      {
+        "question": "争议明细 DISPUTES_LINE 的起点、终点、方向和基数是什么？",
+        "answer": "DisputeCase 通过 DISPUTES_LINE 关联 DisputeLineItem（争议明细）；方向 OUTGOING，基数 1:N。来源 ontology/relationships/DISPUTES_LINE.json"
+      },
+      {
+        "question": "根因标签 HAS_ROOT_CAUSE 的起点、终点、方向和基数是什么？",
+        "answer": "DisputeCase 通过 HAS_ROOT_CAUSE 关联 RootCauseTag（根因标签）；方向 OUTGOING，基数 N:1。来源 ontology/relationships/HAS_ROOT_CAUSE.json"
+      }
+    ]
+  }
+]

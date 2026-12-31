@@ -1,0 +1,113 @@
+[
+  {
+    "contract": {
+      "goal": "unpaid-orders",
+      "grain": "orderId",
+      "projection": "id,amount",
+      "logic": "approved AND unpaid AND amount > :CNY",
+      "timeRule": "as-of",
+      "metric": "unpaid.v1",
+      "role": "buyer",
+      "orderRule": "unordered",
+      "policy": "P1",
+      "schema": "S1"
+    },
+    "report": {
+      "decision": "UNIFY_CANDIDATE",
+      "primary": "graph.v3",
+      "segments": [
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "current",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 93,
+              "ok": true
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 56,
+              "ok": true
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 53,
+              "ok": true
+            }
+          ],
+          "ready": true,
+          "best": "template.v1",
+          "allowed": [
+            "template.v1",
+            "graph.v3"
+          ]
+        },
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "archived",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 68,
+              "ok": true
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 54,
+              "ok": true
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 103,
+              "ok": true
+            }
+          ],
+          "ready": true,
+          "best": "graph.v3",
+          "allowed": [
+            "graph.v3"
+          ]
+        }
+      ]
+    }
+  }
+]

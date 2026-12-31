@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-12-31T07:55:43.788Z",
+  "taskId": 35,
+  "envId": 15,
+  "envCode": "TELECOM-CYPHER-AGENT",
+  "count": 25,
+  "status": "COMPLETED",
+  "metrics": {
+    "task_id": 35,
+    "status": "COMPLETED",
+    "control_state": "FINISHED",
+    "total_cases": 25,
+    "finished_cases": 25,
+    "progress": 100,
+    "status_distribution": {
+      "PASS": 25,
+      "FAIL": 0,
+      "ERROR": 0,
+      "MAX_TURNS_EXCEEDED": 0,
+      "REPETITION_ABORT": 0,
+      "ABORTED": 0,
+      "RUNNING": 0,
+      "PENDING": 0
+    },
+    "pass_rate": 100,
+    "avg_score": 99.32,
+    "avg_ttft_ms": 2582.01,
+    "avg_latency_ms": 2626.65,
+    "p95_latency_ms": 3935.8,
+    "avg_turns": 1,
+    "simulator_tokens": 0,
+    "judge_tokens": 37925,
+    "total_tokens": 37925,
+    "env_retry_count": 0,
+    "retry_count": 0,
+    "eta_seconds": null,
+    "elapsed_seconds": 30.82,
+    "throughput_per_minute": 48.67
+  }
+}

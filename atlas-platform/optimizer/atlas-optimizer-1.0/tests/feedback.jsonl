@@ -1,0 +1,6 @@
+{"id":"f01","query":"客户 CUS_001 的月费单","term":"月费单","target":"Invoice","key":"INV_001","approved":true}
+{"id":"f02","query":"用户号码 SUB_001 的包外消耗","term":"包外消耗","target":"OverageEvent","key":"OVE_001","approved":true}
+{"id":"f03","query":"账单 INV_001 的滞缴工单","term":"滞缴工单","target":"DunningCase","key":"DUN_001","approved":true}
+{"id":"f04","query":"账单 INV_001 的优惠拆分","term":"优惠拆分","target":"DiscountAllocation","key":"DIS_001","approved":true}
+{"id":"f05","query":"客户 CUS_001 的授信上限","term":"授信上限","target":"CreditLimit","key":"CRE_001","approved":true}
+{"id":"f06","query":"客户 CUS_001 的个人电话","term":"个人电话","target":"CustomerContact","key":"CUS_001","approved":false}

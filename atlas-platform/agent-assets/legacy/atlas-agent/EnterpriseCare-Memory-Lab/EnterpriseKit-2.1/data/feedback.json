@@ -1,0 +1,59 @@
+[
+  {
+    "id": "f1",
+    "tenant": "DEMO",
+    "family": "train-1",
+    "category": "alias",
+    "alias": "月结单",
+    "intent": "read",
+    "verified": true,
+    "reviewer": "financeA"
+  },
+  {
+    "id": "f2",
+    "tenant": "DEMO",
+    "family": "train-2",
+    "category": "alias",
+    "alias": "月结单",
+    "intent": "read",
+    "verified": true,
+    "reviewer": "financeB"
+  },
+  {
+    "id": "f3",
+    "tenant": "DEMO",
+    "family": "train-3",
+    "category": "alias",
+    "alias": "环比变动",
+    "intent": "delta",
+    "verified": true,
+    "reviewer": "financeA"
+  },
+  {
+    "id": "f4",
+    "tenant": "DEMO",
+    "family": "train-4",
+    "category": "alias",
+    "alias": "环比变动",
+    "intent": "delta",
+    "verified": true,
+    "reviewer": "financeB"
+  },
+  {
+    "id": "f5",
+    "tenant": "DEMO",
+    "family": "train-5",
+    "category": "permission"
+  },
+  { "id": "f6", "tenant": "DEMO", "family": "train-6", "category": "amount" },
+  { "id": "f7", "tenant": "DEMO", "family": "train-7", "category": "evidence" },
+  {
+    "id": "f8",
+    "tenant": "DEMO",
+    "family": "train-8",
+    "category": "alias",
+    "alias": "账单核销",
+    "intent": "read",
+    "verified": false
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "gde-platform",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "GDE 批跑平台：本地资产包总览与批跑控制台",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "start:bundled": "\"..\\Atlas-Optimizer-1.0\\AtlasOptimizer\\runtime\\node.exe\" server.mjs"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "status": "IMPORT_BLOCKED",
+  "deploy": false,
+  "reasons": [
+    "custom data evaluated at span level only; business replay adapter required"
+  ],
+  "folder": "reports/import/",
+  "checks": 5,
+  "wrong": 0
+}

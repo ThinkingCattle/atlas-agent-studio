@@ -1,0 +1,4 @@
+.gde/
+runtime/
+node_modules/
+*.log

@@ -1,0 +1,14 @@
+{
+  "id": "2b1878799b71",
+  "aliases": {
+    "月费单": "Invoice",
+    "包外消耗": "OverageEvent",
+    "滞缴工单": "DunningCase",
+    "优惠拆分": "DiscountAllocation",
+    "授信上限": "CreditLimit"
+  },
+  "history": [
+    "a9930384976b"
+  ],
+  "source": "bc34f5f8f108bb01f55b566f3be3c67e605a14d712aeffad5e9d2850fb1d0931"
+}

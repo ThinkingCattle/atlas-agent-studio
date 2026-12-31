@@ -1,0 +1,2 @@
+{"_type": "HAS_BILL_CYCLE", "_source_label": "BillingAccount", "_source_id": "BIL_001", "_target_label": "BillCycle", "_target_id": "BIL_001", "rel_id": "REL_HAS_BI_10_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "HAS_BILL_CYCLE", "_source_label": "BillingAccount", "_source_id": "BIL_002", "_target_label": "BillCycle", "_target_id": "BIL_002", "rel_id": "REL_HAS_BI_10_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

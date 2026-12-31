@@ -1,0 +1,29 @@
+(node:2857) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 导入、画布连线、两次导出往返，直接工具白名单 (814.839628ms)
+✔ 有符号分、零值、精度、负号往返和超范围拒绝 (6.82666ms)
+✔ 两期对账完整执行 QuickJS、部分解释、覆盖、证据、负数、循环次数 (330.040642ms)
+✔ 部分数据不报总额，空集合不是零 (285.92001ms)
+✔ 授权有效期、跨租户、部门、委托撤销及无来源 (198.841635ms)
+✔ 身份不可从问题注入；含糊、跨期、相对时间、写请求均停止 (2.18475ms)
+✔ 缺行、币税不一、非封账、重复、过精度、勾稽失败 (1.816351ms)
+✔ 历史组织变更单列进入与退出，零费用需明确账单 (0.979253ms)
+✔ 集团分账核对 默认关闭、实验区正向和证据缺失 (229.938026ms)
+✔ 合同折扣核查 默认关闭、实验区正向和证据缺失 (315.114064ms)
+✔ 付款是否核销 默认关闭、实验区正向和证据缺失 (527.276481ms)
+✔ 账单争议复核 默认关闭、实验区正向和证据缺失 (312.261007ms)
+✔ 冲销时不能用同账户或流水成功代替分摊凭据 (1.314534ms)
+(node:2888) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 缺确认、单一来源、危险词和冲突均不学习，跨企业输入拒绝 (5.065435ms)
+✔ 问法规范化与母本隔离 (1.192927ms)
+✔ 零回答无准确率，正确澄清不算业务解决，错误退化阻断 (0.452545ms)
+✔ 报告篡改不能激活、空历史不能回滚、不允许目录穿越 (550.993195ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4165.111174

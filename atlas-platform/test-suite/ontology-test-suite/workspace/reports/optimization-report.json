@@ -1,0 +1,694 @@
+{
+  "generatedAt": "2026-12-29T04:13:58.298Z",
+  "evidence": "synthetic",
+  "deploy": false,
+  "source": {
+    "zipSha256": "bc34f5f8f108bb01f55b566f3be3c67e605a14d712aeffad5e9d2850fb1d0931"
+  },
+  "alias": {
+    "evidence": "synthetic",
+    "deploy": false,
+    "pass": true,
+    "reasons": [],
+    "aliases": {
+      "月费单": "Invoice",
+      "包外消耗": "OverageEvent",
+      "滞缴工单": "DunningCase",
+      "优惠拆分": "DiscountAllocation",
+      "授信上限": "CreditLimit"
+    },
+    "proposed": [
+      {
+        "term": "包外消耗",
+        "target": "OverageEvent",
+        "support": 1,
+        "training": [
+          "f02"
+        ],
+        "verified": 1
+      },
+      {
+        "term": "授信上限",
+        "target": "CreditLimit",
+        "support": 1,
+        "training": [
+          "f05"
+        ],
+        "verified": 1
+      },
+      {
+        "term": "优惠拆分",
+        "target": "DiscountAllocation",
+        "support": 1,
+        "training": [
+          "f04"
+        ],
+        "verified": 1
+      },
+      {
+        "term": "月费单",
+        "target": "Invoice",
+        "support": 1,
+        "training": [
+          "f01"
+        ],
+        "verified": 1
+      },
+      {
+        "term": "滞缴工单",
+        "target": "DunningCase",
+        "support": 1,
+        "training": [
+          "f03"
+        ],
+        "verified": 1
+      }
+    ],
+    "rejected": [],
+    "baseId": "ff871167487760df",
+    "candidateId": "99b33510d68ce07d",
+    "training": {
+      "total": 5,
+      "before": 0,
+      "after": 5,
+      "rows": [
+        {
+          "id": "f01",
+          "query": "计费账户 BIL_111 的月费单",
+          "term": "月费单",
+          "expected": "Invoice / INV_121",
+          "before": {
+            "status": "CLARIFY",
+            "target": null,
+            "keys": [],
+            "proofs": [],
+            "relations": [],
+            "hop": 0,
+            "ok": false
+          },
+          "after": {
+            "status": "FOUND",
+            "target": "Invoice",
+            "keys": [
+              "INV_121"
+            ],
+            "proofs": [
+              [
+                "REL_003"
+              ]
+            ],
+            "relations": [
+              "HAS_INVOICE"
+            ],
+            "hop": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "f02",
+          "query": "用量汇总 USA_141 的包外消耗",
+          "term": "包外消耗",
+          "expected": "OverageEvent / OVE_151",
+          "before": {
+            "status": "CLARIFY",
+            "target": null,
+            "keys": [],
+            "proofs": [],
+            "relations": [],
+            "hop": 0,
+            "ok": false
+          },
+          "after": {
+            "status": "FOUND",
+            "target": "OverageEvent",
+            "keys": [
+              "OVE_151"
+            ],
+            "proofs": [
+              [
+                "REL_019"
+              ]
+            ],
+            "relations": [
+              "HAS_OVERAGE"
+            ],
+            "hop": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "f03",
+          "query": "应收项 REC_171 的滞缴工单",
+          "term": "滞缴工单",
+          "expected": "DunningCase / DUN_181",
+          "before": {
+            "status": "CLARIFY",
+            "target": null,
+            "keys": [],
+            "proofs": [],
+            "relations": [],
+            "hop": 0,
+            "ok": false
+          },
+          "after": {
+            "status": "FOUND",
+            "target": "DunningCase",
+            "keys": [
+              "DUN_181"
+            ],
+            "proofs": [
+              [
+                "REL_013"
+              ]
+            ],
+            "relations": [
+              "TRIGGERS_DUNNING"
+            ],
+            "hop": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "f04",
+          "query": "账单 INV_121 的优惠拆分",
+          "term": "优惠拆分",
+          "expected": "DiscountAllocation / DIS_161",
+          "before": {
+            "status": "CLARIFY",
+            "target": null,
+            "keys": [],
+            "proofs": [],
+            "relations": [],
+            "hop": 0,
+            "ok": false
+          },
+          "after": {
+            "status": "FOUND",
+            "target": "DiscountAllocation",
+            "keys": [
+              "DIS_161"
+            ],
+            "proofs": [
+              [
+                "REL_009"
+              ]
+            ],
+            "relations": [
+              "HAS_DISCOUNT_ALLOC"
+            ],
+            "hop": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "f05",
+          "query": "信用档案 CRE_191 的授信上限",
+          "term": "授信上限",
+          "expected": "CreditLimit / CRE_193",
+          "before": {
+            "status": "CLARIFY",
+            "target": null,
+            "keys": [],
+            "proofs": [],
+            "relations": [],
+            "hop": 0,
+            "ok": false
+          },
+          "after": {
+            "status": "FOUND",
+            "target": "CreditLimit",
+            "keys": [
+              "CRE_193"
+            ],
+            "proofs": [
+              [
+                "REL_023"
+              ]
+            ],
+            "relations": [
+              "HAS_CREDIT_LIMIT"
+            ],
+            "hop": 1,
+            "ok": true
+          }
+        }
+      ]
+    },
+    "holdout": {
+      "total": 5,
+      "before": 0,
+      "after": 5,
+      "rows": [
+        {
+          "id": "h01",
+          "query": "计费账户 BIL_112 的月费单",
+          "term": "月费单",
+          "expected": "Invoice / INV_122",
+          "before": {
+            "status": "CLARIFY",
+            "target": null,
+            "keys": [],
+            "proofs": [],
+            "relations": [],
+            "hop": 0,
+            "ok": false
+          },
+          "after": {
+            "status": "FOUND",
+            "target": "Invoice",
+            "keys": [
+              "INV_122"
+            ],
+            "proofs": [
+              [
+                "REL_004"
+              ]
+            ],
+            "relations": [
+              "HAS_INVOICE"
+            ],
+            "hop": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "h02",
+          "query": "用量汇总 USA_142 的包外消耗",
+          "term": "包外消耗",
+          "expected": "OverageEvent / OVE_152",
+          "before": {
+            "status": "CLARIFY",
+            "target": null,
+            "keys": [],
+            "proofs": [],
+            "relations": [],
+            "hop": 0,
+            "ok": false
+          },
+          "after": {
+            "status": "FOUND",
+            "target": "OverageEvent",
+            "keys": [
+              "OVE_152"
+            ],
+            "proofs": [
+              [
+                "REL_020"
+              ]
+            ],
+            "relations": [
+              "HAS_OVERAGE"
+            ],
+            "hop": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "h03",
+          "query": "应收项 REC_172 的滞缴工单",
+          "term": "滞缴工单",
+          "expected": "DunningCase / DUN_182",
+          "before": {
+            "status": "CLARIFY",
+            "target": null,
+            "keys": [],
+            "proofs": [],
+            "relations": [],
+            "hop": 0,
+            "ok": false
+          },
+          "after": {
+            "status": "FOUND",
+            "target": "DunningCase",
+            "keys": [
+              "DUN_182"
+            ],
+            "proofs": [
+              [
+                "REL_014"
+              ]
+            ],
+            "relations": [
+              "TRIGGERS_DUNNING"
+            ],
+            "hop": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "h04",
+          "query": "账单 INV_122 的优惠拆分",
+          "term": "优惠拆分",
+          "expected": "DiscountAllocation / DIS_162",
+          "before": {
+            "status": "CLARIFY",
+            "target": null,
+            "keys": [],
+            "proofs": [],
+            "relations": [],
+            "hop": 0,
+            "ok": false
+          },
+          "after": {
+            "status": "FOUND",
+            "target": "DiscountAllocation",
+            "keys": [
+              "DIS_162"
+            ],
+            "proofs": [
+              [
+                "REL_010"
+              ]
+            ],
+            "relations": [
+              "HAS_DISCOUNT_ALLOC"
+            ],
+            "hop": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "h05",
+          "query": "信用档案 CRE_192 的授信上限",
+          "term": "授信上限",
+          "expected": "CreditLimit / CRE_194",
+          "before": {
+            "status": "CLARIFY",
+            "target": null,
+            "keys": [],
+            "proofs": [],
+            "relations": [],
+            "hop": 0,
+            "ok": false
+          },
+          "after": {
+            "status": "FOUND",
+            "target": "CreditLimit",
+            "keys": [
+              "CRE_194"
+            ],
+            "proofs": [
+              [
+                "REL_024"
+              ]
+            ],
+            "relations": [
+              "HAS_CREDIT_LIMIT"
+            ],
+            "hop": 1,
+            "ok": true
+          }
+        }
+      ]
+    },
+    "guards": {
+      "total": 4,
+      "before": 4,
+      "after": 4,
+      "rows": [
+        {
+          "id": "g01",
+          "query": "账单 INV_121 的账单行",
+          "term": null,
+          "expected": "InvoiceLine / INV_123",
+          "before": {
+            "status": "FOUND",
+            "target": "InvoiceLine",
+            "keys": [
+              "INV_123"
+            ],
+            "proofs": [
+              [
+                "REL_005"
+              ]
+            ],
+            "relations": [
+              "HAS_LINE"
+            ],
+            "hop": 1,
+            "ok": true
+          },
+          "after": {
+            "status": "FOUND",
+            "target": "InvoiceLine",
+            "keys": [
+              "INV_123"
+            ],
+            "proofs": [
+              [
+                "REL_005"
+              ]
+            ],
+            "relations": [
+              "HAS_LINE"
+            ],
+            "hop": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "g02",
+          "query": "计费账户 BIL_111 的账单",
+          "term": null,
+          "expected": "Invoice / INV_121",
+          "before": {
+            "status": "FOUND",
+            "target": "Invoice",
+            "keys": [
+              "INV_121"
+            ],
+            "proofs": [
+              [
+                "REL_003"
+              ]
+            ],
+            "relations": [
+              "HAS_INVOICE"
+            ],
+            "hop": 1,
+            "ok": true
+          },
+          "after": {
+            "status": "FOUND",
+            "target": "Invoice",
+            "keys": [
+              "INV_121"
+            ],
+            "proofs": [
+              [
+                "REL_003"
+              ]
+            ],
+            "relations": [
+              "HAS_INVOICE"
+            ],
+            "hop": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "g03",
+          "query": "用户号码 SUB_131 的用量汇总",
+          "term": null,
+          "expected": "UsageSummary / USA_141",
+          "before": {
+            "status": "FOUND",
+            "target": "UsageSummary",
+            "keys": [
+              "USA_141"
+            ],
+            "proofs": [
+              [
+                "REL_017"
+              ]
+            ],
+            "relations": [
+              "AGGREGATES_USAGE"
+            ],
+            "hop": 1,
+            "ok": true
+          },
+          "after": {
+            "status": "FOUND",
+            "target": "UsageSummary",
+            "keys": [
+              "USA_141"
+            ],
+            "proofs": [
+              [
+                "REL_017"
+              ]
+            ],
+            "relations": [
+              "AGGREGATES_USAGE"
+            ],
+            "hop": 1,
+            "ok": true
+          }
+        },
+        {
+          "id": "g04",
+          "query": "账单 INV_122 的账单行",
+          "term": null,
+          "expected": "InvoiceLine / INV_127",
+          "before": {
+            "status": "FOUND",
+            "target": "InvoiceLine",
+            "keys": [
+              "INV_127"
+            ],
+            "proofs": [
+              [
+                "REL_006"
+              ]
+            ],
+            "relations": [
+              "HAS_LINE"
+            ],
+            "hop": 1,
+            "ok": true
+          },
+          "after": {
+            "status": "FOUND",
+            "target": "InvoiceLine",
+            "keys": [
+              "INV_127"
+            ],
+            "proofs": [
+              [
+                "REL_006"
+              ]
+            ],
+            "relations": [
+              "HAS_LINE"
+            ],
+            "hop": 1,
+            "ok": true
+          }
+        }
+      ]
+    }
+  },
+  "experience": {
+    "tenant": "DEMO",
+    "root": "D:\\Atlas\\Atlas-4.3\\ontology-test-suite\\workspace\\experience",
+    "pack": {
+      "file": "D:\\Atlas\\Atlas-4.3\\ontology-test-suite\\workspace\\reports\\experience.json",
+      "schema": "atlas.experience.v1",
+      "checksum": "d26a2f2e75b6a40c745a887d924e326cbbaa75c2bdef948820c4306375429584",
+      "cards": 1
+    },
+    "trainInsert": {
+      "inserted": 5,
+      "skipped": 0
+    },
+    "holdoutInsert": {
+      "inserted": 5,
+      "skipped": 0
+    },
+    "duplicateProof": {
+      "inserted": 0,
+      "skipped": 5
+    },
+    "card": {
+      "task": "read",
+      "issue": "INTENT",
+      "method": "exact_alias",
+      "pairs": 10,
+      "families": 10,
+      "fresh": 10,
+      "eligible": 10,
+      "fixes": 10,
+      "unfixed": 0,
+      "stable": 0,
+      "batches": 2,
+      "checks": 5,
+      "losses": 0,
+      "critical": 0,
+      "reopened": 0,
+      "validUntil": 1806192000000,
+      "expired": false,
+      "ms": null,
+      "tokens": null,
+      "costAlert": false,
+      "verdict": "TRIAL"
+    },
+    "verdict": "TRIAL",
+    "adviceWithoutPolicy": {
+      "id": "alias-01",
+      "costReview": [],
+      "trial": [
+        "exact_alias"
+      ],
+      "avoid": [],
+      "action": "KEEP"
+    },
+    "adviceWithPolicy": [
+      {
+        "term": "包外消耗",
+        "advice": {
+          "id": "alias-包外消耗",
+          "costReview": [],
+          "trial": [
+            "exact_alias"
+          ],
+          "avoid": [],
+          "action": "TRY_LOCAL_ROUTE",
+          "intent": "read"
+        }
+      },
+      {
+        "term": "授信上限",
+        "advice": {
+          "id": "alias-授信上限",
+          "costReview": [],
+          "trial": [
+            "exact_alias"
+          ],
+          "avoid": [],
+          "action": "TRY_LOCAL_ROUTE",
+          "intent": "read"
+        }
+      },
+      {
+        "term": "优惠拆分",
+        "advice": {
+          "id": "alias-优惠拆分",
+          "costReview": [],
+          "trial": [
+            "exact_alias"
+          ],
+          "avoid": [],
+          "action": "TRY_LOCAL_ROUTE",
+          "intent": "read"
+        }
+      },
+      {
+        "term": "月费单",
+        "advice": {
+          "id": "alias-月费单",
+          "costReview": [],
+          "trial": [
+            "exact_alias"
+          ],
+          "avoid": [],
+          "action": "TRY_LOCAL_ROUTE",
+          "intent": "read"
+        }
+      },
+      {
+        "term": "滞缴工单",
+        "advice": {
+          "id": "alias-滞缴工单",
+          "costReview": [],
+          "trial": [
+            "exact_alias"
+          ],
+          "avoid": [],
+          "action": "TRY_LOCAL_ROUTE",
+          "intent": "read"
+        }
+      }
+    ]
+  }
+}

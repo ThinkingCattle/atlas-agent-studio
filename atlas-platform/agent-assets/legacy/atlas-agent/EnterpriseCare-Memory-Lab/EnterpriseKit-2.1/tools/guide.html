@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas · 企业计费 Agent 实现手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122d45;background:#f6f8fa;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif}
+aside{background:#112c40;color:white;position:fixed;width:236px;inset:0 auto 0 0;padding:30px 18px;overflow:auto}
+header{padding:0 15px 26px;font-size:24px;letter-spacing:.5px;font-weight:700}
+header small,aside p{font-weight:400;color:#abd0d4;display:block;font-size:13px}
+aside p{border-top:1px solid #335266;margin:42px 14px 0;padding-top:20px}
+button,select,input{font:inherit;color:inherit;cursor:pointer;border-radius:7px;border:1px solid #cbd9df;background:white;padding:5px 12px}
+button:hover{background:#e4f4ef;color:#11594d}nav button{background:none;border:0;text-align:left;display:block;padding:10px 14px;margin-bottom:6px;width:100%;color:#d6e4ed}
+nav .active{background:#147662;color:white}
+main{margin-left:236px;max-width:1380px;padding:36px clamp(22px,4.5vw,86px) 90px}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#147660;font-weight:700;border-bottom:1px solid #d9e2e8;padding-bottom:13px}
+h1,h2,h3{line-height:1.45}h1{font-size:clamp(24px,2.25vw,34px);letter-spacing:-.6px;margin:22px 0 15px}h2{margin:38px 0 12px;font-size:21px}h3{margin-top:27px}p,li{max-width:84ch}a,strong{color:#126e5c}
+pre{background:#122e42;color:#e2eef7;padding:19px 22px;border-radius:10px;overflow:auto;font:13px/1.65 ui-monospace,Consolas,monospace;tab-size:2}pre.src{max-height:68vh}code{font-size:14px}
+.tbl{overflow:auto;border:1px solid #dde5e9;border-radius:10px;margin:16px 0 22px}table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+td,th{padding:10px 13px;min-width:90px;text-align:left;vertical-align:top;border-bottom:1px solid #e2e8ec}tr:last-child td{border:none}th{background:#e9f0f4}tr td:first-child{font-weight:600;color:#126e5c;min-width:132px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:20px 0 28px}
+.card{border:1px solid #dce4e9;background:white;border-radius:10px;padding:15px;color:#516a7e;font-size:13px}
+.card b{display:block;font-size:24px;color:#126e5c;font-weight:650}label{display:block}input{width:100%;cursor:text;font-size:17px;color:#12364c;margin-top:6px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}select{max-width:100%}
+#board{height:410px;overflow:auto;border:1px solid #cedde1;background:radial-gradient(#d7e3e6 1px,transparent 1px) 0 0/16px 16px,#fff;cursor:grab;border-radius:12px;user-select:none}
+svg{display:block}.node{cursor:pointer}.node:hover rect,.node:focus rect,.node.selected rect{stroke:#d58729;stroke-width:3}.node:focus{outline:none}
+.hint{color:#456377;font-size:13px}.mark{color:#126e5c;font-weight:bold}.box{background:#edf6f2;padding:12px 16px;border-left:4px solid #368576}
+@media(max-width:830px){aside{width:100%;position:static;padding:15px}header{padding:2px 6px 12px;font-size:20px}nav{display:flex;flex-wrap:wrap}nav button{width:auto;font-size:13px;padding:5px 8px;margin:0}aside p{display:none}main{margin:0;padding:18px}#board{height:340px}.grid{grid-template-columns:1fr 1fr}}
+@media print{aside,.bar{display:none}main{margin:0;padding:0}pre{white-space:pre-wrap;overflow-wrap:anywhere}tr{break-inside:avoid}}
+</style></head>
+<body><aside><header>Atlas <small>企业计费 Agent · 2.0</small></header><nav></nav><p>本机验证版<br>只读业务 · 合成账单<br>Studio b2eb5a0</p></aside><main><div class="eyebrow">ENTERPRISE CARE　 /　 工程与验证手册</div><article></article></main>
+<script>
+const data=/*payload*/
+const $=s=>document.querySelector(s),article=$('article'),nav=$('nav')
+const names=['快速开始','架构与职责','工作流画布','源码与记录','自优化与回滚','准确率与耗时','测算器']
+const cards=arr=>'<div class="grid">'+arr.map(([k,v])=>'<div class="card">'+k+'<b>'+v+'</b></div>').join('')+'</div>'
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent='0'+(i+1)+'　'+n;b.onclick=()=>{location.hash='p'+i};nav.append(b)})
+function show(){
+ article.oninput=null
+ const i=Number(location.hash.match(/^#p([0-6])$/)?.[1]||0)
+ Array.from(nav.children).forEach((b,k)=>b.classList.toggle('active',k===i))
+ if(i===2)canvas()
+ else if(i===3)files()
+ else if(i===6)budget()
+ else{
+ article.innerHTML=data.pages[({0:0,1:1,4:2,5:3})[i]]
+ if(i===0)article.querySelector('h1').insertAdjacentHTML('afterend',cards([['企业服务入口','1 个'],['工具定义','11 个'],['画布工作流','4 张'],['Skill','3 份']]))
+ }
+ window.scrollTo(0,0)
+}
+function files(){
+ article.innerHTML='<h1>源码与验证记录</h1><p>选择文件查看本次构建的实现。运行数据仅来自合成回放。</p><select id="file"></select><pre class="src"></pre>'
+ const f=$('#file')
+ for(const k of Object.keys(data.sources))f.add(new Option(k,k))
+ f.onchange=()=>{article.querySelector('pre').textContent=data.sources[f.value];article.querySelector('pre').scrollTop=0};f.onchange()
+}
+function canvas(){
+ article.innerHTML='<h1>从入口追到执行脚本</h1><div class="bar"><select id="flow"></select><button id="fit">全图</button><button id="zoomout">−</button><button id="zoomin">＋</button><button id="reset">原大</button></div><p id="desc"></p><div id="board"></div><p class="hint">拖动画布平移，点选节点查看实际定义。此页只读，修改请在 Atlas Studio 原生画布完成。</p><div class="bar"><strong id="selected"></strong><button id="follow">打开引用流程 →</button></div><pre class="src"></pre>'
+ const select=$('#flow'),board=$('#board'),pre=article.querySelector('pre')
+ data.graphs.forEach((g,i)=>select.add(new Option(g.name,i)))
+ let zoom=1,bounds,drag
+ function size(n){zoom=Math.min(1.8,Math.max(.12,n));const svg=board.firstChild;svg.setAttribute('width',bounds[0]*zoom);svg.setAttribute('height',bounds[1]*zoom);svg.style.marginTop=Math.max(0,(board.clientHeight-bounds[1]*zoom)/2)+'px'}
+ function draw(){
+ const g=data.graphs[+select.value],ns=g.nodes
+ $('#desc').textContent=g.description
+ let ymin=Math.min(...ns.map(n=>n.position.y))
+ const pts=Object.fromEntries(ns.map(n=>[n.id,{x:n.position.x+42,y:n.position.y-ymin+44}]))
+ bounds=[Math.max(...Object.values(pts).map(p=>p.x))+260,Math.max(...Object.values(pts).map(p=>p.y))+194]
+ let html='<svg viewBox="0 0 '+bounds.join(' ')+'" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#50758a"/></marker></defs>'
+ for(const e of g.edges){
+ const a=pts[e.source],b=pts[e.target],x=a.x+208,y=a.y+53,v=b.y+53,mid=(x+b.x)/2
+ const path=e.sourceHandle==='back'?'M'+(a.x+104)+' '+(a.y+106)+' v38 H'+(b.x+104)+' V'+(b.y+108):'M'+x+' '+y+' C'+mid+' '+y+','+mid+' '+v+','+(b.x-4)+' '+v
+ html+='<path d="'+path+'" fill="none" stroke="#608397" stroke-width="2" marker-end="url(#arr)"/>'
+ if(['then','else'].includes(e.sourceHandle))html+='<text x="'+(x+10)+'" y="'+(y+(e.sourceHandle==='then'?-23:35))+'" fill="#22785c" font-size="16">'+(e.sourceHandle==='then'?'是':'否')+'</text>'
+ }
+ const cn={tool:'工具',workflow:'子流程',branch:'条件',join:'汇合',start:'开始',end:'返回',script:'脚本',loop:'循环',repeat:'循环结束',slot:'空支路'}
+ const labels=ns.map(n=>{
+ const t=n.data.type,s=n.data.step
+ return s?.ref||(t==='branch'?s.condition.replace('return ','').replace('input.',''):t==='loop'?s.times+' 个账期':t==='script'?(s.code.includes('render(')?'生成客户答复':'保留当前状态'):cn[t])
+ })
+ ns.forEach((n,i)=>{
+ const p=pts[n.id],t=n.data.type,c=t==='tool'?'#dff4ed':t==='branch'?'#fff0dc':'#e9f1fb'
+ html+='<g class="node" tabindex="0" role="button" transform="translate('+p.x+' '+p.y+')"><rect width="208" height="106" rx="13" fill="'+c+'" stroke="#92adbc"/><text x="14" y="29" fill="#456578" font-size="14">'+cn[t]+'</text><text x="14" y="68" font-size="'+(labels[i].length>19?13:16)+'" fill="#12384d" font-weight="600">'+labels[i]+'</text></g>'
+ })
+ board.innerHTML=html+'</svg>';board.scrollLeft=0;board.scrollTop=0
+ const nodes=board.querySelectorAll('.node')
+ function pick(i){
+ nodes.forEach((el,k)=>el.classList.toggle('selected',k===i))
+ const s=ns[i].data.step,t=data.agent.tools.find(t=>t.name===s?.ref)
+ $('#selected').textContent=labels[i]+'　'+(t?.description||'')
+ pre.textContent=t?.code||s?.code||s?.condition||JSON.stringify(t||s||{type:ns[i].data.type},null,2)
+ pre.scrollTop=0
+ const target=t?.kind==='workflow'?t.ref:s?.type==='workflow'?s.ref:null
+ $('#follow').hidden=!target
+ $('#follow').onclick=()=>{select.value=data.graphs.findIndex(g=>g.name===target);draw()}
+ }
+ nodes.forEach((el,i)=>{el.onclick=()=>pick(i);el.onkeydown=e=>{if(e.key==='Enter')pick(i)}})
+ size(Math.min(.89,board.clientHeight/bounds[1]+.16));pick(1)
+ }
+ board.onpointerdown=e=>{if(e.target.closest('.node'))return;drag=[e.clientX,e.clientY,board.scrollLeft,board.scrollTop];board.setPointerCapture(e.pointerId)}
+ board.onpointermove=e=>{if(drag){board.scrollLeft=drag[2]+drag[0]-e.clientX;board.scrollTop=drag[3]+drag[1]-e.clientY}}
+ board.onpointerup=board.onpointercancel=()=>drag=null
+ select.onchange=draw
+ $('#zoomout').onclick=()=>size(zoom/1.3);$('#zoomin').onclick=()=>size(zoom*1.3);$('#reset').onclick=()=>size(1);$('#fit').onclick=()=>size(Math.min(board.clientWidth/bounds[0],board.clientHeight/bounds[1]))
+ draw()
+}
+function budget(){
+ const defs=[['直达占比 %',75,100],['对账占比 %',40,100],['每轮首 Token 秒数',.8,100],['输出 Token / 秒',60,10000],['单批请求数',480,1e7],['重复次数',2,1000],['输入价 元 / 百万',0,1e6],['输出价 元 / 百万',0,1e6],['证据齐备率 %',97.5,100],['正确路由率 %',99.3,100],['核对正确率 %',99.9,100],['交付正确率 %',99.9,100]]
+ article.innerHTML='<h1>流量、Token 与正确解决率</h1><p>按本次串行均值和容器单次观测推演。模型请求长度使用 Qwen3 分词代理。填入你的单价后计算批量成本。</p><div id="result"></div><div class="grid">'+defs.map(([k,v,m],i)=>'<label class="card">'+k+'<input type="number" value="'+v+'" step="any" min="'+(i===3?1:0)+'" max="'+m+'"></label>').join('')+'</div><p class="box">两轮 OpenCode 按单期和两期加权。直达方式运行 QuickJS，不调用模型。时延未计排队、真实数据查询、缓存或重试。四段质量参数均为假设，不是实测准确率。</p>'
+ const recalc=()=>{
+ let [d,w,tt,r,n,k,ip,op,D,R,C,F]=Array.from(article.querySelectorAll('input')).map((el,i)=>Math.min(defs[i][2],Math.max(+el.min,Number(el.value))))
+ d/=100;w/=100
+ const inp=(5181+255*w)*(1-d),out=(255+239*w)*(1-d)
+ const sec=d*(.2+.098*w)+(1-d)*(11.72-4.376*w+2*tt+(255+239*w)/r)
+ $('#result').innerHTML=cards([['Token / 请求',Math.round(inp+out).toLocaleString()],['加权均值',sec.toFixed(2)+' 秒'],['批次成本',ip||op?((inp*ip+out*op)*n*k/1e6).toFixed(2)+' 元':'单价未填'],['范围内正确解决率',(D*R*C*F/1e6).toFixed(2)+'%']])+'<p>批量输入约 '+Math.round(inp*n*k).toLocaleString()+' Token，输出约 '+Math.round(out*n*k).toLocaleString()+' Token。</p>'
+ }
+ article.oninput=recalc;recalc()
+}
+window.onhashchange=show;show()
+</script></body></html>

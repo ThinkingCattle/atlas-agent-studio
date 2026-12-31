@@ -1,0 +1,826 @@
+{
+  "fixture": true,
+  "discovery": {
+    "contract": {
+      "goal": "unpaid-orders",
+      "grain": "orderId",
+      "projection": "id,amount",
+      "logic": "approved AND unpaid AND amount > :CNY",
+      "timeRule": "as-of",
+      "metric": "unpaid.v1",
+      "role": "buyer",
+      "orderRule": "unordered",
+      "policy": "P1",
+      "schema": "S1"
+    },
+    "paths": [
+      "apiMerge.v2",
+      "graph.v3",
+      "template.v1"
+    ],
+    "multiple": true,
+    "segments": [
+      {
+        "context": {
+          "tenant": "demo",
+          "permission": "buyer.self",
+          "state": "current",
+          "scale": "small",
+          "freshness": "snapshot",
+          "version": "bundle.1"
+        },
+        "traces": {
+          "template.v1": 1,
+          "graph.v3": 1,
+          "apiMerge.v2": 1
+        },
+        "missing": []
+      },
+      {
+        "context": {
+          "tenant": "demo",
+          "permission": "buyer.self",
+          "state": "archived",
+          "scale": "small",
+          "freshness": "snapshot",
+          "version": "bundle.1"
+        },
+        "traces": {
+          "template.v1": 1,
+          "graph.v3": 1
+        },
+        "missing": [
+          "apiMerge.v2"
+        ]
+      }
+    ]
+  },
+  "results": {
+    "near": {
+      "decision": "UNIFY_CANDIDATE",
+      "primary": "graph.v3",
+      "segments": [
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "current",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 93,
+              "ok": true
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 56,
+              "ok": true
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 53,
+              "ok": true
+            }
+          ],
+          "ready": true,
+          "best": "template.v1",
+          "allowed": [
+            "template.v1",
+            "graph.v3"
+          ]
+        },
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "archived",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 68,
+              "ok": true
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 54,
+              "ok": true
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 103,
+              "ok": true
+            }
+          ],
+          "ready": true,
+          "best": "graph.v3",
+          "allowed": [
+            "graph.v3"
+          ]
+        }
+      ]
+    },
+    "different": {
+      "decision": "SPLIT",
+      "primary": null,
+      "segments": [
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "current",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 93,
+              "ok": true
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 96,
+              "ok": true
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 53,
+              "ok": true
+            }
+          ],
+          "ready": true,
+          "best": "template.v1",
+          "allowed": [
+            "template.v1"
+          ]
+        },
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "archived",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 68,
+              "ok": true
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 54,
+              "ok": true
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 103,
+              "ok": true
+            }
+          ],
+          "ready": true,
+          "best": "graph.v3",
+          "allowed": [
+            "graph.v3"
+          ]
+        }
+      ]
+    },
+    "missing": {
+      "decision": "MORE_REPLAY",
+      "primary": null,
+      "segments": [
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "current",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 1,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 39,
+              "p95": 93,
+              "ok": false
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 56,
+              "ok": true
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 53,
+              "ok": true
+            }
+          ],
+          "ready": false,
+          "best": "template.v1",
+          "allowed": [
+            "template.v1",
+            "graph.v3"
+          ]
+        },
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "archived",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 68,
+              "ok": true
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 54,
+              "ok": true
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 103,
+              "ok": true
+            }
+          ],
+          "ready": true,
+          "best": "graph.v3",
+          "allowed": [
+            "graph.v3"
+          ]
+        }
+      ]
+    },
+    "snapshot": {
+      "decision": "MORE_REPLAY",
+      "primary": null,
+      "segments": [
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "current",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 93,
+              "ok": true
+            },
+            {
+              "path": "graph.v3",
+              "missing": 1,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 39,
+              "p95": 56,
+              "ok": false
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 53,
+              "ok": true
+            }
+          ],
+          "ready": false,
+          "best": "template.v1",
+          "allowed": [
+            "template.v1"
+          ]
+        },
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "archived",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 68,
+              "ok": true
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 54,
+              "ok": true
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 103,
+              "ok": true
+            }
+          ],
+          "ready": true,
+          "best": "graph.v3",
+          "allowed": [
+            "graph.v3"
+          ]
+        }
+      ]
+    },
+    "wrongSameCount": {
+      "decision": "SPLIT",
+      "primary": null,
+      "segments": [
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "current",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 93,
+              "ok": true
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 1,
+              "valid": 39,
+              "p95": 56,
+              "ok": false
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 53,
+              "ok": true
+            }
+          ],
+          "ready": true,
+          "best": "template.v1",
+          "allowed": [
+            "template.v1"
+          ]
+        },
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "archived",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 68,
+              "ok": true
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 54,
+              "ok": true
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 103,
+              "ok": true
+            }
+          ],
+          "ready": true,
+          "best": "graph.v3",
+          "allowed": [
+            "graph.v3"
+          ]
+        }
+      ]
+    },
+    "blocked": {
+      "decision": "SPLIT",
+      "primary": null,
+      "segments": [
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "current",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 93,
+              "ok": true
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 1,
+              "bad": 0,
+              "valid": 39,
+              "p95": 56,
+              "ok": false
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 53,
+              "ok": true
+            }
+          ],
+          "ready": true,
+          "best": "template.v1",
+          "allowed": [
+            "template.v1"
+          ]
+        },
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "archived",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 68,
+              "ok": true
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 54,
+              "ok": true
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 103,
+              "ok": true
+            }
+          ],
+          "ready": true,
+          "best": "graph.v3",
+          "allowed": [
+            "graph.v3"
+          ]
+        }
+      ]
+    },
+    "allBad": {
+      "decision": "REVIEW",
+      "primary": null,
+      "segments": [
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "current",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 1,
+              "valid": 39,
+              "p95": 93,
+              "ok": false
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 1,
+              "valid": 39,
+              "p95": 56,
+              "ok": false
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 1,
+              "valid": 39,
+              "p95": 53,
+              "ok": false
+            }
+          ],
+          "ready": true,
+          "best": null,
+          "allowed": []
+        },
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "archived",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 68,
+              "ok": true
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 54,
+              "ok": true
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 103,
+              "ok": true
+            }
+          ],
+          "ready": true,
+          "best": "graph.v3",
+          "allowed": [
+            "graph.v3"
+          ]
+        }
+      ]
+    },
+    "small": {
+      "decision": "MORE_REPLAY",
+      "primary": null,
+      "segments": [
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "current",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 20,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 20,
+              "p95": 93,
+              "ok": false
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 20,
+              "p95": 56,
+              "ok": false
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 20,
+              "p95": 53,
+              "ok": false
+            }
+          ],
+          "ready": false,
+          "best": null,
+          "allowed": []
+        },
+        {
+          "context": {
+            "tenant": "demo",
+            "permission": "buyer.self",
+            "state": "archived",
+            "scale": "small",
+            "freshness": "snapshot",
+            "version": "bundle.1"
+          },
+          "n": 40,
+          "stats": [
+            {
+              "path": "apiMerge.v2",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 68,
+              "ok": true
+            },
+            {
+              "path": "graph.v3",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 54,
+              "ok": true
+            },
+            {
+              "path": "template.v1",
+              "missing": 0,
+              "blocked": 0,
+              "bad": 0,
+              "valid": 40,
+              "p95": 103,
+              "ok": true
+            }
+          ],
+          "ready": true,
+          "best": "graph.v3",
+          "allowed": [
+            "graph.v3"
+          ]
+        }
+      ]
+    }
+  }
+}

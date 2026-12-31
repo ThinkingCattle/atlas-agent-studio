@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Atlas 4.3 · 企业业务 Agent 融合设计</title>
+<style>
+:root{--ink:#182f3e;--sub:#516675;--line:#d4e1e7;--sea:#006e62;--mist:#eaf6f1;--warn:#a2471a;--blue:#27507c}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:var(--ink);font:16px/1.82 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1470px;display:grid;grid-template-columns:226px minmax(0,1fr);margin:auto;gap:32px;padding:0 38px 65px}
+aside{position:sticky;top:0;align-self:start;max-height:99vh;overflow:auto;padding:37px 0 18px}
+.brand{font:800 25px/1.3 system-ui;letter-spacing:.12em;display:flex;align-items:center;gap:11px}.brand span{background:#d7eee6;border-radius:6px;color:var(--sea);font-size:14px;letter-spacing:.04em;padding:4px 7px}
+.small,small{font-size:13px;color:var(--sub)}
+nav{margin:25px 0 15px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav a{display:block;line-height:1.5;padding:9px 7px;font-size:14px;border-radius:7px}nav b{margin-right:9px;font:600 12px monospace;color:var(--sea)}
+nav a:hover,nav a.on{background:#dceee9;color:#004f46}
+main{min-width:0;overflow-wrap:anywhere}
+header{padding:40px 0 10px}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.09em;color:var(--sea)}
+h1,h2,h3{line-height:1.4;letter-spacing:-.02em}
+h1{font-size:clamp(27px,3vw,41px);margin:9px 0 14px}header p{margin-top:0;font-size:16px;max-width:1000px}
+h2{font-size:25px;padding-top:34px;border-top:1px solid var(--line);margin:42px 0 16px;scroll-margin-top:12px}
+article h2:first-child{margin-top:0;border:0;padding-top:0}h2 span{font:600 16px monospace;color:var(--sea);padding-right:12px}
+h3{font-size:19px;margin:30px 0 8px}p{margin:8px 0 15px}li{padding-bottom:7px}ul,ol{padding-left:1.45em}
+article,#lab{border:1px solid var(--line);background:#fff;border-radius:16px}
+article{padding:clamp(17px,3vw,46px);margin-top:28px}aside p{margin-top:16px}
+blockquote{margin:20px 0;background:var(--mist);border-left:4px solid var(--sea);padding:12px 17px;border-radius:0 8px 8px 0}
+blockquote p{margin:0}.tbl{display:block;overflow:auto;border:1px solid var(--line);border-radius:8px;margin:17px 0}
+table{width:100%;min-width:590px;border-collapse:collapse;font-size:14px;line-height:1.75}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid #dce4ea;vertical-align:top;min-width:87px}
+td:first-child{color:#12493f;font-weight:600;width:19%}tbody tr:nth-child(even){background:#f6f9fa}tbody tr:last-child td{border:0}th{background:#203f52;color:white;font-weight:500}
+#lab{overflow:hidden;scroll-margin-top:10px}
+.labhead{display:flex;gap:18px;justify-content:space-between;align-items:center;padding:20px 24px;background:#183747;color:white}
+.labhead strong{font-size:19px}.labhead small{color:#bde0d8}.controls{display:flex;gap:12px;flex-wrap:wrap}
+label{font-size:13px;color:#cef1e5;white-space:nowrap}select{display:block;min-width:150px;margin-top:3px;border:1px solid #69878e;color:white;background:#24495a;border-radius:7px;padding:7px;font-size:14px;cursor:pointer}
+select:disabled{opacity:.6}
+.scenario{padding:16px 23px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+#route{flex:none;white-space:nowrap;background:var(--mist);color:var(--sea);padding:2px 11px;border-radius:5px;font-family:monospace;font-weight:700}
+.board{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(275px,1fr)}
+.engine{background:radial-gradient(#cadadf .85px,transparent 1px) #f4f8fa;background-size:15px 15px;padding:22px;min-width:0}
+#nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px}
+.node{border:1px solid #b1c8cf;background:white;border-radius:9px;color:#6a8090;padding:11px 9px;text-align:left;position:relative;cursor:pointer;box-shadow:0 2px 3px #21445508;font-family:inherit}
+.node:nth-child(4){grid-area:2/3}
+.node:nth-child(5){grid-area:2/2}
+.node:nth-child(6){grid-area:2/1}
+.node>strong,.node>small{display:block}.node>strong{font-size:15px;margin:5px 0}.node>small{font-size:12px;color:inherit;overflow-wrap:anywhere}
+.node i{font:600 11px monospace;font-style:normal;letter-spacing:.05em}
+.node:after{position:absolute;right:-21px;top:calc(50% - 10px);content:'→';color:#60848e;font:17px/20px system-ui}
+.node:nth-child(3):after{content:'↓';top:auto;bottom:-25px;right:48%}
+.node:nth-child(n+4):after{content:'←';left:-21px;right:auto}.node:last-child:after{display:none}
+.node.done{border-color:#6db2a2;color:#12594c;background:#effbf7}
+.node.halt{border-color:#d79c73;color:#8c3613;background:#fff4e8}
+.node[aria-pressed=true]{outline:2px solid var(--blue);outline-offset:2px}
+#detail{font-size:14px;background:#ffffffed;line-height:1.7;border:1px solid var(--line);border-radius:9px;padding:12px 15px;margin-top:20px}
+#detail strong{display:block;font-size:13px;color:var(--blue);margin-bottom:5px}
+.out{padding:20px 23px;min-width:0;border-left:1px solid var(--line)}
+#state{font:700 14px/1.5 monospace;letter-spacing:.07em;color:var(--sea)}
+#state.stop{color:var(--warn)}#answer{margin:10px 0;font-size:15px}#answer b{font:700 26px/1.4 system-ui;color:var(--ink);display:block;letter-spacing:-.01em}
+#answer div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e5eced;padding:4px 0;font-size:14px}
+#answer div span:first-child{flex:none}#answer div span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+#meter{display:block;padding:9px 0;font-size:13px;color:var(--sub)}
+details{border-top:1px solid var(--line);padding:10px 23px;font-size:13px;color:var(--sub)}summary{cursor:pointer}pre{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:1150px){.wrap{grid-template-columns:190px minmax(0,1fr);padding:0 20px 50px;gap:19px}.board{grid-template-columns:1fr}.out{border-left:0;border-top:1px solid var(--line)}.labhead{flex-wrap:wrap}}
+@media(max-width:850px){.wrap{display:block;padding:0 14px 40px}aside{position:static;max-height:none;padding:15px 0 0}.brand{font-size:21px}nav{margin:10px 0 0;padding:5px 0;display:flex;overflow:auto;white-space:nowrap}aside p{display:none}header{padding:20px 4px 10px}h2{font-size:21px}body{font-size:15px}}
+@media(max-width:540px){.wrap{padding:0 10px 30px}.engine{padding:16px 11px}#nodes{gap:26px 19px}.node{padding:8px 4px}.node>strong{font-size:13px}.node:after{right:-18px;font-size:14px}.node:nth-child(n+4):after{left:-17px}.node>small{font-size:11px}.labhead,.out,.scenario{padding:13px 15px}.controls{width:100%;flex-wrap:nowrap;gap:8px}.controls label{min-width:0;flex:1}select{width:100%;min-width:0;font-size:13px}.scenario{font-size:14px}article{padding:15px}#detail{padding:10px}}
+@media print{.wrap{display:block;padding:0}aside,details,.controls{display:none}article{padding:0;border:0}.board{display:block}.tbl{overflow:visible}table{min-width:0;font-size:9pt}td,th{min-width:0;padding:4px}th,.labhead,.labhead small{color:black;background:#eee}tr,blockquote,#lab{break-inside:avoid}h2,h3{break-after:avoid}body{font-size:10pt;background:white}}
+</style></head>
+<body id="top"><div class="wrap"><aside><a class="brand" href="#top">ATLAS<span>4.3</span></a>
+<nav><a href="#lab"><b>↳</b>交互演练</a>%%NAV%%</nav>
+<p class="small">方案评审稿 · 只读业务<br>本页可离线使用。小屏可左右滑动表格和章节导航。</p></aside>
+<main><header><div class="eyebrow">原版 4.2 × 企业计费 × 自优化</div><h1>Atlas 4.3 融合设计</h1>%%INTRO%%</header>
+<section id="lab"><div class="labhead"><div><strong>从原问到交付</strong><br><small>预录路由 · ES5 本地核算 · 合成账本</small></div><div class="controls">
+<label>客户场景<select id="scene"></select></label><label>故障模拟<select id="fault">
+<option value="normal">正常输入</option><option value="deny">账户未授权</option><option value="rewrite">原问被改写</option><option value="missing">缺一份账单</option><option value="snapshot">快照不一致</option><option value="money">金额差一分</option><option value="timeout">读取超时</option>
+</select></label></div></div>
+<div class="scenario"><span id="route"></span><strong id="query"></strong></div>
+<div class="board"><div class="engine"><div id="nodes" aria-label="执行步骤"></div><div id="detail"></div></div>
+<div class="out" aria-live="polite"><div id="state"></div><div id="answer"></div><small id="meter"></small></div></div>
+<details><summary>查看演练记录与终态 JSON</summary><pre id="raw"></pre></details></section>
+<article>%%BODY%%</article></main></div>
+<script>%%ENGINE%%
+%%REPLAY%%
+var ledger=%%LEDGER%%, scenes=%%SCENES%%;
+var $=id=>document.getElementById(id);
+scenes.forEach(s=>$('scene').add(new Option(s.label,s.id)));
+const titles=['判断需求','核对原问','预检范围','按期读取','金额核对','结果交付'];
+const who=['主 Agent','工具守卫','受信宿主','私有工作流','账务脚本','主 Agent'];
+function show(){
+ var s=scenes.find(z=>z.id===$('scene').value);
+ $('fault').disabled=!s.periods.length;
+ if($('fault').disabled)$('fault').value='normal';
+ var r=replay43(s,$('fault').value,scenes,ledger,Atlas43),x=r.result;
+ $('query').textContent=s.query;$('route').textContent=s.route;
+ var stop=!['COMPLETE','EXPLAIN'].includes(x.status);
+ var info=[s.why+' '+(s.skills.length?'建议加载 '+s.skills.join('、')+'。':''),
+ '调用 '+s.tool+'，核对原问和目标。'+(s.cap?'能力为 '+s.cap+'。':'')+'预设行动由演示器提供。',
+ '读取前验证所需期间及授权账户。任一期不满足，全部停止。合成身份仅用于本页演示。',
+ '按请求顺序读取 '+s.periods.join('、')+' 的已封账记录。相同数据任务只执行一次。',
+ '按整数分核对版本、币种、税口径、账户覆盖和表头。分组对账还需核对差额与各项贡献之和。',
+ '只交付核实的字段，保留范围、单位和例外。解释费用变化时不推断真实原因。'];
+ $('nodes').replaceChildren();
+ function inspect(i){
+   const visited=i<=r.stage;
+   const title=(i+1)+' · '+titles[i]+(visited?'':'   /   未执行');
+   $('detail').replaceChildren();
+   const h=document.createElement('strong');h.textContent=title;$('detail').append(h,document.createTextNode((visited?info[i]:'流程已在更早阶段结束。')+((stop&&i===r.stage)?' '+x.message:'')));
+   [...$('nodes').children].forEach((n,j)=>n.setAttribute('aria-pressed',String(j===i)));
+ }
+ titles.forEach((t,i)=>{
+   const b=document.createElement('button');
+   b.className='node '+(i<r.stage?'done':i===r.stage?(stop?'halt':'done'):'');
+   b.innerHTML='<i>0'+(i+1)+'</i><strong>'+t+'</strong><small>'+who[i]+'</small>';
+   b.onclick=()=>inspect(i);$('nodes').append(b);
+ });
+ inspect(stop?r.stage:0);
+ $('state').textContent=x.status+(stop?'  /  '+x.code:'');
+ $('state').className=stop?'stop':'';
+ const a=$('answer');a.replaceChildren();
+ function line(k,v){const d=document.createElement('div');[k,v].forEach(x=>{const q=document.createElement('span');q.textContent=x;d.append(q)});a.append(d)}
+ function amount(v){const t=document.createElement('b');t.textContent=v+' 元';a.append(t)}
+ if(x.status==='COMPLETE'){
+   const total=x.total||x.items?.[0].amount||x.reversal;
+   a.append(document.createTextNode(x.scope+' · '+x.periods.at(-1)+' · 含税'+(x.reversal?'冲正净额':'')));
+   if(total) amount(total);
+   (x.groups||[]).forEach(g=>line(g.zone,g.amount));
+   (x.rows||[]).forEach(g=>line('账户 '+g.account,g.amount));
+   if(x.items)line('已封账张数',x.items[1].count+' 张');
+   if(x.delta){line('比 10 月增加',x.delta);x.components.forEach(c=>line(c.kind+'变化', (Number(c.delta)>0?'+':'')+c.delta));const note=document.createElement('small');note.textContent=x.note;a.append(note)}
+ }else a.textContent=x.message;
+ $('meter').textContent='业务读取 '+r.readCount+' 次  ·  '+(s.tool==='none'?'不调用工具':s.tool)+'  ·  点击画布节点查看职责';
+ $('raw').textContent=JSON.stringify({recordedDecision:s,simulation:$('fault').value,observed:r},null,2)
+}
+$('scene').onchange=()=>{$('fault').value='normal';show()};$('fault').onchange=show;show();
+function mark(){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash===location.hash))}
+window.addEventListener('hashchange',mark);mark();
+</script></body></html>

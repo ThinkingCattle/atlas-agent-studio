@@ -1,0 +1,2184 @@
+{
+  "mode": "dry-run",
+  "stats": {
+    "alias": 141,
+    "canonical": 129,
+    "original": 0,
+    "guardSkipped": 27,
+    "metaBad": 0,
+    "drift": 0,
+    "placeholder": 0
+  },
+  "variants": {
+    "canonical:0": 53,
+    "canonical:1": 64,
+    "alias:0": 60,
+    "alias:1": 49,
+    "canonical:2": 12,
+    "alias:2": 32
+  },
+  "kept": [],
+  "skipped": [],
+  "items": [
+    {
+      "id": 311,
+      "code": "instance-self-Customer",
+      "group": "instance-self",
+      "before": "客户 CUS_101 的客户",
+      "after": "请回显客户 CUS_101 这条客户记录",
+      "via": "canonical"
+    },
+    {
+      "id": 312,
+      "code": "instance-self-IndividualCustomer",
+      "group": "instance-self",
+      "before": "个人客户 IND_103 的个人客户",
+      "after": "帮我确认一下个人客户 IND_103 这条个人客户记录",
+      "via": "canonical"
+    },
+    {
+      "id": 313,
+      "code": "instance-self-EnterpriseCustomer",
+      "group": "instance-self",
+      "before": "企业客户 ENT_105 的企业客户",
+      "after": "请回显企业客户 ENT_105 这条企业客户记录",
+      "via": "canonical"
+    },
+    {
+      "id": 314,
+      "code": "instance-self-CustomerHierarchy",
+      "group": "instance-self",
+      "before": "客户层级 CUS_107 的客户层级",
+      "after": "帮我确认一下客户层级 CUS_107 这条客户层级记录",
+      "via": "canonical"
+    },
+    {
+      "id": 315,
+      "code": "instance-self-CustomerContact",
+      "group": "instance-self",
+      "before": "联系人 CUS_109 的联系人",
+      "after": "请回显联系人 CUS_109 这条联系人记录",
+      "via": "canonical"
+    },
+    {
+      "id": 316,
+      "code": "instance-self-CustomerAddress",
+      "group": "instance-self",
+      "before": "客户地址 CUS_111 的客户地址",
+      "after": "帮我确认一下客户地址 CUS_111 这条客户地址记录",
+      "via": "canonical"
+    },
+    {
+      "id": 317,
+      "code": "instance-self-CustomerIdentity",
+      "group": "instance-self",
+      "before": "身份证件 CUS_113 的身份证件",
+      "after": "请回显身份证件 CUS_113 这条身份证件记录",
+      "via": "canonical"
+    },
+    {
+      "id": 318,
+      "code": "instance-self-CustomerSegment",
+      "group": "instance-self",
+      "before": "客户分群 CUS_115 的客户分群",
+      "after": "帮我确认一下客户分群 CUS_115 这条客户分群记录",
+      "via": "canonical"
+    },
+    {
+      "id": 319,
+      "code": "instance-self-CustomerPreference",
+      "group": "instance-self",
+      "before": "客户偏好 CUS_117 的客户偏好",
+      "after": "请回显客户偏好 CUS_117 这条客户偏好记录",
+      "via": "canonical"
+    },
+    {
+      "id": 320,
+      "code": "instance-self-CustomerConsent",
+      "group": "instance-self",
+      "before": "客户授权 CUS_119 的客户授权",
+      "after": "帮我确认一下客户授权 CUS_119 这条客户授权记录",
+      "via": "canonical"
+    },
+    {
+      "id": 321,
+      "code": "instance-self-BillingAccount",
+      "group": "instance-self",
+      "before": "计费账户 BIL_121 的计费账户",
+      "after": "请回显账户 BIL_121 这条账户记录",
+      "via": "alias"
+    },
+    {
+      "id": 322,
+      "code": "instance-self-AccountHierarchy",
+      "group": "instance-self",
+      "before": "账户层级 ACC_123 的账户层级",
+      "after": "帮我确认一下账户层级 ACC_123 这条账户层级记录",
+      "via": "canonical"
+    },
+    {
+      "id": 323,
+      "code": "instance-self-PaymentMethod",
+      "group": "instance-self",
+      "before": "支付方式 PAY_125 的支付方式",
+      "after": "请回显支付方式 PAY_125 这条支付方式记录",
+      "via": "canonical"
+    },
+    {
+      "id": 324,
+      "code": "instance-self-BankMandate",
+      "group": "instance-self",
+      "before": "银行代扣 BAN_127 的银行代扣",
+      "after": "帮我确认一下银行代扣 BAN_127 这条银行代扣记录",
+      "via": "canonical"
+    },
+    {
+      "id": 325,
+      "code": "instance-self-TaxProfile",
+      "group": "instance-self",
+      "before": "税务档案 TAX_129 的税务档案",
+      "after": "请回显税务档案 TAX_129 这条税务档案记录",
+      "via": "canonical"
+    },
+    {
+      "id": 326,
+      "code": "instance-self-AccountGroup",
+      "group": "instance-self",
+      "before": "账户组 ACC_131 的账户组",
+      "after": "帮我确认一下账户组 ACC_131 这条账户组记录",
+      "via": "canonical"
+    },
+    {
+      "id": 327,
+      "code": "instance-self-BillingArrangement",
+      "group": "instance-self",
+      "before": "计费安排 BIL_133 的计费安排",
+      "after": "请回显计费安排 BIL_133 这条计费安排记录",
+      "via": "canonical"
+    },
+    {
+      "id": 328,
+      "code": "instance-self-CurrencyConfig",
+      "group": "instance-self",
+      "before": "币种配置 CUR_135 的币种配置",
+      "after": "帮我确认一下币种配置 CUR_135 这条币种配置记录",
+      "via": "canonical"
+    },
+    {
+      "id": 329,
+      "code": "instance-self-AccountStatusHistory",
+      "group": "instance-self",
+      "before": "账户状态历史 ACC_137 的账户状态历史",
+      "after": "请回显账户状态历史 ACC_137 这条账户状态历史记录",
+      "via": "canonical"
+    },
+    {
+      "id": 330,
+      "code": "instance-self-CoBillingRelation",
+      "group": "instance-self",
+      "before": "合账关系 COB_139 的合账关系",
+      "after": "帮我确认一下合账关系 COB_139 这条合账关系记录",
+      "via": "canonical"
+    },
+    {
+      "id": 331,
+      "code": "instance-self-BillCycle",
+      "group": "instance-self",
+      "before": "账期 BIL_141 的账期",
+      "after": "请回显账期 BIL_141 这条账期记录",
+      "via": "canonical"
+    },
+    {
+      "id": 332,
+      "code": "instance-self-BillRun",
+      "group": "instance-self",
+      "before": "出账批次 BIL_143 的出账批次",
+      "after": "帮我确认一下出账批次 BIL_143 这条出账批次记录",
+      "via": "canonical"
+    },
+    {
+      "id": 333,
+      "code": "instance-self-Invoice",
+      "group": "instance-self",
+      "before": "账单 INV_145 的账单",
+      "after": "请回显月结单 INV_145 这条月结单记录",
+      "via": "alias"
+    },
+    {
+      "id": 334,
+      "code": "instance-self-InvoiceLine",
+      "group": "instance-self",
+      "before": "账单行 INV_147 的账单行",
+      "after": "帮我确认一下明细行 INV_147 这条明细行记录",
+      "via": "alias"
+    },
+    {
+      "id": 335,
+      "code": "instance-self-ChargeItem",
+      "group": "instance-self",
+      "before": "费用项 CHA_149 的费用项",
+      "after": "请回显收费项目 CHA_149 这条收费项目记录",
+      "via": "alias"
+    },
+    {
+      "id": 336,
+      "code": "instance-self-TaxLine",
+      "group": "instance-self",
+      "before": "税费行 TAX_151 的税费行",
+      "after": "帮我确认一下税费 TAX_151 这条税费记录",
+      "via": "alias"
+    },
+    {
+      "id": 337,
+      "code": "instance-self-DiscountAllocation",
+      "group": "instance-self",
+      "before": "折扣分摊 DIS_153 的折扣分摊",
+      "after": "请回显折扣 DIS_153 这条折扣记录",
+      "via": "alias"
+    },
+    {
+      "id": 338,
+      "code": "instance-self-BillFormattingRule",
+      "group": "instance-self",
+      "before": "账单格式规则 BIL_155 的账单格式规则",
+      "after": "帮我确认一下账单格式规则 BIL_155 这条账单格式规则记录",
+      "via": "canonical"
+    },
+    {
+      "id": 339,
+      "code": "instance-self-BillDeliveryLog",
+      "group": "instance-self",
+      "before": "账单投递 BIL_157 的账单投递",
+      "after": "请回显账单投递 BIL_157 这条账单投递记录",
+      "via": "canonical"
+    },
+    {
+      "id": 340,
+      "code": "instance-self-StatementSummary",
+      "group": "instance-self",
+      "before": "账单摘要 STA_159 的账单摘要",
+      "after": "帮我确认一下账单摘要 STA_159 这条账单摘要记录",
+      "via": "canonical"
+    },
+    {
+      "id": 342,
+      "code": "instance-self-BillingException",
+      "group": "instance-self",
+      "before": "计费异常 BIL_163 的计费异常",
+      "after": "请回显计费异常 BIL_163 这条计费异常记录",
+      "via": "canonical"
+    },
+    {
+      "id": 341,
+      "code": "instance-self-ProrationRule",
+      "group": "instance-self",
+      "before": "按比例计费规则 PRO_161 的按比例计费规则",
+      "after": "帮我确认一下按比例计费规则 PRO_161 这条按比例计费规则记录",
+      "via": "canonical"
+    },
+    {
+      "id": 343,
+      "code": "instance-self-ReceivableItem",
+      "group": "instance-self",
+      "before": "应收项 REC_165 的应收项",
+      "after": "请回显应收 REC_165 这条应收记录",
+      "via": "alias"
+    },
+    {
+      "id": 344,
+      "code": "instance-self-OpenItem",
+      "group": "instance-self",
+      "before": "未清项 OPE_167 的未清项",
+      "after": "帮我确认一下未结项 OPE_167 这条未结项记录",
+      "via": "alias"
+    },
+    {
+      "id": 345,
+      "code": "instance-self-AgingBucket",
+      "group": "instance-self",
+      "before": "账龄 AGI_169 的账龄",
+      "after": "请回显账龄 AGI_169 这条账龄记录",
+      "via": "canonical"
+    },
+    {
+      "id": 346,
+      "code": "instance-self-PaymentAllocation",
+      "group": "instance-self",
+      "before": "核销分摊 PAY_171 的核销分摊",
+      "after": "帮我确认一下核销分摊 PAY_171 这条核销分摊记录",
+      "via": "canonical"
+    },
+    {
+      "id": 347,
+      "code": "instance-self-WriteOffRecord",
+      "group": "instance-self",
+      "before": "呆账核销 WRI_173 的呆账核销",
+      "after": "请回显呆账核销 WRI_173 这条呆账核销记录",
+      "via": "canonical"
+    },
+    {
+      "id": 348,
+      "code": "instance-self-BadDebtProvision",
+      "group": "instance-self",
+      "before": "坏账准备 BAD_175 的坏账准备",
+      "after": "帮我确认一下坏账准备 BAD_175 这条坏账准备记录",
+      "via": "canonical"
+    },
+    {
+      "id": 349,
+      "code": "instance-self-RefundRecord",
+      "group": "instance-self",
+      "before": "退款记录 REF_177 的退款记录",
+      "after": "请回显退款记录 REF_177 这条退款记录记录",
+      "via": "canonical"
+    },
+    {
+      "id": 350,
+      "code": "instance-self-CreditNote",
+      "group": "instance-self",
+      "before": "贷项通知 CRE_179 的贷项通知",
+      "after": "帮我确认一下贷项通知 CRE_179 这条贷项通知记录",
+      "via": "canonical"
+    },
+    {
+      "id": 351,
+      "code": "instance-self-DebitNote",
+      "group": "instance-self",
+      "before": "借项通知 DEB_181 的借项通知",
+      "after": "请回显借项通知 DEB_181 这条借项通知记录",
+      "via": "canonical"
+    },
+    {
+      "id": 352,
+      "code": "instance-self-ReconciliationBatch",
+      "group": "instance-self",
+      "before": "对账批次 REC_183 的对账批次",
+      "after": "帮我确认一下对账批次 REC_183 这条对账批次记录",
+      "via": "canonical"
+    },
+    {
+      "id": 353,
+      "code": "instance-self-ProductOffering",
+      "group": "instance-self",
+      "before": "套餐 PRO_185 的套餐",
+      "after": "请回显产品套餐 PRO_185 这条产品套餐记录",
+      "via": "alias"
+    },
+    {
+      "id": 354,
+      "code": "instance-self-BundleOffering",
+      "group": "instance-self",
+      "before": "组合套餐 BUN_187 的组合套餐",
+      "after": "帮我确认一下组合套餐 BUN_187 这条组合套餐记录",
+      "via": "canonical"
+    },
+    {
+      "id": 355,
+      "code": "instance-self-RatePlan",
+      "group": "instance-self",
+      "before": "资费计划 RAT_189 的资费计划",
+      "after": "请回显资费 RAT_189 这条资费记录",
+      "via": "alias"
+    },
+    {
+      "id": 356,
+      "code": "instance-self-PriceComponent",
+      "group": "instance-self",
+      "before": "价格组件 PRI_191 的价格组件",
+      "after": "帮我确认一下价格组件 PRI_191 这条价格组件记录",
+      "via": "canonical"
+    },
+    {
+      "id": 357,
+      "code": "instance-self-TieredPricingRule",
+      "group": "instance-self",
+      "before": "阶梯规则 TIE_193 的阶梯规则",
+      "after": "请回显阶梯规则 TIE_193 这条阶梯规则记录",
+      "via": "canonical"
+    },
+    {
+      "id": 358,
+      "code": "instance-self-AllowanceSpec",
+      "group": "instance-self",
+      "before": "套内额度 ALL_195 的套内额度",
+      "after": "帮我确认一下套内额度 ALL_195 这条套内额度记录",
+      "via": "canonical"
+    },
+    {
+      "id": 359,
+      "code": "instance-self-EligibilityRule",
+      "group": "instance-self",
+      "before": "资格规则 ELI_197 的资格规则",
+      "after": "请回显资格规则 ELI_197 这条资格规则记录",
+      "via": "canonical"
+    },
+    {
+      "id": 360,
+      "code": "instance-self-OfferCompatibilityRule",
+      "group": "instance-self",
+      "before": "兼容规则 OFF_199 的兼容规则",
+      "after": "帮我确认一下兼容规则 OFF_199 这条兼容规则记录",
+      "via": "canonical"
+    },
+    {
+      "id": 361,
+      "code": "instance-self-PromotionCampaign",
+      "group": "instance-self",
+      "before": "促销活动 PRO_201 的促销活动",
+      "after": "请回显促销活动 PRO_201 这条促销活动记录",
+      "via": "canonical"
+    },
+    {
+      "id": 362,
+      "code": "instance-self-TaxCodeMapping",
+      "group": "instance-self",
+      "before": "税码映射 TAX_203 的税码映射",
+      "after": "帮我确认一下税码映射 TAX_203 这条税码映射记录",
+      "via": "canonical"
+    },
+    {
+      "id": 363,
+      "code": "instance-self-CatalogVersion",
+      "group": "instance-self",
+      "before": "目录版本 CAT_205 的目录版本",
+      "after": "请回显目录版本 CAT_205 这条目录版本记录",
+      "via": "canonical"
+    },
+    {
+      "id": 364,
+      "code": "instance-self-AddonSpec",
+      "group": "instance-self",
+      "before": "附加包 ADD_207 的附加包",
+      "after": "帮我确认一下附加包 ADD_207 这条附加包记录",
+      "via": "canonical"
+    },
+    {
+      "id": 365,
+      "code": "instance-self-Subscriber",
+      "group": "instance-self",
+      "before": "用户号码 SUB_209 的用户号码",
+      "after": "请回显号码 SUB_209 这条号码记录",
+      "via": "alias"
+    },
+    {
+      "id": 366,
+      "code": "instance-self-UsageSummary",
+      "group": "instance-self",
+      "before": "用量汇总 USA_211 的用量汇总",
+      "after": "帮我确认一下用量 USA_211 这条用量记录",
+      "via": "alias"
+    },
+    {
+      "id": 367,
+      "code": "instance-self-CDRBatchRef",
+      "group": "instance-self",
+      "before": "详单批次 CDR_213 的详单批次",
+      "after": "请回显详单 CDR_213 这条详单记录",
+      "via": "alias"
+    },
+    {
+      "id": 368,
+      "code": "instance-self-RatingSession",
+      "group": "instance-self",
+      "before": "计费会话 RAT_215 的计费会话",
+      "after": "帮我确认一下计费会话 RAT_215 这条计费会话记录",
+      "via": "canonical"
+    },
+    {
+      "id": 369,
+      "code": "instance-self-RoamingContext",
+      "group": "instance-self",
+      "before": "漫游上下文 ROA_217 的漫游上下文",
+      "after": "请回显漫游上下文 ROA_217 这条漫游上下文记录",
+      "via": "canonical"
+    },
+    {
+      "id": 370,
+      "code": "instance-self-APNOrSliceContext",
+      "group": "instance-self",
+      "before": "切片上下文 APN_219 的切片上下文",
+      "after": "帮我确认一下切片上下文 APN_219 这条切片上下文记录",
+      "via": "canonical"
+    },
+    {
+      "id": 371,
+      "code": "instance-self-UsageThresholdRule",
+      "group": "instance-self",
+      "before": "用量阈值 USA_221 的用量阈值",
+      "after": "请回显用量阈值 USA_221 这条用量阈值记录",
+      "via": "canonical"
+    },
+    {
+      "id": 372,
+      "code": "instance-self-OverageEvent",
+      "group": "instance-self",
+      "before": "超套事件 OVE_223 的超套事件",
+      "after": "帮我确认一下超套 OVE_223 这条超套记录",
+      "via": "alias"
+    },
+    {
+      "id": 373,
+      "code": "instance-self-ZeroRatingPolicy",
+      "group": "instance-self",
+      "before": "零计费策略 ZER_225 的零计费策略",
+      "after": "请回显零计费策略 ZER_225 这条零计费策略记录",
+      "via": "canonical"
+    },
+    {
+      "id": 374,
+      "code": "instance-self-UsageAdjustment",
+      "group": "instance-self",
+      "before": "用量调整 USA_227 的用量调整",
+      "after": "帮我确认一下用量调整 USA_227 这条用量调整记录",
+      "via": "canonical"
+    },
+    {
+      "id": 375,
+      "code": "instance-self-FinancialTransaction",
+      "group": "instance-self",
+      "before": "资金交易 FIN_229 的资金交易",
+      "after": "请回显交易 FIN_229 这条交易记录",
+      "via": "alias"
+    },
+    {
+      "id": 376,
+      "code": "instance-self-PaymentTransaction",
+      "group": "instance-self",
+      "before": "支付交易 PAY_231 的支付交易",
+      "after": "帮我确认一下支付交易 PAY_231 这条支付交易记录",
+      "via": "canonical"
+    },
+    {
+      "id": 377,
+      "code": "instance-self-TopUpOrder",
+      "group": "instance-self",
+      "before": "充值订单 TOP_233 的充值订单",
+      "after": "请回显充值订单 TOP_233 这条充值订单记录",
+      "via": "canonical"
+    },
+    {
+      "id": 378,
+      "code": "instance-self-SettlementBatch",
+      "group": "instance-self",
+      "before": "结算批次 SET_235 的结算批次",
+      "after": "帮我确认一下结算批次 SET_235 这条结算批次记录",
+      "via": "canonical"
+    },
+    {
+      "id": 379,
+      "code": "instance-self-ClearingRecord",
+      "group": "instance-self",
+      "before": "清算记录 CLE_237 的清算记录",
+      "after": "请回显清算记录 CLE_237 这条清算记录记录",
+      "via": "canonical"
+    },
+    {
+      "id": 380,
+      "code": "instance-self-ChargebackEvent",
+      "group": "instance-self",
+      "before": "拒付事件 CHA_239 的拒付事件",
+      "after": "帮我确认一下拒付事件 CHA_239 这条拒付事件记录",
+      "via": "canonical"
+    },
+    {
+      "id": 381,
+      "code": "instance-self-GatewayResponse",
+      "group": "instance-self",
+      "before": "网关响应 GAT_241 的网关响应",
+      "after": "请回显网关响应 GAT_241 这条网关响应记录",
+      "via": "canonical"
+    },
+    {
+      "id": 382,
+      "code": "instance-self-FXConversionLog",
+      "group": "instance-self",
+      "before": "汇率转换 FXC_243 的汇率转换",
+      "after": "帮我确认一下汇率转换 FXC_243 这条汇率转换记录",
+      "via": "canonical"
+    },
+    {
+      "id": 383,
+      "code": "instance-self-VoucherRedemption",
+      "group": "instance-self",
+      "before": "代金券核销 VOU_245 的代金券核销",
+      "after": "请回显代金券核销 VOU_245 这条代金券核销记录",
+      "via": "canonical"
+    },
+    {
+      "id": 384,
+      "code": "instance-self-FeeDeductionLog",
+      "group": "instance-self",
+      "before": "手续费扣减 FEE_247 的手续费扣减",
+      "after": "帮我确认一下手续费扣减 FEE_247 这条手续费扣减记录",
+      "via": "canonical"
+    },
+    {
+      "id": 385,
+      "code": "instance-self-BalanceBucket",
+      "group": "instance-self",
+      "before": "余额账本 BAL_249 的余额账本",
+      "after": "请回显账本 BAL_249 这条账本记录",
+      "via": "alias"
+    },
+    {
+      "id": 386,
+      "code": "instance-self-BucketTypeSpec",
+      "group": "instance-self",
+      "before": "账本类型 BUC_251 的账本类型",
+      "after": "帮我确认一下账本类型 BUC_251 这条账本类型记录",
+      "via": "canonical"
+    },
+    {
+      "id": 387,
+      "code": "instance-self-ConsumptionPriorityRule",
+      "group": "instance-self",
+      "before": "抵扣优先级 CON_253 的抵扣优先级",
+      "after": "请回显抵扣优先级 CON_253 这条抵扣优先级记录",
+      "via": "canonical"
+    },
+    {
+      "id": 388,
+      "code": "instance-self-RolloverPolicy",
+      "group": "instance-self",
+      "before": "结转策略 ROL_255 的结转策略",
+      "after": "帮我确认一下结转策略 ROL_255 这条结转策略记录",
+      "via": "canonical"
+    },
+    {
+      "id": 389,
+      "code": "instance-self-ExpirySchedule",
+      "group": "instance-self",
+      "before": "到期计划 EXP_257 的到期计划",
+      "after": "请回显到期计划 EXP_257 这条到期计划记录",
+      "via": "canonical"
+    },
+    {
+      "id": 390,
+      "code": "instance-self-TransferRecord",
+      "group": "instance-self",
+      "before": "转赠记录 TRA_259 的转赠记录",
+      "after": "帮我确认一下转赠记录 TRA_259 这条转赠记录记录",
+      "via": "canonical"
+    },
+    {
+      "id": 391,
+      "code": "instance-self-ReserveHold",
+      "group": "instance-self",
+      "before": "预占 RES_261 的预占",
+      "after": "请回显预占 RES_261 这条预占记录",
+      "via": "canonical"
+    },
+    {
+      "id": 392,
+      "code": "instance-self-BalanceSnapshot",
+      "group": "instance-self",
+      "before": "余额快照 BAL_263 的余额快照",
+      "after": "帮我确认一下余额快照 BAL_263 这条余额快照记录",
+      "via": "canonical"
+    },
+    {
+      "id": 393,
+      "code": "instance-self-SharedPool",
+      "group": "instance-self",
+      "before": "共享池 SHA_265 的共享池",
+      "after": "请回显共享池 SHA_265 这条共享池记录",
+      "via": "canonical"
+    },
+    {
+      "id": 394,
+      "code": "instance-self-PoolMemberQuota",
+      "group": "instance-self",
+      "before": "成员配额 POO_267 的成员配额",
+      "after": "帮我确认一下成员配额 POO_267 这条成员配额记录",
+      "via": "canonical"
+    },
+    {
+      "id": 395,
+      "code": "instance-self-Contract",
+      "group": "instance-self",
+      "before": "合同 CON_269 的合同",
+      "after": "请回显合约 CON_269 这条合约记录",
+      "via": "alias"
+    },
+    {
+      "id": 396,
+      "code": "instance-self-ContractTerm",
+      "group": "instance-self",
+      "before": "合同条款 CON_271 的合同条款",
+      "after": "帮我确认一下合同条款 CON_271 这条合同条款记录",
+      "via": "canonical"
+    },
+    {
+      "id": 397,
+      "code": "instance-self-Subscription",
+      "group": "instance-self",
+      "before": "合同订购 SUB_273 的合同订购",
+      "after": "请回显合同订购 SUB_273 这条合同订购记录",
+      "via": "canonical"
+    },
+    {
+      "id": 398,
+      "code": "instance-self-CommitmentSchedule",
+      "group": "instance-self",
+      "before": "承诺计划 COM_275 的承诺计划",
+      "after": "帮我确认一下承诺计划 COM_275 这条承诺计划记录",
+      "via": "canonical"
+    },
+    {
+      "id": 399,
+      "code": "instance-self-Milestone",
+      "group": "instance-self",
+      "before": "里程碑 MIL_277 的里程碑",
+      "after": "请回显里程碑 MIL_277 这条里程碑记录",
+      "via": "canonical"
+    },
+    {
+      "id": 400,
+      "code": "instance-self-PenaltyRule",
+      "group": "instance-self",
+      "before": "违约金规则 PEN_279 的违约金规则",
+      "after": "帮我确认一下违约金规则 PEN_279 这条违约金规则记录",
+      "via": "canonical"
+    },
+    {
+      "id": 401,
+      "code": "instance-self-RenewalPolicy",
+      "group": "instance-self",
+      "before": "续约策略 REN_281 的续约策略",
+      "after": "请回显续约策略 REN_281 这条续约策略记录",
+      "via": "canonical"
+    },
+    {
+      "id": 402,
+      "code": "instance-self-TerminationRecord",
+      "group": "instance-self",
+      "before": "终止记录 TER_283 的终止记录",
+      "after": "帮我确认一下终止记录 TER_283 这条终止记录记录",
+      "via": "canonical"
+    },
+    {
+      "id": 403,
+      "code": "instance-self-SLAObligation",
+      "group": "instance-self",
+      "before": "服务等级义务 SLA_285 的服务等级义务",
+      "after": "请回显服务等级义务 SLA_285 这条服务等级义务记录",
+      "via": "canonical"
+    },
+    {
+      "id": 404,
+      "code": "instance-self-CreditProfile",
+      "group": "instance-self",
+      "before": "信用档案 CRE_287 的信用档案",
+      "after": "帮我确认一下信用档案 CRE_287 这条信用档案记录",
+      "via": "canonical"
+    },
+    {
+      "id": 405,
+      "code": "instance-self-CreditLimit",
+      "group": "instance-self",
+      "before": "信用额度 CRE_289 的信用额度",
+      "after": "请回显信用限额 CRE_289 这条信用限额记录",
+      "via": "alias"
+    },
+    {
+      "id": 406,
+      "code": "instance-self-CreditScoreSnapshot",
+      "group": "instance-self",
+      "before": "信用评分快照 CRE_291 的信用评分快照",
+      "after": "帮我确认一下信用评分快照 CRE_291 这条信用评分快照记录",
+      "via": "canonical"
+    },
+    {
+      "id": 407,
+      "code": "instance-self-CreditExposure",
+      "group": "instance-self",
+      "before": "信用敞口 CRE_293 的信用敞口",
+      "after": "请回显信用敞口 CRE_293 这条信用敞口记录",
+      "via": "canonical"
+    },
+    {
+      "id": 408,
+      "code": "instance-self-DepositRecord",
+      "group": "instance-self",
+      "before": "保证金 DEP_295 的保证金",
+      "after": "帮我确认一下保证金 DEP_295 这条保证金记录",
+      "via": "canonical"
+    },
+    {
+      "id": 409,
+      "code": "instance-self-GuaranteeInstrument",
+      "group": "instance-self",
+      "before": "担保凭证 GUA_297 的担保凭证",
+      "after": "请回显担保凭证 GUA_297 这条担保凭证记录",
+      "via": "canonical"
+    },
+    {
+      "id": 410,
+      "code": "instance-self-CreditAdjustment",
+      "group": "instance-self",
+      "before": "信用调整 CRE_299 的信用调整",
+      "after": "帮我确认一下信用调整 CRE_299 这条信用调整记录",
+      "via": "canonical"
+    },
+    {
+      "id": 411,
+      "code": "instance-self-CreditAlertEvent",
+      "group": "instance-self",
+      "before": "信用预警 CRE_301 的信用预警",
+      "after": "请回显信用预警 CRE_301 这条信用预警记录",
+      "via": "canonical"
+    },
+    {
+      "id": 412,
+      "code": "instance-self-RiskBlackListFlag",
+      "group": "instance-self",
+      "before": "风险黑名单 RIS_303 的风险黑名单",
+      "after": "帮我确认一下风险黑名单 RIS_303 这条风险黑名单记录",
+      "via": "canonical"
+    },
+    {
+      "id": 413,
+      "code": "instance-self-DunningCase",
+      "group": "instance-self",
+      "before": "催缴案件 DUN_305 的催缴案件",
+      "after": "请回显催收 DUN_305 这条催收记录",
+      "via": "alias"
+    },
+    {
+      "id": 414,
+      "code": "instance-self-DunningScenario",
+      "group": "instance-self",
+      "before": "催缴场景 DUN_307 的催缴场景",
+      "after": "帮我确认一下催缴场景 DUN_307 这条催缴场景记录",
+      "via": "canonical"
+    },
+    {
+      "id": 415,
+      "code": "instance-self-DunningStep",
+      "group": "instance-self",
+      "before": "催缴步骤 DUN_309 的催缴步骤",
+      "after": "请回显催缴步骤 DUN_309 这条催缴步骤记录",
+      "via": "canonical"
+    },
+    {
+      "id": 416,
+      "code": "instance-self-DunningActionLog",
+      "group": "instance-self",
+      "before": "催缴动作 DUN_311 的催缴动作",
+      "after": "帮我确认一下催缴动作 DUN_311 这条催缴动作记录",
+      "via": "canonical"
+    },
+    {
+      "id": 417,
+      "code": "instance-self-PromiseToPay",
+      "group": "instance-self",
+      "before": "承诺付款 PRO_313 的承诺付款",
+      "after": "请回显承诺付款 PRO_313 这条承诺付款记录",
+      "via": "canonical"
+    },
+    {
+      "id": 418,
+      "code": "instance-self-BarServiceEvent",
+      "group": "instance-self",
+      "before": "停机事件 BAR_315 的停机事件",
+      "after": "帮我确认一下停机事件 BAR_315 这条停机事件记录",
+      "via": "canonical"
+    },
+    {
+      "id": 419,
+      "code": "instance-self-ReconnectionEvent",
+      "group": "instance-self",
+      "before": "复机事件 REC_317 的复机事件",
+      "after": "请回显复机事件 REC_317 这条复机事件记录",
+      "via": "canonical"
+    },
+    {
+      "id": 420,
+      "code": "instance-self-CollectionAgencyCase",
+      "group": "instance-self",
+      "before": "委外催收 COL_319 的委外催收",
+      "after": "帮我确认一下委外催收 COL_319 这条委外催收记录",
+      "via": "canonical"
+    },
+    {
+      "id": 421,
+      "code": "instance-self-DunningExemption",
+      "group": "instance-self",
+      "before": "催缴豁免 DUN_321 的催缴豁免",
+      "after": "请回显催缴豁免 DUN_321 这条催缴豁免记录",
+      "via": "canonical"
+    },
+    {
+      "id": 422,
+      "code": "instance-self-DisputeCase",
+      "group": "instance-self",
+      "before": "争议案件 DIS_323 的争议案件",
+      "after": "帮我确认一下投诉工单 DIS_323 这条投诉工单记录",
+      "via": "alias"
+    },
+    {
+      "id": 423,
+      "code": "instance-self-DisputeLineItem",
+      "group": "instance-self",
+      "before": "争议明细 DIS_325 的争议明细",
+      "after": "请回显争议明细 DIS_325 这条争议明细记录",
+      "via": "canonical"
+    },
+    {
+      "id": 424,
+      "code": "instance-self-DisputeReasonCode",
+      "group": "instance-self",
+      "before": "争议原因 DIS_327 的争议原因",
+      "after": "帮我确认一下争议原因 DIS_327 这条争议原因记录",
+      "via": "canonical"
+    },
+    {
+      "id": 425,
+      "code": "instance-self-InvestigationTask",
+      "group": "instance-self",
+      "before": "调查任务 INV_329 的调查任务",
+      "after": "请回显调查任务 INV_329 这条调查任务记录",
+      "via": "canonical"
+    },
+    {
+      "id": 426,
+      "code": "instance-self-EvidenceAttachment",
+      "group": "instance-self",
+      "before": "证据附件 EVI_331 的证据附件",
+      "after": "帮我确认一下证据附件 EVI_331 这条证据附件记录",
+      "via": "canonical"
+    },
+    {
+      "id": 427,
+      "code": "instance-self-AdjustmentApproval",
+      "group": "instance-self",
+      "before": "调账审批 ADJ_333 的调账审批",
+      "after": "请回显调账审批 ADJ_333 这条调账审批记录",
+      "via": "canonical"
+    },
+    {
+      "id": 428,
+      "code": "instance-self-RefundFulfillment",
+      "group": "instance-self",
+      "before": "退款履约 REF_335 的退款履约",
+      "after": "帮我确认一下退款履约 REF_335 这条退款履约记录",
+      "via": "canonical"
+    },
+    {
+      "id": 429,
+      "code": "instance-self-RootCauseTag",
+      "group": "instance-self",
+      "before": "根因标签 ROO_337 的根因标签",
+      "after": "请回显根因 ROO_337 这条根因记录",
+      "via": "alias"
+    },
+    {
+      "id": 430,
+      "code": "instance-self-DisputeSLA",
+      "group": "instance-self",
+      "before": "争议时限 DIS_339 的争议时限",
+      "after": "帮我确认一下争议时限 DIS_339 这条争议时限记录",
+      "via": "canonical"
+    },
+    {
+      "id": 431,
+      "code": "direct-onehop-OWNS_ACCOUNT",
+      "group": "direct-onehop",
+      "before": "客户 CUS_115 的计费账户",
+      "after": "请问客户 CUS_115 名下关联到哪些账户？",
+      "via": "alias"
+    },
+    {
+      "id": 432,
+      "code": "reverse-onehop-OWNS_ACCOUNT",
+      "group": "reverse-onehop",
+      "before": "计费账户 BIL_112 的客户",
+      "after": "帮我查一下，账户 BIL_112 对应的客户是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 433,
+      "code": "direct-onehop-HAS_HIERARCHY_CUSTOMER",
+      "group": "direct-onehop",
+      "before": "客户 CUS_115 的客户层级",
+      "after": "看一下客户 CUS_115 关联着哪些客户层级",
+      "via": "canonical"
+    },
+    {
+      "id": 434,
+      "code": "reverse-onehop-HAS_HIERARCHY_CUSTOMER",
+      "group": "reverse-onehop",
+      "before": "客户层级 CUS_144 的客户",
+      "after": "请问客户层级 CUS_144 名下关联到哪些客户？",
+      "via": "canonical"
+    },
+    {
+      "id": 435,
+      "code": "direct-onehop-HAS_CONTACT",
+      "group": "direct-onehop",
+      "before": "客户 CUS_115 的联系人",
+      "after": "帮我查一下，客户 CUS_115 对应的联系人是什么？",
+      "via": "canonical"
+    },
+    {
+      "id": 436,
+      "code": "reverse-onehop-HAS_CONTACT",
+      "group": "reverse-onehop",
+      "before": "联系人 CUS_115 的客户",
+      "after": "看一下联系人 CUS_115 关联着哪些客户",
+      "via": "canonical"
+    },
+    {
+      "id": 437,
+      "code": "direct-onehop-HAS_ADDRESS",
+      "group": "direct-onehop",
+      "before": "客户 CUS_115 的客户地址",
+      "after": "请问客户 CUS_115 名下关联到哪些客户地址？",
+      "via": "canonical"
+    },
+    {
+      "id": 438,
+      "code": "reverse-onehop-HAS_ADDRESS",
+      "group": "reverse-onehop",
+      "before": "客户地址 CUS_115 的客户",
+      "after": "帮我查一下，客户地址 CUS_115 对应的客户是什么？",
+      "via": "canonical"
+    },
+    {
+      "id": 439,
+      "code": "direct-onehop-HAS_IDENTITY",
+      "group": "direct-onehop",
+      "before": "客户 CUS_115 的身份证件",
+      "after": "看一下客户 CUS_115 关联着哪些身份证件",
+      "via": "canonical"
+    },
+    {
+      "id": 440,
+      "code": "reverse-onehop-HAS_IDENTITY",
+      "group": "reverse-onehop",
+      "before": "身份证件 CUS_115 的客户",
+      "after": "请问身份证件 CUS_115 名下关联到哪些客户？",
+      "via": "canonical"
+    },
+    {
+      "id": 441,
+      "code": "direct-onehop-BELONGS_TO_SEGMENT",
+      "group": "direct-onehop",
+      "before": "客户 CUS_115 的客户分群",
+      "after": "帮我查一下，客户 CUS_115 对应的客户分群是什么？",
+      "via": "canonical"
+    },
+    {
+      "id": 442,
+      "code": "reverse-onehop-BELONGS_TO_SEGMENT",
+      "group": "reverse-onehop",
+      "before": "客户分群 CUS_142 的客户",
+      "after": "看一下客户分群 CUS_142 关联着哪些客户",
+      "via": "canonical"
+    },
+    {
+      "id": 443,
+      "code": "direct-onehop-HAS_ACCOUNT_HIERARCHY",
+      "group": "direct-onehop",
+      "before": "计费账户 BIL_112 的账户层级",
+      "after": "请问账户 BIL_112 名下关联到哪些账户层级？",
+      "via": "alias"
+    },
+    {
+      "id": 444,
+      "code": "reverse-onehop-HAS_ACCOUNT_HIERARCHY",
+      "group": "reverse-onehop",
+      "before": "账户层级 ACC_114 的计费账户",
+      "after": "帮我查一下，账户层级 ACC_114 对应的账户是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 445,
+      "code": "direct-onehop-USES_PAYMENT_METHOD",
+      "group": "direct-onehop",
+      "before": "计费账户 BIL_112 的支付方式",
+      "after": "看一下账户 BIL_112 关联着哪些支付方式",
+      "via": "alias"
+    },
+    {
+      "id": 446,
+      "code": "reverse-onehop-USES_PAYMENT_METHOD",
+      "group": "reverse-onehop",
+      "before": "支付方式 PAY_115 的计费账户",
+      "after": "请问支付方式 PAY_115 名下关联到哪些账户？",
+      "via": "alias"
+    },
+    {
+      "id": 447,
+      "code": "direct-onehop-HAS_TAX_PROFILE",
+      "group": "direct-onehop",
+      "before": "计费账户 BIL_112 的税务档案",
+      "after": "帮我查一下，账户 BIL_112 对应的税务档案是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 448,
+      "code": "reverse-onehop-HAS_TAX_PROFILE",
+      "group": "reverse-onehop",
+      "before": "税务档案 TAX_143 的计费账户",
+      "after": "看一下税务档案 TAX_143 关联着哪些账户",
+      "via": "alias"
+    },
+    {
+      "id": 449,
+      "code": "direct-onehop-HAS_BILL_CYCLE",
+      "group": "direct-onehop",
+      "before": "计费账户 BIL_112 的账期",
+      "after": "请问账户 BIL_112 名下关联到哪些账期？",
+      "via": "alias"
+    },
+    {
+      "id": 450,
+      "code": "reverse-onehop-HAS_BILL_CYCLE",
+      "group": "reverse-onehop",
+      "before": "账期 BIL_113 的计费账户",
+      "after": "帮我查一下，账期 BIL_113 对应的账户是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 451,
+      "code": "direct-onehop-HAS_INVOICE",
+      "group": "direct-onehop",
+      "before": "计费账户 BIL_112 的账单",
+      "after": "看一下账户 BIL_112 关联着哪些月结单",
+      "via": "alias"
+    },
+    {
+      "id": 452,
+      "code": "reverse-onehop-HAS_INVOICE",
+      "group": "reverse-onehop",
+      "before": "账单 INV_116 的计费账户",
+      "after": "请问月结单 INV_116 名下关联到哪些账户？",
+      "via": "alias"
+    },
+    {
+      "id": 453,
+      "code": "direct-onehop-HAS_LINE",
+      "group": "direct-onehop",
+      "before": "账单 INV_116 的账单行",
+      "after": "帮我查一下，月结单 INV_116 对应的明细行是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 454,
+      "code": "reverse-onehop-HAS_LINE",
+      "group": "reverse-onehop",
+      "before": "账单行 INV_117 的账单",
+      "after": "看一下明细行 INV_117 关联着哪些月结单",
+      "via": "alias"
+    },
+    {
+      "id": 455,
+      "code": "direct-onehop-CONTAINS_CHARGE",
+      "group": "direct-onehop",
+      "before": "账单行 INV_117 的费用项",
+      "after": "请问明细行 INV_117 名下关联到哪些收费项目？",
+      "via": "alias"
+    },
+    {
+      "id": 456,
+      "code": "reverse-onehop-CONTAINS_CHARGE",
+      "group": "reverse-onehop",
+      "before": "费用项 CHA_118 的账单行",
+      "after": "帮我查一下，收费项目 CHA_118 对应的明细行是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 457,
+      "code": "direct-onehop-HAS_TAX_LINE",
+      "group": "direct-onehop",
+      "before": "账单 INV_116 的税费行",
+      "after": "看一下月结单 INV_116 关联着哪些税费",
+      "via": "alias"
+    },
+    {
+      "id": 458,
+      "code": "reverse-onehop-HAS_TAX_LINE",
+      "group": "reverse-onehop",
+      "before": "税费行 TAX_119 的账单",
+      "after": "请问税费 TAX_119 名下关联到哪些月结单？",
+      "via": "alias"
+    },
+    {
+      "id": 459,
+      "code": "direct-onehop-HAS_DISCOUNT_ALLOC",
+      "group": "direct-onehop",
+      "before": "账单 INV_116 的折扣分摊",
+      "after": "帮我查一下，月结单 INV_116 对应的折扣是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 460,
+      "code": "reverse-onehop-HAS_DISCOUNT_ALLOC",
+      "group": "reverse-onehop",
+      "before": "折扣分摊 DIS_120 的账单",
+      "after": "看一下折扣 DIS_120 关联着哪些月结单",
+      "via": "alias"
+    },
+    {
+      "id": 461,
+      "code": "direct-onehop-GENERATES_RECEIVABLE",
+      "group": "direct-onehop",
+      "before": "账单 INV_116 的应收项",
+      "after": "请问月结单 INV_116 名下关联到哪些应收？",
+      "via": "alias"
+    },
+    {
+      "id": 462,
+      "code": "reverse-onehop-GENERATES_RECEIVABLE",
+      "group": "reverse-onehop",
+      "before": "应收项 REC_121 的账单",
+      "after": "帮我查一下，应收 REC_121 对应的月结单是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 463,
+      "code": "direct-onehop-HAS_OPEN_ITEM",
+      "group": "direct-onehop",
+      "before": "应收项 REC_121 的未清项",
+      "after": "看一下应收 REC_121 关联着哪些未结项",
+      "via": "alias"
+    },
+    {
+      "id": 464,
+      "code": "reverse-onehop-HAS_OPEN_ITEM",
+      "group": "reverse-onehop",
+      "before": "未清项 OPE_122 的应收项",
+      "after": "请问未结项 OPE_122 名下关联到哪些应收？",
+      "via": "alias"
+    },
+    {
+      "id": 465,
+      "code": "direct-onehop-IN_AGING_BUCKET",
+      "group": "direct-onehop",
+      "before": "应收项 REC_121 的账龄",
+      "after": "帮我查一下，应收 REC_121 对应的账龄是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 466,
+      "code": "reverse-onehop-IN_AGING_BUCKET",
+      "group": "reverse-onehop",
+      "before": "账龄 AGI_123 的应收项",
+      "after": "看一下账龄 AGI_123 关联着哪些应收",
+      "via": "alias"
+    },
+    {
+      "id": 467,
+      "code": "direct-onehop-ALLOCATED_BY",
+      "group": "direct-onehop",
+      "before": "应收项 REC_121 的核销分摊",
+      "after": "请问应收 REC_121 名下关联到哪些核销分摊？",
+      "via": "alias"
+    },
+    {
+      "id": 468,
+      "code": "reverse-onehop-ALLOCATED_BY",
+      "group": "reverse-onehop",
+      "before": "核销分摊 PAY_124 的应收项",
+      "after": "帮我查一下，核销分摊 PAY_124 对应的应收是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 469,
+      "code": "direct-onehop-WRITTEN_OFF_BY",
+      "group": "direct-onehop",
+      "before": "应收项 REC_121 的呆账核销",
+      "after": "看一下应收 REC_121 关联着哪些呆账核销",
+      "via": "alias"
+    },
+    {
+      "id": 470,
+      "code": "reverse-onehop-WRITTEN_OFF_BY",
+      "group": "reverse-onehop",
+      "before": "呆账核销 WRI_125 的应收项",
+      "after": "请问呆账核销 WRI_125 名下关联到哪些应收？",
+      "via": "alias"
+    },
+    {
+      "id": 471,
+      "code": "direct-onehop-INCLUDES_BUNDLE",
+      "group": "direct-onehop",
+      "before": "套餐 PRO_104 的组合套餐",
+      "after": "帮我查一下，产品套餐 PRO_104 对应的组合套餐是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 472,
+      "code": "reverse-onehop-INCLUDES_BUNDLE",
+      "group": "reverse-onehop",
+      "before": "组合套餐 BUN_107 的套餐",
+      "after": "看一下组合套餐 BUN_107 关联着哪些产品套餐",
+      "via": "alias"
+    },
+    {
+      "id": 473,
+      "code": "direct-onehop-HAS_RATE_PLAN",
+      "group": "direct-onehop",
+      "before": "套餐 PRO_104 的资费计划",
+      "after": "请问产品套餐 PRO_104 名下关联到哪些资费？",
+      "via": "alias"
+    },
+    {
+      "id": 474,
+      "code": "reverse-onehop-HAS_RATE_PLAN",
+      "group": "reverse-onehop",
+      "before": "资费计划 RAT_103 的套餐",
+      "after": "帮我查一下，资费 RAT_103 对应的产品套餐是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 475,
+      "code": "direct-onehop-HAS_PRICE_COMPONENT",
+      "group": "direct-onehop",
+      "before": "资费计划 RAT_103 的价格组件",
+      "after": "看一下资费 RAT_103 关联着哪些价格组件",
+      "via": "alias"
+    },
+    {
+      "id": 476,
+      "code": "reverse-onehop-HAS_PRICE_COMPONENT",
+      "group": "reverse-onehop",
+      "before": "价格组件 PRI_102 的资费计划",
+      "after": "请问价格组件 PRI_102 名下关联到哪些资费？",
+      "via": "alias"
+    },
+    {
+      "id": 477,
+      "code": "direct-onehop-HAS_TIER_RULE",
+      "group": "direct-onehop",
+      "before": "价格组件 PRI_102 的阶梯规则",
+      "after": "帮我查一下，价格组件 PRI_102 对应的阶梯规则是什么？",
+      "via": "canonical"
+    },
+    {
+      "id": 478,
+      "code": "reverse-onehop-HAS_TIER_RULE",
+      "group": "reverse-onehop",
+      "before": "阶梯规则 TIE_101 的价格组件",
+      "after": "看一下阶梯规则 TIE_101 关联着哪些价格组件",
+      "via": "canonical"
+    },
+    {
+      "id": 479,
+      "code": "direct-onehop-GRANTS_ALLOWANCE",
+      "group": "direct-onehop",
+      "before": "套餐 PRO_104 的套内额度",
+      "after": "请问产品套餐 PRO_104 名下关联到哪些套内额度？",
+      "via": "alias"
+    },
+    {
+      "id": 480,
+      "code": "reverse-onehop-GRANTS_ALLOWANCE",
+      "group": "reverse-onehop",
+      "before": "套内额度 ALL_105 的套餐",
+      "after": "帮我查一下，套内额度 ALL_105 对应的产品套餐是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 481,
+      "code": "direct-onehop-COMPATIBLE_WITH",
+      "group": "direct-onehop",
+      "before": "套餐 PRO_104 的兼容规则",
+      "after": "看一下产品套餐 PRO_104 关联着哪些兼容规则",
+      "via": "alias"
+    },
+    {
+      "id": 482,
+      "code": "reverse-onehop-COMPATIBLE_WITH",
+      "group": "reverse-onehop",
+      "before": "兼容规则 OFF_106 的套餐",
+      "after": "请问兼容规则 OFF_106 名下关联到哪些产品套餐？",
+      "via": "alias"
+    },
+    {
+      "id": 483,
+      "code": "direct-onehop-SUBSCRIBED_TO",
+      "group": "direct-onehop",
+      "before": "用户号码 SUB_108 的套餐",
+      "after": "帮我查一下，号码 SUB_108 对应的产品套餐是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 484,
+      "code": "reverse-onehop-SUBSCRIBED_TO",
+      "group": "reverse-onehop",
+      "before": "套餐 PRO_104 的用户号码",
+      "after": "看一下产品套餐 PRO_104 关联着哪些号码",
+      "via": "alias"
+    },
+    {
+      "id": 485,
+      "code": "direct-onehop-AGGREGATES_USAGE",
+      "group": "direct-onehop",
+      "before": "用户号码 SUB_108 的用量汇总",
+      "after": "请问号码 SUB_108 名下关联到哪些用量？",
+      "via": "alias"
+    },
+    {
+      "id": 486,
+      "code": "reverse-onehop-AGGREGATES_USAGE",
+      "group": "reverse-onehop",
+      "before": "用量汇总 USA_109 的用户号码",
+      "after": "帮我查一下，用量 USA_109 对应的号码是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 487,
+      "code": "direct-onehop-HAS_CDR_BATCH",
+      "group": "direct-onehop",
+      "before": "用量汇总 USA_109 的详单批次",
+      "after": "看一下用量 USA_109 关联着哪些详单",
+      "via": "alias"
+    },
+    {
+      "id": 488,
+      "code": "reverse-onehop-HAS_CDR_BATCH",
+      "group": "reverse-onehop",
+      "before": "详单批次 CDR_111 的用量汇总",
+      "after": "请问详单 CDR_111 名下关联到哪些用量？",
+      "via": "alias"
+    },
+    {
+      "id": 489,
+      "code": "direct-onehop-HAS_OVERAGE",
+      "group": "direct-onehop",
+      "before": "用量汇总 USA_109 的超套事件",
+      "after": "帮我查一下，用量 USA_109 对应的超套是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 490,
+      "code": "reverse-onehop-HAS_OVERAGE",
+      "group": "reverse-onehop",
+      "before": "超套事件 OVE_110 的用量汇总",
+      "after": "看一下超套 OVE_110 关联着哪些用量",
+      "via": "alias"
+    },
+    {
+      "id": 491,
+      "code": "direct-onehop-PAYS_FOR_SUBSCRIBER",
+      "group": "direct-onehop",
+      "before": "计费账户 BIL_112 的用户号码",
+      "after": "请问账户 BIL_112 名下关联到哪些号码？",
+      "via": "alias"
+    },
+    {
+      "id": 492,
+      "code": "reverse-onehop-PAYS_FOR_SUBSCRIBER",
+      "group": "reverse-onehop",
+      "before": "用户号码 SUB_108 的计费账户",
+      "after": "帮我查一下，号码 SUB_108 对应的账户是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 493,
+      "code": "direct-onehop-EXECUTES_TXN",
+      "group": "direct-onehop",
+      "before": "计费账户 BIL_112 的资金交易",
+      "after": "看一下账户 BIL_112 关联着哪些交易",
+      "via": "alias"
+    },
+    {
+      "id": 494,
+      "code": "reverse-onehop-EXECUTES_TXN",
+      "group": "reverse-onehop",
+      "before": "资金交易 FIN_140 的计费账户",
+      "after": "请问交易 FIN_140 名下关联到哪些账户？",
+      "via": "alias"
+    },
+    {
+      "id": 495,
+      "code": "direct-onehop-SETTLED_IN_BATCH",
+      "group": "direct-onehop",
+      "before": "资金交易 FIN_140 的结算批次",
+      "after": "帮我查一下，交易 FIN_140 对应的结算批次是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 496,
+      "code": "reverse-onehop-SETTLED_IN_BATCH",
+      "group": "reverse-onehop",
+      "before": "结算批次 SET_141 的资金交易",
+      "after": "看一下结算批次 SET_141 关联着哪些交易",
+      "via": "alias"
+    },
+    {
+      "id": 497,
+      "code": "direct-onehop-HOLDS_BUCKET",
+      "group": "direct-onehop",
+      "before": "计费账户 BIL_112 的余额账本",
+      "after": "请问账户 BIL_112 名下关联到哪些账本？",
+      "via": "alias"
+    },
+    {
+      "id": 498,
+      "code": "reverse-onehop-HOLDS_BUCKET",
+      "group": "reverse-onehop",
+      "before": "余额账本 BAL_134 的计费账户",
+      "after": "帮我查一下，账本 BAL_134 对应的账户是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 499,
+      "code": "direct-onehop-FOLLOWS_PRIORITY",
+      "group": "direct-onehop",
+      "before": "余额账本 BAL_134 的抵扣优先级",
+      "after": "看一下账本 BAL_134 关联着哪些抵扣优先级",
+      "via": "alias"
+    },
+    {
+      "id": 500,
+      "code": "reverse-onehop-FOLLOWS_PRIORITY",
+      "group": "reverse-onehop",
+      "before": "抵扣优先级 CON_135 的余额账本",
+      "after": "请问抵扣优先级 CON_135 名下关联到哪些账本？",
+      "via": "alias"
+    },
+    {
+      "id": 501,
+      "code": "direct-onehop-IN_SHARED_POOL",
+      "group": "direct-onehop",
+      "before": "余额账本 BAL_134 的共享池",
+      "after": "帮我查一下，账本 BAL_134 对应的共享池是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 502,
+      "code": "reverse-onehop-IN_SHARED_POOL",
+      "group": "reverse-onehop",
+      "before": "共享池 SHA_136 的余额账本",
+      "after": "看一下共享池 SHA_136 关联着哪些账本",
+      "via": "alias"
+    },
+    {
+      "id": 503,
+      "code": "direct-onehop-GOVERNED_BY_CONTRACT",
+      "group": "direct-onehop",
+      "before": "计费账户 BIL_112 的合同",
+      "after": "请问账户 BIL_112 名下关联到哪些合约？",
+      "via": "alias"
+    },
+    {
+      "id": 504,
+      "code": "reverse-onehop-GOVERNED_BY_CONTRACT",
+      "group": "reverse-onehop",
+      "before": "合同 CON_137 的计费账户",
+      "after": "帮我查一下，合约 CON_137 对应的账户是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 505,
+      "code": "direct-onehop-HAS_SUBSCRIPTION",
+      "group": "direct-onehop",
+      "before": "合同 CON_137 的合同订购",
+      "after": "看一下合约 CON_137 关联着哪些合同订购",
+      "via": "alias"
+    },
+    {
+      "id": 506,
+      "code": "reverse-onehop-HAS_SUBSCRIPTION",
+      "group": "reverse-onehop",
+      "before": "合同订购 SUB_138 的合同",
+      "after": "请问合同订购 SUB_138 名下关联到哪些合约？",
+      "via": "alias"
+    },
+    {
+      "id": 507,
+      "code": "direct-onehop-HAS_MILESTONE",
+      "group": "direct-onehop",
+      "before": "合同 CON_137 的里程碑",
+      "after": "帮我查一下，合约 CON_137 对应的里程碑是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 508,
+      "code": "reverse-onehop-HAS_MILESTONE",
+      "group": "reverse-onehop",
+      "before": "里程碑 MIL_139 的合同",
+      "after": "看一下里程碑 MIL_139 关联着哪些合约",
+      "via": "alias"
+    },
+    {
+      "id": 509,
+      "code": "direct-onehop-HAS_CREDIT_PROFILE",
+      "group": "direct-onehop",
+      "before": "客户 CUS_115 的信用档案",
+      "after": "请问客户 CUS_115 名下关联到哪些信用档案？",
+      "via": "canonical"
+    },
+    {
+      "id": 510,
+      "code": "reverse-onehop-HAS_CREDIT_PROFILE",
+      "group": "reverse-onehop",
+      "before": "信用档案 CRE_131 的客户",
+      "after": "帮我查一下，信用档案 CRE_131 对应的客户是什么？",
+      "via": "canonical"
+    },
+    {
+      "id": 511,
+      "code": "direct-onehop-HAS_CREDIT_LIMIT",
+      "group": "direct-onehop",
+      "before": "信用档案 CRE_131 的信用额度",
+      "after": "看一下信用档案 CRE_131 关联着哪些信用限额",
+      "via": "alias"
+    },
+    {
+      "id": 512,
+      "code": "reverse-onehop-HAS_CREDIT_LIMIT",
+      "group": "reverse-onehop",
+      "before": "信用额度 CRE_132 的信用档案",
+      "after": "请问信用限额 CRE_132 名下关联到哪些信用档案？",
+      "via": "alias"
+    },
+    {
+      "id": 513,
+      "code": "direct-onehop-HAS_EXPOSURE",
+      "group": "direct-onehop",
+      "before": "信用档案 CRE_131 的信用敞口",
+      "after": "帮我查一下，信用档案 CRE_131 对应的信用敞口是什么？",
+      "via": "canonical"
+    },
+    {
+      "id": 514,
+      "code": "reverse-onehop-HAS_EXPOSURE",
+      "group": "reverse-onehop",
+      "before": "信用敞口 CRE_133 的信用档案",
+      "after": "看一下信用敞口 CRE_133 关联着哪些信用档案",
+      "via": "canonical"
+    },
+    {
+      "id": 515,
+      "code": "direct-onehop-TRIGGERS_DUNNING",
+      "group": "direct-onehop",
+      "before": "应收项 REC_121 的催缴案件",
+      "after": "请问应收 REC_121 名下关联到哪些催收？",
+      "via": "alias"
+    },
+    {
+      "id": 516,
+      "code": "reverse-onehop-TRIGGERS_DUNNING",
+      "group": "reverse-onehop",
+      "before": "催缴案件 DUN_126 的应收项",
+      "after": "帮我查一下，催收 DUN_126 对应的应收是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 517,
+      "code": "direct-onehop-HAS_DUNNING_STEP",
+      "group": "direct-onehop",
+      "before": "催缴案件 DUN_126 的催缴步骤",
+      "after": "看一下催收 DUN_126 关联着哪些催缴步骤",
+      "via": "alias"
+    },
+    {
+      "id": 518,
+      "code": "reverse-onehop-HAS_DUNNING_STEP",
+      "group": "reverse-onehop",
+      "before": "催缴步骤 DUN_127 的催缴案件",
+      "after": "请问催缴步骤 DUN_127 名下关联到哪些催收？",
+      "via": "alias"
+    },
+    {
+      "id": 519,
+      "code": "direct-onehop-DISPUTES_INVOICE",
+      "group": "direct-onehop",
+      "before": "争议案件 DIS_128 的账单",
+      "after": "帮我查一下，投诉工单 DIS_128 对应的月结单是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 520,
+      "code": "reverse-onehop-DISPUTES_INVOICE",
+      "group": "reverse-onehop",
+      "before": "账单 INV_116 的争议案件",
+      "after": "看一下月结单 INV_116 关联着哪些投诉工单",
+      "via": "alias"
+    },
+    {
+      "id": 521,
+      "code": "direct-onehop-DISPUTES_LINE",
+      "group": "direct-onehop",
+      "before": "争议案件 DIS_128 的争议明细",
+      "after": "请问投诉工单 DIS_128 名下关联到哪些争议明细？",
+      "via": "alias"
+    },
+    {
+      "id": 522,
+      "code": "reverse-onehop-DISPUTES_LINE",
+      "group": "reverse-onehop",
+      "before": "争议明细 DIS_129 的争议案件",
+      "after": "帮我查一下，争议明细 DIS_129 对应的投诉工单是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 523,
+      "code": "direct-onehop-HAS_ROOT_CAUSE",
+      "group": "direct-onehop",
+      "before": "争议案件 DIS_128 的根因标签",
+      "after": "看一下投诉工单 DIS_128 关联着哪些根因",
+      "via": "alias"
+    },
+    {
+      "id": 524,
+      "code": "reverse-onehop-HAS_ROOT_CAUSE",
+      "group": "reverse-onehop",
+      "before": "根因标签 ROO_130 的争议案件",
+      "after": "请问根因 ROO_130 名下关联到哪些投诉工单？",
+      "via": "alias"
+    },
+    {
+      "id": 525,
+      "code": "multi-hop-01",
+      "group": "multi-hop",
+      "before": "账单 INV_116 的费用项",
+      "after": "帮我查一下，月结单 INV_116 对应的收费项目是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 526,
+      "code": "multi-hop-02",
+      "group": "multi-hop",
+      "before": "账单 INV_116 的根因标签",
+      "after": "看一下月结单 INV_116 关联着哪些根因",
+      "via": "alias"
+    },
+    {
+      "id": 527,
+      "code": "multi-hop-03",
+      "group": "multi-hop",
+      "before": "价格组件 PRI_102 的套餐",
+      "after": "请问价格组件 PRI_102 名下关联到哪些产品套餐？",
+      "via": "alias"
+    },
+    {
+      "id": 528,
+      "code": "multi-hop-04",
+      "group": "multi-hop",
+      "before": "资费计划 RAT_103 的套内额度",
+      "after": "帮我查一下，资费 RAT_103 对应的套内额度是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 529,
+      "code": "multi-hop-05",
+      "group": "multi-hop",
+      "before": "资费计划 RAT_103 的阶梯规则",
+      "after": "看一下资费 RAT_103 关联着哪些阶梯规则",
+      "via": "alias"
+    },
+    {
+      "id": 530,
+      "code": "multi-hop-06",
+      "group": "multi-hop",
+      "before": "阶梯规则 TIE_101 的资费计划",
+      "after": "请问阶梯规则 TIE_101 名下关联到哪些资费？",
+      "via": "alias"
+    },
+    {
+      "id": 531,
+      "code": "multi-hop-07",
+      "group": "multi-hop",
+      "before": "价格组件 PRI_102 的套内额度",
+      "after": "帮我查一下，价格组件 PRI_102 对应的套内额度是什么？",
+      "via": "canonical"
+    },
+    {
+      "id": 532,
+      "code": "multi-hop-08",
+      "group": "multi-hop",
+      "before": "价格组件 PRI_102 的组合套餐",
+      "after": "看一下价格组件 PRI_102 关联着哪些组合套餐",
+      "via": "canonical"
+    },
+    {
+      "id": 533,
+      "code": "multi-hop-09",
+      "group": "multi-hop",
+      "before": "价格组件 PRI_102 的兼容规则",
+      "after": "请问价格组件 PRI_102 名下关联到哪些兼容规则？",
+      "via": "canonical"
+    },
+    {
+      "id": 534,
+      "code": "multi-hop-10",
+      "group": "multi-hop",
+      "before": "价格组件 PRI_102 的用户号码",
+      "after": "帮我查一下，价格组件 PRI_102 对应的号码是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 535,
+      "code": "multi-hop-11",
+      "group": "multi-hop",
+      "before": "资费计划 RAT_103 的用量汇总",
+      "after": "看一下资费 RAT_103 关联着哪些用量",
+      "via": "alias"
+    },
+    {
+      "id": 536,
+      "code": "multi-hop-12",
+      "group": "multi-hop",
+      "before": "阶梯规则 TIE_101 的套餐",
+      "after": "请问阶梯规则 TIE_101 名下关联到哪些产品套餐？",
+      "via": "alias"
+    },
+    {
+      "id": 537,
+      "code": "multi-hop-13",
+      "group": "multi-hop",
+      "before": "价格组件 PRI_102 的计费账户",
+      "after": "帮我查一下，价格组件 PRI_102 对应的账户是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 538,
+      "code": "multi-hop-14",
+      "group": "multi-hop",
+      "before": "价格组件 PRI_102 的用量汇总",
+      "after": "看一下价格组件 PRI_102 关联着哪些用量",
+      "via": "alias"
+    },
+    {
+      "id": 539,
+      "code": "multi-hop-15",
+      "group": "multi-hop",
+      "before": "阶梯规则 TIE_101 的套内额度",
+      "after": "请问阶梯规则 TIE_101 名下关联到哪些套内额度？",
+      "via": "canonical"
+    },
+    {
+      "id": 540,
+      "code": "multi-hop-16",
+      "group": "multi-hop",
+      "before": "阶梯规则 TIE_101 的组合套餐",
+      "after": "帮我查一下，阶梯规则 TIE_101 对应的组合套餐是什么？",
+      "via": "canonical"
+    },
+    {
+      "id": 541,
+      "code": "multi-hop-17",
+      "group": "multi-hop",
+      "before": "阶梯规则 TIE_101 的兼容规则",
+      "after": "看一下阶梯规则 TIE_101 关联着哪些兼容规则",
+      "via": "canonical"
+    },
+    {
+      "id": 542,
+      "code": "multi-hop-18",
+      "group": "multi-hop",
+      "before": "阶梯规则 TIE_101 的用户号码",
+      "after": "请问阶梯规则 TIE_101 名下关联到哪些号码？",
+      "via": "alias"
+    },
+    {
+      "id": 543,
+      "code": "multi-hop-19",
+      "group": "multi-hop",
+      "before": "客户 CUS_115 的催缴步骤",
+      "after": "帮我查一下，客户 CUS_115 对应的催缴步骤是什么？",
+      "via": "canonical"
+    },
+    {
+      "id": 544,
+      "code": "multi-hop-20",
+      "group": "multi-hop",
+      "before": "价格组件 PRI_102 的账期",
+      "after": "看一下价格组件 PRI_102 关联着哪些账期",
+      "via": "canonical"
+    },
+    {
+      "id": 545,
+      "code": "multi-hop-21",
+      "group": "multi-hop",
+      "before": "价格组件 PRI_102 的详单批次",
+      "after": "请问价格组件 PRI_102 名下关联到哪些详单？",
+      "via": "alias"
+    },
+    {
+      "id": 546,
+      "code": "multi-hop-22",
+      "group": "multi-hop",
+      "before": "价格组件 PRI_102 的超套事件",
+      "after": "帮我查一下，价格组件 PRI_102 对应的超套是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 547,
+      "code": "multi-hop-23",
+      "group": "multi-hop",
+      "before": "阶梯规则 TIE_101 的计费账户",
+      "after": "看一下阶梯规则 TIE_101 关联着哪些账户",
+      "via": "alias"
+    },
+    {
+      "id": 548,
+      "code": "multi-hop-24",
+      "group": "multi-hop",
+      "before": "阶梯规则 TIE_101 的用量汇总",
+      "after": "请问阶梯规则 TIE_101 名下关联到哪些用量？",
+      "via": "alias"
+    },
+    {
+      "id": 549,
+      "code": "multi-hop-25",
+      "group": "multi-hop",
+      "before": "客户 CUS_115 的阶梯规则",
+      "after": "帮我查一下，客户 CUS_115 对应的阶梯规则是什么？",
+      "via": "canonical"
+    },
+    {
+      "id": 550,
+      "code": "multi-hop-26",
+      "group": "multi-hop",
+      "before": "阶梯规则 TIE_101 的账户层级",
+      "after": "看一下阶梯规则 TIE_101 关联着哪些账户层级",
+      "via": "canonical"
+    },
+    {
+      "id": 551,
+      "code": "multi-hop-27",
+      "group": "multi-hop",
+      "before": "阶梯规则 TIE_101 的账期",
+      "after": "请问阶梯规则 TIE_101 名下关联到哪些账期？",
+      "via": "canonical"
+    },
+    {
+      "id": 552,
+      "code": "multi-hop-28",
+      "group": "multi-hop",
+      "before": "阶梯规则 TIE_101 的详单批次",
+      "after": "帮我查一下，阶梯规则 TIE_101 对应的详单是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 553,
+      "code": "multi-hop-29",
+      "group": "multi-hop",
+      "before": "阶梯规则 TIE_101 的客户",
+      "after": "看一下阶梯规则 TIE_101 关联着哪些客户",
+      "via": "canonical"
+    },
+    {
+      "id": 554,
+      "code": "multi-hop-30",
+      "group": "multi-hop",
+      "before": "阶梯规则 TIE_101 的超套事件",
+      "after": "请问阶梯规则 TIE_101 名下关联到哪些超套？",
+      "via": "alias"
+    },
+    {
+      "id": 555,
+      "code": "path-no-evidence",
+      "group": "path-negative",
+      "before": "客户 CUS_901 的账单",
+      "after": "帮我查一下，客户 CUS_901 对应的月结单是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 556,
+      "code": "path-not-found",
+      "group": "path-negative",
+      "before": "账单 INV_999 的账单行",
+      "after": "看一下月结单 INV_999 关联着哪些明细行",
+      "via": "alias"
+    },
+    {
+      "id": 557,
+      "code": "path-no-structural",
+      "group": "path-negative",
+      "before": "客户 CUS_901 的资格规则",
+      "after": "请问客户 CUS_901 名下关联到哪些资格规则？",
+      "via": "canonical"
+    },
+    {
+      "id": 558,
+      "code": "path-no-structural-2",
+      "group": "path-negative",
+      "before": "账单 INV_903 的资格规则",
+      "after": "帮我查一下，月结单 INV_903 对应的资格规则是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 559,
+      "code": "path-invalid-endpoint",
+      "group": "path-negative",
+      "before": "计费账户 BIL_911 的账单",
+      "after": "看一下账户 BIL_911 关联着哪些月结单",
+      "via": "alias"
+    },
+    {
+      "id": 560,
+      "code": "path-limit-11",
+      "group": "path-negative",
+      "before": "账单 INV_951 的账单行",
+      "after": "请问月结单 INV_951 名下关联到哪些明细行？",
+      "via": "alias"
+    },
+    {
+      "id": 561,
+      "code": "path-limit-10-boundary",
+      "group": "path-negative",
+      "before": "账单 INV_963 的账单行",
+      "after": "帮我查一下，月结单 INV_963 对应的明细行是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 562,
+      "code": "path-over-limit-9",
+      "group": "path-negative",
+      "before": "阶梯规则 TIE_101 的催缴步骤",
+      "after": "看一下阶梯规则 TIE_101 关联着哪些催缴步骤",
+      "via": "canonical"
+    },
+    {
+      "id": 563,
+      "code": "path-over-limit-8",
+      "group": "path-negative",
+      "before": "阶梯规则 TIE_101 的未清项",
+      "after": "请问阶梯规则 TIE_101 名下关联到哪些未结项？",
+      "via": "alias"
+    },
+    {
+      "id": 564,
+      "code": "path-over-limit-7",
+      "group": "path-negative",
+      "before": "阶梯规则 TIE_101 的应收项",
+      "after": "帮我查一下，阶梯规则 TIE_101 对应的应收是什么？",
+      "via": "alias"
+    },
+    {
+      "id": 565,
+      "code": "amount-match-invoice",
+      "group": "amount-verify",
+      "before": "账单 INV_922 金额=100.00",
+      "after": "请核对一下月结单 INV_922 金额应为 100.00",
+      "via": "alias"
+    },
+    {
+      "id": 566,
+      "code": "amount-mismatch-low",
+      "group": "amount-verify",
+      "before": "账单 INV_922 金额=99.99",
+      "after": "帮我核对月结单 INV_922，金额等于 99.99",
+      "via": "alias"
+    },
+    {
+      "id": 567,
+      "code": "amount-mismatch-high",
+      "group": "amount-verify",
+      "before": "账单 INV_922 金额=100.01",
+      "after": "请核对一下月结单 INV_922 金额应为 100.01",
+      "via": "alias"
+    },
+    {
+      "id": 568,
+      "code": "amount-overprecision",
+      "group": "amount-verify",
+      "before": "账单 INV_922 金额=100.001",
+      "after": "帮我核对月结单 INV_922，金额等于 100.001",
+      "via": "alias"
+    },
+    {
+      "id": 569,
+      "code": "amount-negative-claim",
+      "group": "amount-verify",
+      "before": "账单 INV_922 金额=-1.00",
+      "after": "请核对一下月结单 INV_922 金额应为 -1.00",
+      "via": "alias"
+    },
+    {
+      "id": 570,
+      "code": "amount-line",
+      "group": "amount-verify",
+      "before": "账单行 INV_923 金额=80.00",
+      "after": "帮我核对明细行 INV_923，金额等于 80.00",
+      "via": "alias"
+    },
+    {
+      "id": 571,
+      "code": "amount-charge",
+      "group": "amount-verify",
+      "before": "费用项 CHA_924 金额=80.00",
+      "after": "请核对一下收费项目 CHA_924 金额应为 80.00",
+      "via": "alias"
+    },
+    {
+      "id": 572,
+      "code": "amount-tax",
+      "group": "amount-verify",
+      "before": "税费行 TAX_927 金额=6.00",
+      "after": "帮我核对税费 TAX_927，金额等于 6.00",
+      "via": "alias"
+    },
+    {
+      "id": 573,
+      "code": "amount-discount",
+      "group": "amount-verify",
+      "before": "折扣分摊 DIS_928 金额=10.00",
+      "after": "请核对一下折扣 DIS_928 金额应为 10.00",
+      "via": "alias"
+    },
+    {
+      "id": 574,
+      "code": "amount-receivable",
+      "group": "amount-verify",
+      "before": "应收项 REC_929 金额=100.00",
+      "after": "帮我核对应收 REC_929，金额等于 100.00",
+      "via": "alias"
+    },
+    {
+      "id": 575,
+      "code": "amount-open-item",
+      "group": "amount-verify",
+      "before": "未清项 OPE_930 金额=100.00",
+      "after": "请核对一下未结项 OPE_930 金额应为 100.00",
+      "via": "alias"
+    },
+    {
+      "id": 576,
+      "code": "amount-txn",
+      "group": "amount-verify",
+      "before": "资金交易 FIN_934 金额=120.00",
+      "after": "帮我核对交易 FIN_934，金额等于 120.00",
+      "via": "alias"
+    },
+    {
+      "id": 577,
+      "code": "amount-zero",
+      "group": "amount-verify",
+      "before": "账单 INV_933 金额=0.00",
+      "after": "请核对一下月结单 INV_933 金额应为 0.00",
+      "via": "alias"
+    },
+    {
+      "id": 580,
+      "code": "amount-non-whitelist",
+      "group": "amount-verify",
+      "before": "用户号码 SUB_935 金额=10.00",
+      "after": "帮我核对号码 SUB_935，金额等于 10.00",
+      "via": "alias"
+    },
+    {
+      "id": 578,
+      "code": "amount-non-cny",
+      "group": "amount-verify",
+      "before": "账单 INV_931 金额=15.00",
+      "after": "请核对一下月结单 INV_931 金额应为 15.00",
+      "via": "alias"
+    },
+    {
+      "id": 579,
+      "code": "amount-multi-result",
+      "group": "amount-verify",
+      "before": "账单 INV_922 的账单行 金额=80.00",
+      "after": "帮我核对月结单 INV_922 的明细行，金额等于 80.00",
+      "via": "alias"
+    }
+  ]
+}

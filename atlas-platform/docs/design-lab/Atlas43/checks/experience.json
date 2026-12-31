@@ -1,0 +1,32 @@
+{
+  "schema": "atlas.experience.v1",
+  "domain": "general",
+  "environment": "synthetic",
+  "created": "2026-12-29T02:55:08.505Z",
+  "cards": [
+    {
+      "task": "other",
+      "issue": "INPUT_BINDING",
+      "method": "bind_original",
+      "pairs": 5,
+      "families": 5,
+      "fresh": 5,
+      "eligible": 4,
+      "fixes": 4,
+      "unfixed": 0,
+      "stable": 1,
+      "batches": 1,
+      "checks": 0,
+      "losses": 0,
+      "critical": 0,
+      "reopened": 0,
+      "validUntil": 1806192000000,
+      "expired": false,
+      "ms": null,
+      "tokens": null,
+      "costAlert": false,
+      "verdict": "WEAK"
+    }
+  ],
+  "checksum": "c84f1d211fa7e4774ff3a7cfe7d40ffd88f3ebebb29c71f159ad5078bed59f32"
+}

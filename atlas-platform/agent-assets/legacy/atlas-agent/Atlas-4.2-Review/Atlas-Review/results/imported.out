@@ -1,0 +1,8 @@
+{
+  stage: 'FLOW',
+  status: 'BLOCKED',
+  deploy: false,
+  reasons: [
+    'custom data evaluated at span level only; business replay adapter required'
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "totalCases": 308,
+  "ontology": 297,
+  "updatedChecked": 270,
+  "platformQueryDiff": 0,
+  "execOk": 270,
+  "execFail": 0,
+  "guardChecked": 27,
+  "failures": []
+}

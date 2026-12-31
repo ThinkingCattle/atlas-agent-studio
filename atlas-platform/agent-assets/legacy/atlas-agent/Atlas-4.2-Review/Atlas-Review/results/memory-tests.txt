@@ -1,0 +1,35 @@
+(node:7882) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 导入、画布连线、两次导出往返，直接工具白名单 (741.121615ms)
+✔ 有符号分、零值、精度、负号往返和超范围拒绝 (15.210782ms)
+✔ 两期对账完整执行 QuickJS、部分解释、覆盖、证据、负数、循环次数 (422.32275ms)
+✔ 部分数据不报总额，空集合不是零 (274.570167ms)
+✔ 授权有效期、跨租户、部门、委托撤销及无来源 (185.704723ms)
+✔ 身份不可从问题注入；含糊、跨期、相对时间、写请求均停止 (3.290013ms)
+✔ 缺行、币税不一、非封账、重复、过精度、勾稽失败 (1.892131ms)
+✔ 历史组织变更单列进入与退出，零费用需明确账单 (1.619356ms)
+✔ 集团分账核对 默认关闭、实验区正向和证据缺失 (212.630392ms)
+✔ 合同折扣核查 默认关闭、实验区正向和证据缺失 (225.882667ms)
+✔ 付款是否核销 默认关闭、实验区正向和证据缺失 (583.152937ms)
+✔ 账单争议复核 默认关闭、实验区正向和证据缺失 (286.848824ms)
+✔ 冲销时不能用同账户或流水成功代替分摊凭据 (1.09049ms)
+已导出 /tmp/atlas-mem-test-VylFuG/experience.zip 摘要 39a097339b8058fbae287daab53fee5f47fb22a21d1d9ffb567a41a7817b1b10
+✔ 重启、重复、冲突、跨租户与隔离 (29.842762ms)
+✔ 复发后撤下，保留记录，同一母本不重复累计 (13.164298ms)
+✔ 失败、不足两批、已过期和关键风险均不能推荐 (54.441752ms)
+✔ 旧报告核对摘要与原金标 (18.077741ms)
+✔ 导出脱敏、摘要、授权、环境、词表和成本 (28.862961ms)
+(node:7896) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 缺确认、单一来源、危险词和冲突均不学习，跨企业输入拒绝 (5.615341ms)
+✔ 问法规范化与母本隔离 (0.74273ms)
+✔ 零回答无准确率，正确澄清不算业务解决，错误退化阻断 (0.355979ms)
+✔ 报告篡改不能激活、空历史不能回滚、不允许目录穿越 (349.851127ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4142.603

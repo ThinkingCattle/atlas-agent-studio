@@ -1,0 +1,73 @@
+{
+  "type": "HOLDS_BUCKET",
+  "aliases": [
+    "持有账本",
+    "holds_bucket"
+  ],
+  "source": "BillingAccount",
+  "target": "BalanceBucket",
+  "direction": "OUTGOING",
+  "cardinality": "1:N",
+  "description": "BillingAccount 通过 HOLDS_BUCKET 关联 BalanceBucket（持有账本）",
+  "properties": [
+    {
+      "name": "rel_id",
+      "aliases": [
+        "关系ID"
+      ],
+      "type": "STRING",
+      "required": true,
+      "description": "关系实例唯一标识"
+    },
+    {
+      "name": "eff_date",
+      "aliases": [
+        "生效时间"
+      ],
+      "type": "DATETIME",
+      "required": true,
+      "description": "关系生效时间"
+    },
+    {
+      "name": "exp_date",
+      "aliases": [
+        "失效时间"
+      ],
+      "type": "DATETIME",
+      "required": false,
+      "description": "关系失效时间"
+    },
+    {
+      "name": "status",
+      "aliases": [
+        "状态"
+      ],
+      "type": "ENUM",
+      "required": true,
+      "description": "关系状态",
+      "enum_values": [
+        {
+          "code": "ACTIVE",
+          "label": "有效"
+        },
+        {
+          "code": "EXPIRED",
+          "label": "已失效"
+        },
+        {
+          "code": "CANCELLED",
+          "label": "已取消"
+        }
+      ]
+    },
+    {
+      "name": "weight",
+      "aliases": [
+        "权重/分摊比例"
+      ],
+      "type": "DECIMAL",
+      "required": false,
+      "description": "权重或分摊比例"
+    }
+  ]
+}

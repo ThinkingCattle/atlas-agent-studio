@@ -1,0 +1,2 @@
+{"_type": "COMPATIBLE_WITH", "_source_label": "ProductOffering", "_source_id": "PRO_001", "_target_label": "OfferCompatibilityRule", "_target_id": "OFF_001", "rel_id": "REL_COMPAT_26_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "COMPATIBLE_WITH", "_source_label": "ProductOffering", "_source_id": "PRO_002", "_target_label": "OfferCompatibilityRule", "_target_id": "OFF_002", "rel_id": "REL_COMPAT_26_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

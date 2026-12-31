@@ -1,0 +1,2 @@
+{"_type": "IN_AGING_BUCKET", "_source_label": "ReceivableItem", "_source_id": "REC_001", "_target_label": "AgingBucket", "_target_id": "AGI_001", "rel_id": "REL_IN_AGI_18_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "IN_AGING_BUCKET", "_source_label": "ReceivableItem", "_source_id": "REC_002", "_target_label": "AgingBucket", "_target_id": "AGI_002", "rel_id": "REL_IN_AGI_18_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

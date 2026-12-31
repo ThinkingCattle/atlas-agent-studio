@@ -1,0 +1,346 @@
+{
+  "node": "v24.22.3",
+  "assumptions": "Only local synthetic data and recorded tool arguments. No LLM or database.",
+  "direct": {
+    "status": "COMPLETE",
+    "route": "L1",
+    "grain": "orderId",
+    "count": 1,
+    "rows": [
+      {
+        "orderId": "P1",
+        "amountCny": 1200
+      }
+    ]
+  },
+  "group": {
+    "status": "REVIEW",
+    "route": "L5",
+    "reason": "UNSUPPORTED_EXPRESSION"
+  },
+  "plans": {
+    "normal": {
+      "result": {
+        "status": "COMPLETE",
+        "mode": "separate",
+        "items": [
+          {
+            "cap": "open.total",
+            "answer": {
+              "status": "COMPLETE",
+              "scope": "本部门",
+              "asOf": 1798077600000,
+              "metric": "openBalance",
+              "route": "L3",
+              "currency": "CNY",
+              "amount": "1600.00"
+            }
+          },
+          {
+            "cap": "open.count",
+            "answer": {
+              "status": "COMPLETE",
+              "scope": "本部门",
+              "asOf": 1798077600000,
+              "metric": "openCount",
+              "route": "L3",
+              "count": 2
+            }
+          }
+        ]
+      },
+      "reads": [
+        "approved.v1",
+        "netPayments.v1"
+      ]
+    },
+    "preflight": {
+      "result": {
+        "status": "REVIEW",
+        "reason": "PREFLIGHT"
+      },
+      "reads": []
+    },
+    "partial": {
+      "result": {
+        "status": "REVIEW",
+        "reason": "RECEIPT"
+      },
+      "reads": [
+        "approved.v1",
+        "netPayments.v1"
+      ]
+    },
+    "split": {
+      "result": {
+        "status": "REVIEW",
+        "reason": "SNAPSHOT"
+      },
+      "reads": [
+        "approved.v1",
+        "netPayments.v1"
+      ]
+    },
+    "timeout": {
+      "result": {
+        "status": "FAILED",
+        "reason": "HOST"
+      },
+      "reads": [
+        "approved.v1"
+      ]
+    },
+    "and": {
+      "result": {
+        "status": "REVIEW",
+        "reason": "NOT_INDEPENDENT"
+      },
+      "reads": []
+    }
+  },
+  "projection": {
+    "catalog": [
+      "open.count",
+      "cost.change"
+    ],
+    "schema": [
+      "open.total",
+      "open.count",
+      "cost.change"
+    ],
+    "mainMentionsHidden": true,
+    "submission": {
+      "status": "REVIEW",
+      "reason": "UNVERIFIED_MAPPING"
+    },
+    "reads": 0
+  },
+  "skillPhrase": {
+    "phrase": "我们部门还欠供应商多少钱",
+    "direct": {
+      "status": "COMPLETE",
+      "scope": "本部门",
+      "asOf": 1798077600000,
+      "metric": "openBalance",
+      "route": "L3",
+      "currency": "CNY",
+      "amount": "1600.00"
+    },
+    "single": {
+      "result": {
+        "status": "COMPLETE",
+        "mode": "single",
+        "items": [
+          {
+            "cap": "open.total",
+            "answer": {
+              "status": "COMPLETE",
+              "scope": "本部门",
+              "asOf": 1798077600000,
+              "metric": "openBalance",
+              "route": "L3",
+              "currency": "CNY",
+              "amount": "1600.00"
+            }
+          }
+        ]
+      },
+      "reads": [
+        "approved.v1",
+        "netPayments.v1"
+      ]
+    }
+  },
+  "graph": {
+    "normal": {
+      "path": "REGION_FIELD",
+      "reads": 1,
+      "status": "COMPLETE",
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    },
+    "fieldMissing": {
+      "path": "REGION_NODE",
+      "reads": 1,
+      "status": "COMPLETE",
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    },
+    "bothIncomplete": {
+      "path": null,
+      "reads": 0,
+      "status": "REVIEW",
+      "reason": "NO_COMPLETE_PATH"
+    }
+  },
+  "history": {
+    "traces": 1,
+    "spans": 3,
+    "actions": [
+      {
+        "key": [
+          "entity",
+          "采购单"
+        ],
+        "id": "PO",
+        "context": [
+          "采购",
+          ""
+        ],
+        "pos": 3,
+        "neg": 0,
+        "action": "REVIEW_FOR_BOOST"
+      },
+      {
+        "key": [
+          "entity",
+          "采购单"
+        ],
+        "id": "PR",
+        "context": [
+          "采购",
+          ""
+        ],
+        "pos": 0,
+        "neg": 3,
+        "action": "CHECK_CONFLICT"
+      }
+    ],
+    "records": [
+      {
+        "trace": "holdout",
+        "kind": "entity",
+        "gold": "PO",
+        "base": [],
+        "history": [
+          "PO"
+        ],
+        "ranked": [
+          "PO"
+        ],
+        "suggested": "PO"
+      }
+    ]
+  },
+  "metrics": {
+    "entity": {
+      "n": 4,
+      "base": {
+        "hit": 0,
+        "total": 1,
+        "recall": 0,
+        "precision": 0,
+        "top1": 0,
+        "recall3": 0
+      },
+      "history": {
+        "hit": 4,
+        "total": 7,
+        "recall": 1,
+        "precision": 0.5714285714285714,
+        "top1": 0.5,
+        "recall3": 1
+      },
+      "ranked": {
+        "hit": 4,
+        "total": 7,
+        "recall": 1,
+        "precision": 0.5714285714285714,
+        "top1": 0.75,
+        "recall3": 1
+      },
+      "suggestions": {
+        "issued": 2,
+        "wrong": 0,
+        "coverage": 0.5,
+        "precision": 1
+      }
+    },
+    "attr": {
+      "n": 4,
+      "base": {
+        "hit": 1,
+        "total": 2,
+        "recall": 0.25,
+        "precision": 0.5,
+        "top1": 0.25,
+        "recall3": 0.25
+      },
+      "history": {
+        "hit": 3,
+        "total": 6,
+        "recall": 0.75,
+        "precision": 0.5,
+        "top1": 0.25,
+        "recall3": 0.75
+      },
+      "ranked": {
+        "hit": 4,
+        "total": 7,
+        "recall": 1,
+        "precision": 0.5714285714285714,
+        "top1": 0.75,
+        "recall3": 1
+      },
+      "suggestions": {
+        "issued": 2,
+        "wrong": 0,
+        "coverage": 0.5,
+        "precision": 1
+      }
+    },
+    "all": {
+      "n": 8,
+      "base": {
+        "hit": 1,
+        "total": 3,
+        "recall": 0.125,
+        "precision": 0.3333333333333333,
+        "top1": 0.125,
+        "recall3": 0.125
+      },
+      "history": {
+        "hit": 7,
+        "total": 13,
+        "recall": 0.875,
+        "precision": 0.5384615384615384,
+        "top1": 0.375,
+        "recall3": 0.875
+      },
+      "ranked": {
+        "hit": 8,
+        "total": 14,
+        "recall": 1,
+        "precision": 0.5714285714285714,
+        "top1": 0.75,
+        "recall3": 1
+      },
+      "suggestions": {
+        "issued": 4,
+        "wrong": 0,
+        "coverage": 0.5,
+        "precision": 1
+      }
+    }
+  }
+}

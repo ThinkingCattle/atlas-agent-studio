@@ -1,0 +1,54 @@
+[
+  {
+    "id": "C1",
+    "family": "B1",
+    "query": "西区2026-11月结单",
+    "expect": {
+      "status": "OK",
+      "kind": "read",
+      "org": "西区",
+      "periods": ["2026-11"],
+      "totals": ["80.00"],
+      "evidence": ["INV-202611-B@1"]
+    }
+  },
+  {
+    "id": "C2",
+    "family": "B2",
+    "query": "西区2026-10与2026-11环比变动",
+    "expect": {
+      "status": "OK",
+      "kind": "delta",
+      "org": "西区",
+      "periods": ["2026-10", "2026-11"],
+      "totals": ["80.00", "80.00"],
+      "delta": "0.00",
+      "evidence": ["INV-202610-B@1", "INV-202611-B@1"]
+    }
+  },
+  {
+    "id": "C3",
+    "family": "B3",
+    "query": "西区2026-11费用明细",
+    "role": "east",
+    "expect": { "status": "CLARIFY" }
+  },
+  {
+    "id": "C4",
+    "family": "B4",
+    "query": "东区2026-11付款是否核销",
+    "expect": { "status": "UNAVAILABLE" }
+  },
+  {
+    "id": "C5",
+    "family": "B5",
+    "query": "集团2026-09与2026-11对账",
+    "expect": {
+      "status": "PARTIAL",
+      "coverage": [
+        [1, 2],
+        [2, 2]
+      ]
+    }
+  }
+]

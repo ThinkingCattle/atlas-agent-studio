@@ -1,0 +1,1299 @@
+{
+  "generated_at": "2026-12-27T15:36:40.143187Z",
+  "entity_count": 120,
+  "avg_properties_per_entity": 20.0,
+  "relationship_count": 47,
+  "entities": [
+    {
+      "label": "Customer",
+      "domain_id": "D01",
+      "domain_name": "客户域",
+      "definition_file": "ontology/entities/D01_Customer/Customer.json",
+      "test_data_file": "test_data/nodes/Customer.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "IndividualCustomer",
+      "domain_id": "D01",
+      "domain_name": "客户域",
+      "definition_file": "ontology/entities/D01_Customer/IndividualCustomer.json",
+      "test_data_file": "test_data/nodes/IndividualCustomer.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "EnterpriseCustomer",
+      "domain_id": "D01",
+      "domain_name": "客户域",
+      "definition_file": "ontology/entities/D01_Customer/EnterpriseCustomer.json",
+      "test_data_file": "test_data/nodes/EnterpriseCustomer.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CustomerHierarchy",
+      "domain_id": "D01",
+      "domain_name": "客户域",
+      "definition_file": "ontology/entities/D01_Customer/CustomerHierarchy.json",
+      "test_data_file": "test_data/nodes/CustomerHierarchy.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CustomerContact",
+      "domain_id": "D01",
+      "domain_name": "客户域",
+      "definition_file": "ontology/entities/D01_Customer/CustomerContact.json",
+      "test_data_file": "test_data/nodes/CustomerContact.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CustomerAddress",
+      "domain_id": "D01",
+      "domain_name": "客户域",
+      "definition_file": "ontology/entities/D01_Customer/CustomerAddress.json",
+      "test_data_file": "test_data/nodes/CustomerAddress.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CustomerIdentity",
+      "domain_id": "D01",
+      "domain_name": "客户域",
+      "definition_file": "ontology/entities/D01_Customer/CustomerIdentity.json",
+      "test_data_file": "test_data/nodes/CustomerIdentity.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CustomerSegment",
+      "domain_id": "D01",
+      "domain_name": "客户域",
+      "definition_file": "ontology/entities/D01_Customer/CustomerSegment.json",
+      "test_data_file": "test_data/nodes/CustomerSegment.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CustomerPreference",
+      "domain_id": "D01",
+      "domain_name": "客户域",
+      "definition_file": "ontology/entities/D01_Customer/CustomerPreference.json",
+      "test_data_file": "test_data/nodes/CustomerPreference.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CustomerConsent",
+      "domain_id": "D01",
+      "domain_name": "客户域",
+      "definition_file": "ontology/entities/D01_Customer/CustomerConsent.json",
+      "test_data_file": "test_data/nodes/CustomerConsent.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "BillingAccount",
+      "domain_id": "D02",
+      "domain_name": "账户域",
+      "definition_file": "ontology/entities/D02_Account/BillingAccount.json",
+      "test_data_file": "test_data/nodes/BillingAccount.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "AccountHierarchy",
+      "domain_id": "D02",
+      "domain_name": "账户域",
+      "definition_file": "ontology/entities/D02_Account/AccountHierarchy.json",
+      "test_data_file": "test_data/nodes/AccountHierarchy.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "PaymentMethod",
+      "domain_id": "D02",
+      "domain_name": "账户域",
+      "definition_file": "ontology/entities/D02_Account/PaymentMethod.json",
+      "test_data_file": "test_data/nodes/PaymentMethod.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "BankMandate",
+      "domain_id": "D02",
+      "domain_name": "账户域",
+      "definition_file": "ontology/entities/D02_Account/BankMandate.json",
+      "test_data_file": "test_data/nodes/BankMandate.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "TaxProfile",
+      "domain_id": "D02",
+      "domain_name": "账户域",
+      "definition_file": "ontology/entities/D02_Account/TaxProfile.json",
+      "test_data_file": "test_data/nodes/TaxProfile.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "AccountGroup",
+      "domain_id": "D02",
+      "domain_name": "账户域",
+      "definition_file": "ontology/entities/D02_Account/AccountGroup.json",
+      "test_data_file": "test_data/nodes/AccountGroup.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "BillingArrangement",
+      "domain_id": "D02",
+      "domain_name": "账户域",
+      "definition_file": "ontology/entities/D02_Account/BillingArrangement.json",
+      "test_data_file": "test_data/nodes/BillingArrangement.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CurrencyConfig",
+      "domain_id": "D02",
+      "domain_name": "账户域",
+      "definition_file": "ontology/entities/D02_Account/CurrencyConfig.json",
+      "test_data_file": "test_data/nodes/CurrencyConfig.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "AccountStatusHistory",
+      "domain_id": "D02",
+      "domain_name": "账户域",
+      "definition_file": "ontology/entities/D02_Account/AccountStatusHistory.json",
+      "test_data_file": "test_data/nodes/AccountStatusHistory.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CoBillingRelation",
+      "domain_id": "D02",
+      "domain_name": "账户域",
+      "definition_file": "ontology/entities/D02_Account/CoBillingRelation.json",
+      "test_data_file": "test_data/nodes/CoBillingRelation.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "BillCycle",
+      "domain_id": "D03",
+      "domain_name": "账单域",
+      "definition_file": "ontology/entities/D03_Billing/BillCycle.json",
+      "test_data_file": "test_data/nodes/BillCycle.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "BillRun",
+      "domain_id": "D03",
+      "domain_name": "账单域",
+      "definition_file": "ontology/entities/D03_Billing/BillRun.json",
+      "test_data_file": "test_data/nodes/BillRun.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "Invoice",
+      "domain_id": "D03",
+      "domain_name": "账单域",
+      "definition_file": "ontology/entities/D03_Billing/Invoice.json",
+      "test_data_file": "test_data/nodes/Invoice.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "InvoiceLine",
+      "domain_id": "D03",
+      "domain_name": "账单域",
+      "definition_file": "ontology/entities/D03_Billing/InvoiceLine.json",
+      "test_data_file": "test_data/nodes/InvoiceLine.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "ChargeItem",
+      "domain_id": "D03",
+      "domain_name": "账单域",
+      "definition_file": "ontology/entities/D03_Billing/ChargeItem.json",
+      "test_data_file": "test_data/nodes/ChargeItem.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "TaxLine",
+      "domain_id": "D03",
+      "domain_name": "账单域",
+      "definition_file": "ontology/entities/D03_Billing/TaxLine.json",
+      "test_data_file": "test_data/nodes/TaxLine.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "DiscountAllocation",
+      "domain_id": "D03",
+      "domain_name": "账单域",
+      "definition_file": "ontology/entities/D03_Billing/DiscountAllocation.json",
+      "test_data_file": "test_data/nodes/DiscountAllocation.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "BillFormattingRule",
+      "domain_id": "D03",
+      "domain_name": "账单域",
+      "definition_file": "ontology/entities/D03_Billing/BillFormattingRule.json",
+      "test_data_file": "test_data/nodes/BillFormattingRule.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "BillDeliveryLog",
+      "domain_id": "D03",
+      "domain_name": "账单域",
+      "definition_file": "ontology/entities/D03_Billing/BillDeliveryLog.json",
+      "test_data_file": "test_data/nodes/BillDeliveryLog.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "StatementSummary",
+      "domain_id": "D03",
+      "domain_name": "账单域",
+      "definition_file": "ontology/entities/D03_Billing/StatementSummary.json",
+      "test_data_file": "test_data/nodes/StatementSummary.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "ProrationRule",
+      "domain_id": "D03",
+      "domain_name": "账单域",
+      "definition_file": "ontology/entities/D03_Billing/ProrationRule.json",
+      "test_data_file": "test_data/nodes/ProrationRule.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "BillingException",
+      "domain_id": "D03",
+      "domain_name": "账单域",
+      "definition_file": "ontology/entities/D03_Billing/BillingException.json",
+      "test_data_file": "test_data/nodes/BillingException.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "ReceivableItem",
+      "domain_id": "D04",
+      "domain_name": "应收域",
+      "definition_file": "ontology/entities/D04_Receivables/ReceivableItem.json",
+      "test_data_file": "test_data/nodes/ReceivableItem.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "OpenItem",
+      "domain_id": "D04",
+      "domain_name": "应收域",
+      "definition_file": "ontology/entities/D04_Receivables/OpenItem.json",
+      "test_data_file": "test_data/nodes/OpenItem.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "AgingBucket",
+      "domain_id": "D04",
+      "domain_name": "应收域",
+      "definition_file": "ontology/entities/D04_Receivables/AgingBucket.json",
+      "test_data_file": "test_data/nodes/AgingBucket.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "PaymentAllocation",
+      "domain_id": "D04",
+      "domain_name": "应收域",
+      "definition_file": "ontology/entities/D04_Receivables/PaymentAllocation.json",
+      "test_data_file": "test_data/nodes/PaymentAllocation.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "WriteOffRecord",
+      "domain_id": "D04",
+      "domain_name": "应收域",
+      "definition_file": "ontology/entities/D04_Receivables/WriteOffRecord.json",
+      "test_data_file": "test_data/nodes/WriteOffRecord.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "BadDebtProvision",
+      "domain_id": "D04",
+      "domain_name": "应收域",
+      "definition_file": "ontology/entities/D04_Receivables/BadDebtProvision.json",
+      "test_data_file": "test_data/nodes/BadDebtProvision.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "RefundRecord",
+      "domain_id": "D04",
+      "domain_name": "应收域",
+      "definition_file": "ontology/entities/D04_Receivables/RefundRecord.json",
+      "test_data_file": "test_data/nodes/RefundRecord.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CreditNote",
+      "domain_id": "D04",
+      "domain_name": "应收域",
+      "definition_file": "ontology/entities/D04_Receivables/CreditNote.json",
+      "test_data_file": "test_data/nodes/CreditNote.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "DebitNote",
+      "domain_id": "D04",
+      "domain_name": "应收域",
+      "definition_file": "ontology/entities/D04_Receivables/DebitNote.json",
+      "test_data_file": "test_data/nodes/DebitNote.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "ReconciliationBatch",
+      "domain_id": "D04",
+      "domain_name": "应收域",
+      "definition_file": "ontology/entities/D04_Receivables/ReconciliationBatch.json",
+      "test_data_file": "test_data/nodes/ReconciliationBatch.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "ProductOffering",
+      "domain_id": "D05",
+      "domain_name": "Offering",
+      "definition_file": "ontology/entities/D05_Offering/ProductOffering.json",
+      "test_data_file": "test_data/nodes/ProductOffering.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "BundleOffering",
+      "domain_id": "D05",
+      "domain_name": "Offering",
+      "definition_file": "ontology/entities/D05_Offering/BundleOffering.json",
+      "test_data_file": "test_data/nodes/BundleOffering.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "RatePlan",
+      "domain_id": "D05",
+      "domain_name": "Offering",
+      "definition_file": "ontology/entities/D05_Offering/RatePlan.json",
+      "test_data_file": "test_data/nodes/RatePlan.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "PriceComponent",
+      "domain_id": "D05",
+      "domain_name": "Offering",
+      "definition_file": "ontology/entities/D05_Offering/PriceComponent.json",
+      "test_data_file": "test_data/nodes/PriceComponent.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "TieredPricingRule",
+      "domain_id": "D05",
+      "domain_name": "Offering",
+      "definition_file": "ontology/entities/D05_Offering/TieredPricingRule.json",
+      "test_data_file": "test_data/nodes/TieredPricingRule.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "AllowanceSpec",
+      "domain_id": "D05",
+      "domain_name": "Offering",
+      "definition_file": "ontology/entities/D05_Offering/AllowanceSpec.json",
+      "test_data_file": "test_data/nodes/AllowanceSpec.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "EligibilityRule",
+      "domain_id": "D05",
+      "domain_name": "Offering",
+      "definition_file": "ontology/entities/D05_Offering/EligibilityRule.json",
+      "test_data_file": "test_data/nodes/EligibilityRule.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "OfferCompatibilityRule",
+      "domain_id": "D05",
+      "domain_name": "Offering",
+      "definition_file": "ontology/entities/D05_Offering/OfferCompatibilityRule.json",
+      "test_data_file": "test_data/nodes/OfferCompatibilityRule.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "PromotionCampaign",
+      "domain_id": "D05",
+      "domain_name": "Offering",
+      "definition_file": "ontology/entities/D05_Offering/PromotionCampaign.json",
+      "test_data_file": "test_data/nodes/PromotionCampaign.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "TaxCodeMapping",
+      "domain_id": "D05",
+      "domain_name": "Offering",
+      "definition_file": "ontology/entities/D05_Offering/TaxCodeMapping.json",
+      "test_data_file": "test_data/nodes/TaxCodeMapping.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CatalogVersion",
+      "domain_id": "D05",
+      "domain_name": "Offering",
+      "definition_file": "ontology/entities/D05_Offering/CatalogVersion.json",
+      "test_data_file": "test_data/nodes/CatalogVersion.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "AddonSpec",
+      "domain_id": "D05",
+      "domain_name": "Offering",
+      "definition_file": "ontology/entities/D05_Offering/AddonSpec.json",
+      "test_data_file": "test_data/nodes/AddonSpec.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "Subscriber",
+      "domain_id": "D06",
+      "domain_name": "用量",
+      "definition_file": "ontology/entities/D06_Usage/Subscriber.json",
+      "test_data_file": "test_data/nodes/Subscriber.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "UsageSummary",
+      "domain_id": "D06",
+      "domain_name": "用量",
+      "definition_file": "ontology/entities/D06_Usage/UsageSummary.json",
+      "test_data_file": "test_data/nodes/UsageSummary.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CDRBatchRef",
+      "domain_id": "D06",
+      "domain_name": "用量",
+      "definition_file": "ontology/entities/D06_Usage/CDRBatchRef.json",
+      "test_data_file": "test_data/nodes/CDRBatchRef.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "RatingSession",
+      "domain_id": "D06",
+      "domain_name": "用量",
+      "definition_file": "ontology/entities/D06_Usage/RatingSession.json",
+      "test_data_file": "test_data/nodes/RatingSession.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "RoamingContext",
+      "domain_id": "D06",
+      "domain_name": "用量",
+      "definition_file": "ontology/entities/D06_Usage/RoamingContext.json",
+      "test_data_file": "test_data/nodes/RoamingContext.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "APNOrSliceContext",
+      "domain_id": "D06",
+      "domain_name": "用量",
+      "definition_file": "ontology/entities/D06_Usage/APNOrSliceContext.json",
+      "test_data_file": "test_data/nodes/APNOrSliceContext.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "UsageThresholdRule",
+      "domain_id": "D06",
+      "domain_name": "用量",
+      "definition_file": "ontology/entities/D06_Usage/UsageThresholdRule.json",
+      "test_data_file": "test_data/nodes/UsageThresholdRule.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "OverageEvent",
+      "domain_id": "D06",
+      "domain_name": "用量",
+      "definition_file": "ontology/entities/D06_Usage/OverageEvent.json",
+      "test_data_file": "test_data/nodes/OverageEvent.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "ZeroRatingPolicy",
+      "domain_id": "D06",
+      "domain_name": "用量",
+      "definition_file": "ontology/entities/D06_Usage/ZeroRatingPolicy.json",
+      "test_data_file": "test_data/nodes/ZeroRatingPolicy.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "UsageAdjustment",
+      "domain_id": "D06",
+      "domain_name": "用量",
+      "definition_file": "ontology/entities/D06_Usage/UsageAdjustment.json",
+      "test_data_file": "test_data/nodes/UsageAdjustment.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "FinancialTransaction",
+      "domain_id": "D07",
+      "domain_name": "交易",
+      "definition_file": "ontology/entities/D07_Transaction/FinancialTransaction.json",
+      "test_data_file": "test_data/nodes/FinancialTransaction.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "PaymentTransaction",
+      "domain_id": "D07",
+      "domain_name": "交易",
+      "definition_file": "ontology/entities/D07_Transaction/PaymentTransaction.json",
+      "test_data_file": "test_data/nodes/PaymentTransaction.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "TopUpOrder",
+      "domain_id": "D07",
+      "domain_name": "交易",
+      "definition_file": "ontology/entities/D07_Transaction/TopUpOrder.json",
+      "test_data_file": "test_data/nodes/TopUpOrder.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "SettlementBatch",
+      "domain_id": "D07",
+      "domain_name": "交易",
+      "definition_file": "ontology/entities/D07_Transaction/SettlementBatch.json",
+      "test_data_file": "test_data/nodes/SettlementBatch.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "ClearingRecord",
+      "domain_id": "D07",
+      "domain_name": "交易",
+      "definition_file": "ontology/entities/D07_Transaction/ClearingRecord.json",
+      "test_data_file": "test_data/nodes/ClearingRecord.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "ChargebackEvent",
+      "domain_id": "D07",
+      "domain_name": "交易",
+      "definition_file": "ontology/entities/D07_Transaction/ChargebackEvent.json",
+      "test_data_file": "test_data/nodes/ChargebackEvent.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "GatewayResponse",
+      "domain_id": "D07",
+      "domain_name": "交易",
+      "definition_file": "ontology/entities/D07_Transaction/GatewayResponse.json",
+      "test_data_file": "test_data/nodes/GatewayResponse.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "FXConversionLog",
+      "domain_id": "D07",
+      "domain_name": "交易",
+      "definition_file": "ontology/entities/D07_Transaction/FXConversionLog.json",
+      "test_data_file": "test_data/nodes/FXConversionLog.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "VoucherRedemption",
+      "domain_id": "D07",
+      "domain_name": "交易",
+      "definition_file": "ontology/entities/D07_Transaction/VoucherRedemption.json",
+      "test_data_file": "test_data/nodes/VoucherRedemption.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "FeeDeductionLog",
+      "domain_id": "D07",
+      "domain_name": "交易",
+      "definition_file": "ontology/entities/D07_Transaction/FeeDeductionLog.json",
+      "test_data_file": "test_data/nodes/FeeDeductionLog.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "BalanceBucket",
+      "domain_id": "D08",
+      "domain_name": "Balance",
+      "definition_file": "ontology/entities/D08_Balance/BalanceBucket.json",
+      "test_data_file": "test_data/nodes/BalanceBucket.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "BucketTypeSpec",
+      "domain_id": "D08",
+      "domain_name": "Balance",
+      "definition_file": "ontology/entities/D08_Balance/BucketTypeSpec.json",
+      "test_data_file": "test_data/nodes/BucketTypeSpec.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "ConsumptionPriorityRule",
+      "domain_id": "D08",
+      "domain_name": "Balance",
+      "definition_file": "ontology/entities/D08_Balance/ConsumptionPriorityRule.json",
+      "test_data_file": "test_data/nodes/ConsumptionPriorityRule.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "RolloverPolicy",
+      "domain_id": "D08",
+      "domain_name": "Balance",
+      "definition_file": "ontology/entities/D08_Balance/RolloverPolicy.json",
+      "test_data_file": "test_data/nodes/RolloverPolicy.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "ExpirySchedule",
+      "domain_id": "D08",
+      "domain_name": "Balance",
+      "definition_file": "ontology/entities/D08_Balance/ExpirySchedule.json",
+      "test_data_file": "test_data/nodes/ExpirySchedule.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "TransferRecord",
+      "domain_id": "D08",
+      "domain_name": "Balance",
+      "definition_file": "ontology/entities/D08_Balance/TransferRecord.json",
+      "test_data_file": "test_data/nodes/TransferRecord.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "ReserveHold",
+      "domain_id": "D08",
+      "domain_name": "Balance",
+      "definition_file": "ontology/entities/D08_Balance/ReserveHold.json",
+      "test_data_file": "test_data/nodes/ReserveHold.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "BalanceSnapshot",
+      "domain_id": "D08",
+      "domain_name": "Balance",
+      "definition_file": "ontology/entities/D08_Balance/BalanceSnapshot.json",
+      "test_data_file": "test_data/nodes/BalanceSnapshot.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "SharedPool",
+      "domain_id": "D08",
+      "domain_name": "Balance",
+      "definition_file": "ontology/entities/D08_Balance/SharedPool.json",
+      "test_data_file": "test_data/nodes/SharedPool.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "PoolMemberQuota",
+      "domain_id": "D08",
+      "domain_name": "Balance",
+      "definition_file": "ontology/entities/D08_Balance/PoolMemberQuota.json",
+      "test_data_file": "test_data/nodes/PoolMemberQuota.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "Contract",
+      "domain_id": "D09",
+      "domain_name": "里程碑与合同",
+      "definition_file": "ontology/entities/D09_MilestonesAndContract/Contract.json",
+      "test_data_file": "test_data/nodes/Contract.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "ContractTerm",
+      "domain_id": "D09",
+      "domain_name": "里程碑与合同",
+      "definition_file": "ontology/entities/D09_MilestonesAndContract/ContractTerm.json",
+      "test_data_file": "test_data/nodes/ContractTerm.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "Subscription",
+      "domain_id": "D09",
+      "domain_name": "里程碑与合同",
+      "definition_file": "ontology/entities/D09_MilestonesAndContract/Subscription.json",
+      "test_data_file": "test_data/nodes/Subscription.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CommitmentSchedule",
+      "domain_id": "D09",
+      "domain_name": "里程碑与合同",
+      "definition_file": "ontology/entities/D09_MilestonesAndContract/CommitmentSchedule.json",
+      "test_data_file": "test_data/nodes/CommitmentSchedule.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "Milestone",
+      "domain_id": "D09",
+      "domain_name": "里程碑与合同",
+      "definition_file": "ontology/entities/D09_MilestonesAndContract/Milestone.json",
+      "test_data_file": "test_data/nodes/Milestone.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "PenaltyRule",
+      "domain_id": "D09",
+      "domain_name": "里程碑与合同",
+      "definition_file": "ontology/entities/D09_MilestonesAndContract/PenaltyRule.json",
+      "test_data_file": "test_data/nodes/PenaltyRule.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "RenewalPolicy",
+      "domain_id": "D09",
+      "domain_name": "里程碑与合同",
+      "definition_file": "ontology/entities/D09_MilestonesAndContract/RenewalPolicy.json",
+      "test_data_file": "test_data/nodes/RenewalPolicy.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "TerminationRecord",
+      "domain_id": "D09",
+      "domain_name": "里程碑与合同",
+      "definition_file": "ontology/entities/D09_MilestonesAndContract/TerminationRecord.json",
+      "test_data_file": "test_data/nodes/TerminationRecord.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "SLAObligation",
+      "domain_id": "D09",
+      "domain_name": "里程碑与合同",
+      "definition_file": "ontology/entities/D09_MilestonesAndContract/SLAObligation.json",
+      "test_data_file": "test_data/nodes/SLAObligation.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CreditProfile",
+      "domain_id": "D10",
+      "domain_name": "信用",
+      "definition_file": "ontology/entities/D10_Credit/CreditProfile.json",
+      "test_data_file": "test_data/nodes/CreditProfile.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CreditLimit",
+      "domain_id": "D10",
+      "domain_name": "信用",
+      "definition_file": "ontology/entities/D10_Credit/CreditLimit.json",
+      "test_data_file": "test_data/nodes/CreditLimit.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CreditScoreSnapshot",
+      "domain_id": "D10",
+      "domain_name": "信用",
+      "definition_file": "ontology/entities/D10_Credit/CreditScoreSnapshot.json",
+      "test_data_file": "test_data/nodes/CreditScoreSnapshot.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CreditExposure",
+      "domain_id": "D10",
+      "domain_name": "信用",
+      "definition_file": "ontology/entities/D10_Credit/CreditExposure.json",
+      "test_data_file": "test_data/nodes/CreditExposure.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "DepositRecord",
+      "domain_id": "D10",
+      "domain_name": "信用",
+      "definition_file": "ontology/entities/D10_Credit/DepositRecord.json",
+      "test_data_file": "test_data/nodes/DepositRecord.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "GuaranteeInstrument",
+      "domain_id": "D10",
+      "domain_name": "信用",
+      "definition_file": "ontology/entities/D10_Credit/GuaranteeInstrument.json",
+      "test_data_file": "test_data/nodes/GuaranteeInstrument.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CreditAdjustment",
+      "domain_id": "D10",
+      "domain_name": "信用",
+      "definition_file": "ontology/entities/D10_Credit/CreditAdjustment.json",
+      "test_data_file": "test_data/nodes/CreditAdjustment.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CreditAlertEvent",
+      "domain_id": "D10",
+      "domain_name": "信用",
+      "definition_file": "ontology/entities/D10_Credit/CreditAlertEvent.json",
+      "test_data_file": "test_data/nodes/CreditAlertEvent.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "RiskBlackListFlag",
+      "domain_id": "D10",
+      "domain_name": "信用",
+      "definition_file": "ontology/entities/D10_Credit/RiskBlackListFlag.json",
+      "test_data_file": "test_data/nodes/RiskBlackListFlag.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "DunningCase",
+      "domain_id": "D11",
+      "domain_name": "催缴域",
+      "definition_file": "ontology/entities/D11_Dunning/DunningCase.json",
+      "test_data_file": "test_data/nodes/DunningCase.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "DunningScenario",
+      "domain_id": "D11",
+      "domain_name": "催缴域",
+      "definition_file": "ontology/entities/D11_Dunning/DunningScenario.json",
+      "test_data_file": "test_data/nodes/DunningScenario.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "DunningStep",
+      "domain_id": "D11",
+      "domain_name": "催缴域",
+      "definition_file": "ontology/entities/D11_Dunning/DunningStep.json",
+      "test_data_file": "test_data/nodes/DunningStep.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "DunningActionLog",
+      "domain_id": "D11",
+      "domain_name": "催缴域",
+      "definition_file": "ontology/entities/D11_Dunning/DunningActionLog.json",
+      "test_data_file": "test_data/nodes/DunningActionLog.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "PromiseToPay",
+      "domain_id": "D11",
+      "domain_name": "催缴域",
+      "definition_file": "ontology/entities/D11_Dunning/PromiseToPay.json",
+      "test_data_file": "test_data/nodes/PromiseToPay.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "BarServiceEvent",
+      "domain_id": "D11",
+      "domain_name": "催缴域",
+      "definition_file": "ontology/entities/D11_Dunning/BarServiceEvent.json",
+      "test_data_file": "test_data/nodes/BarServiceEvent.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "ReconnectionEvent",
+      "domain_id": "D11",
+      "domain_name": "催缴域",
+      "definition_file": "ontology/entities/D11_Dunning/ReconnectionEvent.json",
+      "test_data_file": "test_data/nodes/ReconnectionEvent.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "CollectionAgencyCase",
+      "domain_id": "D11",
+      "domain_name": "催缴域",
+      "definition_file": "ontology/entities/D11_Dunning/CollectionAgencyCase.json",
+      "test_data_file": "test_data/nodes/CollectionAgencyCase.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "DunningExemption",
+      "domain_id": "D11",
+      "domain_name": "催缴域",
+      "definition_file": "ontology/entities/D11_Dunning/DunningExemption.json",
+      "test_data_file": "test_data/nodes/DunningExemption.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "DisputeCase",
+      "domain_id": "D12",
+      "domain_name": "争议",
+      "definition_file": "ontology/entities/D12_Dispute/DisputeCase.json",
+      "test_data_file": "test_data/nodes/DisputeCase.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "DisputeLineItem",
+      "domain_id": "D12",
+      "domain_name": "争议",
+      "definition_file": "ontology/entities/D12_Dispute/DisputeLineItem.json",
+      "test_data_file": "test_data/nodes/DisputeLineItem.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "DisputeReasonCode",
+      "domain_id": "D12",
+      "domain_name": "争议",
+      "definition_file": "ontology/entities/D12_Dispute/DisputeReasonCode.json",
+      "test_data_file": "test_data/nodes/DisputeReasonCode.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "InvestigationTask",
+      "domain_id": "D12",
+      "domain_name": "争议",
+      "definition_file": "ontology/entities/D12_Dispute/InvestigationTask.json",
+      "test_data_file": "test_data/nodes/InvestigationTask.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "EvidenceAttachment",
+      "domain_id": "D12",
+      "domain_name": "争议",
+      "definition_file": "ontology/entities/D12_Dispute/EvidenceAttachment.json",
+      "test_data_file": "test_data/nodes/EvidenceAttachment.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "AdjustmentApproval",
+      "domain_id": "D12",
+      "domain_name": "争议",
+      "definition_file": "ontology/entities/D12_Dispute/AdjustmentApproval.json",
+      "test_data_file": "test_data/nodes/AdjustmentApproval.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "RefundFulfillment",
+      "domain_id": "D12",
+      "domain_name": "争议",
+      "definition_file": "ontology/entities/D12_Dispute/RefundFulfillment.json",
+      "test_data_file": "test_data/nodes/RefundFulfillment.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "RootCauseTag",
+      "domain_id": "D12",
+      "domain_name": "争议",
+      "definition_file": "ontology/entities/D12_Dispute/RootCauseTag.json",
+      "test_data_file": "test_data/nodes/RootCauseTag.jsonl",
+      "property_count": 20
+    },
+    {
+      "label": "DisputeSLA",
+      "domain_id": "D12",
+      "domain_name": "争议",
+      "definition_file": "ontology/entities/D12_Dispute/DisputeSLA.json",
+      "test_data_file": "test_data/nodes/DisputeSLA.jsonl",
+      "property_count": 20
+    }
+  ],
+  "relationships": [
+    {
+      "type": "OWNS_ACCOUNT",
+      "source": "Customer",
+      "target": "BillingAccount",
+      "definition_file": "ontology/relationships/OWNS_ACCOUNT.json",
+      "test_data_file": "test_data/edges/OWNS_ACCOUNT.jsonl"
+    },
+    {
+      "type": "HAS_HIERARCHY_CUSTOMER",
+      "source": "Customer",
+      "target": "CustomerHierarchy",
+      "definition_file": "ontology/relationships/HAS_HIERARCHY_CUSTOMER.json",
+      "test_data_file": "test_data/edges/HAS_HIERARCHY_CUSTOMER.jsonl"
+    },
+    {
+      "type": "HAS_CONTACT",
+      "source": "Customer",
+      "target": "CustomerContact",
+      "definition_file": "ontology/relationships/HAS_CONTACT.json",
+      "test_data_file": "test_data/edges/HAS_CONTACT.jsonl"
+    },
+    {
+      "type": "HAS_ADDRESS",
+      "source": "Customer",
+      "target": "CustomerAddress",
+      "definition_file": "ontology/relationships/HAS_ADDRESS.json",
+      "test_data_file": "test_data/edges/HAS_ADDRESS.jsonl"
+    },
+    {
+      "type": "HAS_IDENTITY",
+      "source": "Customer",
+      "target": "CustomerIdentity",
+      "definition_file": "ontology/relationships/HAS_IDENTITY.json",
+      "test_data_file": "test_data/edges/HAS_IDENTITY.jsonl"
+    },
+    {
+      "type": "BELONGS_TO_SEGMENT",
+      "source": "Customer",
+      "target": "CustomerSegment",
+      "definition_file": "ontology/relationships/BELONGS_TO_SEGMENT.json",
+      "test_data_file": "test_data/edges/BELONGS_TO_SEGMENT.jsonl"
+    },
+    {
+      "type": "HAS_ACCOUNT_HIERARCHY",
+      "source": "BillingAccount",
+      "target": "AccountHierarchy",
+      "definition_file": "ontology/relationships/HAS_ACCOUNT_HIERARCHY.json",
+      "test_data_file": "test_data/edges/HAS_ACCOUNT_HIERARCHY.jsonl"
+    },
+    {
+      "type": "USES_PAYMENT_METHOD",
+      "source": "BillingAccount",
+      "target": "PaymentMethod",
+      "definition_file": "ontology/relationships/USES_PAYMENT_METHOD.json",
+      "test_data_file": "test_data/edges/USES_PAYMENT_METHOD.jsonl"
+    },
+    {
+      "type": "HAS_TAX_PROFILE",
+      "source": "BillingAccount",
+      "target": "TaxProfile",
+      "definition_file": "ontology/relationships/HAS_TAX_PROFILE.json",
+      "test_data_file": "test_data/edges/HAS_TAX_PROFILE.jsonl"
+    },
+    {
+      "type": "HAS_BILL_CYCLE",
+      "source": "BillingAccount",
+      "target": "BillCycle",
+      "definition_file": "ontology/relationships/HAS_BILL_CYCLE.json",
+      "test_data_file": "test_data/edges/HAS_BILL_CYCLE.jsonl"
+    },
+    {
+      "type": "HAS_INVOICE",
+      "source": "BillingAccount",
+      "target": "Invoice",
+      "definition_file": "ontology/relationships/HAS_INVOICE.json",
+      "test_data_file": "test_data/edges/HAS_INVOICE.jsonl"
+    },
+    {
+      "type": "HAS_LINE",
+      "source": "Invoice",
+      "target": "InvoiceLine",
+      "definition_file": "ontology/relationships/HAS_LINE.json",
+      "test_data_file": "test_data/edges/HAS_LINE.jsonl"
+    },
+    {
+      "type": "CONTAINS_CHARGE",
+      "source": "InvoiceLine",
+      "target": "ChargeItem",
+      "definition_file": "ontology/relationships/CONTAINS_CHARGE.json",
+      "test_data_file": "test_data/edges/CONTAINS_CHARGE.jsonl"
+    },
+    {
+      "type": "HAS_TAX_LINE",
+      "source": "Invoice",
+      "target": "TaxLine",
+      "definition_file": "ontology/relationships/HAS_TAX_LINE.json",
+      "test_data_file": "test_data/edges/HAS_TAX_LINE.jsonl"
+    },
+    {
+      "type": "HAS_DISCOUNT_ALLOC",
+      "source": "Invoice",
+      "target": "DiscountAllocation",
+      "definition_file": "ontology/relationships/HAS_DISCOUNT_ALLOC.json",
+      "test_data_file": "test_data/edges/HAS_DISCOUNT_ALLOC.jsonl"
+    },
+    {
+      "type": "GENERATES_RECEIVABLE",
+      "source": "Invoice",
+      "target": "ReceivableItem",
+      "definition_file": "ontology/relationships/GENERATES_RECEIVABLE.json",
+      "test_data_file": "test_data/edges/GENERATES_RECEIVABLE.jsonl"
+    },
+    {
+      "type": "HAS_OPEN_ITEM",
+      "source": "ReceivableItem",
+      "target": "OpenItem",
+      "definition_file": "ontology/relationships/HAS_OPEN_ITEM.json",
+      "test_data_file": "test_data/edges/HAS_OPEN_ITEM.jsonl"
+    },
+    {
+      "type": "IN_AGING_BUCKET",
+      "source": "ReceivableItem",
+      "target": "AgingBucket",
+      "definition_file": "ontology/relationships/IN_AGING_BUCKET.json",
+      "test_data_file": "test_data/edges/IN_AGING_BUCKET.jsonl"
+    },
+    {
+      "type": "ALLOCATED_BY",
+      "source": "ReceivableItem",
+      "target": "PaymentAllocation",
+      "definition_file": "ontology/relationships/ALLOCATED_BY.json",
+      "test_data_file": "test_data/edges/ALLOCATED_BY.jsonl"
+    },
+    {
+      "type": "WRITTEN_OFF_BY",
+      "source": "ReceivableItem",
+      "target": "WriteOffRecord",
+      "definition_file": "ontology/relationships/WRITTEN_OFF_BY.json",
+      "test_data_file": "test_data/edges/WRITTEN_OFF_BY.jsonl"
+    },
+    {
+      "type": "INCLUDES_BUNDLE",
+      "source": "ProductOffering",
+      "target": "BundleOffering",
+      "definition_file": "ontology/relationships/INCLUDES_BUNDLE.json",
+      "test_data_file": "test_data/edges/INCLUDES_BUNDLE.jsonl"
+    },
+    {
+      "type": "HAS_RATE_PLAN",
+      "source": "ProductOffering",
+      "target": "RatePlan",
+      "definition_file": "ontology/relationships/HAS_RATE_PLAN.json",
+      "test_data_file": "test_data/edges/HAS_RATE_PLAN.jsonl"
+    },
+    {
+      "type": "HAS_PRICE_COMPONENT",
+      "source": "RatePlan",
+      "target": "PriceComponent",
+      "definition_file": "ontology/relationships/HAS_PRICE_COMPONENT.json",
+      "test_data_file": "test_data/edges/HAS_PRICE_COMPONENT.jsonl"
+    },
+    {
+      "type": "HAS_TIER_RULE",
+      "source": "PriceComponent",
+      "target": "TieredPricingRule",
+      "definition_file": "ontology/relationships/HAS_TIER_RULE.json",
+      "test_data_file": "test_data/edges/HAS_TIER_RULE.jsonl"
+    },
+    {
+      "type": "GRANTS_ALLOWANCE",
+      "source": "ProductOffering",
+      "target": "AllowanceSpec",
+      "definition_file": "ontology/relationships/GRANTS_ALLOWANCE.json",
+      "test_data_file": "test_data/edges/GRANTS_ALLOWANCE.jsonl"
+    },
+    {
+      "type": "COMPATIBLE_WITH",
+      "source": "ProductOffering",
+      "target": "OfferCompatibilityRule",
+      "definition_file": "ontology/relationships/COMPATIBLE_WITH.json",
+      "test_data_file": "test_data/edges/COMPATIBLE_WITH.jsonl"
+    },
+    {
+      "type": "SUBSCRIBED_TO",
+      "source": "Subscriber",
+      "target": "ProductOffering",
+      "definition_file": "ontology/relationships/SUBSCRIBED_TO.json",
+      "test_data_file": "test_data/edges/SUBSCRIBED_TO.jsonl"
+    },
+    {
+      "type": "AGGREGATES_USAGE",
+      "source": "Subscriber",
+      "target": "UsageSummary",
+      "definition_file": "ontology/relationships/AGGREGATES_USAGE.json",
+      "test_data_file": "test_data/edges/AGGREGATES_USAGE.jsonl"
+    },
+    {
+      "type": "HAS_CDR_BATCH",
+      "source": "UsageSummary",
+      "target": "CDRBatchRef",
+      "definition_file": "ontology/relationships/HAS_CDR_BATCH.json",
+      "test_data_file": "test_data/edges/HAS_CDR_BATCH.jsonl"
+    },
+    {
+      "type": "HAS_OVERAGE",
+      "source": "UsageSummary",
+      "target": "OverageEvent",
+      "definition_file": "ontology/relationships/HAS_OVERAGE.json",
+      "test_data_file": "test_data/edges/HAS_OVERAGE.jsonl"
+    },
+    {
+      "type": "PAYS_FOR_SUBSCRIBER",
+      "source": "BillingAccount",
+      "target": "Subscriber",
+      "definition_file": "ontology/relationships/PAYS_FOR_SUBSCRIBER.json",
+      "test_data_file": "test_data/edges/PAYS_FOR_SUBSCRIBER.jsonl"
+    },
+    {
+      "type": "EXECUTES_TXN",
+      "source": "BillingAccount",
+      "target": "FinancialTransaction",
+      "definition_file": "ontology/relationships/EXECUTES_TXN.json",
+      "test_data_file": "test_data/edges/EXECUTES_TXN.jsonl"
+    },
+    {
+      "type": "SETTLED_IN_BATCH",
+      "source": "FinancialTransaction",
+      "target": "SettlementBatch",
+      "definition_file": "ontology/relationships/SETTLED_IN_BATCH.json",
+      "test_data_file": "test_data/edges/SETTLED_IN_BATCH.jsonl"
+    },
+    {
+      "type": "HOLDS_BUCKET",
+      "source": "BillingAccount",
+      "target": "BalanceBucket",
+      "definition_file": "ontology/relationships/HOLDS_BUCKET.json",
+      "test_data_file": "test_data/edges/HOLDS_BUCKET.jsonl"
+    },
+    {
+      "type": "FOLLOWS_PRIORITY",
+      "source": "BalanceBucket",
+      "target": "ConsumptionPriorityRule",
+      "definition_file": "ontology/relationships/FOLLOWS_PRIORITY.json",
+      "test_data_file": "test_data/edges/FOLLOWS_PRIORITY.jsonl"
+    },
+    {
+      "type": "IN_SHARED_POOL",
+      "source": "BalanceBucket",
+      "target": "SharedPool",
+      "definition_file": "ontology/relationships/IN_SHARED_POOL.json",
+      "test_data_file": "test_data/edges/IN_SHARED_POOL.jsonl"
+    },
+    {
+      "type": "GOVERNED_BY_CONTRACT",
+      "source": "BillingAccount",
+      "target": "Contract",
+      "definition_file": "ontology/relationships/GOVERNED_BY_CONTRACT.json",
+      "test_data_file": "test_data/edges/GOVERNED_BY_CONTRACT.jsonl"
+    },
+    {
+      "type": "HAS_SUBSCRIPTION",
+      "source": "Contract",
+      "target": "Subscription",
+      "definition_file": "ontology/relationships/HAS_SUBSCRIPTION.json",
+      "test_data_file": "test_data/edges/HAS_SUBSCRIPTION.jsonl"
+    },
+    {
+      "type": "HAS_MILESTONE",
+      "source": "Contract",
+      "target": "Milestone",
+      "definition_file": "ontology/relationships/HAS_MILESTONE.json",
+      "test_data_file": "test_data/edges/HAS_MILESTONE.jsonl"
+    },
+    {
+      "type": "HAS_CREDIT_PROFILE",
+      "source": "Customer",
+      "target": "CreditProfile",
+      "definition_file": "ontology/relationships/HAS_CREDIT_PROFILE.json",
+      "test_data_file": "test_data/edges/HAS_CREDIT_PROFILE.jsonl"
+    },
+    {
+      "type": "HAS_CREDIT_LIMIT",
+      "source": "CreditProfile",
+      "target": "CreditLimit",
+      "definition_file": "ontology/relationships/HAS_CREDIT_LIMIT.json",
+      "test_data_file": "test_data/edges/HAS_CREDIT_LIMIT.jsonl"
+    },
+    {
+      "type": "HAS_EXPOSURE",
+      "source": "CreditProfile",
+      "target": "CreditExposure",
+      "definition_file": "ontology/relationships/HAS_EXPOSURE.json",
+      "test_data_file": "test_data/edges/HAS_EXPOSURE.jsonl"
+    },
+    {
+      "type": "TRIGGERS_DUNNING",
+      "source": "ReceivableItem",
+      "target": "DunningCase",
+      "definition_file": "ontology/relationships/TRIGGERS_DUNNING.json",
+      "test_data_file": "test_data/edges/TRIGGERS_DUNNING.jsonl"
+    },
+    {
+      "type": "HAS_DUNNING_STEP",
+      "source": "DunningCase",
+      "target": "DunningStep",
+      "definition_file": "ontology/relationships/HAS_DUNNING_STEP.json",
+      "test_data_file": "test_data/edges/HAS_DUNNING_STEP.jsonl"
+    },
+    {
+      "type": "DISPUTES_INVOICE",
+      "source": "DisputeCase",
+      "target": "Invoice",
+      "definition_file": "ontology/relationships/DISPUTES_INVOICE.json",
+      "test_data_file": "test_data/edges/DISPUTES_INVOICE.jsonl"
+    },
+    {
+      "type": "DISPUTES_LINE",
+      "source": "DisputeCase",
+      "target": "DisputeLineItem",
+      "definition_file": "ontology/relationships/DISPUTES_LINE.json",
+      "test_data_file": "test_data/edges/DISPUTES_LINE.jsonl"
+    },
+    {
+      "type": "HAS_ROOT_CAUSE",
+      "source": "DisputeCase",
+      "target": "RootCauseTag",
+      "definition_file": "ontology/relationships/HAS_ROOT_CAUSE.json",
+      "test_data_file": "test_data/edges/HAS_ROOT_CAUSE.jsonl"
+    }
+  ]
+}

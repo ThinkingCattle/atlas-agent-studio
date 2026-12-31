@@ -1,0 +1,8 @@
+{
+  status: 'DEMO_PASS',
+  deploy: false,
+  reasons: [],
+  folder: 'reports/demo/',
+  checks: 5,
+  wrong: 0
+}

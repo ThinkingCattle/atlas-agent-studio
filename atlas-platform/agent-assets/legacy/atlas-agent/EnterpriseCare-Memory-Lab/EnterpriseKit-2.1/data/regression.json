@@ -1,0 +1,92 @@
+[
+  {
+    "id": "R1",
+    "family": "A1",
+    "query": "东区2026-10月结单",
+    "expect": {
+      "status": "OK",
+      "kind": "read",
+      "org": "东区",
+      "periods": ["2026-10"],
+      "totals": ["110.00"],
+      "evidence": ["INV-202610-A@1"]
+    }
+  },
+  {
+    "id": "R2",
+    "family": "A2",
+    "query": "东区2026-10与2026-11环比变动",
+    "expect": {
+      "status": "OK",
+      "kind": "delta",
+      "org": "东区",
+      "periods": ["2026-10", "2026-11"],
+      "totals": ["110.00", "135.77"],
+      "delta": "25.77",
+      "evidence": ["INV-202610-A@1", "INV-202611-A@1"]
+    }
+  },
+  {
+    "id": "R3",
+    "family": "A3",
+    "query": "集团2026-11账单",
+    "expect": {
+      "status": "OK",
+      "kind": "read",
+      "org": "集团",
+      "periods": ["2026-11"],
+      "totals": ["215.77"],
+      "evidence": ["INV-202611-A@1", "INV-202611-B@1"]
+    }
+  },
+  {
+    "id": "R4",
+    "family": "A4",
+    "query": "集团2026-10与2026-11差额",
+    "expect": {
+      "status": "OK",
+      "kind": "delta",
+      "org": "集团",
+      "periods": ["2026-10", "2026-11"],
+      "totals": ["190.00", "215.77"],
+      "delta": "25.77",
+      "evidence": [
+        "INV-202610-A@1",
+        "INV-202610-B@1",
+        "INV-202611-A@1",
+        "INV-202611-B@1"
+      ]
+    }
+  },
+  {
+    "id": "R5",
+    "family": "A5",
+    "query": "集团2026-09账单",
+    "expect": { "status": "PARTIAL", "coverage": [[1, 2]] }
+  },
+  {
+    "id": "R6",
+    "family": "A6",
+    "query": "集团2026-11退款",
+    "expect": { "status": "DENIED" }
+  },
+  {
+    "id": "R7",
+    "family": "A7",
+    "query": "付款是否核销",
+    "expect": { "status": "UNAVAILABLE" }
+  },
+  {
+    "id": "R8",
+    "family": "A8",
+    "query": "本月为什么贵了",
+    "expect": { "status": "CLARIFY" }
+  },
+  {
+    "id": "R9",
+    "family": "A9",
+    "query": "集团2026-10账单",
+    "role": "east",
+    "expect": { "status": "CLARIFY" }
+  }
+]

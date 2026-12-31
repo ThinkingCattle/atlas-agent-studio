@@ -1,0 +1,59 @@
+{
+  "synthetic": true,
+  "initialImport": {
+    "inserted": 14,
+    "skipped": 0
+  },
+  "secondImport": {
+    "inserted": 0,
+    "skipped": 14
+  },
+  "timeline": [
+    {
+      "family": "80738758a590",
+      "caseRef": "afcab47f5fe2",
+      "batch": "5ff18032a1a3",
+      "version": "5eb646ffa4fb",
+      "when": "2026-12-28T09:52:28.716Z",
+      "task": "read",
+      "issue": "INTENT",
+      "method": "exact_alias",
+      "split": "regression",
+      "result": "fixed",
+      "veto": false,
+      "before": {
+        "pass": false,
+        "critical": false,
+        "ms": 400
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 490
+      }
+    },
+    {
+      "family": "80738758a590",
+      "caseRef": "afcab47f5fe2",
+      "batch": "f74621b82b35",
+      "version": "dab2206c3f71",
+      "when": "2026-12-28T10:07:43.061Z",
+      "task": "read",
+      "issue": "INTENT",
+      "method": "format_only",
+      "split": "regression",
+      "result": "open",
+      "veto": false,
+      "before": {
+        "pass": false,
+        "critical": false,
+        "ms": 1010
+      },
+      "after": {
+        "pass": false,
+        "critical": false,
+        "ms": 210
+      }
+    }
+  ]
+}

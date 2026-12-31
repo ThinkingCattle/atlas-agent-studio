@@ -1,0 +1,264 @@
+{
+  "label": "ProrationRule",
+  "domain_id": "D03",
+  "domain_name": "账单域",
+  "domain_english": "Billing",
+  "aliases": [
+    "ProrationRule",
+    "账单域-ProrationRule"
+  ],
+  "description": "账单域核心实体：ProrationRule，用于支撑电信计费图谱查询、账务溯源与智能问答。",
+  "neo4j_constraints": [
+    "UNIQUE(proration_rule_id)"
+  ],
+  "neo4j_indexes": [
+    "INDEX(status)",
+    "INDEX(eff_date)"
+  ],
+  "properties": [
+    {
+      "name": "proration_rule_id",
+      "aliases": [
+        "proration_rule_code",
+        "实体ID"
+      ],
+      "type": "STRING",
+      "required": true,
+      "description": "ProrationRule全局唯一标识"
+    },
+    {
+      "name": "proration_rule_no",
+      "aliases": [
+        "业务编号"
+      ],
+      "type": "STRING",
+      "required": true,
+      "description": "ProrationRule对外展示编号"
+    },
+    {
+      "name": "name",
+      "aliases": [
+        "名称",
+        "label"
+      ],
+      "type": "STRING",
+      "required": false,
+      "description": "ProrationRule可读名称"
+    },
+    {
+      "name": "domain_code",
+      "aliases": [
+        "域编码"
+      ],
+      "type": "STRING",
+      "required": true,
+      "description": "所属领域编码(Billing)"
+    },
+    {
+      "name": "status",
+      "aliases": [
+        "状态"
+      ],
+      "type": "ENUM",
+      "required": true,
+      "description": "ProrationRule生命周期状态",
+      "enum_values": [
+        {
+          "code": "ACTIVE",
+          "label": "生效/正常"
+        },
+        {
+          "code": "PENDING",
+          "label": "待处理"
+        },
+        {
+          "code": "SUSPENDED",
+          "label": "暂停/挂起"
+        },
+        {
+          "code": "CLOSED",
+          "label": "关闭/结案"
+        },
+        {
+          "code": "ARCHIVED",
+          "label": "归档"
+        }
+      ]
+    },
+    {
+      "name": "category",
+      "aliases": [
+        "分类"
+      ],
+      "type": "ENUM",
+      "required": false,
+      "description": "ProrationRule细分分类",
+      "enum_values": [
+        {
+          "code": "STANDARD",
+          "label": "标准"
+        },
+        {
+          "code": "ENTERPRISE",
+          "label": "政企"
+        },
+        {
+          "code": "PROMO",
+          "label": "促销"
+        },
+        {
+          "code": "ADJUSTMENT",
+          "label": "调整"
+        }
+      ]
+    },
+    {
+      "name": "source_system",
+      "aliases": [
+        "来源系统"
+      ],
+      "type": "ENUM",
+      "required": true,
+      "description": "上游主数据来源",
+      "enum_values": [
+        {
+          "code": "CRM",
+          "label": "客户关系管理"
+        },
+        {
+          "code": "OCS",
+          "label": "在线计费系统"
+        },
+        {
+          "code": "BILLING",
+          "label": "离线账务系统"
+        },
+        {
+          "code": "AR",
+          "label": "应收账款系统"
+        },
+        {
+          "code": "PAYMENT",
+          "label": "支付网关"
+        }
+      ]
+    },
+    {
+      "name": "tenant_id",
+      "aliases": [
+        "租户ID"
+      ],
+      "type": "STRING",
+      "required": true,
+      "description": "多租户/省分隔离标识"
+    },
+    {
+      "name": "region_code",
+      "aliases": [
+        "地域编码"
+      ],
+      "type": "STRING",
+      "required": false,
+      "description": "行政区划或归属局向编码"
+    },
+    {
+      "name": "currency_code",
+      "aliases": [
+        "币种"
+      ],
+      "type": "STRING",
+      "required": false,
+      "description": "ISO 4217 币种代码"
+    },
+    {
+      "name": "amount",
+      "aliases": [
+        "金额"
+      ],
+      "type": "DECIMAL",
+      "required": false,
+      "description": "关联金额数值"
+    },
+    {
+      "name": "quantity",
+      "aliases": [
+        "数量"
+      ],
+      "type": "DECIMAL",
+      "required": false,
+      "description": "关联计量数量"
+    },
+    {
+      "name": "priority",
+      "aliases": [
+        "优先级"
+      ],
+      "type": "INTEGER",
+      "required": false,
+      "description": "执行或处理优先级(数字越小越高)"
+    },
+    {
+      "name": "version_no",
+      "aliases": [
+        "版本号"
+      ],
+      "type": "INTEGER",
+      "required": true,
+      "description": "实体版本号"
+    },
+    {
+      "name": "is_deleted",
+      "aliases": [
+        "逻辑删除"
+      ],
+      "type": "BOOLEAN",
+      "required": true,
+      "description": "软删除标记"
+    },
+    {
+      "name": "eff_date",
+      "aliases": [
+        "生效时间"
+      ],
+      "type": "DATETIME",
+      "required": true,
+      "description": "业务生效时间戳"
+    },
+    {
+      "name": "exp_date",
+      "aliases": [
+        "失效时间"
+      ],
+      "type": "DATETIME",
+      "required": false,
+      "description": "业务失效时间戳"
+    },
+    {
+      "name": "created_at",
+      "aliases": [
+        "创建时间"
+      ],
+      "type": "DATETIME",
+      "required": true,
+      "description": "记录创建时间"
+    },
+    {
+      "name": "updated_at",
+      "aliases": [
+        "更新时间"
+      ],
+      "type": "DATETIME",
+      "required": true,
+      "description": "记录最后更新时间"
+    },
+    {
+      "name": "remarks",
+      "aliases": [
+        "备注"
+      ],
+      "type": "STRING",
+      "required": false,
+      "description": "补充说明或扩展JSON摘要"
+    }
+  ]
+}

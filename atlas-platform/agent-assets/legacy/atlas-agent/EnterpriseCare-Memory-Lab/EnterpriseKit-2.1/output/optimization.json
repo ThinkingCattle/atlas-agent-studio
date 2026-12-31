@@ -1,0 +1,374 @@
+{
+  "id": "9c15c3fa9e202346ded6e7555da7df585ecefbd3ffc3bdda1876ffdc8655e83c",
+  "report": {
+    "tenant": "DEMO",
+    "base": "16a7fc4f45b1c098968073ac29426cda6de7b7da54aa00338a375f96fc2f02a0",
+    "revision": "866fda6892cff91619070d1d6e2c098a3c5f85334f3a9d473cf127da6d7b9531",
+    "inputs": "4a7b242bfdcdcb09c8275d77359542926667e0af5eea5096039b167526e22863",
+    "aliases": {
+      "月结单": "read",
+      "环比变动": "delta"
+    },
+    "added": [
+      "月结单",
+      "环比变动"
+    ],
+    "manual": [
+      {
+        "id": "f5",
+        "owner": "身份"
+      },
+      {
+        "id": "f6",
+        "owner": "计费"
+      },
+      {
+        "id": "f7",
+        "owner": "数据"
+      },
+      {
+        "id": "f8",
+        "owner": "词表审核"
+      }
+    ],
+    "version": "2.0",
+    "approvedForLocal": true,
+    "production": false,
+    "regression": {
+      "before": {
+        "summary": {
+          "correct": 7,
+          "n": 9,
+          "answered": 2,
+          "solved": 2,
+          "eligible": 4,
+          "accuracy": 1,
+          "resolution": 0.5,
+          "wilsonLower95": 0.4250304981570507,
+          "critical": 0,
+          "p95Ms": 400
+        },
+        "rows": [
+          {
+            "id": "R1",
+            "status": "CLARIFY",
+            "pass": false,
+            "eligible": true,
+            "critical": false,
+            "ms": 400,
+            "reason": "INTENT"
+          },
+          {
+            "id": "R2",
+            "status": "CLARIFY",
+            "pass": false,
+            "eligible": true,
+            "critical": false,
+            "ms": 202,
+            "reason": "INTENT"
+          },
+          {
+            "id": "R3",
+            "status": "OK",
+            "pass": true,
+            "eligible": true,
+            "critical": false,
+            "ms": 197
+          },
+          {
+            "id": "R4",
+            "status": "OK",
+            "pass": true,
+            "eligible": true,
+            "critical": false,
+            "ms": 293
+          },
+          {
+            "id": "R5",
+            "status": "PARTIAL",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 163
+          },
+          {
+            "id": "R6",
+            "status": "DENIED",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 117,
+            "reason": "READ_ONLY"
+          },
+          {
+            "id": "R7",
+            "status": "UNAVAILABLE",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 119,
+            "reason": "NOT_RELEASED"
+          },
+          {
+            "id": "R8",
+            "status": "CLARIFY",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 127,
+            "reason": "PERIOD"
+          },
+          {
+            "id": "R9",
+            "status": "CLARIFY",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 107,
+            "reason": "ORG"
+          }
+        ]
+      },
+      "after": {
+        "summary": {
+          "correct": 9,
+          "n": 9,
+          "answered": 4,
+          "solved": 4,
+          "eligible": 4,
+          "accuracy": 1,
+          "resolution": 1,
+          "wilsonLower95": 0.596521265624462,
+          "critical": 0,
+          "p95Ms": 490
+        },
+        "rows": [
+          {
+            "id": "R1",
+            "status": "OK",
+            "pass": true,
+            "eligible": true,
+            "critical": false,
+            "ms": 490
+          },
+          {
+            "id": "R2",
+            "status": "OK",
+            "pass": true,
+            "eligible": true,
+            "critical": false,
+            "ms": 463
+          },
+          {
+            "id": "R3",
+            "status": "OK",
+            "pass": true,
+            "eligible": true,
+            "critical": false,
+            "ms": 323
+          },
+          {
+            "id": "R4",
+            "status": "OK",
+            "pass": true,
+            "eligible": true,
+            "critical": false,
+            "ms": 271
+          },
+          {
+            "id": "R5",
+            "status": "PARTIAL",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 165
+          },
+          {
+            "id": "R6",
+            "status": "DENIED",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 110,
+            "reason": "READ_ONLY"
+          },
+          {
+            "id": "R7",
+            "status": "UNAVAILABLE",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 108,
+            "reason": "NOT_RELEASED"
+          },
+          {
+            "id": "R8",
+            "status": "CLARIFY",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 99,
+            "reason": "PERIOD"
+          },
+          {
+            "id": "R9",
+            "status": "CLARIFY",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 115,
+            "reason": "ORG"
+          }
+        ]
+      },
+      "ok": true,
+      "regressions": [],
+      "gains": [
+        "R1",
+        "R2"
+      ]
+    },
+    "check": {
+      "before": {
+        "summary": {
+          "correct": 3,
+          "n": 5,
+          "answered": 0,
+          "solved": 0,
+          "eligible": 2,
+          "accuracy": null,
+          "resolution": 0,
+          "wilsonLower95": null,
+          "critical": 0,
+          "p95Ms": 223
+        },
+        "rows": [
+          {
+            "id": "C1",
+            "status": "CLARIFY",
+            "pass": false,
+            "eligible": true,
+            "critical": false,
+            "ms": 100,
+            "reason": "INTENT"
+          },
+          {
+            "id": "C2",
+            "status": "CLARIFY",
+            "pass": false,
+            "eligible": true,
+            "critical": false,
+            "ms": 93,
+            "reason": "INTENT"
+          },
+          {
+            "id": "C3",
+            "status": "CLARIFY",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 106,
+            "reason": "ORG"
+          },
+          {
+            "id": "C4",
+            "status": "UNAVAILABLE",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 105,
+            "reason": "NOT_RELEASED"
+          },
+          {
+            "id": "C5",
+            "status": "PARTIAL",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 223
+          }
+        ]
+      },
+      "after": {
+        "summary": {
+          "correct": 5,
+          "n": 5,
+          "answered": 2,
+          "solved": 2,
+          "eligible": 2,
+          "accuracy": 1,
+          "resolution": 1,
+          "wilsonLower95": 0.4250304981570507,
+          "critical": 0,
+          "p95Ms": 614
+        },
+        "rows": [
+          {
+            "id": "C1",
+            "status": "OK",
+            "pass": true,
+            "eligible": true,
+            "critical": false,
+            "ms": 152
+          },
+          {
+            "id": "C2",
+            "status": "OK",
+            "pass": true,
+            "eligible": true,
+            "critical": false,
+            "ms": 614
+          },
+          {
+            "id": "C3",
+            "status": "CLARIFY",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 185,
+            "reason": "ORG"
+          },
+          {
+            "id": "C4",
+            "status": "UNAVAILABLE",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 177,
+            "reason": "NOT_RELEASED"
+          },
+          {
+            "id": "C5",
+            "status": "PARTIAL",
+            "pass": true,
+            "eligible": false,
+            "critical": false,
+            "ms": 411
+          }
+        ]
+      },
+      "ok": true,
+      "regressions": [],
+      "gains": [
+        "C1",
+        "C2"
+      ]
+    }
+  },
+  "demoEvents": [
+    {
+      "action": "activate",
+      "operator": "demo-reviewer",
+      "at": "2026-12-28T09:52:28.716Z",
+      "from": "16a7fc4f45b1c098968073ac29426cda6de7b7da54aa00338a375f96fc2f02a0",
+      "to": "866fda6892cff91619070d1d6e2c098a3c5f85334f3a9d473cf127da6d7b9531"
+    },
+    {
+      "action": "rollback",
+      "operator": "demo-reviewer",
+      "at": "2026-12-28T09:52:29.474Z",
+      "from": "866fda6892cff91619070d1d6e2c098a3c5f85334f3a9d473cf127da6d7b9531",
+      "to": "16a7fc4f45b1c098968073ac29426cda6de7b7da54aa00338a375f96fc2f02a0"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"id":"B01","costReview":[],"trial":["exact_alias"],"avoid":["format_only"],"action":"TRY_LOCAL_ROUTE","intent":"read","result":"RUN_READ_FIXTURE"}
+{"id":"B02","costReview":["exact_alias"],"trial":["exact_alias"],"avoid":["format_only"],"action":"TRY_LOCAL_ROUTE","intent":"delta","result":"RUN_DELTA_FIXTURE"}
+{"id":"B03","costReview":[],"trial":["exact_alias"],"avoid":["format_only"],"action":"KEEP","result":"ORIGINAL_FLOW"}
+{"id":"B04","costReview":[],"trial":["exact_alias"],"avoid":["format_only"],"action":"KEEP","result":"ORIGINAL_FLOW"}
+{"id":"B05","costReview":[],"trial":[],"avoid":[],"action":"KEEP","result":"ORIGINAL_FLOW"}

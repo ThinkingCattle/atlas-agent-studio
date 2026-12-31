@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+*.local
+
+# Env / secrets
+.env
+.env.docker
+!.env.example
+!deploy/.env.docker.example
+
+# Container release artifacts & local backups
+deploy/.release-history
+deploy/.release.lock
+deploy/.release.lock.d/
+deploy/backups/
+deploy/dist/
+
+# Runtime
+logs/
+uploads/
+*.log
+.tmp/
+
+# 样例报表（本地生成，可按需重跑 generate_sample_reports.py）
+sample_exports/
+
+# 设计稿（评审中，未进入实现基线）
+design/
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+.DS_Store
+.idea/
+.vscode/

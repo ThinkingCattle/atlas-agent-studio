@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-12-31T09:37:39.482Z",
+  "projectId": 1,
+  "envId": 15,
+  "envCode": "TELECOM-CYPHER-AGENT",
+  "judgeId": 3,
+  "cases": [
+    {
+      "id": 610,
+      "code": "CYPHER-BIZ-001"
+    },
+    {
+      "id": 611,
+      "code": "CYPHER-BIZ-002"
+    },
+    {
+      "id": 612,
+      "code": "CYPHER-BIZ-003"
+    },
+    {
+      "id": 613,
+      "code": "CYPHER-BIZ-004"
+    },
+    {
+      "id": 614,
+      "code": "CYPHER-BIZ-005"
+    },
+    {
+      "id": 615,
+      "code": "CYPHER-BIZ-006"
+    },
+    {
+      "id": 616,
+      "code": "CYPHER-BIZ-007"
+    },
+    {
+      "id": 617,
+      "code": "CYPHER-BIZ-008"
+    },
+    {
+      "id": 618,
+      "code": "CYPHER-BIZ-009"
+    },
+    {
+      "id": 619,
+      "code": "CYPHER-BIZ-010"
+    },
+    {
+      "id": 620,
+      "code": "CYPHER-BIZ-011"
+    },
+    {
+      "id": 621,
+      "code": "CYPHER-BIZ-012"
+    },
+    {
+      "id": 622,
+      "code": "CYPHER-BIZ-013"
+    },
+    {
+      "id": 623,
+      "code": "CYPHER-BIZ-014"
+    },
+    {
+      "id": 624,
+      "code": "CYPHER-BIZ-015"
+    },
+    {
+      "id": 625,
+      "code": "CYPHER-BIZ-016"
+    },
+    {
+      "id": 626,
+      "code": "CYPHER-BIZ-017"
+    },
+    {
+      "id": 627,
+      "code": "CYPHER-BIZ-018"
+    },
+    {
+      "id": 628,
+      "code": "CYPHER-BIZ-019"
+    },
+    {
+      "id": 629,
+      "code": "CYPHER-BIZ-020"
+    },
+    {
+      "id": 630,
+      "code": "CYPHER-BIZ-021"
+    },
+    {
+      "id": 631,
+      "code": "CYPHER-BIZ-022"
+    },
+    {
+      "id": 632,
+      "code": "CYPHER-BIZ-023"
+    },
+    {
+      "id": 633,
+      "code": "CYPHER-BIZ-024"
+    },
+    {
+      "id": 634,
+      "code": "CYPHER-BIZ-025"
+    }
+  ]
+}

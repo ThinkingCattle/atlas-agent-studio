@@ -1,0 +1,2 @@
+{"_type": "HAS_RATE_PLAN", "_source_label": "ProductOffering", "_source_id": "PRO_001", "_target_label": "RatePlan", "_target_id": "RAT_001", "rel_id": "REL_HAS_RA_22_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "HAS_RATE_PLAN", "_source_label": "ProductOffering", "_source_id": "PRO_002", "_target_label": "RatePlan", "_target_id": "RAT_002", "rel_id": "REL_HAS_RA_22_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

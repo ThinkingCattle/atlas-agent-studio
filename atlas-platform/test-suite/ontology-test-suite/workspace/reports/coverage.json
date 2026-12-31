@@ -1,0 +1,180 @@
+{
+  "ontology": {
+    "sourceZipSha256": "bc34f5f8f108bb01f55b566f3be3c67e605a14d712aeffad5e9d2850fb1d0931",
+    "domains": 12,
+    "entityTypes": 120,
+    "relationTypes": 47,
+    "directionTraversals": {
+      "total": 94,
+      "path": 86,
+      "guardBlockedStructure": 8
+    },
+    "fields": {
+      "entityProperties": 2400,
+      "entityRequired": 1320,
+      "entityEnumFields": 360,
+      "entityEnumValues": 1680,
+      "relationProperties": 235,
+      "relationRequired": 141,
+      "relationEnumFields": 47,
+      "relationEnumValues": 141,
+      "totalProperties": 2635,
+      "totalRequired": 1461,
+      "totalEnumValues": 1821
+    },
+    "originalSnapshot": {
+      "nodes": 360,
+      "edges": 94,
+      "emptyIntervals": 360,
+      "duplicateBareIds": 54,
+      "nodeIssues": {
+        "invalid.version_no": 360
+      },
+      "relationIssues": {},
+      "linkedEntityTypes": 48,
+      "unlinkedEntityTypes": 72
+    },
+    "typePairs": {
+      "total": 14280,
+      "reachable": 2256,
+      "unreachable": 12024,
+      "within6": 2164,
+      "over6": 92,
+      "byHops": {
+        "1": 94,
+        "2": 258,
+        "3": 472,
+        "4": 610,
+        "5": 498,
+        "6": 232,
+        "7": 68,
+        "8": 22,
+        "9": 2
+      }
+    }
+  },
+  "cases": {
+    "total": 581,
+    "groups": {
+      "catalog-schema": {
+        "total": 120,
+        "passed": 120
+      },
+      "catalog-overview": {
+        "total": 1,
+        "passed": 1
+      },
+      "catalog-relation": {
+        "total": 47,
+        "passed": 47
+      },
+      "catalog-direction": {
+        "total": 94,
+        "passed": 94
+      },
+      "catalog-path": {
+        "total": 20,
+        "passed": 20
+      },
+      "instance-self": {
+        "total": 120,
+        "passed": 120
+      },
+      "direct-onehop": {
+        "total": 47,
+        "passed": 47
+      },
+      "reverse-onehop": {
+        "total": 47,
+        "passed": 47
+      },
+      "multi-hop": {
+        "total": 30,
+        "passed": 30
+      },
+      "path-negative": {
+        "total": 10,
+        "passed": 10
+      },
+      "amount-verify": {
+        "total": 16,
+        "passed": 16
+      },
+      "guard-deny": {
+        "total": 12,
+        "passed": 12
+      },
+      "guard-time": {
+        "total": 3,
+        "passed": 3
+      },
+      "guard-unsupported": {
+        "total": 4,
+        "passed": 4
+      },
+      "guard-clarify": {
+        "total": 10,
+        "passed": 10
+      }
+    },
+    "schemaEntitiesCovered": 120,
+    "relationsCovered": 47,
+    "oneHopAssertions": {
+      "total": 94,
+      "found": 86,
+      "privacyDenied": 8
+    },
+    "multiHopByHops": {
+      "2": 6,
+      "3": 6,
+      "4": 6,
+      "5": 6,
+      "6": 6
+    },
+    "tagsAtoG": {
+      "A": 243,
+      "B": 141,
+      "C": 94,
+      "D": 60,
+      "E": 16,
+      "G": 29
+    }
+  },
+  "fixtures": {
+    "clean": {
+      "layer": "C",
+      "nodes": 120,
+      "edges": 47
+    },
+    "hop-lab": {
+      "layer": "B",
+      "nodes": 44,
+      "edges": 43
+    },
+    "amounts": {
+      "layer": "B",
+      "nodes": 15,
+      "edges": 14
+    },
+    "sparse": {
+      "layer": "B",
+      "nodes": 4,
+      "edges": 1
+    },
+    "broken": {
+      "layer": "M",
+      "nodes": 1,
+      "edges": 1
+    },
+    "fanout": {
+      "layer": "F",
+      "nodes": 23,
+      "edges": 21
+    },
+    "alias-lab": {
+      "layer": "B",
+      "nodes": 26,
+      "edges": 24
+    }
+  }
+}

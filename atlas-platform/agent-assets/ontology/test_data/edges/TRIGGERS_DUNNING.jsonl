@@ -1,0 +1,2 @@
+{"_type": "TRIGGERS_DUNNING", "_source_label": "ReceivableItem", "_source_id": "REC_001", "_target_label": "DunningCase", "_target_id": "DUN_001", "rel_id": "REL_TRIGGE_43_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "TRIGGERS_DUNNING", "_source_label": "ReceivableItem", "_source_id": "REC_002", "_target_label": "DunningCase", "_target_id": "DUN_002", "rel_id": "REL_TRIGGE_43_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

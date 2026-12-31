@@ -1,0 +1,408 @@
+name: agent-eval
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+
+x-backend-env: &backend-env
+  TZ: ${TZ:-Asia/Shanghai}
+  APP_NAME: ${APP_NAME:-企业级 AI Agent 自动化评测平台}
+  APP_ENV: ${APP_ENV:-prod}
+  DEBUG: ${DEBUG:-false}
+  HOST: "0.0.0.0"
+  PORT: "8000"
+  API_PREFIX: ${API_PREFIX:-/api/v1}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
+  POSTGRES_HOST: ${POSTGRES_HOST:-postgres}
+  POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+  POSTGRES_USER: ${POSTGRES_USER:-agenteval}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+  POSTGRES_DB: ${POSTGRES_DB:-agent_eval}
+  POSTGRES_MAINTENANCE_DB: ${POSTGRES_MAINTENANCE_DB:-postgres}
+  # 迁移专用账号（表所有者）与运行时低权限账号（NOSUPERUSER NOBYPASSRLS）
+  MIGRATION_DATABASE_URL: ${MIGRATION_DATABASE_URL:-}
+  DB_APP_USER: ${DB_APP_USER:-agenteval_app}
+  DB_APP_PASSWORD: ${DB_APP_PASSWORD:-}
+  ENFORCE_RLS_RUNTIME_CHECK: ${ENFORCE_RLS_RUNTIME_CHECK:-true}
+  # R2 FINAL-06 连接池预算：单进程峰值 = POOL_SIZE + MAX_OVERFLOW（默认 8 + 8 = 16）。
+  # 进程数 = api×API_WORKERS(2) + worker-qa + worker-dev + cron + db-init = 6，常驻峰值 96；
+  # 蓝绿双倍期 192 < POSTGRES_MAX_CONNECTIONS(300)。按角色覆盖见各服务 WORKER_/CRON_ 变量。
+  POSTGRES_POOL_SIZE: ${POSTGRES_POOL_SIZE:-8}
+  # -1 表示自动取 min(POOL_SIZE, 10)
+  POSTGRES_MAX_OVERFLOW: ${POSTGRES_MAX_OVERFLOW:--1}
+  POSTGRES_POOL_RECYCLE: ${POSTGRES_POOL_RECYCLE:-1800}
+  # PostgreSQL 服务端 max_connections（R2 FINAL-06，默认 300，需 ≥ 蓝绿双倍期连接池峰值）
+  POSTGRES_MAX_CONNECTIONS: ${POSTGRES_MAX_CONNECTIONS:-300}
+  # Uvicorn 优雅停机等待秒数（需 < api 服务 stop_grace_period）
+  UVICORN_GRACEFUL_SHUTDOWN: ${UVICORN_GRACEFUL_SHUTDOWN:-45}
+  # ---------- 安全加固新增（R2 FINAL-08 / FINAL-13）----------
+  # SSRF 防护总开关：默认 false = 完全关闭 loopback/private/link-local 拦截（可访问 7.x/10.x
+  # 等内网地址）；生产环境建议显式设为 true 恢复拦截。放行列表 SSRF_ALLOWLIST_* 仍然生效。
+  SSRF_GUARD_ENABLED: ${SSRF_GUARD_ENABLED:-false}
+  # SSRF 防护显式放行网段/主机（逗号分隔）；生产保持为空 = 禁止 loopback/private/link-local
+  SSRF_ALLOWLIST_CIDRS: ${SSRF_ALLOWLIST_CIDRS:-}
+  SSRF_ALLOWLIST_HOSTS: ${SSRF_ALLOWLIST_HOSTS:-}
+  # 历史 Fernet 旧密钥（逗号分隔），用于不停机密钥轮换；为空表示未轮换
+  SECRET_KEY_PREVIOUS: ${SECRET_KEY_PREVIOUS:-}
+  # 演示账号统一口令覆盖（仅演示模式；生产禁止创建演示账号）
+  DEMO_ACCOUNTS_PASSWORD: ${DEMO_ACCOUNTS_PASSWORD:-}
+  # 登录防爆破（P2-14）：同 IP 窗口限频 / 同 IP+账号失败计数
+  LOGIN_IP_RATE_LIMIT: ${LOGIN_IP_RATE_LIMIT:-20}
+  LOGIN_IP_WINDOW_SECONDS: ${LOGIN_IP_WINDOW_SECONDS:-60}
+  LOGIN_IP_USER_FAILURES: ${LOGIN_IP_USER_FAILURES:-5}
+  LOGIN_IP_USER_WINDOW_SECONDS: ${LOGIN_IP_USER_WINDOW_SECONDS:-600}
+  # 可信反代网段（逗号分隔 CIDR）；为空则不信任 X-Forwarded-For / X-Real-IP
+  TRUSTED_PROXY_CIDRS: ${TRUSTED_PROXY_CIDRS:-}
+  # 生产是否开放 /api/v1/docs（默认关闭）
+  API_DOCS_ENABLED: ${API_DOCS_ENABLED:-false}
+  TRACE_STORAGE_DIR: ${TRACE_STORAGE_DIR:-/data/traces}
+  TRACE_ZSTD_LEVEL: ${TRACE_ZSTD_LEVEL:-3}
+  TRACE_INLINE_FALLBACK: ${TRACE_INLINE_FALLBACK:-true}
+  DATABASE_URL: ${DATABASE_URL:-}
+  REDIS_URL: "redis://:${REDIS_PASSWORD:-}@redis:6379/1"
+  REDIS_KEY_PREFIX: ${REDIS_KEY_PREFIX:-agenteval:}
+  SECRET_KEY: ${SECRET_KEY:?请在 .env.docker 中设置强随机 SECRET_KEY}
+  JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+  JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES:-720}
+  ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD:?请在 .env.docker 中设置初始 ADMIN_PASSWORD}
+  DEFAULT_CONCURRENCY: ${DEFAULT_CONCURRENCY:-3}
+  DEFAULT_QPS_LIMIT: ${DEFAULT_QPS_LIMIT:-5}
+  SCHEDULE_POLL_INTERVAL_SECONDS: ${SCHEDULE_POLL_INTERVAL_SECONDS:-15}
+  TASK_RUNTIME_REFRESH_SECONDS: ${TASK_RUNTIME_REFRESH_SECONDS:-5.0}
+  TASK_RUN_LOCK_TTL_SECONDS: ${TASK_RUN_LOCK_TTL_SECONDS:-60}
+  PASS_THRESHOLD: ${PASS_THRESHOLD:-60}
+  HTTP_TIMEOUT_SECONDS: ${HTTP_TIMEOUT_SECONDS:-60}
+  MAX_TURNS_HARD_LIMIT: ${MAX_TURNS_HARD_LIMIT:-20}
+  REPETITION_SIMILARITY_THRESHOLD: ${REPETITION_SIMILARITY_THRESHOLD:-0.9}
+  LLM_JSON_RETRY_ATTEMPTS: ${LLM_JSON_RETRY_ATTEMPTS:-2}
+  LLM_JSON_RETRY_BACKOFF_SECONDS: ${LLM_JSON_RETRY_BACKOFF_SECONDS:-1.0}
+  TRACE_RETENTION_DAYS: ${TRACE_RETENTION_DAYS:-14}
+  EXECUTION_RETENTION_DAYS: ${EXECUTION_RETENTION_DAYS:-30}
+  TASK_RETENTION_DAYS: ${TASK_RETENTION_DAYS:-30}
+  CLEANUP_ENABLED: ${CLEANUP_ENABLED:-true}
+  CLEANUP_DRY_RUN: ${CLEANUP_DRY_RUN:-true}
+  CLEANUP_RUN_AT: ${CLEANUP_RUN_AT:-03:00}
+  REPORT_BASE_URL: ${REPORT_BASE_URL:-http://127.0.0.1:8080}
+  MCP_ENABLED: ${MCP_ENABLED:-true}
+  MCP_PATH: ${MCP_PATH:-/mcp}
+  MCP_AUTH_TOKEN: ${MCP_AUTH_TOKEN:-}
+  MCP_USERNAME: ${MCP_USERNAME:-}
+  MCP_PASSWORD: ${MCP_PASSWORD:-}
+  MCP_INTERNAL_TIMEOUT_SECONDS: ${MCP_INTERNAL_TIMEOUT_SECONDS:-120}
+  MCP_RAW_MAX_BYTES: ${MCP_RAW_MAX_BYTES:-16384}
+  MCP_DOWNLOAD_BASE_URL: ${MCP_DOWNLOAD_BASE_URL:-}
+  FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16}
+  # ---------- Phase 3：进程角色 / 用例级抢占 / 软排空 ----------
+  APP_ROLE: ${APP_ROLE:-api}
+  APP_VERSION: ${APP_VERSION:-dev}
+  API_WORKERS: ${API_WORKERS:-2}
+  INLINE_WORKER_ENABLED: ${INLINE_WORKER_ENABLED:-false}
+  # ARCH-008：Worker 容量自动推导 / 硬上限 / 安全回退 / 峰值削峰
+  WORKER_CAPACITY_MODE: ${WORKER_CAPACITY_MODE:-auto}
+  WORKER_MAX_CONCURRENCY: ${WORKER_MAX_CONCURRENCY:-500}
+  WORKER_FALLBACK_CONCURRENCY: ${WORKER_FALLBACK_CONCURRENCY:-20}
+  WORKER_MIN_CONCURRENCY: ${WORKER_MIN_CONCURRENCY:-10}
+  WORKER_MEMORY_HEADROOM_MB: ${WORKER_MEMORY_HEADROOM_MB:-512}
+  WORKER_PER_CASE_MEMORY_MB: ${WORKER_PER_CASE_MEMORY_MB:-8}
+  WORKER_SOCKETS_PER_CASE: ${WORKER_SOCKETS_PER_CASE:-2}
+  TRACE_WRITE_CONCURRENCY: ${TRACE_WRITE_CONCURRENCY:-4}
+  TELEMETRY_CLIENT_MAX_CONNECTIONS: ${TELEMETRY_CLIENT_MAX_CONNECTIONS:-20}
+  TELEMETRY_BACKFILL_CONCURRENCY: ${TELEMETRY_BACKFILL_CONCURRENCY:-8}
+  LLM_JUDGE_MAX_CONCURRENCY: ${LLM_JUDGE_MAX_CONCURRENCY:-16}
+  WORKER_HEARTBEAT_TTL_SECONDS: ${WORKER_HEARTBEAT_TTL_SECONDS:-45}
+  CASE_LEASE_SECONDS: ${CASE_LEASE_SECONDS:-60}
+  CASE_LEASE_RENEW_SECONDS: ${CASE_LEASE_RENEW_SECONDS:-15}
+  CASE_HARD_TIMEOUT_SECONDS: ${CASE_HARD_TIMEOUT_SECONDS:-1200}
+  CASE_MAX_RECLAIMS: ${CASE_MAX_RECLAIMS:-2}
+  WORKER_POLL_INTERVAL_SECONDS: ${WORKER_POLL_INTERVAL_SECONDS:-2}
+  # Deprecated：仅作旧配置兼容与兜底，实际抢占已下沉至 environment.max_concurrency
+  ENVIRONMENT_CONCURRENCY_LIMIT: ${ENVIRONMENT_CONCURRENCY_LIMIT:-10}
+  CONCURRENCY_SLOT_TTL_SECONDS: ${CONCURRENCY_SLOT_TTL_SECONDS:-90}
+  # ---------- ARCH-005：缓存 / 槽位策略 / 可观测性 ----------
+  POSTGRES_STATEMENT_CACHE_SIZE: ${POSTGRES_STATEMENT_CACHE_SIZE:-100}
+  CACHE_ENABLED: ${CACHE_ENABLED:-true}
+  CACHE_AUTHZ_TTL_SECONDS: ${CACHE_AUTHZ_TTL_SECONDS:-60}
+  CACHE_ASSET_TTL_SECONDS: ${CACHE_ASSET_TTL_SECONDS:-120}
+  CACHE_STATS_TTL_SECONDS: ${CACHE_STATS_TTL_SECONDS:-30}
+  WORKER_MICRO_CACHE_TTL_SECONDS: ${WORKER_MICRO_CACHE_TTL_SECONDS:-5}
+  SLOT_LOSS_POLICY: ${SLOT_LOSS_POLICY:-WARN}
+  LOG_FORMAT: ${LOG_FORMAT:-json}
+  # ---------- 统一日志输出与定时清理 ----------
+  LOG_DIR: ${LOG_DIR:-/data/logs}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  LOG_FILE_MAX_BYTES: ${LOG_FILE_MAX_BYTES:-104857600}
+  LOG_ERROR_SPLIT_ENABLED: ${LOG_ERROR_SPLIT_ENABLED:-true}
+  LOG_CLEANUP_ENABLED: ${LOG_CLEANUP_ENABLED:-true}
+  LOG_RETENTION_DAYS: ${LOG_RETENTION_DAYS:-14}
+  LOG_COMPRESS_AFTER_DAYS: ${LOG_COMPRESS_AFTER_DAYS:-1}
+  LOG_MAX_TOTAL_MB: ${LOG_MAX_TOTAL_MB:-2048}
+  LOG_CLEANUP_INTERVAL_SECONDS: ${LOG_CLEANUP_INTERVAL_SECONDS:-3600}
+  METRICS_ENABLED: ${METRICS_ENABLED:-false}
+
+# 四角色共享的镜像、环境与卷；各服务仅覆盖 command / 角色 / 池类型。
+x-backend-service: &backend-service
+  image: ${IMAGE_REGISTRY:-agent-eval}/backend:${APP_VERSION:-latest}
+  build:
+    context: ./backend
+    dockerfile: Dockerfile
+    args:
+      APP_VERSION: ${APP_VERSION:-dev}
+      VCS_REF: ${VCS_REF:-unknown}
+      PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+      APT_MIRROR: ${APT_MIRROR:-deb.debian.org}
+      NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
+      APK_MIRROR: ${APK_MIRROR:-dl-cdn.alpinelinux.org}
+  environment:
+    <<: *backend-env
+    WAIT_FOR_DB: "true"
+    AUTO_MIGRATE: "false"
+    DATABASE_URL: postgresql+asyncpg://${DB_APP_USER:-agenteval_app}:${DB_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-agent_eval}
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+    db-init:
+      condition: service_completed_successfully
+  ulimits:
+    nofile:
+      soft: 65535
+      hard: 65535
+  volumes:
+    - trace_data:/data/traces
+    - ${LOG_HOST_DIR:-./logs}:/data/logs
+  networks:
+    - internal
+  logging: *default-logging
+
+services:
+  postgres:
+    # ARCH-005 §3.2：PG 18 官方镜像数据卷挂载点变更为 /var/lib/postgresql
+    image: ${POSTGRES_IMAGE:-postgres:18-alpine}
+    restart: unless-stopped
+    # R2 FINAL-06：显式对齐 max_connections 与连接池预算（release.sh preflight 会校验蓝绿双倍期峰值）
+    command: ["postgres", "-c", "max_connections=${POSTGRES_MAX_CONNECTIONS:-300}"]
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      POSTGRES_USER: ${POSTGRES_USER:-agenteval}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      POSTGRES_DB: ${POSTGRES_DB:-agent_eval}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+    volumes:
+      - pg_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    networks:
+      - internal
+    logging: *default-logging
+
+  redis:
+    # 保持服务键名 redis 与卷 redis_data 以兼容既有脚本；镜像升级 Valkey 9（协议兼容 Redis）
+    image: ${CACHE_IMAGE:-valkey/valkey:9-alpine}
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      REDISCLI_AUTH: ${REDIS_PASSWORD:-}
+    command:
+      - sh
+      - -c
+      # P2-09：开启 AOF 持久化并挂载数据卷，避免 Redis 重启丢失运行锁 / 控制位 / JWT 吊销表
+      - 'if [ -z "$${REDISCLI_AUTH}" ]; then echo "[ERROR] 内置 Valkey/Redis 必须配置 REDIS_PASSWORD" >&2; exit 1; fi; exec valkey-server --appendonly yes --appendfsync everysec --dir /data --requirepass "$${REDISCLI_AUTH}"'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    networks:
+      - internal
+    logging: *default-logging
+
+  # 一次性数据库初始化与 Alembic 迁移容器：升级完成后退出，API/Worker 再启动
+  db-init:
+    image: ${IMAGE_REGISTRY:-agent-eval}/backend:${APP_VERSION:-latest}
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+        VCS_REF: ${VCS_REF:-unknown}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+        APT_MIRROR: ${APT_MIRROR:-deb.debian.org}
+    restart: "no"
+    command: ["init-db"]
+    environment:
+      <<: *backend-env
+      WAIT_FOR_DB: "true"
+      LOG_SERVICE_NAME: init-db
+      MIGRATION_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-agenteval}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-agent_eval}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ${LOG_HOST_DIR:-./logs}:/data/logs
+    networks:
+      - internal
+    logging: *default-logging
+
+  # API：只承载 HTTP / MCP，多进程并发；不启动进程内调度器与 QUEUED 消费者。
+  api:
+    <<: *backend-service
+    restart: unless-stopped
+    command: ["api"]
+    environment:
+      <<: *backend-env
+      WAIT_FOR_DB: "true"
+      AUTO_MIGRATE: "false"
+      DATABASE_URL: postgresql+asyncpg://${DB_APP_USER:-agenteval_app}:${DB_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-agent_eval}
+      APP_ROLE: api
+      LOG_SERVICE_NAME: api
+      INLINE_WORKER_ENABLED: "false"
+      POSTGRES_POOL_SIZE: ${API_POSTGRES_POOL_SIZE:-8}
+    # R2 FINAL-32：与 Uvicorn --timeout-graceful-shutdown(45s) 对齐，留 15s 余量
+    stop_grace_period: 60s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json, sys, urllib.request; r = urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3); d = json.loads(r.read()); sys.exit(0 if r.status == 200 and d.get('status') == 'ok' else 1)"
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+
+  # QA 池 Worker：仅抢占 project.stage=QA 的 QUEUED 用例；排空后自然退出。
+  # 退出码约定（P3-10）：显式停机（SIGTERM）→ 0 不再拉起；排空重启（SIGUSR1 / 运维 DRAINING）
+  # → 75，restart: on-failure 会重新拉起新实例，避免算力池被永久缩减。
+  worker-qa:
+    <<: *backend-service
+    restart: on-failure
+    command: ["worker"]
+    # ARCH-008：为 Compose Worker 提供 cgroup 内存上限，使 WORKER_CAPACITY_MODE=auto
+    # 能读取容器规格推导并发；未设置时默认 2g。
+    mem_limit: ${WORKER_MEMORY_LIMIT:-2g}
+    environment:
+      <<: *backend-env
+      WAIT_FOR_DB: "true"
+      AUTO_MIGRATE: "false"
+      DATABASE_URL: postgresql+asyncpg://${DB_APP_USER:-agenteval_app}:${DB_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-agent_eval}
+      APP_ROLE: worker
+      LOG_SERVICE_NAME: worker-qa
+      WORKER_STAGE_FILTER: QA
+      INLINE_WORKER_ENABLED: "false"
+      POSTGRES_POOL_SIZE: ${WORKER_POSTGRES_POOL_SIZE:-6}
+      MALLOC_ARENA_MAX: "2"
+    # R2 FINAL-32：Worker 收到 SIGTERM 后软排空在途长用例（单用例硬超时 1200s），须大于该值，
+    # 否则 Docker 默认 10s 后 SIGKILL 会把正在跑的用例直接杀掉。
+    stop_grace_period: 1300s
+    # worker 不暴露 HTTP，镜像级 /health 探测永远失败；用 PID 1 存活探针。
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os; os.kill(1, 0)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  # DEV 池 Worker：仅抢占 project.stage=DEV 的 QUEUED 用例（退出码约定同 worker-qa）。
+  worker-dev:
+    <<: *backend-service
+    restart: on-failure
+    command: ["worker"]
+    # ARCH-008：同 worker-qa，显式 cgroup 内存上限驱动自动容量推导。
+    mem_limit: ${WORKER_MEMORY_LIMIT:-2g}
+    environment:
+      <<: *backend-env
+      WAIT_FOR_DB: "true"
+      AUTO_MIGRATE: "false"
+      DATABASE_URL: postgresql+asyncpg://${DB_APP_USER:-agenteval_app}:${DB_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-agent_eval}
+      APP_ROLE: worker
+      LOG_SERVICE_NAME: worker-dev
+      WORKER_STAGE_FILTER: DEV
+      INLINE_WORKER_ENABLED: "false"
+      POSTGRES_POOL_SIZE: ${WORKER_POSTGRES_POOL_SIZE:-6}
+      MALLOC_ARENA_MAX: "2"
+    # R2 FINAL-32：同 worker-qa，软排空在途长用例需要足够宽限期。
+    stop_grace_period: 1300s
+    # worker 不暴露 HTTP，镜像级 /health 探测永远失败；用 PID 1 存活探针。
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os; os.kill(1, 0)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  # Cron：定时派发、按项目 TTL 清理与孤儿租约回收（Redis 锁防重）。
+  cron:
+    <<: *backend-service
+    restart: unless-stopped
+    command: ["cron"]
+    environment:
+      <<: *backend-env
+      WAIT_FOR_DB: "true"
+      AUTO_MIGRATE: "false"
+      DATABASE_URL: postgresql+asyncpg://${DB_APP_USER:-agenteval_app}:${DB_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-agent_eval}
+      APP_ROLE: cron
+      LOG_SERVICE_NAME: cron
+      INLINE_WORKER_ENABLED: "false"
+      POSTGRES_POOL_SIZE: ${CRON_POSTGRES_POOL_SIZE:-4}
+    # R2 FINAL-32：Cron 收到 SIGTERM 后等待当前清理/派发批次收口（WP-08 已注册信号处理）
+    stop_grace_period: 60s
+    # cron 不暴露 HTTP，镜像级 /health 探测永远失败；用 PID 1 存活探针。
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os; os.kill(1, 0)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  frontend:
+    image: ${IMAGE_REGISTRY:-agent-eval}/frontend:${APP_VERSION:-latest}
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+        VCS_REF: ${VCS_REF:-unknown}
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
+        APK_MIRROR: ${APK_MIRROR:-dl-cdn.alpinelinux.org}
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      BACKEND_UPSTREAM: api:8000
+    ports:
+      - "${WEB_BIND_HOST:-127.0.0.1}:${WEB_PORT:-8080}:8080"
+    volumes:
+      # 零停机发布时由 release.sh 原子改写 upstream 并 nginx -s reload
+      - ./deploy/nginx/upstream_api.inc:/etc/nginx/upstreams/api_upstream.inc:ro
+      # 前端访问/错误日志按天写入宿主机统一日志目录
+      - ${LOG_HOST_DIR:-./logs}/frontend:/var/log/nginx
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/nginx-health || exit 1"]
+      interval: 20s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    networks:
+      - internal
+    logging: *default-logging
+
+volumes:
+  pg_data:
+  trace_data:
+  redis_data:
+
+networks:
+  internal:
+    driver: bridge

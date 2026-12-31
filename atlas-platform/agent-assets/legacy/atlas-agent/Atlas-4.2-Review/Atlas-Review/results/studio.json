@@ -1,0 +1,130 @@
+{
+  "node": "v24.22.3",
+  "acorn": "8.15.0",
+  "imports": [
+    {
+      "file": "Atlas-4.2-详细设计与验证工程 (1).zip",
+      "error": "仅 Hook 支持 TS，其他脚本只支持 JS"
+    },
+    {
+      "file": "Atlas-4.2-自优化工具源码包.zip",
+      "error": "仅 Hook 支持 TS，其他脚本只支持 JS"
+    },
+    {
+      "file": "AtlasEnterprise.zip",
+      "name": "AtlasEnterprise",
+      "agent": "EnterpriseCare",
+      "useTools": [
+        "enterpriseCare"
+      ],
+      "useSkills": [
+        "scope",
+        "reconcile",
+        "handoff"
+      ],
+      "workflows": [
+        "enterpriseRoute",
+        "statementRead",
+        "periodDelta",
+        "specialRoute"
+      ],
+      "tools": 11
+    }
+  ],
+  "scripts": [
+    {
+      "p": "AtlasEnterprise/agents/EnterpriseCare/TOOL/RunScript/resolveScope.js",
+      "es5": false,
+      "firstError": "Unexpected token (3:17)"
+    },
+    {
+      "p": "AtlasEnterprise/agents/EnterpriseCare/TOOL/RunScript/readStatement.js",
+      "es5": false,
+      "firstError": "Unexpected token (3:17)"
+    },
+    {
+      "p": "AtlasEnterprise/agents/EnterpriseCare/TOOL/RunScript/comparePeriods.js",
+      "es5": false,
+      "firstError": "Unexpected token (3:17)"
+    },
+    {
+      "p": "AtlasEnterprise/agents/EnterpriseCare/TOOL/RunScript/readEvidence.js",
+      "es5": false,
+      "firstError": "Unexpected token (3:17)"
+    },
+    {
+      "p": "AtlasEnterprise/agents/EnterpriseCare/TOOL/RunScript/checkAllocation.js",
+      "es5": false,
+      "firstError": "Unexpected token (3:17)"
+    },
+    {
+      "p": "AtlasEnterprise/agents/EnterpriseCare/TOOL/RunScript/checkDiscount.js",
+      "es5": false,
+      "firstError": "Unexpected token (3:17)"
+    },
+    {
+      "p": "AtlasEnterprise/agents/EnterpriseCare/TOOL/RunScript/traceSettlement.js",
+      "es5": false,
+      "firstError": "Unexpected token (3:17)"
+    },
+    {
+      "p": "AtlasEnterprise/agents/EnterpriseCare/TOOL/RunScript/prepareDispute.js",
+      "es5": false,
+      "firstError": "Unexpected token (3:17)"
+    },
+    {
+      "p": "AtlasEnterprise/agents/EnterpriseCare/WORKFLOW/RunScript/enterpriseRoute-1.js",
+      "es5": true
+    },
+    {
+      "p": "AtlasEnterprise/agents/EnterpriseCare/WORKFLOW/RunScript/enterpriseRoute-2.js",
+      "es5": false,
+      "firstError": "The keyword 'const' is reserved (3:2)"
+    },
+    {
+      "p": "AtlasEnterprise/agents/EnterpriseCare/WORKFLOW/RunScript/periodDelta-1.js",
+      "es5": true
+    },
+    {
+      "p": "AtlasEnterprise/agents/EnterpriseCare/WORKFLOW/RunScript/specialRoute-1.js",
+      "es5": false,
+      "firstError": "Unexpected token (3:17)"
+    },
+    {
+      "p": "AtlasEnterprise/agents/EnterpriseCare/WORKFLOW/RunScript/specialRoute-2.js",
+      "es5": true
+    },
+    {
+      "p": "dist/atlas42.es5.js",
+      "es5": true
+    },
+    {
+      "p": "src/agent-guard.es5.js",
+      "es5": true
+    },
+    {
+      "p": "src/atlas.es5.js",
+      "es5": true
+    },
+    {
+      "p": "src/deterministic.es5.js",
+      "es5": true
+    },
+    {
+      "p": "src/dict.es5.js",
+      "es5": true
+    },
+    {
+      "p": "src/graph.es5.js",
+      "es5": true
+    },
+    {
+      "p": "src/semantic.es5.js",
+      "es5": true
+    },
+    {
+      "p": "src/workflow.es5.js",
+      "es5": true
+    }
+  ]
+}

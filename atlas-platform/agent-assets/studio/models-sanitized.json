@@ -1,0 +1,16 @@
+[
+  {
+    "name": "demo",
+    "chat": "离线工具演示",
+    "embedding": "hash-512",
+    "baseUrl": "",
+    "hasKey": false
+  },
+  {
+    "name": "deepseek-v41-flash-1214",
+    "baseUrl": "https://api.deepseek.com",
+    "chat": "deepseek-flash",
+    "embedding": "",
+    "hasKey": true
+  }
+]

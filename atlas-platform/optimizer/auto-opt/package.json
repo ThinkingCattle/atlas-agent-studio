@@ -1,0 +1,23 @@
+{
+  "name": "atlas43-auto-opt",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Atlas 4.3 资产包导入、本地运行复核与自动优化工具（只读、deploy=false）",
+  "bin": {
+    "autoopt": "./autoopt.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "import": "node autoopt.mjs import",
+    "status": "node autoopt.mjs status",
+    "audit": "node autoopt.mjs audit",
+    "optimize": "node autoopt.mjs optimize",
+    "advise": "node autoopt.mjs advise",
+    "paths": "node autoopt.mjs paths",
+    "run": "node autoopt.mjs run",
+    "selftest": "node selftest.mjs"
+  }
+}

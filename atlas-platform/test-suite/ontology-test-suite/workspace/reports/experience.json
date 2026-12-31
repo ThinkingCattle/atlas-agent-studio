@@ -1,0 +1,32 @@
+{
+  "schema": "atlas.experience.v1",
+  "domain": "billing",
+  "environment": "synthetic",
+  "created": "2026-12-29T00:00:00Z",
+  "cards": [
+    {
+      "task": "read",
+      "issue": "INTENT",
+      "method": "exact_alias",
+      "pairs": 10,
+      "families": 10,
+      "fresh": 10,
+      "eligible": 10,
+      "fixes": 10,
+      "unfixed": 0,
+      "stable": 0,
+      "batches": 2,
+      "checks": 5,
+      "losses": 0,
+      "critical": 0,
+      "reopened": 0,
+      "validUntil": 1806192000000,
+      "expired": false,
+      "ms": null,
+      "tokens": null,
+      "costAlert": false,
+      "verdict": "TRIAL"
+    }
+  ],
+  "checksum": "d26a2f2e75b6a40c745a887d924e326cbbaa75c2bdef948820c4306375429584"
+}

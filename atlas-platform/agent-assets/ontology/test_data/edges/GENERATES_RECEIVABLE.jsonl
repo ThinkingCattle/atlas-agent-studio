@@ -1,0 +1,2 @@
+{"_type": "GENERATES_RECEIVABLE", "_source_label": "Invoice", "_source_id": "INV_001", "_target_label": "ReceivableItem", "_target_id": "REC_001", "rel_id": "REL_GENERA_16_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "GENERATES_RECEIVABLE", "_source_label": "Invoice", "_source_id": "INV_002", "_target_label": "ReceivableItem", "_target_id": "REC_002", "rel_id": "REL_GENERA_16_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

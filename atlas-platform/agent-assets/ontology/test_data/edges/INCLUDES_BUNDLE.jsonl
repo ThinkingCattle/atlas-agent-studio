@@ -1,0 +1,2 @@
+{"_type": "INCLUDES_BUNDLE", "_source_label": "ProductOffering", "_source_id": "PRO_001", "_target_label": "BundleOffering", "_target_id": "BUN_001", "rel_id": "REL_INCLUD_21_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "INCLUDES_BUNDLE", "_source_label": "ProductOffering", "_source_id": "PRO_002", "_target_label": "BundleOffering", "_target_id": "BUN_002", "rel_id": "REL_INCLUD_21_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

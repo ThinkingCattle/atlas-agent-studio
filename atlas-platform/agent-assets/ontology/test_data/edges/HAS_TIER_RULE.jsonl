@@ -1,0 +1,2 @@
+{"_type": "HAS_TIER_RULE", "_source_label": "PriceComponent", "_source_id": "PRI_001", "_target_label": "TieredPricingRule", "_target_id": "TIE_001", "rel_id": "REL_HAS_TI_24_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "HAS_TIER_RULE", "_source_label": "PriceComponent", "_source_id": "PRI_002", "_target_label": "TieredPricingRule", "_target_id": "TIE_002", "rel_id": "REL_HAS_TI_24_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

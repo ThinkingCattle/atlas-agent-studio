@@ -1,0 +1,2 @@
+{"_type": "USES_PAYMENT_METHOD", "_source_label": "BillingAccount", "_source_id": "BIL_001", "_target_label": "PaymentMethod", "_target_id": "PAY_001", "rel_id": "REL_USES_P_08_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "USES_PAYMENT_METHOD", "_source_label": "BillingAccount", "_source_id": "BIL_002", "_target_label": "PaymentMethod", "_target_id": "PAY_002", "rel_id": "REL_USES_P_08_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

@@ -1,0 +1,2 @@
+{"_type": "HAS_CDR_BATCH", "_source_label": "UsageSummary", "_source_id": "USA_001", "_target_label": "CDRBatchRef", "_target_id": "CDR_001", "rel_id": "REL_HAS_CD_29_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "HAS_CDR_BATCH", "_source_label": "UsageSummary", "_source_id": "USA_002", "_target_label": "CDRBatchRef", "_target_id": "CDR_002", "rel_id": "REL_HAS_CD_29_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

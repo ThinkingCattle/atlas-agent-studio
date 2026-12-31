@@ -1,0 +1,2 @@
+{"_type": "EXECUTES_TXN", "_source_label": "BillingAccount", "_source_id": "BIL_001", "_target_label": "FinancialTransaction", "_target_id": "FIN_001", "rel_id": "REL_EXECUT_32_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "EXECUTES_TXN", "_source_label": "BillingAccount", "_source_id": "BIL_002", "_target_label": "FinancialTransaction", "_target_id": "FIN_002", "rel_id": "REL_EXECUT_32_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

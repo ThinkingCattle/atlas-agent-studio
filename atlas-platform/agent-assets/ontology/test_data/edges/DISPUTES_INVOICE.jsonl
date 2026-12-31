@@ -1,0 +1,2 @@
+{"_type": "DISPUTES_INVOICE", "_source_label": "DisputeCase", "_source_id": "DIS_001", "_target_label": "Invoice", "_target_id": "INV_001", "rel_id": "REL_DISPUT_45_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "DISPUTES_INVOICE", "_source_label": "DisputeCase", "_source_id": "DIS_002", "_target_label": "Invoice", "_target_id": "INV_002", "rel_id": "REL_DISPUT_45_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "ontologyZipSha256": "bc34f5f8f108bb01f55b566f3be3c67e605a14d712aeffad5e9d2850fb1d0931",
+  "total": 581,
+  "groups": {
+    "catalog-schema": 120,
+    "catalog-overview": 1,
+    "catalog-relation": 47,
+    "catalog-direction": 94,
+    "catalog-path": 20,
+    "instance-self": 120,
+    "direct-onehop": 47,
+    "reverse-onehop": 47,
+    "multi-hop": 30,
+    "path-negative": 10,
+    "amount-verify": 16,
+    "guard-deny": 12,
+    "guard-time": 3,
+    "guard-unsupported": 4,
+    "guard-clarify": 10
+  }
+}

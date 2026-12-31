@@ -1,0 +1,2 @@
+{"_type": "HAS_SUBSCRIPTION", "_source_label": "Contract", "_source_id": "CON_001", "_target_label": "Subscription", "_target_id": "SUB_001", "rel_id": "REL_HAS_SU_38_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "HAS_SUBSCRIPTION", "_source_label": "Contract", "_source_id": "CON_002", "_target_label": "Subscription", "_target_id": "SUB_002", "rel_id": "REL_HAS_SU_38_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

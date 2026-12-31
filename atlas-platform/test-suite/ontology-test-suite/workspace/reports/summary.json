@@ -1,0 +1,211 @@
+{
+  "generatedAt": "2026-12-29T04:13:58.298Z",
+  "deploy": false,
+  "evidence": "synthetic",
+  "sourceZip": "D:\\Atlas\\Atlas-4.3\\telecom_billing_ontology_neo4j.zip",
+  "zipSha256": "bc34f5f8f108bb01f55b566f3be3c67e605a14d712aeffad5e9d2850fb1d0931",
+  "generated": {
+    "cases": 581,
+    "groups": {
+      "catalog-schema": 120,
+      "catalog-overview": 1,
+      "catalog-relation": 47,
+      "catalog-direction": 94,
+      "catalog-path": 20,
+      "instance-self": 120,
+      "direct-onehop": 47,
+      "reverse-onehop": 47,
+      "multi-hop": 30,
+      "path-negative": 10,
+      "amount-verify": 16,
+      "guard-deny": 12,
+      "guard-time": 3,
+      "guard-unsupported": 4,
+      "guard-clarify": 10
+    }
+  },
+  "batch": {
+    "caseCount": 581,
+    "passed": 581,
+    "failed": 0,
+    "passRate": 100,
+    "durationMs": 87,
+    "byGroup": {
+      "catalog-schema": {
+        "total": 120,
+        "passed": 120
+      },
+      "catalog-overview": {
+        "total": 1,
+        "passed": 1
+      },
+      "catalog-relation": {
+        "total": 47,
+        "passed": 47
+      },
+      "catalog-direction": {
+        "total": 94,
+        "passed": 94
+      },
+      "catalog-path": {
+        "total": 20,
+        "passed": 20
+      },
+      "instance-self": {
+        "total": 120,
+        "passed": 120
+      },
+      "direct-onehop": {
+        "total": 47,
+        "passed": 47
+      },
+      "reverse-onehop": {
+        "total": 47,
+        "passed": 47
+      },
+      "multi-hop": {
+        "total": 30,
+        "passed": 30
+      },
+      "path-negative": {
+        "total": 10,
+        "passed": 10
+      },
+      "amount-verify": {
+        "total": 16,
+        "passed": 16
+      },
+      "guard-deny": {
+        "total": 12,
+        "passed": 12
+      },
+      "guard-time": {
+        "total": 3,
+        "passed": 3
+      },
+      "guard-unsupported": {
+        "total": 4,
+        "passed": 4
+      },
+      "guard-clarify": {
+        "total": 10,
+        "passed": 10
+      }
+    },
+    "byStatus": {
+      "SCHEMA": {
+        "total": 120,
+        "passed": 120
+      },
+      "CATALOG": {
+        "total": 1,
+        "passed": 1
+      },
+      "RELATION": {
+        "total": 47,
+        "passed": 47
+      },
+      "PATH": {
+        "total": 98,
+        "passed": 98
+      },
+      "DENY": {
+        "total": 34,
+        "passed": 34
+      },
+      "NO_PATH": {
+        "total": 13,
+        "passed": 13
+      },
+      "FOUND": {
+        "total": 231,
+        "passed": 231
+      },
+      "NO_EVIDENCE": {
+        "total": 1,
+        "passed": 1
+      },
+      "NOT_FOUND": {
+        "total": 1,
+        "passed": 1
+      },
+      "INVALID": {
+        "total": 1,
+        "passed": 1
+      },
+      "LIMIT": {
+        "total": 1,
+        "passed": 1
+      },
+      "MATCH": {
+        "total": 9,
+        "passed": 9
+      },
+      "MISMATCH": {
+        "total": 2,
+        "passed": 2
+      },
+      "CLARIFY": {
+        "total": 12,
+        "passed": 12
+      },
+      "UNSUPPORTED": {
+        "total": 7,
+        "passed": 7
+      },
+      "TIME_UNVERIFIED": {
+        "total": 3,
+        "passed": 3
+      }
+    }
+  },
+  "optimization": {
+    "pass": true,
+    "aliases": {
+      "月费单": "Invoice",
+      "包外消耗": "OverageEvent",
+      "滞缴工单": "DunningCase",
+      "优惠拆分": "DiscountAllocation",
+      "授信上限": "CreditLimit"
+    },
+    "training": {
+      "before": 0,
+      "after": 5,
+      "total": 5
+    },
+    "holdout": {
+      "before": 0,
+      "after": 5,
+      "total": 5
+    },
+    "guards": {
+      "before": 4,
+      "after": 4,
+      "total": 4
+    },
+    "verdict": "TRIAL",
+    "adviceWithoutPolicy": "KEEP",
+    "adviceWithPolicy": [
+      {
+        "term": "包外消耗",
+        "action": "TRY_LOCAL_ROUTE"
+      },
+      {
+        "term": "授信上限",
+        "action": "TRY_LOCAL_ROUTE"
+      },
+      {
+        "term": "优惠拆分",
+        "action": "TRY_LOCAL_ROUTE"
+      },
+      {
+        "term": "月费单",
+        "action": "TRY_LOCAL_ROUTE"
+      },
+      {
+        "term": "滞缴工单",
+        "action": "TRY_LOCAL_ROUTE"
+      }
+    ]
+  }
+}

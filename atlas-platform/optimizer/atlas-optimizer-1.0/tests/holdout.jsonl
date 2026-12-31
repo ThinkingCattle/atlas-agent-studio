@@ -1,0 +1,10 @@
+{"id":"h01","query":"账户 BIL_002 对应月费单","target":"Invoice","key":"INV_002"}
+{"id":"h02","query":"用量汇总 USA_002 的包外消耗","target":"OverageEvent","key":"OVE_002"}
+{"id":"h03","query":"应收项 REC_002 的滞缴工单","target":"DunningCase","key":"DUN_002"}
+{"id":"h04","query":"计费账户 BIL_002 的优惠拆分","target":"DiscountAllocation","key":"DIS_002"}
+{"id":"h05","query":"信用档案 CRE_002 对应授信上限","target":"CreditLimit","key":"CRE_002"}
+{"id":"h06","query":"客户 CUS_002 的套餐","target":"ProductOffering","key":"PRO_002"}
+{"id":"h07","query":"争议案件 DIS_002 的账单","target":"Invoice","key":"INV_002"}
+{"id":"h08","query":"客户 CUS_002 的资金交易","target":"FinancialTransaction","key":"FIN_002"}
+{"id":"h09","query":"计费账户 BIL_002 的余额账本","target":"BalanceBucket","key":"BAL_002"}
+{"id":"h10","query":"账单 INV_002 的争议案件","target":"DisputeCase","key":"DIS_002"}

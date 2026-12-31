@@ -1,0 +1,169 @@
+{
+  "note": "20 simultaneous local HTTP submissions / two active async slots / synthetic QuickJS / demo data only",
+  "totalMs": 5808,
+  "p50Ms": 3130,
+  "p95Ms": 5133,
+  "maxMs": 5801,
+  "rows": [
+    {
+      "http": 200,
+      "requestId": "3ef8970d-e3f7-44e1-ab08-3d8f759c3543",
+      "queueMs": 0,
+      "ms": 493,
+      "status": "OK",
+      "elapsedMs": 533
+    },
+    {
+      "http": 200,
+      "requestId": "6166ebf4-4b6d-40a3-bc1d-df9d5ac5dd38",
+      "queueMs": 0,
+      "ms": 701,
+      "status": "OK",
+      "elapsedMs": 743
+    },
+    {
+      "http": 200,
+      "requestId": "20336040-5401-4276-a789-170ded70bf24",
+      "queueMs": 458,
+      "ms": 402,
+      "status": "OK",
+      "elapsedMs": 925
+    },
+    {
+      "http": 200,
+      "requestId": "fcd268eb-b2a6-43a0-8ceb-9d80a95c936c",
+      "queueMs": 638,
+      "ms": 506,
+      "status": "OK",
+      "elapsedMs": 1247
+    },
+    {
+      "http": 200,
+      "requestId": "10b66514-75e9-4cca-93b5-a36029d443e8",
+      "queueMs": 805,
+      "ms": 325,
+      "status": "OK",
+      "elapsedMs": 1245
+    },
+    {
+      "http": 200,
+      "requestId": "66d93424-0824-4a71-8589-419f1d1dd067",
+      "queueMs": 1131,
+      "ms": 699,
+      "status": "OK",
+      "elapsedMs": 1940
+    },
+    {
+      "http": 200,
+      "requestId": "9ac7779e-3fcd-4b9d-accb-68ab45d4e3cb",
+      "queueMs": 1134,
+      "ms": 355,
+      "status": "OK",
+      "elapsedMs": 1620
+    },
+    {
+      "http": 200,
+      "requestId": "c057c062-edba-4aaf-9779-0ab0bb008ab9",
+      "queueMs": 1494,
+      "ms": 1137,
+      "status": "OK",
+      "elapsedMs": 2752
+    },
+    {
+      "http": 200,
+      "requestId": "400247bb-4be8-4e04-9415-aec1c34bc4fe",
+      "queueMs": 1826,
+      "ms": 711,
+      "status": "OK",
+      "elapsedMs": 2657
+    },
+    {
+      "http": 200,
+      "requestId": "a31cfe0a-e163-4c15-a698-34b57061dbad",
+      "queueMs": 2524,
+      "ms": 618,
+      "status": "OK",
+      "elapsedMs": 3290
+    },
+    {
+      "http": 200,
+      "requestId": "28370278-5767-402d-a86a-8121f005d6bd",
+      "queueMs": 2604,
+      "ms": 382,
+      "status": "OK",
+      "elapsedMs": 3130
+    },
+    {
+      "http": 200,
+      "requestId": "39c82ca2-e81a-4d29-9098-e99a4b40c995",
+      "queueMs": 2977,
+      "ms": 487,
+      "status": "OK",
+      "elapsedMs": 3617
+    },
+    {
+      "http": 200,
+      "requestId": "8e4b3f29-f694-4613-aa20-92cad972625b",
+      "queueMs": 3121,
+      "ms": 364,
+      "status": "OK",
+      "elapsedMs": 3634
+    },
+    {
+      "http": 200,
+      "requestId": "f1c1e9c8-2417-4d39-bcf1-91e259bd8ada",
+      "queueMs": 3465,
+      "ms": 469,
+      "status": "OK",
+      "elapsedMs": 4094
+    },
+    {
+      "http": 200,
+      "requestId": "14b3a401-e31a-4c1d-a718-7fe68f2ccf58",
+      "queueMs": 3485,
+      "ms": 331,
+      "status": "OK",
+      "elapsedMs": 3989
+    },
+    {
+      "http": 200,
+      "requestId": "6e233d4b-9bc6-404f-bef3-64badaa1db26",
+      "queueMs": 3818,
+      "ms": 478,
+      "status": "OK",
+      "elapsedMs": 4446
+    },
+    {
+      "http": 200,
+      "requestId": "eb84d4a9-2eb6-427d-a8be-7f4b3cae60e3",
+      "queueMs": 3946,
+      "ms": 319,
+      "status": "OK",
+      "elapsedMs": 4425
+    },
+    {
+      "http": 200,
+      "requestId": "24d4b30b-2ca8-4f02-8afb-63f08ac6e1bf",
+      "queueMs": 4266,
+      "ms": 724,
+      "status": "OK",
+      "elapsedMs": 5133
+    },
+    {
+      "http": 200,
+      "requestId": "33868bb3-a269-4c0a-b3be-4f3df4351768",
+      "queueMs": 4296,
+      "ms": 312,
+      "status": "OK",
+      "elapsedMs": 4767
+    },
+    {
+      "http": 200,
+      "requestId": "f31d3cec-9cfd-4aad-bf46-98b6501f689c",
+      "queueMs": 4609,
+      "ms": 1046,
+      "status": "OK",
+      "elapsedMs": 5801
+    }
+  ]
+}

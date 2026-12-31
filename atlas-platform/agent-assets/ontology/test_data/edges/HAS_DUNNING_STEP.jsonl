@@ -1,0 +1,2 @@
+{"_type": "HAS_DUNNING_STEP", "_source_label": "DunningCase", "_source_id": "DUN_001", "_target_label": "DunningStep", "_target_id": "DUN_001", "rel_id": "REL_HAS_DU_44_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "HAS_DUNNING_STEP", "_source_label": "DunningCase", "_source_id": "DUN_002", "_target_label": "DunningStep", "_target_id": "DUN_002", "rel_id": "REL_HAS_DU_44_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

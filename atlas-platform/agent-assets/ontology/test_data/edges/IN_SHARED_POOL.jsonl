@@ -1,0 +1,2 @@
+{"_type": "IN_SHARED_POOL", "_source_label": "BalanceBucket", "_source_id": "BAL_001", "_target_label": "SharedPool", "_target_id": "SHA_001", "rel_id": "REL_IN_SHA_36_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "IN_SHARED_POOL", "_source_label": "BalanceBucket", "_source_id": "BAL_002", "_target_label": "SharedPool", "_target_id": "SHA_002", "rel_id": "REL_IN_SHA_36_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

@@ -1,0 +1,17 @@
+{
+  "name": "ontology-test-suite",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "telecom_billing_ontology_neo4j 120 实体本体的可执行测试用例生成、批跑与自优化实验",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "generate": "node run-suite.mjs generate",
+    "batch": "node run-suite.mjs batch",
+    "optimize": "node run-suite.mjs optimize",
+    "all": "node run-suite.mjs all",
+    "selftest": "node run-suite.mjs selftest"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "sparse",
+  "layer": "B",
+  "description": "断边场景：存在客户与账户但无账单；含孤立类节点用于 NO_PATH",
+  "tenant": "T_CN_01",
+  "seed": "deterministic-v1",
+  "nodes": [
+    {
+      "_label": "Customer",
+      "_domain": "D01",
+      "customer_id": "CUS_901",
+      "customer_no": "NO-CUS-2026-901",
+      "name": "Customer_样例_901",
+      "domain_code": "Customer",
+      "status": "PENDING",
+      "category": "ENTERPRISE",
+      "source_system": "OCS",
+      "tenant_id": "T_CN_01",
+      "region_code": "440100",
+      "currency_code": "CNY",
+      "amount": 59,
+      "quantity": 59,
+      "priority": 2,
+      "version_no": 1,
+      "is_deleted": false,
+      "eff_date": "2026-11-01T00:00:00Z",
+      "exp_date": "2027-11-01T00:00:00Z",
+      "created_at": "2026-10-31T08:00:00Z",
+      "updated_at": "2026-11-01T00:00:00Z",
+      "remarks": "合成测试数据 Customer CUS_901",
+      "_id": "CUS_901"
+    },
+    {
+      "_label": "BillingAccount",
+      "_domain": "D02",
+      "billing_account_id": "BIL_902",
+      "billing_account_no": "NO-BIL-2026-902",
+      "name": "BillingAccount_样例_902",
+      "domain_code": "BillingAccount",
+      "status": "SUSPENDED",
+      "category": "PROMO",
+      "source_system": "BILLING",
+      "tenant_id": "T_CN_01",
+      "region_code": "110000",
+      "currency_code": "CNY",
+      "amount": 88.5,
+      "quantity": 88.5,
+      "priority": 3,
+      "version_no": 1,
+      "is_deleted": false,
+      "eff_date": "2026-11-01T00:00:00Z",
+      "exp_date": "2027-11-01T00:00:00Z",
+      "created_at": "2026-10-31T08:00:00Z",
+      "updated_at": "2026-11-01T00:00:00Z",
+      "remarks": "合成测试数据 BillingAccount BIL_902",
+      "_id": "BIL_902"
+    },
+    {
+      "_label": "Invoice",
+      "_domain": "D03",
+      "invoice_id": "INV_903",
+      "invoice_no": "NO-INV-2026-903",
+      "name": "Invoice_样例_903",
+      "domain_code": "Invoice",
+      "status": "CLOSED",
+      "category": "ADJUSTMENT",
+      "source_system": "AR",
+      "tenant_id": "T_CN_01",
+      "region_code": "510100",
+      "currency_code": "CNY",
+      "amount": 50,
+      "quantity": 120,
+      "priority": 4,
+      "version_no": 1,
+      "is_deleted": false,
+      "eff_date": "2026-11-01T00:00:00Z",
+      "exp_date": "2027-11-01T00:00:00Z",
+      "created_at": "2026-10-31T08:00:00Z",
+      "updated_at": "2026-11-01T00:00:00Z",
+      "remarks": "合成测试数据 Invoice INV_903",
+      "_id": "INV_903"
+    },
+    {
+      "_label": "EligibilityRule",
+      "_domain": "D05",
+      "eligibility_rule_id": "ELI_905",
+      "eligibility_rule_no": "NO-ELI-2026-905",
+      "name": "EligibilityRule_样例_905",
+      "domain_code": "EligibilityRule",
+      "status": "ACTIVE",
+      "category": "ENTERPRISE",
+      "source_system": "CRM",
+      "tenant_id": "T_CN_01",
+      "region_code": "310000",
+      "currency_code": "CNY",
+      "amount": 250.01,
+      "quantity": 250.01,
+      "priority": 1,
+      "version_no": 1,
+      "is_deleted": false,
+      "eff_date": "2026-11-01T00:00:00Z",
+      "exp_date": "2027-11-01T00:00:00Z",
+      "created_at": "2026-10-31T08:00:00Z",
+      "updated_at": "2026-11-01T00:00:00Z",
+      "remarks": "合成测试数据 EligibilityRule ELI_905",
+      "_id": "ELI_905"
+    }
+  ],
+  "edges": [
+    {
+      "_type": "OWNS_ACCOUNT",
+      "_source_label": "Customer",
+      "_source_id": "CUS_901",
+      "_target_label": "BillingAccount",
+      "_target_id": "BIL_902",
+      "rel_id": "REL_001",
+      "eff_date": "2026-11-01T00:00:00Z",
+      "exp_date": null,
+      "status": "ACTIVE",
+      "weight": 1
+    }
+  ],
+  "snapshot": {
+    "nodes": [
+      [
+        "Customer",
+        "CUS_901",
+        "PENDING",
+        59,
+        "CNY"
+      ],
+      [
+        "BillingAccount",
+        "BIL_902",
+        "SUSPENDED",
+        88.5,
+        "CNY"
+      ],
+      [
+        "Invoice",
+        "INV_903",
+        "CLOSED",
+        50,
+        "CNY"
+      ],
+      [
+        "EligibilityRule",
+        "ELI_905",
+        "ACTIVE",
+        250.01,
+        "CNY"
+      ]
+    ],
+    "edges": [
+      [
+        "OWNS_ACCOUNT",
+        "CUS_901",
+        "BIL_902",
+        "REL_001"
+      ]
+    ]
+  }
+}

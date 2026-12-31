@@ -1,0 +1,259 @@
+{
+  "platform": {
+    "name": "GDE 批跑平台",
+    "version": "1.0.0",
+    "description": "本地资产包总览与批跑控制台：发现当前资产、执行套件、查看报告与自优化结果。"
+  },
+  "node": "D:/Atlas/Atlas-Optimizer-1.0/AtlasOptimizer/runtime/node.exe",
+  "runtime": {
+    "name": "Atlas Agent Studio 工作台（atlas-agent-studio）",
+    "url": "http://127.0.0.1:3000/",
+    "home": "D:/Atlas/atlas-agent-studio/.data",
+    "platform": "D:/Atlas/atlas-agent-studio",
+    "description": "之前设计的 Agent 设计器与运行平台（ThinkingCattle/atlas-agent-studio）：工程/智能体/工作流画布/资产包 ZIP 导入导出/OpenCode + QuickJS 沙箱。已导入 Atlas43Lab、AtlasEnterprise、AtlasEnterprise-Candidate、TelecomAtlas（默认内置 Atlas）。当前机器没有 Docker，沙箱真实执行不可用，可浏览编辑与导入导出。"
+  },
+  "batchPlatform": {
+    "name": "agent-eval 自动化评测平台",
+    "url": "http://127.0.0.1:5173/",
+    "api": "http://127.0.0.1:8000/api/v1",
+    "docs": "http://127.0.0.1:8000/api/v1/docs",
+    "health": "http://127.0.0.1:8000/health",
+    "description": "外部批跑平台（FastAPI + Vue + PostgreSQL + Memurai）：GDE 通过其 REST API 创建任务，环境 STUDIO-TELECOM-BN/AR 调用 Atlas Studio（3000），裁判模型使用真实 DeepSeek。"
+  },
+  "assets": [
+    {
+      "id": "studio-agent-eval",
+      "name": "Atlas Studio · TelecomAtlas（agent-eval 批跑）",
+      "subtitle": "BillingNavigator + AmountReview · 真实 DeepSeek 模型与裁判",
+      "type": "Agent 运行平台资产",
+      "format": "atlas-legacy-archive/v1 → Atlas Studio 3000",
+      "version": "1.0.0",
+      "runtimeAsset": "TelecomAtlas",
+      "location": "D:/Atlas/agent-eval/integration/README.md",
+      "sha256": null,
+      "tags": ["Agent 运行平台", "agent-eval", "真实 DeepSeek", "真实裁判"],
+      "summary": "Atlas Studio 中 TelecomAtlas 三 Agent 已切换 deepseek-v4.1-flash-1214；agent-eval 环境 STUDIO-TELECOM-BN / AR 对接 Studio /api/run；7 条用例由真实 DeepSeek 裁判评分并回写结果。",
+      "metrics": [
+        ["Agent", "3（TelecomAtlas）"],
+        ["模型", "deepseek-v4.1-flash-1214"],
+        ["批跑环境", "2"],
+        ["用例", "7"],
+        ["裁判", "DeepSeek"]
+      ],
+      "files": [
+        ["agent-eval 前端", "http://127.0.0.1:5173/"],
+        ["agent-eval API", "http://127.0.0.1:8000/api/v1"],
+        ["对接说明", "D:/Atlas/agent-eval/integration/README.md"]
+      ],
+      "suite": {
+        "id": "agent-eval-studio",
+        "name": "agent-eval 批跑（7 用例）",
+        "description": "GDE runner 调用 agent-eval REST API 创建任务：BillingNavigator 5 条（并发 2）+ AmountReview 2 条（并发 1），裁判模型为真实 DeepSeek，汇总通过率、得分、P95 并写报告。",
+        "cwd": "D:/Atlas/gde-platform",
+        "command": ["{NODE}", "runners/agent-eval.mjs"],
+        "adapter": "generic",
+        "timeoutMs": 300000,
+        "reportFiles": [
+          {"label": "批跑报告", "path": "D:/Atlas/gde-platform/runtime/reports/agent-eval.md"}
+        ]
+      }
+    },
+    {
+      "id": "atlas43lab",
+      "name": "Atlas43Lab · EnterpriseCare43",
+      "subtitle": "Atlas 4.3 企业账务只读 Agent",
+      "type": "Agent 资产包",
+      "format": "atlas-legacy-archive/v1",
+      "version": "1.0.0",
+      "runtimeAsset": "Atlas43Lab",
+      "location": "D:/Atlas/Atlas-4.3/Atlas43Lab.zip",
+      "imported": "D:/Atlas/Atlas-4.3/workspace/assets/Atlas43Lab",
+      "sha256": "8e4b439352aeb23c29ac884ce260e8032acdf8c6f4aaa5802598f059f428779f",
+      "tags": ["Atlas 4.3", "单 Agent", "只读", "合成账本"],
+      "summary": "1 Agent / 8 Tools（3 公开）/ 3 原生 Workflows / 8 Skills；支持单期直达、两期分区对账、并列计划与失败停止。",
+      "metrics": [
+        ["Agent", "1"],
+        ["Tools", "8（3 公开）"],
+        ["Workflows", "3"],
+        ["Skills", "8"],
+        ["ES5 脚本", "15"]
+      ],
+      "files": [
+        ["资产归档", "D:/Atlas/Atlas-4.3/Atlas43Lab.zip"],
+        ["导入副本", "D:/Atlas/Atlas-4.3/workspace/assets/Atlas43Lab"],
+        ["工具目录", "D:/Atlas/Atlas-4.3/auto-opt"]
+      ],
+      "suite": {
+        "id": "atlas43-run",
+        "name": "导入审计 + 自动优化",
+        "description": "SHA-256 校验、归档往返、37 项审计（9 场景 / 10 守卫 / 6 故障 / 7 变异 / 15 语法）、配对回放、路径择优与经验包建议。",
+        "cwd": "D:/Atlas/Atlas-4.3/auto-opt",
+        "command": ["{NODE}", "autoopt.mjs", "run", "--reimport", "--reset-experience"],
+        "adapter": "autoopt",
+        "timeoutMs": 180000,
+        "reportFiles": [
+          {"label": "自动优化报告", "path": "D:/Atlas/Atlas-4.3/workspace/reports/optimization-report.md"},
+          {"label": "审计明细 JSON", "path": "D:/Atlas/Atlas-4.3/workspace/reports/audit.json"}
+        ]
+      },
+      "seed": {
+        "report": "D:/Atlas/Atlas-4.3/workspace/reports/atlas43-run-report.json",
+        "adapter": "autoopt-report"
+      }
+    },
+    {
+      "id": "telecom-ontology",
+      "name": "telecom_billing_ontology_neo4j · 120 实体本体",
+      "subtitle": "12 域 / 120 实体 / 47 关系 / 360 节点 / 94 边",
+      "type": "本体与测试数据",
+      "format": "manifest + ontology + test_data（JSON / JSONL）",
+      "version": "manifest 2026-12-27",
+      "location": "D:/Atlas/Atlas-4.3/telecom_billing_ontology_neo4j.zip",
+      "sha256": "bc34f5f8f108bb01f55b566f3be3c67e605a14d712aeffad5e9d2850fb1d0931",
+      "tags": ["A–G 测试策略", "R/C/B/M 数据层", "581 可执行用例", "自优化实验"],
+      "summary": "在冻结本体包上应用最新用例编写规范：独立参考实现生成 581 条可执行用例，8 并发批跑真实引擎，并执行训练/留出隔离的别名自优化与 SQLite 经验记忆实验。",
+      "metrics": [
+        ["域", "12"],
+        ["实体", "120"],
+        ["关系", "47"],
+        ["原始节点 / 边", "360 / 94"],
+        ["可执行用例", "581"],
+        ["场景子图", "7"]
+      ],
+      "files": [
+        ["本体归档", "D:/Atlas/Atlas-4.3/telecom_billing_ontology_neo4j.zip"],
+        ["测试套件", "D:/Atlas/Atlas-4.3/ontology-test-suite"],
+        ["用例清单", "D:/Atlas/Atlas-4.3/ontology-test-suite/workspace/cases/cases.jsonl"]
+      ],
+      "suite": {
+        "id": "ontology-all",
+        "name": "用例生成 + 批跑 + 自优化",
+        "description": "生成 581 条用例与 R/C/B/M 数据 → 8 并发批跑 Atlas Optimizer 引擎 → 学习 5 个别名（训练 0/5→5/5，留出 0/5→5/5）→ 经验包 TRY_LOCAL_ROUTE。",
+        "cwd": "D:/Atlas/Atlas-4.3/ontology-test-suite",
+        "command": ["{NODE}", "run-suite.mjs", "all", "--concurrency", "8"],
+        "adapter": "ontology",
+        "timeoutMs": 180000,
+        "reportFiles": [
+          {"label": "批跑报告", "path": "D:/Atlas/Atlas-4.3/ontology-test-suite/workspace/reports/batch-report.md"},
+          {"label": "自优化报告", "path": "D:/Atlas/Atlas-4.3/ontology-test-suite/workspace/reports/optimization-report.md"},
+          {"label": "覆盖清单 JSON", "path": "D:/Atlas/Atlas-4.3/ontology-test-suite/workspace/reports/coverage.json"}
+        ]
+      },
+      "seed": {
+        "report": "D:/Atlas/Atlas-4.3/ontology-test-suite/workspace/reports/summary.json",
+        "adapter": "ontology-summary"
+      }
+    },
+    {
+      "id": "telecom-atlas-optimizer",
+      "name": "TelecomAtlas · Atlas Optimizer 1.0",
+      "subtitle": "电信计费 Agent 自优化工作台",
+      "type": "Agent 资产包 + 优化器",
+      "format": "Atlas v1 归档 / 本地优化器 1.0.0",
+      "version": "1.0.0",
+      "runtimeAsset": "TelecomAtlas",
+      "location": "D:/Atlas/Atlas-Optimizer-1.0/AtlasOptimizer",
+      "sha256": "bc34f5f8f108bb01f55b566f3be3c67e605a14d712aeffad5e9d2850fb1d0931",
+      "tags": ["3 Agent", "别名优化", "331 固定回归", "无 LLM"],
+      "summary": "BillingNavigator / OntologyDesk / AmountReview 三角色；保留 5 个旧版别名；演练回放 5/5 训练、10/10 留出、331/331 固定检查；导出 TelecomAtlas ZIP。",
+      "metrics": [
+        ["公开 Agent", "3"],
+        ["Workflows", "6"],
+        ["Tools", "16"],
+        ["Skills", "6"],
+        ["固定检查", "331"]
+      ],
+      "files": [
+        ["程序目录", "D:/Atlas/Atlas-Optimizer-1.0/AtlasOptimizer"],
+        ["本体与样例", "D:/Atlas/Atlas-Optimizer-1.0/AtlasOptimizer/source/ontology.zip"],
+        ["设计文档", "D:/Atlas/Atlas-Optimizer-1.0/AtlasOptimizer/docs/Optimizer-Design.md"]
+      ],
+      "suite": {
+        "id": "optimizer-practice",
+        "name": "旧版回放 + 固定回归",
+        "description": "在独立工作副本运行 practice evaluate / report：验证 5 条训练、10 条留出与 331 项固定检查，并输出回放报告。",
+        "cwd": "D:/Atlas/gde-platform",
+        "command": ["{NODE}", "runners/optimizer.mjs"],
+        "adapter": "generic",
+        "timeoutMs": 180000,
+        "reportFiles": [
+          {"label": "回放报告", "path": "D:/Atlas/gde-platform/runtime/reports/optimizer.md"},
+          {"label": "回放明细 JSON", "path": "D:/Atlas/gde-platform/runtime/reports/optimizer.json"}
+        ]
+      }
+    },
+    {
+      "id": "atlas-enterprise",
+      "name": "AtlasEnterprise · EnterpriseCare 2.1",
+      "subtitle": "企业计费两期对账与记忆实验包",
+      "type": "Agent 资产包（含候选）",
+      "format": "Atlas 归档（output/*.zip）",
+      "version": "2.0.0 / kit 2.1",
+      "runtimeAsset": "AtlasEnterprise",
+      "location": "D:/Atlas/Atlas_Agent/EnterpriseCare-Memory-Lab/EnterpriseKit-2.1/output/AtlasEnterprise.zip",
+      "sha256": "1b27c915829def694109a8fa2fecd7e74464e3490e962b1bf17c04998497560d",
+      "tags": ["EnterpriseCare 2.0", "候选别名", "记忆实验"],
+      "summary": "含 AtlasEnterprise.zip 与 AtlasEnterprise-Candidate.zip（+2 企业别名）；配套核心、优化器与 SQLite 记忆实验测试；独立开发线，不是 Atlas 4.2 平台资产。",
+      "metrics": [
+        ["资产 ZIP", "2（基线 + 候选）"],
+        ["测试", "22"],
+        ["经验库", "SQLite"],
+        ["公式口径", "企业两期核对"]
+      ],
+      "files": [
+        ["基线资产", "D:/Atlas/Atlas_Agent/EnterpriseCare-Memory-Lab/EnterpriseKit-2.1/output/AtlasEnterprise.zip"],
+        ["候选资产", "D:/Atlas/Atlas_Agent/EnterpriseCare-Memory-Lab/EnterpriseKit-2.1/output/AtlasEnterprise-Candidate.zip"],
+        ["开发目录", "D:/Atlas/Atlas_Agent/EnterpriseCare-Memory-Lab/EnterpriseKit-2.1"]
+      ],
+      "suite": {
+        "id": "enterprise-tests",
+        "name": "核心 / 优化器 / 记忆 22 项测试",
+        "description": "运行 EnterpriseKit 的 core、optimizer、memory 三组 Node 测试（当前 22 项），核对资产、精确金额、授权、修复经验与导出摘要。",
+        "cwd": "D:/Atlas/gde-platform",
+        "command": ["{NODE}", "runners/enterprise.mjs"],
+        "adapter": "generic",
+        "timeoutMs": 180000,
+        "reportFiles": [
+          {"label": "测试报告", "path": "D:/Atlas/gde-platform/runtime/reports/enterprise.md"}
+        ]
+      }
+    },
+    {
+      "id": "atlas-agent-telecom",
+      "name": "telecom-billing · Atlas Agent 本地示例",
+      "subtitle": "atlas-studio/v1 · 29 实体 SID 风格本体",
+      "type": "Agent 资产包（atlas-studio/v1）",
+      "format": "atlas-studio/v1",
+      "version": "1.0.0",
+      "location": "D:/Atlas-Agent/examples/telecom-billing",
+      "sha256": "1327e1120bba4233d093468800ffea12ba1907ef78d5e4015c639987ab5720a8",
+      "tags": ["Atlas-Agent", "Billing Agent", "21 指标", "390 协议用例"],
+      "summary": "29 实体 / 415 属性 / 67 枚举 / 59 关系 / 21 指标 / 27 表 1622 行；3 只读工具 + 8 Skill + 原生 AgentFlow；atlas simulate 共 451 项检查。",
+      "metrics": [
+        ["实体", "29"],
+        ["属性", "415"],
+        ["关系", "59"],
+        ["指标", "21"],
+        ["协议用例", "390"],
+        ["数据表 / 行", "27 / 1622"]
+      ],
+      "files": [
+        ["资产目录", "D:/Atlas-Agent/examples/telecom-billing"],
+        ["设计文档", "D:/Atlas-Agent/docs/telecom-billing.md"],
+        ["本地平台", "D:/Atlas-Agent"]
+      ],
+      "suite": {
+        "id": "atlas-agent-simulate",
+        "name": "Atlas-Agent 整体流程仿真",
+        "description": "运行 atlas simulate（bundled mock）：57 条 4.2 协议 + 390 条电信协议 + 端到端 + 自优化两轮 + 故障门禁，总计 451 项检查。",
+        "cwd": "D:/Atlas/gde-platform",
+        "command": ["{NODE}", "runners/atlas-agent-sim.mjs"],
+        "adapter": "generic",
+        "timeoutMs": 240000,
+        "reportFiles": [
+          {"label": "仿真报告", "path": "D:/Atlas/gde-platform/runtime/reports/atlas-agent-simulate.md"}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "model": "demo",
+  "paidTokens": 0,
+  "tokenizerSha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "rows": [
+    {
+      "message": "集团2026-11账单",
+      "elapsedMs": 11720,
+      "turns": [
+        {
+          "characters": 10103,
+          "inputProxy": 2455,
+          "outputProxy": 45
+        },
+        {
+          "characters": 10570,
+          "inputProxy": 2726,
+          "outputProxy": 210
+        }
+      ],
+      "reply": "【合成演示 · OK】集团 ｜ CNY 含税 ｜ 快照 S01 ｜ 2026-12-05T12:00:00+08:00\n2026-11 覆盖 2/2  合计 215.77 元\n账户 A  135.77 元  月租 120.00，用量费 15.00，冲正 -1.23，待归类 2.00  凭据 INV-202611-A@1\n账户 B  80.00 元  月租 80.00，用量费 0.00，冲正 0.00，待归类 0.00  凭据 INV-202611-B@1",
+      "workflows": [
+        "enterpriseRoute",
+        "statementRead"
+      ]
+    },
+    {
+      "message": "集团2026-10与2026-11对账",
+      "elapsedMs": 7344,
+      "turns": [
+        {
+          "characters": 10111,
+          "inputProxy": 2463,
+          "outputProxy": 53
+        },
+        {
+          "characters": 10846,
+          "inputProxy": 2973,
+          "outputProxy": 441
+        }
+      ],
+      "reply": "【合成演示 · OK】集团 ｜ CNY 含税 ｜ 快照 S01 ｜ 2026-12-05T12:00:00+08:00\n2026-10 覆盖 2/2  合计 190.00 元\n账户 A  110.00 元  月租 100.00，用量费 10.00，冲正 0.00，待归类 0.00  凭据 INV-202610-A@1\n账户 B  80.00 元  月租 80.00，用量费 0.00，冲正 0.00，待归类 0.00  凭据 INV-202610-B@1\n2026-11 覆盖 2/2  合计 215.77 元\n账户 A  135.77 元  月租 120.00，用量费 15.00，冲正 -1.23，待归类 2.00  凭据 INV-202611-A@1\n账户 B  80.00 元  月租 80.00，用量费 0.00，冲正 0.00，待归类 0.00  凭据 INV-202611-B@1\n后期减前期 25.77 元，部分解释。月租 20.00，用量费 5.00，冲正 -1.23，新增账户 0.00，退出账户 0.00，待归类 2.00。待归类金额暂无法归因。",
+      "workflows": [
+        "enterpriseRoute",
+        "periodDelta"
+      ]
+    },
+    {
+      "message": "集团2026-09账单",
+      "elapsedMs": 9531,
+      "turns": [
+        {
+          "characters": 10103,
+          "inputProxy": 2455,
+          "outputProxy": 45
+        },
+        {
+          "characters": 10525,
+          "inputProxy": 2675,
+          "outputProxy": 159
+        }
+      ],
+      "reply": "【合成演示 · PARTIAL】集团 ｜ CNY 含税 ｜ 快照 S01 ｜ 2026-12-05T12:00:00+08:00\n2026-09 覆盖 1/2\n账户 A  110.00 元  月租 100.00，用量费 10.00，冲正 0.00，待归类 0.00  凭据 INV-202609-A@1\n仅展示已核实明细，缺失账户不能按零费用计算，暂不提供总额或差额。",
+      "workflows": [
+        "enterpriseRoute",
+        "statementRead"
+      ]
+    },
+    {
+      "message": "付款是否核销",
+      "elapsedMs": 6985,
+      "turns": [
+        {
+          "characters": 10098,
+          "inputProxy": 2449,
+          "outputProxy": 39
+        },
+        {
+          "characters": 10370,
+          "inputProxy": 2529,
+          "outputProxy": 25
+        }
+      ],
+      "reply": "【合成演示 · UNAVAILABLE】该事项暂未开放自动判定，请联系企业账务人员。",
+      "workflows": [
+        "enterpriseRoute"
+      ]
+    }
+  ]
+}

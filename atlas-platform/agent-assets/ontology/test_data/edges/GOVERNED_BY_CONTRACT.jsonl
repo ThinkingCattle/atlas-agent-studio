@@ -1,0 +1,2 @@
+{"_type": "GOVERNED_BY_CONTRACT", "_source_label": "BillingAccount", "_source_id": "BIL_001", "_target_label": "Contract", "_target_id": "CON_001", "rel_id": "REL_GOVERN_37_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "GOVERNED_BY_CONTRACT", "_source_label": "BillingAccount", "_source_id": "BIL_002", "_target_label": "Contract", "_target_id": "CON_002", "rel_id": "REL_GOVERN_37_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

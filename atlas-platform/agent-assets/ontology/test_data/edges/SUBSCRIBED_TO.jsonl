@@ -1,0 +1,2 @@
+{"_type": "SUBSCRIBED_TO", "_source_label": "Subscriber", "_source_id": "SUB_001", "_target_label": "ProductOffering", "_target_id": "PRO_001", "rel_id": "REL_SUBSCR_27_1", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}
+{"_type": "SUBSCRIBED_TO", "_source_label": "Subscriber", "_source_id": "SUB_002", "_target_label": "ProductOffering", "_target_id": "PRO_002", "rel_id": "REL_SUBSCR_27_2", "eff_date": "2026-12-01T00:00:00Z", "exp_date": null, "status": "ACTIVE", "weight": 1.0}

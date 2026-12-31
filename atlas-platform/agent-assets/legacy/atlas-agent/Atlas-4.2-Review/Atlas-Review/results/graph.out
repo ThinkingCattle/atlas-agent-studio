@@ -1,0 +1,498 @@
+{
+  "n": 6,
+  "coverage": 1,
+  "semantic": 1,
+  "result": 1,
+  "complete": 1,
+  "wrong": 0,
+  "cases": [
+    {
+      "plans": [
+        {
+          "id": "REGION_FIELD",
+          "stats": {
+            "entities": {
+              "hit": 2,
+              "required": 2,
+              "returned": 5,
+              "missing": [],
+              "precision": 0.4,
+              "recall": 1,
+              "f1": 0.5714285714285715
+            },
+            "attributes": {
+              "hit": 8,
+              "required": 8,
+              "returned": 10,
+              "missing": [],
+              "precision": 0.8,
+              "recall": 1,
+              "f1": 0.888888888888889
+            },
+            "edges": {
+              "hit": 1,
+              "required": 1,
+              "returned": 3,
+              "missing": [],
+              "precision": 0.3333333333333333,
+              "recall": 1,
+              "f1": 0.5
+            },
+            "values": {
+              "hit": 4,
+              "required": 4,
+              "returned": 6,
+              "missing": [],
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8
+            }
+          },
+          "covered": true,
+          "exact": true
+        },
+        {
+          "id": "REGION_NODE",
+          "stats": {
+            "entities": {
+              "hit": 3,
+              "required": 3,
+              "returned": 5,
+              "missing": [],
+              "precision": 0.6,
+              "recall": 1,
+              "f1": 0.7499999999999999
+            },
+            "attributes": {
+              "hit": 8,
+              "required": 8,
+              "returned": 10,
+              "missing": [],
+              "precision": 0.8,
+              "recall": 1,
+              "f1": 0.888888888888889
+            },
+            "edges": {
+              "hit": 2,
+              "required": 2,
+              "returned": 3,
+              "missing": [],
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8
+            },
+            "values": {
+              "hit": 4,
+              "required": 4,
+              "returned": 6,
+              "missing": [],
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8
+            }
+          },
+          "covered": true,
+          "exact": false
+        }
+      ],
+      "covered": true,
+      "semantic": true,
+      "result": true,
+      "complete": true,
+      "wrong": false
+    },
+    {
+      "plans": [
+        {
+          "id": "REGION_NODE",
+          "stats": {
+            "entities": {
+              "hit": 3,
+              "required": 3,
+              "returned": 5,
+              "missing": [],
+              "precision": 0.6,
+              "recall": 1,
+              "f1": 0.7499999999999999
+            },
+            "attributes": {
+              "hit": 8,
+              "required": 8,
+              "returned": 10,
+              "missing": [],
+              "precision": 0.8,
+              "recall": 1,
+              "f1": 0.888888888888889
+            },
+            "edges": {
+              "hit": 2,
+              "required": 2,
+              "returned": 3,
+              "missing": [],
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8
+            },
+            "values": {
+              "hit": 4,
+              "required": 4,
+              "returned": 6,
+              "missing": [],
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8
+            }
+          },
+          "covered": true,
+          "exact": true
+        }
+      ],
+      "covered": true,
+      "semantic": true,
+      "result": true,
+      "complete": true,
+      "wrong": false
+    },
+    {
+      "plans": [
+        {
+          "id": "REGION_FIELD",
+          "stats": {
+            "entities": {
+              "hit": 2,
+              "required": 2,
+              "returned": 5,
+              "missing": [],
+              "precision": 0.4,
+              "recall": 1,
+              "f1": 0.5714285714285715
+            },
+            "attributes": {
+              "hit": 8,
+              "required": 8,
+              "returned": 10,
+              "missing": [],
+              "precision": 0.8,
+              "recall": 1,
+              "f1": 0.888888888888889
+            },
+            "edges": {
+              "hit": 1,
+              "required": 1,
+              "returned": 2,
+              "missing": [],
+              "precision": 0.5,
+              "recall": 1,
+              "f1": 0.6666666666666666
+            },
+            "values": {
+              "hit": 4,
+              "required": 4,
+              "returned": 6,
+              "missing": [],
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8
+            }
+          },
+          "covered": true,
+          "exact": true
+        },
+        {
+          "id": "REGION_NODE",
+          "stats": {
+            "entities": {
+              "hit": 3,
+              "required": 3,
+              "returned": 5,
+              "missing": [],
+              "precision": 0.6,
+              "recall": 1,
+              "f1": 0.7499999999999999
+            },
+            "attributes": {
+              "hit": 8,
+              "required": 8,
+              "returned": 10,
+              "missing": [],
+              "precision": 0.8,
+              "recall": 1,
+              "f1": 0.888888888888889
+            },
+            "edges": {
+              "hit": 1,
+              "required": 2,
+              "returned": 2,
+              "missing": [
+                "Supplier>LOCATED_IN>Region:1"
+              ],
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5
+            },
+            "values": {
+              "hit": 4,
+              "required": 4,
+              "returned": 6,
+              "missing": [],
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8
+            }
+          },
+          "covered": false,
+          "exact": false
+        }
+      ],
+      "covered": true,
+      "semantic": true,
+      "result": true,
+      "complete": true,
+      "wrong": false
+    },
+    {
+      "plans": [
+        {
+          "id": "REGION_FIELD",
+          "stats": {
+            "entities": {
+              "hit": 2,
+              "required": 2,
+              "returned": 5,
+              "missing": [],
+              "precision": 0.4,
+              "recall": 1,
+              "f1": 0.5714285714285715
+            },
+            "attributes": {
+              "hit": 8,
+              "required": 8,
+              "returned": 10,
+              "missing": [],
+              "precision": 0.8,
+              "recall": 1,
+              "f1": 0.888888888888889
+            },
+            "edges": {
+              "hit": 1,
+              "required": 1,
+              "returned": 3,
+              "missing": [],
+              "precision": 0.3333333333333333,
+              "recall": 1,
+              "f1": 0.5
+            },
+            "values": {
+              "hit": 3,
+              "required": 4,
+              "returned": 5,
+              "missing": [
+                "Supplier.regionCode=SH"
+              ],
+              "precision": 0.6,
+              "recall": 0.75,
+              "f1": 0.6666666666666665
+            }
+          },
+          "covered": false,
+          "exact": false
+        },
+        {
+          "id": "REGION_NODE",
+          "stats": {
+            "entities": {
+              "hit": 3,
+              "required": 3,
+              "returned": 5,
+              "missing": [],
+              "precision": 0.6,
+              "recall": 1,
+              "f1": 0.7499999999999999
+            },
+            "attributes": {
+              "hit": 8,
+              "required": 8,
+              "returned": 10,
+              "missing": [],
+              "precision": 0.8,
+              "recall": 1,
+              "f1": 0.888888888888889
+            },
+            "edges": {
+              "hit": 2,
+              "required": 2,
+              "returned": 3,
+              "missing": [],
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8
+            },
+            "values": {
+              "hit": 4,
+              "required": 4,
+              "returned": 5,
+              "missing": [],
+              "precision": 0.8,
+              "recall": 1,
+              "f1": 0.888888888888889
+            }
+          },
+          "covered": true,
+          "exact": true
+        }
+      ],
+      "covered": true,
+      "semantic": true,
+      "result": true,
+      "complete": true,
+      "wrong": false
+    },
+    {
+      "plans": [
+        {
+          "id": "REGION_FIELD",
+          "stats": {
+            "entities": {
+              "hit": 2,
+              "required": 2,
+              "returned": 5,
+              "missing": [],
+              "precision": 0.4,
+              "recall": 1,
+              "f1": 0.5714285714285715
+            },
+            "attributes": {
+              "hit": 8,
+              "required": 8,
+              "returned": 10,
+              "missing": [],
+              "precision": 0.8,
+              "recall": 1,
+              "f1": 0.888888888888889
+            },
+            "edges": {
+              "hit": 1,
+              "required": 1,
+              "returned": 3,
+              "missing": [],
+              "precision": 0.3333333333333333,
+              "recall": 1,
+              "f1": 0.5
+            },
+            "values": {
+              "hit": 4,
+              "required": 4,
+              "returned": 6,
+              "missing": [],
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8
+            }
+          },
+          "covered": true,
+          "exact": true
+        }
+      ],
+      "covered": true,
+      "semantic": true,
+      "result": true,
+      "complete": true,
+      "wrong": false
+    },
+    {
+      "plans": [
+        {
+          "id": "REGION_FIELD",
+          "stats": {
+            "entities": {
+              "hit": 2,
+              "required": 2,
+              "returned": 5,
+              "missing": [],
+              "precision": 0.4,
+              "recall": 1,
+              "f1": 0.5714285714285715
+            },
+            "attributes": {
+              "hit": 8,
+              "required": 8,
+              "returned": 10,
+              "missing": [],
+              "precision": 0.8,
+              "recall": 1,
+              "f1": 0.888888888888889
+            },
+            "edges": {
+              "hit": 1,
+              "required": 1,
+              "returned": 3,
+              "missing": [],
+              "precision": 0.3333333333333333,
+              "recall": 1,
+              "f1": 0.5
+            },
+            "values": {
+              "hit": 4,
+              "required": 4,
+              "returned": 6,
+              "missing": [],
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8
+            }
+          },
+          "covered": true,
+          "exact": true
+        },
+        {
+          "id": "REGION_NODE",
+          "stats": {
+            "entities": {
+              "hit": 3,
+              "required": 3,
+              "returned": 5,
+              "missing": [],
+              "precision": 0.6,
+              "recall": 1,
+              "f1": 0.7499999999999999
+            },
+            "attributes": {
+              "hit": 8,
+              "required": 8,
+              "returned": 10,
+              "missing": [],
+              "precision": 0.8,
+              "recall": 1,
+              "f1": 0.888888888888889
+            },
+            "edges": {
+              "hit": 2,
+              "required": 2,
+              "returned": 3,
+              "missing": [],
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8
+            },
+            "values": {
+              "hit": 4,
+              "required": 4,
+              "returned": 6,
+              "missing": [],
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8
+            }
+          },
+          "covered": true,
+          "exact": false
+        }
+      ],
+      "covered": true,
+      "semantic": true,
+      "result": true,
+      "complete": true,
+      "wrong": false
+    }
+  ]
+}
