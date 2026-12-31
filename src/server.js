@@ -20,9 +20,9 @@ const file = dir + "/store.json";
 const state = existsSync(file)
   ? JSON.parse(readFileSync(file, "utf8"))
   : {
-      projects: [sample],
+      projects: [],
       models: [demo],
-      libraries: [await indexLibrary(policy, demo)],
+      libraries: [],
       runs: [],
     };
 function save() {
@@ -65,6 +65,41 @@ function sync() {
     }
 }
 sync();
+function buildToolCalls(trace) {
+  const events = Array.isArray(trace) ? trace : [];
+  let prev = 0;
+  return events.map((e, index) => {
+    const type = String(e?.type || "step");
+    const name = String(e?.name || type);
+    const at = typeof e?.at === "number" ? e.at : null;
+    const ms = at != null ? Math.max(0, at - prev) : null;
+    if (at != null) prev = at;
+    const phase =
+      type === "opencode"
+        ? "规划"
+        : type === "knowledge"
+          ? "执行查询"
+          : type === "tool"
+            ? /^check/i.test(name)
+              ? "口径校验"
+              : /^render/i.test(name)
+                ? "组织回复"
+                : "执行查询"
+            : type === "workflow"
+              ? "执行查询"
+              : "其他";
+    return {
+      index: index + 1,
+      kind: type,
+      name,
+      tool: type === "tool" ? name : type,
+      summary: `${type}:${name}`,
+      phase,
+      status: "SUCCESS",
+      ...(ms != null ? { latency_ms: ms } : {}),
+    };
+  });
+}
 const app = express();
 const token = process.env.ATLAS_TOKEN;
 const host = process.env.HOST || "127.0.0.1";
@@ -186,6 +221,15 @@ app.post("/api/run/:project/:agent", async (req, res) => {
       a.subagents.forEach((n) => visit(find(p.agents, n)));
   }
   visit(root);
+  const rootModel = state.models.find((m) => m.name === root.model);
+  const nativeModel =
+    rootModel &&
+    /^https:\/\/opencode\.ai\/inference\/openai\/v1\/?$/i.test(
+      rootModel.baseUrl,
+    ) &&
+    /free$/i.test(rootModel.chat)
+      ? "opencode/" + rootModel.chat
+      : null;
   const key = p.name + "/" + root.name;
   const record = {
     id: randomUUID(),
@@ -197,13 +241,20 @@ app.post("/api/run/:project/:agent", async (req, res) => {
   try {
     record.output = await pools
       .get(key)
-      .run({ ...args, agents, agent: root.name }, bridge(agents, state), (e) =>
-        record.trace.push(e),
+      .run(
+        { ...args, agents, agent: root.name, nativeModel },
+        bridge(agents, state),
+        (e) => record.trace.push({ ...e, at: Date.now() - record.start }),
       );
   } catch (e) {
     record.error = e.message;
   }
   record.duration = Date.now() - record.start;
+  record.tool_calls = buildToolCalls(record.trace);
+  record.raw_db_data = {
+    trace: record.trace,
+    tool_calls: record.tool_calls,
+  };
   state.runs.unshift(record);
   state.runs.length = Math.min(50, state.runs.length);
   save();

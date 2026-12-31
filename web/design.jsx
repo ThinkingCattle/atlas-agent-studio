@@ -19,6 +19,12 @@ import {
   Minimize2,
 } from "lucide-react";
 import { Field, Modal, Pick } from "./editors";
+import {
+  TraceTimeline,
+  formatDuration,
+  resultText,
+  splitRunKey,
+} from "./runs";
 
 export function Designer({ agent: a, project, state, change, open, remove }) {
   const [draft, setDraft] = useState([]);
@@ -123,6 +129,15 @@ export function Designer({ agent: a, project, state, change, open, remove }) {
               </div>
             </label>
             {field(
+              "mainPrompt",
+              <span className="fieldTitle">
+                核心能力与规则配置 <small>Core Capabilities &amp; Rules</small>
+                <i>{a.mainPrompt.length}</i>
+              </span>,
+              "area",
+              4,
+            )}
+            {field(
               "systemPrompt",
               <span className="fieldTitle">
                 系统提示词 <small>System Prompt</small>
@@ -130,15 +145,6 @@ export function Designer({ agent: a, project, state, change, open, remove }) {
               </span>,
               "area",
               4,
-            )}
-            {field(
-              "mainPrompt",
-              <span className="fieldTitle">
-                主提示词 <small>Main Prompt</small>
-                <i>{a.mainPrompt.length}</i>
-              </span>,
-              "area",
-              3,
             )}
             <h3 className="spaced">能力配置</h3>
             <div className="abilities">
@@ -283,34 +289,41 @@ export function Designer({ agent: a, project, state, change, open, remove }) {
   );
 }
 export function Trace({ run }) {
+  const trace = run.trace || [];
+  const failed = !!run.error;
+  const { project, agent } = splitRunKey(run.key);
   return (
-    <div className="result">
+    <div className="result run-result">
       <p className="bubble">{run.message}</p>
-      <div className="row">
+      <div className="run-meta">
+        <span className={"run-badge " + (failed ? "failed" : "passed")}>
+          {failed ? "运行失败" : "运行成功"}
+        </span>
+        <small>
+          {trace.length} 步 · {formatDuration(run.duration)}
+        </small>
+      </div>
+      <div className="row run-agent">
         <span className="tile">
           <Bot />
         </span>
-        <b>{run.key.split("/")[1]}</b>
+        <div>
+          <b>{agent}</b>
+          <small>{project}</small>
+        </div>
       </div>
-      <p className={run.error ? "error" : ""}>
-        {run.error ||
-          String(
-            typeof run.output === "string"
-              ? run.output
-              : JSON.stringify(run.output),
-          )}
-      </p>
-      <details>
+      <div className={"run-output-card " + (failed ? "failed" : "")}>
+        <div className="run-output-head">
+          <span>{failed ? "错误信息" : "输出结果"}</span>
+          <small>{formatDuration(run.duration)}</small>
+        </div>
+        <pre>{resultText(run)}</pre>
+      </div>
+      <details className="run-trace-fold" open>
         <summary>
-          执行轨迹 · {run.trace.length} 步 · {(run.duration / 1000).toFixed(1)}{" "}
-          s
+          执行轨迹 · {trace.length} 步 · {formatDuration(run.duration)}
         </summary>
-        {run.trace.map((t, i) => (
-          <div className="line" key={i}>
-            <small>{t.type}</small>
-            {t.name}
-          </div>
-        ))}
+        <TraceTimeline trace={trace} compact />
       </details>
     </div>
   );

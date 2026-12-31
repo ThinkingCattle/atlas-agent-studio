@@ -24,7 +24,8 @@ import {
 } from "lucide-react";
 import { Editor, labels, Modal } from "./editors";
 import { Workflows } from "./workflows";
-import { Designer, Debug, Trace } from "./design";
+import { Designer, Debug } from "./design";
+import RunsPage from "./runs";
 import { newAgent } from "../src/example";
 import "./style.css";
 
@@ -67,7 +68,7 @@ const nav = {
   libraries: ["知识库", Database],
   models: ["模型配置", Cpu],
   projects: ["资产包管理", Boxes],
-  runs: ["运行记录", History],
+  runs: ["调用链日志", History],
 };
 const tips = {
   tools: "使用 JavaScript，或引用工作流与其他工具。",
@@ -75,7 +76,7 @@ const tips = {
   libraries: "独立维护 Q&A 数据，使用 Embedding 向量检索。",
   models: "管理 OpenAI 兼容的对话模型和向量模型。",
   projects: "一个工程可包含多个智能体归档。知识库与模型单独管理。",
-  runs: "最近 50 次沙箱运行的结果和执行轨迹。",
+  runs: "最近 50 次沙箱运行的调用链、耗时与输出结果。",
 };
 function App() {
   const [state, setState] = useState(),
@@ -411,6 +412,11 @@ function App() {
               clear={() => show(null)}
             />
           </div>
+        ) : page === "runs" ? (
+          <RunsPage
+            runs={state.runs || []}
+            onDebug={() => go("design")}
+          />
         ) : (
           <div className="library">
             <header>
@@ -445,17 +451,7 @@ function App() {
                 <h3>暂无{title}</h3>
               </div>
             )}
-            {page === "runs"
-              ? list.map((r) => (
-                  <details key={r.id} className="resource">
-                    <summary>
-                      {r.key} · {new Date(r.start).toLocaleString()} ·{" "}
-                      {r.error ? "失败" : "成功"}
-                    </summary>
-                    <Trace run={r} />
-                  </details>
-                ))
-              : list.map((v) => (
+            {list.map((v) => (
                   <div key={v.name} className="resource row">
                     <span className={"tile " + page}>
                       <Icon />

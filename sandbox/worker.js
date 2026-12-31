@@ -3,7 +3,11 @@ import { createInterface } from "node:readline";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { mkdir, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { runtime } from "./runtime.js";
+const HERE = dirname(fileURLToPath(import.meta.url));
 const send = (obj) => process.stdout.write(JSON.stringify(obj) + "\n");
 const pending = new Map();
 let seq = 0;
@@ -40,9 +44,11 @@ function stream(res, message) {
   res.end("data: [DONE]\n\n");
 }
 let sessions = 0;
+const SESSION_ROOT =
+  process.env.ATLAS_SESSION_ROOT || join(HERE, "..", ".sessions");
 async function run(job, name, message, depth = 0) {
   if (depth > 4 || ++sessions > 8) throw Error("超过子智能体调用上限");
-  const cwd = "/tmp/session-" + sessions;
+  const cwd = join(SESSION_ROOT, "atlas-session-" + process.pid + "-" + sessions);
   const agent = job.agents.find((a) => a.name === name);
   const rpc = (op, args) => request(name, op, args);
   const rt = runtime(agent, job.params, rpc, trace);
@@ -171,52 +177,84 @@ async function run(job, name, message, depth = 0) {
     const skills = agent.skills
       .filter((s) => enabled.skills && agent.useSkills.includes(s.name))
       .map((s) => "## " + s.name + "\n" + s.markdown);
-    const system = [agent.systemPrompt, agent.mainPrompt, ...skills].join(
+    const system = [agent.mainPrompt, agent.systemPrompt, ...skills].join(
       "\n\n",
     );
+    const nativeModel = job.nativeModel || null;
     const config = {
-      model: "atlas/business",
-      small_model: "atlas/business",
+      model: nativeModel || "atlas/business",
+      small_model: nativeModel || "atlas/business",
       share: "disabled",
       snapshot: false,
       autoupdate: false,
-      provider: {
-        atlas: {
-          npm: "@ai-sdk/openai-compatible",
-          name: "Atlas",
-          options: { baseURL: url + "/v1", apiKey: "local" },
-          models: {
-            business: {
-              name: "Business",
-              tool_call: true,
-              limit: { context: agent.contextLimit, output: 4096 },
+      ...(nativeModel
+        ? {}
+        : {
+            provider: {
+              atlas: {
+                npm: "@ai-sdk/openai-compatible",
+                name: "Atlas",
+                options: { baseURL: url + "/v1", apiKey: "local" },
+                models: {
+                  business: {
+                    name: "Business",
+                    tool_call: true,
+                    limit: { context: agent.contextLimit, output: 4096 },
+                  },
+                },
+              },
             },
-          },
-        },
-      },
+          }),
       permission: { "*": "deny", "atlas_*": "allow" },
       compaction: { auto: false, prune: false },
       mcp: tools.length
         ? {
             atlas: {
               type: "local",
-              command: ["node", "/opt/atlas/mcp.js", url],
+              command: [process.execPath, join(HERE, "mcp.js"), url],
             },
           }
         : {},
     };
-    await mkdir(cwd);
-    await writeFile(cwd + "/AGENTS.md", system);
-    await writeFile(cwd + "/opencode.json", JSON.stringify(config));
+    await mkdir(cwd, { recursive: true });
+    const home = join(cwd, "home");
+    const tmp = join(cwd, "tmp");
+    await mkdir(home, { recursive: true });
+    await mkdir(tmp, { recursive: true });
+    await writeFile(join(cwd, "AGENTS.md"), system);
+    await writeFile(join(cwd, "opencode.json"), JSON.stringify(config));
     const input = await rt.compact(String(await rt.hook("beforeRun", message)));
     const pendingRun = promisify(execFile)(
-      "/opt/atlas/node_modules/opencode-linux-x64/bin/opencode",
-      ["run", "--format", "json", "--model", "atlas/business", "--", input],
+      process.env.ATLAS_OPENCODE_BIN ||
+        "/opt/atlas/node_modules/opencode-linux-x64/bin/opencode",
+      [
+        "run",
+        "--format",
+        "json",
+        "--model",
+        nativeModel || "atlas/business",
+        "--",
+        input,
+      ],
       {
         cwd,
-        timeout: 90000,
+        timeout: 120000,
         maxBuffer: 4000000,
-        env: { ...process.env, HOME: cwd + "/home" },
+        env: {
+          ...process.env,
+          HOME: home,
+          USERPROFILE: home,
+          XDG_DATA_HOME: join(home, ".local", "share"),
+          XDG_STATE_HOME: join(home, ".local", "state"),
+          XDG_CACHE_HOME: join(home, ".cache"),
+          TEMP: tmp,
+          TMP: tmp,
+          OPENCODE_DISABLE_AUTOUPDATE: "1",
+          OPENCODE_DISABLE_DEFAULT_PLUGINS: "1",
+          OPENCODE_DISABLE_MODELS_FETCH: "1",
+          OPENCODE_DISABLE_LSP_DOWNLOAD: "1",
+          OPENCODE_DISABLE_SHARE: "1",
+        },
       },
     );
     pendingRun.child.stdin.end();

@@ -34,7 +34,7 @@ Atlas/
 
 `used-*.json` 记录全部可编辑资产，包括被其他工具和工作流间接调用的资源。只有 `useTools` 中显式选择、且未被禁用的工具才注册为 MCP 工具。`permissions.deniedTools` 会同时阻止间接调用。工作流没有直接注册通道。
 
-`system-prompt.prompt` 是系统提示词来源，配置中的 `systemPrompt` 用于展示，导出时同步。运行前依次合并系统提示词、`mainPrompt`、获准加载的 `useSkills` 文本，生成 OpenCode 会话目录中的 `AGENTS.md`。Skills 在会话启动时注入。子智能体引用同工程中的其他智能体，各自使用自己的模型、权限、Hook 与资产。
+Agent 基础配置只有两份提示词：`mainPrompt` 是「核心能力与规则配置」，`system-prompt.prompt`（配置中的 `systemPrompt`，用于展示，导出时同步）是「系统提示词」。运行前按「核心能力与规则配置 → 系统提示词 → 获准加载的 `useSkills` 文本」的顺序合并，生成 OpenCode 会话目录中的 `AGENTS.md`，即最终 SystemPrompt。Skills 在会话启动时注入。子智能体引用同工程中的其他智能体，各自使用自己的模型、权限、Hook 与资产。
 
 `contextLimit` 与 `compactAt` 以字符计，应用于消息内容和序列化消息的长度。压缩脚本接收字符串 `input` 并返回压缩文本。达到阈值时处理当前输入或工具消息，保留系统提示词和调用结构。压缩后仍超限会报错。每次调试从一个新会话开始，不自动带入历史调试记录。
 

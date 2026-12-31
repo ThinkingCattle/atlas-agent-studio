@@ -1,33 +1,60 @@
 import { spawn, execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const LOCAL = /^(1|true|yes)$/i.test(process.env.ATLAS_SANDBOX_LOCAL || "");
 
 function launch(onExit) {
   const name = "atlas-" + randomUUID();
-  const child = spawn("docker", [
-    "run",
-    "--name",
-    name,
-    "--rm",
-    "-i",
-    "--network",
-    "none",
-    "--read-only",
-    "--tmpfs",
-    "/tmp:rw,size=256m,mode=1777",
-    "--memory",
-    "1g",
-    "--cpus",
-    "1",
-    "--pids-limit",
-    "128",
-    "--cap-drop",
-    "ALL",
-    "--security-opt",
-    "no-new-privileges",
-    "--user",
-    "1000:1000",
-    process.env.ATLAS_IMAGE || "atlas-sandbox:local",
-  ]);
+  const child = LOCAL
+    ? spawn(process.execPath, [join(ROOT, "sandbox", "worker.js")], {
+        cwd: ROOT,
+        env: {
+          ...process.env,
+          ATLAS_OPENCODE_BIN:
+            process.env.ATLAS_OPENCODE_BIN ||
+            join(
+              ROOT,
+              "sandbox",
+              "node_modules",
+              "opencode-windows-x64",
+              "bin",
+              "opencode.exe",
+            ),
+          OPENCODE_DISABLE_AUTOUPDATE: "1",
+          OPENCODE_DISABLE_DEFAULT_PLUGINS: "1",
+          OPENCODE_DISABLE_MODELS_FETCH: "1",
+          OPENCODE_DISABLE_LSP_DOWNLOAD: "1",
+          OPENCODE_DISABLE_SHARE: "1",
+        },
+      })
+    : spawn("docker", [
+        "run",
+        "--name",
+        name,
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--read-only",
+        "--tmpfs",
+        "/tmp:rw,size=256m,mode=1777",
+        "--memory",
+        "1g",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "128",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "1000:1000",
+        process.env.ATLAS_IMAGE || "atlas-sandbox:local",
+      ]);
   let error = "",
     buffer = "",
     total = 0,
@@ -44,7 +71,7 @@ function launch(onExit) {
     child.stdin.end();
     if (err) {
       task?.reject(err);
-      execFile("docker", ["rm", "-f", name], () => {});
+      if (!LOCAL) execFile("docker", ["rm", "-f", name], () => {});
     } else task?.resolve(value);
   }
   child.on("error", finish);
