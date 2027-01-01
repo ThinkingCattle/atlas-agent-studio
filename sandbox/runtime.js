@@ -1,3 +1,4 @@
+import { lookupPath } from "./paths.js";
 import { isDeepStrictEqual } from "node:util";
 import { newQuickJSAsyncWASMModule } from "quickjs-emscripten";
 import { stripTypeScriptTypes } from "node:module";
@@ -106,14 +107,32 @@ export function runtime(agent, params, rpc, trace) {
       throw Error("Hook 不可替换已核验终态");
     return final;
   }
-  function flow(name, input, path) {
+  async function flow(name, input, path) {
     const def = agent.workflows.find((f) => f.name === name);
-    return steps(def.steps, input, enter(path, "workflow:" + name));
+    const outputs = new Map([["start", structuredClone(input)]]);
+    const result = await steps(
+      def.steps,
+      input,
+      enter(path, "workflow:" + name),
+      0,
+      new Map(),
+      outputs,
+    );
+    return def.outputPath ? lookupPath(outputs, def.outputPath) : result;
   }
-  async function steps(nodes, input, path, index = 0, scratch = new Map()) {
+  async function steps(nodes, input, path, index, scratch, outputs) {
     for (const node of nodes) {
       tick();
       trace("node", node.type);
+      if (node.inputPath) input = lookupPath(outputs, node.inputPath);
+      if (node.inputs)
+        input = Object.fromEntries(
+          Object.entries(node.inputs).map(([k, p]) => [
+            k,
+            lookupPath(outputs, p),
+          ]),
+        );
+      if (node.nodeId) trace("nodeId", node.nodeId);
       switch (node.type) {
         case "business":
           input = await rpc("read", {});
@@ -180,14 +199,30 @@ export function runtime(agent, params, rpc, trace) {
             path,
             index,
             scratch,
+            new Map(outputs),
           );
           break;
         case "loop":
           for (let i = 0; i < node.times; i++)
-            input = await steps(node.body, input, path, i, scratch);
+            input = await steps(
+              node.body,
+              input,
+              path,
+              i,
+              scratch,
+              new Map(outputs),
+            );
           break;
         default:
           throw Error("未知节点");
+      }
+      if (node.nodeId) {
+        if (
+          outputs.size > 128 ||
+          Buffer.byteLength(JSON.stringify(input)) > 131072
+        )
+          throw Error("节点结果超限");
+        outputs.set(node.nodeId, structuredClone(input));
       }
     }
     return input;

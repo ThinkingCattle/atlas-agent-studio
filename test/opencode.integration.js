@@ -106,6 +106,8 @@ test("v2 Docker OpenCode guards exact two-goal proposal and returns the actual r
   const message = lab.agents[0].controls.cards.find((c) => c.goals.length)
     .phrases[0];
   const { agent, card } = choose(lab.agents[0], message, "finance");
+  agent.hook =
+    'if(event==="afterRun"&&input.status!=="COMPLETE")throw Error("missing structured receipt"); return input;';
   const agents = [agent],
     events = [];
   const rpc = bridge(agents, { models: [demo], libraries: [] }, { card });

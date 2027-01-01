@@ -1,3 +1,4 @@
+import { checkPaths } from "../sandbox/paths.js";
 import { controls, checkPolicy } from "./contracts.js";
 import { compileFunction } from "node:vm";
 import { stripTypeScriptTypes } from "node:module";
@@ -44,48 +45,60 @@ const ids = z
   .max(100)
   .refine((a) => new Set(a).size === a.length, "清单有重复项");
 const named = { name: id, description: z.string().max(1000) };
+const pathRef = z.string().min(2).max(192);
+const wiring = {
+  nodeId: id.optional(),
+  inputPath: pathRef.optional(),
+  inputs: z
+    .record(id, pathRef)
+    .refine((m) => Object.keys(m).length > 0 && Object.keys(m).length <= 16)
+    .optional(),
+};
 const script = { type: z.literal("script"), code: js };
 const reference = (type) => z.strictObject({ type: z.literal(type), ref: id });
-export const step = z.discriminatedUnion("type", [
-  z.strictObject(script),
-  z.strictObject({ type: z.literal("business") }),
-  z.strictObject({
-    type: z.literal("assert"),
-    condition: js,
-    reason: z.string().trim().min(1).max(100),
-  }),
-  z.strictObject({
-    type: z.literal("parallel"),
-    refs: ids.refine(
-      (v) => v.length >= 2 && v.length <= 4,
-      "并行节点需要 2 至 4 个工具",
+export const step = z.discriminatedUnion(
+  "type",
+  [
+    z.strictObject(script),
+    z.strictObject({ type: z.literal("business") }),
+    z.strictObject({
+      type: z.literal("assert"),
+      condition: js,
+      reason: z.string().trim().min(1).max(100),
+    }),
+    z.strictObject({
+      type: z.literal("parallel"),
+      refs: ids.refine(
+        (v) => v.length >= 2 && v.length <= 4,
+        "并行节点需要 2 至 4 个工具",
+      ),
+    }),
+    ...["save", "load", "checkpoint"].map((type) =>
+      z.strictObject({ type: z.literal(type), key: id }),
     ),
-  }),
-  ...["save", "load", "checkpoint"].map((type) =>
-    z.strictObject({ type: z.literal(type), key: id }),
-  ),
-  reference("tool"),
-  reference("workflow"),
-  reference("knowledge"),
-  z.strictObject({ type: z.literal("llm"), prompt: code }),
-  z.strictObject({
-    type: z.literal("branch"),
-    condition: js,
-    get then() {
-      return z.array(step);
-    },
-    get else() {
-      return z.array(step);
-    },
-  }),
-  z.strictObject({
-    type: z.literal("loop"),
-    times: z.int().min(1).max(100),
-    get body() {
-      return z.array(step);
-    },
-  }),
-]);
+    reference("tool"),
+    reference("workflow"),
+    reference("knowledge"),
+    z.strictObject({ type: z.literal("llm"), prompt: code }),
+    z.strictObject({
+      type: z.literal("branch"),
+      condition: js,
+      get then() {
+        return z.array(step);
+      },
+      get else() {
+        return z.array(step);
+      },
+    }),
+    z.strictObject({
+      type: z.literal("loop"),
+      times: z.int().min(1).max(100),
+      get body() {
+        return z.array(step);
+      },
+    }),
+  ].map((s) => s.extend(wiring)),
+);
 const tool = z.strictObject({
   ...named,
   kind: z.enum(["script", "tool", "workflow"]),
@@ -95,6 +108,7 @@ const tool = z.strictObject({
 });
 const workflow = z.strictObject({
   ...named,
+  outputPath: pathRef.optional(),
   steps: z.array(step).min(1, "请至少添加一个工作流节点"),
   layout: z
     .record(
@@ -225,7 +239,14 @@ export const project = z
             if (n[k]) inspect(n[k], depth + 1);
         }
       }
-      a.workflows.forEach((f) => inspect(f.steps));
+      a.workflows.forEach((f) => {
+        inspect(f.steps);
+        try {
+          checkPaths(f);
+        } catch (e) {
+          fail(f.name + " " + e.message);
+        }
+      });
     }
     const seen = new Set();
     function walk(key, path) {

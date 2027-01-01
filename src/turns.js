@@ -96,7 +96,7 @@ export function installTurns(
       models,
       libs,
       readPolicy?.target === key ? readPolicy : null,
-      "studio-2.2.0",
+      "studio-2.3.0",
     ]);
     return { p, a, key, role, revision };
   }

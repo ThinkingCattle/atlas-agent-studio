@@ -50,9 +50,9 @@ const kinds = {
   start: ["开始", Play, "#3577ef", "接收工具输入"],
   script: ["JS 脚本", Code2, "#526ce6", "处理输入数据"],
   knowledge: ["知识检索", Database, "#0aa184", "查询向量知识库"],
-  tool: ["工具", Blocks, "#ef8b31", "调用已有工具"],
+  tool: ["平台工具", Blocks, "#ef8b31", "调用已有工具"],
   workflow: ["子工作流", Workflow, "#3381df", "复用其他工作流"],
-  llm: ["LLM", BrainCircuit, "#8857df", "使用智能体模型"],
+  llm: ["大模型 LLM", BrainCircuit, "#8857df", "使用智能体模型"],
   branch: ["条件分支", Split, "#db648e", "按条件选择路径"],
   loop: ["循环", Repeat, "#0c9bb3", "重复执行循环体"],
   business: [
@@ -295,6 +295,50 @@ function Inspector({ node, flow, agent, update, drop, insert, close }) {
                 ? "每轮接收上一轮的输出，index 从 0 开始。"
                 : ""}
         </small>
+        <label>
+          节点标识
+          <input
+            value={step.nodeId || ""}
+            placeholder="例如 receipt"
+            onChange={(e) => update("nodeId", e.target.value)}
+          />
+        </label>
+        {!step.inputs && (
+          <label>
+            输入路径
+            <input
+              placeholder="$start.query 或 $receipt.items.0"
+              value={step.inputPath || ""}
+              onChange={(e) => update("inputPath", e.target.value)}
+            />
+          </label>
+        )}
+        {!step.inputPath && (
+          <label>
+            多字段路径映射
+            <textarea
+              key={node.id}
+              rows={3}
+              placeholder={'{"q":"$start.query","data":"$receipt"}'}
+              defaultValue={
+                step.inputs ? JSON.stringify(step.inputs, null, 2) : ""
+              }
+              onChange={(e) => e.target.setCustomValidity("")}
+              onBlur={(e) => {
+                try {
+                  const v = e.target.value.trim();
+                  update("inputs", v ? JSON.parse(v) : undefined);
+                } catch {
+                  e.target.setCustomValidity("请填写有效的路径映射 JSON");
+                  e.target.reportValidity();
+                }
+              }}
+            />
+          </label>
+        )}
+        <small>
+          留空时沿用上一步结果。分支与循环完成后，使用它们自身的标识引用最终结果。
+        </small>
         {type === "script" && field("code", "JavaScript")}
         {type === "branch" && field("condition", "分支条件 · JavaScript")}
         {type === "loop" && field("times", "循环次数（1–100）", "number")}
@@ -520,7 +564,9 @@ function Board({ agent, flow, change, toast, save }) {
   }
   function update(k, value) {
     const next = structuredClone(flow);
-    getAt(next, selected)[k] = value;
+    if (value === undefined || (["nodeId", "inputPath"].includes(k) && !value))
+      delete getAt(next, selected)[k];
+    else getAt(next, selected)[k] = value;
     replace(next);
   }
   function auto() {
@@ -698,6 +744,23 @@ function Board({ agent, flow, change, toast, save }) {
           <button className="icon" title="自动排版" onClick={auto}>
             <LayoutDashboard />
             自动排版
+          </button>
+          <button
+            className="icon"
+            title="结束节点返回路径"
+            onClick={() => {
+              const v = prompt(
+                "结束节点返回路径，留空返回最后一步结果",
+                flow.outputPath || "",
+              );
+              if (v === null) return;
+              const next = structuredClone(flow);
+              if (v.trim()) next.outputPath = v.trim();
+              else delete next.outputPath;
+              replace(next);
+            }}
+          >
+            <Flag /> 返回路径
           </button>
         </div>
         <button

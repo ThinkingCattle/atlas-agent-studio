@@ -1,3 +1,5 @@
+import { canvas } from "./canvas.js";
+import { isDeepStrictEqual } from "node:util";
 import { Unzip, UnzipInflate, strFromU8, strToU8, zipSync } from "fflate";
 import { project, id } from "./schema.js";
 
@@ -60,12 +62,17 @@ export function pack(raw) {
           if (n.type === "script") {
             const script = `RunScript/${f.name}-${++i}.js`;
             save("WORKFLOW/" + script, n.code);
-            return { type: n.type, script };
+            const { code, ...rest } = n;
+            return { ...rest, script };
           }
           return nested(n, serialize);
         });
       }
+      const { graph, svg } = canvas(f);
+      save("WORKFLOW/" + f.name + "-canvas.json", graph);
+      save("WORKFLOW/" + f.name + "-canvas.svg", svg);
       save("WORKFLOW/" + f.name + "-agent-flow.json", {
+        canvas: f.name + "-canvas.json",
         ...f,
         steps: serialize(f.steps),
       });
@@ -167,11 +174,13 @@ export function unpack(bytes) {
         return text(dir + "/" + path);
       };
       function hydrate(nodes) {
-        return nodes.map((n) =>
-          n.type === "script" && n.script
-            ? { type: "script", code: js("WORKFLOW", n.script) }
-            : nested(n, hydrate),
-        );
+        return nodes.map((n) => {
+          if (n.type === "script" && n.script) {
+            const { script, ...rest } = n;
+            return { ...rest, code: js("WORKFLOW", script) };
+          }
+          return nested(n, hydrate);
+        });
       }
       return {
         ...json("AGENT/pesesionzation.json"),
@@ -202,7 +211,16 @@ export function unpack(bytes) {
           return script ? { ...tool, code: js("TOOL", script) } : tool;
         }),
         workflows: list("workflow").map((f) => {
-          const flow = json("WORKFLOW/" + f + "-agent-flow.json");
+          const { canvas: mirror, ...flow } = json(
+            "WORKFLOW/" + f + "-agent-flow.json",
+          );
+          if (mirror !== undefined) {
+            if (
+              mirror !== f + "-canvas.json" ||
+              !isDeepStrictEqual(json("WORKFLOW/" + mirror), canvas(flow).graph)
+            )
+              throw Error("画布镜像与工作流不一致 " + f);
+          }
           return { ...flow, steps: hydrate(flow.steps) };
         }),
       };

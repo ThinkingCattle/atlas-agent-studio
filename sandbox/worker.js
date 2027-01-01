@@ -267,7 +267,7 @@ async function run(job, name, message, depth = 0) {
       .map((e) => e.part.text)
       .join("\n");
     if (!result) throw Error(stderr.slice(-800) || "OpenCode 没有返回文本");
-    const final = await rt.hook("afterRun", result);
+    const final = await rt.hook("afterRun", guard ? guard.result() : result);
     return guard ? guard.result() : final;
   } catch (e) {
     throw fatal || e;

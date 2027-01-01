@@ -117,7 +117,11 @@ try {
   await page.locator(".wf-picker").getByText("循环").click();
   await click("在「循环体」中添加");
   await page.locator(".wf-picker").getByText("JS 脚本").click();
-  await page.locator(".wf-inspector textarea").fill("return input + index;");
+  await page.getByLabel("节点标识").fill("line");
+  await page.getByLabel("输入路径").fill("$start.query");
+  await page
+    .locator(".wf-inspector textarea.code")
+    .fill("return input + index;");
   await click("完成");
   await click("保存");
   await page.locator(".saved").getByText("已保存").waitFor();
