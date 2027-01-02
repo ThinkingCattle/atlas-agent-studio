@@ -1,0 +1,42 @@
+{
+  "context": {
+    "tenant": "90501372",
+    "schema": "20261218-r2",
+    "role": "finance",
+    "version": "ca4864c6a1d6e0dc06b6ef06acc7802b431bfe0f4b063c682e8444a269e0ab11"
+  },
+  "bins": [
+    {
+      "n": 72,
+      "correct": 53,
+      "smoothed": 0.7297297297297297,
+      "lowSupport": false
+    },
+    {
+      "n": 69,
+      "correct": 65,
+      "smoothed": 0.9295774647887324,
+      "lowSupport": false
+    },
+    {
+      "n": 20,
+      "correct": 20,
+      "smoothed": 0.9545454545454546,
+      "lowSupport": true
+    },
+    {
+      "n": 17,
+      "correct": 17,
+      "smoothed": 0.9473684210526315,
+      "lowSupport": true
+    },
+    {
+      "n": 0,
+      "correct": 0,
+      "smoothed": 0.5,
+      "lowSupport": true
+    }
+  ],
+  "unit": "single metric top1",
+  "source": "development"
+}

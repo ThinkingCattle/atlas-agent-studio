@@ -1,0 +1,149 @@
+[
+  {
+    "query": "查询我的待审批订单",
+    "want": {
+      "status": "COMPLETE",
+      "route": "L1",
+      "grain": "orderId",
+      "count": 1,
+      "rows": [
+        {
+          "orderId": "P1",
+          "amountCny": 1200
+        }
+      ]
+    },
+    "got": {
+      "status": "COMPLETE",
+      "route": "L1",
+      "grain": "orderId",
+      "count": 1,
+      "rows": [
+        {
+          "orderId": "P1",
+          "amountCny": 1200
+        }
+      ]
+    },
+    "ok": true
+  },
+  {
+    "query": "还有多少钱没付",
+    "want": {
+      "status": "COMPLETE",
+      "route": "L3",
+      "scope": "本部门",
+      "metric": "openBalance",
+      "amount": "1600.00",
+      "currency": "CNY"
+    },
+    "got": {
+      "status": "COMPLETE",
+      "scope": "本部门",
+      "asOf": 1798077600000,
+      "metric": "openBalance",
+      "route": "L3",
+      "currency": "CNY",
+      "amount": "1600.00"
+    },
+    "ok": true
+  },
+  {
+    "query": "为什么上月采购成本比上上月上涨",
+    "want": {
+      "status": "COMPLETE",
+      "metric": "costDelta",
+      "delta": "1000.00",
+      "components": {
+        "goods": "1200.00",
+        "freight": "-200.00"
+      }
+    },
+    "got": {
+      "status": "COMPLETE",
+      "scope": "本部门",
+      "asOf": 1798077600000,
+      "metric": "costDelta",
+      "route": "L4",
+      "currency": "CNY",
+      "periods": [
+        {
+          "start": "2026-10-01",
+          "endExclusive": "2026-11-01"
+        },
+        {
+          "start": "2026-11-01",
+          "endExclusive": "2026-12-01"
+        }
+      ],
+      "previous": "11000.00",
+      "current": "12000.00",
+      "delta": "1000.00",
+      "components": {
+        "goods": "1200.00",
+        "freight": "-200.00"
+      },
+      "direction": "UP",
+      "premise": true,
+      "interpretation": "仅按货款和运费拆解金额变化，不能据此断定业务原因。"
+    },
+    "ok": true
+  },
+  {
+    "query": "按供应商统计未付余额和笔数",
+    "want": {
+      "status": "REVIEW",
+      "reason": "UNSUPPORTED_EXPRESSION"
+    },
+    "got": {
+      "status": "REVIEW",
+      "route": "L5",
+      "reason": "UNSUPPORTED_EXPRESSION"
+    },
+    "ok": true
+  },
+  {
+    "query": "查询去年采购金额超过100万元，已审批但尚未付款，且供应商所属地区为上海或北京的采购订单，返回订单编号、供应商名称和采购金额，按金额降序排列",
+    "want": {
+      "status": "COMPLETE",
+      "route": "L2",
+      "count": 2,
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    },
+    "got": {
+      "status": "COMPLETE",
+      "route": "L2",
+      "scope": "本部门",
+      "grain": "orderId",
+      "count": 2,
+      "period": {
+        "start": "2025-01-01",
+        "endExclusive": "2026-01-01"
+      },
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    },
+    "ok": true
+  }
+]

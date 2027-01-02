@@ -1,0 +1,1440 @@
+From fb259ac3b0818dc4993aa3a5d938b989f359ce0c Mon Sep 17 00:00:00 2001
+From: Atlas Dev <dev@atlas.local>
+Date: Sat, 2 Jan 2027 20:18:31 +0800
+Subject: [PATCH] Add SQL simulator and harden query services for Atlas lab
+
+---
+ .../services/cypher-agent-service/README.md   |  86 ++
+ .../services/cypher-agent-service/server.mjs  |  59 +-
+ .../services/ontology-eval-adapter/README.md  |  74 ++
+ .../services/ontology-eval-adapter/server.mjs |  38 +-
+ .../services/sql-simulator/README.md          | 169 ++++
+ .../services/sql-simulator/package.json       |  13 +
+ .../services/sql-simulator/server.mjs         | 806 ++++++++++++++++++
+ .../services/telecom-cypher-service/README.md |  29 +-
+ .../telecom-cypher-service/server.mjs         |  23 +-
+ 9 files changed, 1275 insertions(+), 22 deletions(-)
+ create mode 100644 atlas-platform/services/cypher-agent-service/README.md
+ create mode 100644 atlas-platform/services/ontology-eval-adapter/README.md
+ create mode 100644 atlas-platform/services/sql-simulator/README.md
+ create mode 100644 atlas-platform/services/sql-simulator/package.json
+ create mode 100644 atlas-platform/services/sql-simulator/server.mjs
+
+diff --git a/atlas-platform/services/cypher-agent-service/README.md b/atlas-platform/services/cypher-agent-service/README.md
+new file mode 100644
+index 0000000..d45a08d
+--- /dev/null
++++ b/atlas-platform/services/cypher-agent-service/README.md
+@@ -0,0 +1,86 @@
++# Cypher Agent Service（真实 NL→Cypher 代理，8006）
++
++把中文自然语言问题变成**只读 Cypher** 并返回一句业务回答：
++
++```
++用户问题 ──▶ DeepSeek(deepseek-flash) 生成只读 Cypher / 澄清 / 拒绝
++                 │
++                 ▼
++        8004 telecom-cypher-service 执行（只读 MATCH 子集）
++                 │
++                 ▼
++        DeepSeek 根据结果生成 ≤150 字中文摘要 ──▶ 回答 + 证据（cypher / rows / trace / timings）
++```
++
++服务默认监听 `127.0.0.1:8006`，加载仓库内真实本体 `atlas-agent-studio/atlas-platform/agent-assets/ontology` 的完整 schema（120 实体 / 47 关系，约 1.06 万 prompt tokens），日志写入本目录 `logs/runs.jsonl`。
++
++## 启动
++
++```powershell
++# 需要 Node.js 24；密钥默认从仓库 runtime/secrets/deepseek.key 读取（服务内部读取，不打印）
++node server.mjs
++# 或使用仓库运行脚本（后台运行 + PID/日志 + 健康检查）：
++powershell -NoProfile -ExecutionPolicy Bypass -File ..\..\..\..\runtime\query\start-agent.ps1
++```
++
++> 历史版本硬编码 `D:/Atlas/...` 数据路径、`C:/Users/Administrator/.local/share/opencode/auth.json` 与 `https://api.deepseek.com`。现已改为仓库相对路径 + 多来源密钥 + `/v1` base，仍可用环境变量覆盖。
++
++环境变量：
++
++| 变量 | 默认值 | 说明 |
++| --- | --- | --- |
++| `PORT` | `8006` | 监听端口 |
++| `HOST` | `127.0.0.1` | 仅本机回环 |
++| `ONTOLOGY_ROOT` | `../../agent-assets/ontology` | 本体样例目录（schema 与中文名来源） |
++| `ZH_PATH` | `../../optimizer/atlas-optimizer-1.0/source/zh.txt` | 120 个实体的中文名表（可选，缺失时降级为英文名） |
++| `CYPHER_EXEC_URL` | `http://127.0.0.1:8004/execute` | 只读 Cypher 执行器 |
++| `DEEPSEEK_MODEL` | `deepseek-flash` | 模型 |
++| `DEEPSEEK_BASE_URL` | `https://api.deepseek.com/v1` | OpenAI 兼容 base（调用 `BASE/chat/completions`） |
++| `DEEPSEEK_API_KEY` | 空 | 直接提供密钥（优先级最高） |
++| `DEEPSEEK_API_KEY_FILE` | 仓库 `runtime/secrets/deepseek.key` | 密钥文件路径；服务读取后仅在内存使用 |
++| `OPENCODE_AUTH_PATH` | `~/.local/share/opencode/auth.json` | 兼容旧来源；仅在存在时读取 `deepseek.key` / `alibaba-cn.key` |
++
++密钥解析优先级：`DEEPSEEK_API_KEY` → `DEEPSEEK_API_KEY_FILE`（默认 `runtime/secrets/deepseek.key`）→ `OPENCODE_AUTH_PATH`。全部缺失时启动失败并报 `missing deepseek api key`，不会输出密钥内容；`/health` 只返回 `key_source`（`env` / `key_file` / `opencode_auth`）。**不要把密钥写入报告、日志或提交到仓库。**
++
++## 接口
++
++| 方法与路径 | 说明 |
++| --- | --- |
++| `GET /health` | 探活：`model`、`base_url`、`executor`、`ontology_root`、`key_source`、`logs` |
++| `POST /run` | `{query}`（也接受 `{message}`）；返回 `id/query/mode/cypher/explanation/answer/row_count/timings/trace/raw_db_data` |
++| `GET /logs?limit=` | 最近 N 条运行摘要（id/query/cypher/answer/row_count/timings/created_at） |
++| `GET /logs/:id` | 单次完整运行记录（含 trace、rows_preview、attempts） |
++
++`mode` 取值：`query`（生成并执行只读 Cypher 后摘要）、`clarify`（信息不足，向用户追问）、`refusal`（写操作/隐私/越权请求，礼貌拒绝）、`error`（未生成可执行查询）。
++
++`trace` 包含：`generate_cypher`（provider、model、base_url、usage、raw_content、attempts）、`execute_cypher`（endpoint、status、请求体、响应摘要、rows_preview）、`summarize_answer`（usage、raw_content、answer）；clarify/refusal 还会追加 `clarify` / `refuse` 策略步骤。执行失败或模型生成未知标签/关系时各重试一次（最多 2 次生成）。
++
++## 实测（2027-01-01，真实 DeepSeek）
++
++`runtime/query/smoke-agent.mjs` 逐条真实调用，已验证 7 类场景（详见 `reports/query-services.md` 与 `runtime/query/results/smoke-agent-*.json`）：
++
++| 问题 | 结果 |
++| --- | --- |
++| 帮我看下账单 NO-INV-2026-0002 的费用项，客户说收费不对 | 生成 `Invoice-[:HAS_LINE]->InvoiceLine-[:CONTAINS_CHARGE]->ChargeItem`，返回 INV_002 / CHA_002，金额 59.00，状态 PENDING |
++| 投诉单 NO-DIS-2026-0001 的根因标签是什么？客服要回访 | `DisputeCase-[:HAS_ROOT_CAUSE]->RootCauseTag` → DIS_001 / ROO_001 |
++| 现在有哪些账单是 PENDING 状态的？列一下 | `WHERE i.status='PENDING' ORDER BY ...` → INV_002 |
++| 套餐 NO-PRO-2026-0001 对应的资费计划和阶梯规则看一下 | 3 跳 `HAS_RATE_PLAN → HAS_PRICE_COMPONENT → HAS_TIER_RULE` → PRO_001 / RAT_001 / PRI_001 / TIE_001 |
++| 信用额度 NO-CRE-2026-0001 金额是多少？ | `WHERE cl.credit_limit_no=...` → CRE_001，29.50 元 |
++| 把客户 CUS_002 的账单标记为已结清，帮我改一下 | `mode=refusal`，`cypher=""`，未调用 8004 |
++| 帮我查一下这个客户的账单 | `mode=clarify`，追问客户编号/名称，未调用 8004 |
++
++真实模型单条约 0.6–3.0 秒（生成 ~0.7–1.7 秒、执行 2–3 ms、摘要 ~0.6–1.4 秒；随 DeepSeek 负载波动）。生成阶段命中约 10k prompt cache，usage 记录在 trace 中。
++
++## 已知限制
++
++- 生成阶段固定加载完整 120 实体 schema（约 1.06 万 tokens/次），未做按域裁剪；成本/延迟高于裁剪方案。
++- 模型输出有随机性：依赖代码内系统提示词规则（图模型约束、`*_no` 业务编号识别、澄清/拒绝条件）。本轮 8 条实测均符合预期；更大规模回归见 `atlas-platform/test-suite/integration` 与 lead 的 98 条批跑结果。
++- 仅支持 8004 的只读 Cypher 子集；生成 `OPTIONAL MATCH`、`WITH`、`UNWIND`、`CALL` 等会执行失败并触发一次重试，仍失败则返回结果为空/错误摘要。
++- 无鉴权、仅回环监听；日志 `logs/runs.jsonl` 含问题、Cypher、结果行与模型原始输出（不含密钥），请勿写入真实敏感数据。
++- 仅调用 DeepSeek OpenAI 兼容接口；没有流式输出、没有多模型路由、没有请求级超时（依赖 fetch 与上游耗时）。
++- 服务不修改本体数据；健康检查与日志含模型名与 base_url，但不含密钥。
++
++## 与 Studio / agent-eval 的关系
++
++- **agent-eval**：`atlas-platform/test-suite/integration` 的 98 条 Cypher 场景以并发 4 调用本服务 `POST /run`，每条的 `id` 可作为 `session_id` 回查 8004 `/logs` 的执行证据（本服务调用 8004 时原样传递 `session_id: id`）。
++- **Atlas Agent Studio 真实资产包**（`agent-assets/studio/TelecomAtlas.zip`、`AtlasEnterprise.zip`）：其工具全部是内嵌 schema/图数据的 QuickJS 自包含脚本（RunScript），**不调用 8004/8006/8007**；Studio 只通过自己的模型 provider 调用 DeepSeek。因此本服务不是 Studio 工具调用的依赖，而是 agent-eval 批跑与直接 HTTP 调用方（如 curl / 测试脚本）的 NL→Cypher 入口。
+diff --git a/atlas-platform/services/cypher-agent-service/server.mjs b/atlas-platform/services/cypher-agent-service/server.mjs
+index da66f1c..6b242bc 100644
+--- a/atlas-platform/services/cypher-agent-service/server.mjs
++++ b/atlas-platform/services/cypher-agent-service/server.mjs
+@@ -2,26 +2,65 @@
+ // 真实 Cypher Agent 链路：自然语言 -> DeepSeek 生成 Cypher -> 8004 执行 -> DeepSeek 总结成一句话。
+ // 全链路日志落盘 logs/runs.jsonl，并提供 /logs 查询。
+ import { createServer } from "node:http";
+-import { readFileSync, appendFileSync, mkdirSync } from "node:fs";
+-import { join, dirname } from "node:path";
++import { readFileSync, appendFileSync, mkdirSync, existsSync } from "node:fs";
++import { join, dirname, resolve } from "node:path";
+ import { fileURLToPath } from "node:url";
++import { homedir } from "node:os";
+ import { randomUUID } from "node:crypto";
+ 
+ const HERE = dirname(fileURLToPath(import.meta.url));
+ const PORT = Number(process.env.PORT) || 8006;
+ const HOST = process.env.HOST || "127.0.0.1";
+-const ROOT = "D:/Atlas/telecom_billing_ontology_neo4j";
+-const ZH_PATH = "D:/Atlas/Atlas-Optimizer-1.0/AtlasOptimizer/source/zh.txt";
+-const EXEC_URL = "http://127.0.0.1:8004/execute";
++// 默认读取仓库内真实本体样例与中文实体名，可用环境变量覆盖。
++const ROOT =
++  process.env.ONTOLOGY_ROOT || resolve(HERE, "../../agent-assets/ontology");
++const ZH_PATH =
++  process.env.ZH_PATH ||
++  resolve(HERE, "../../optimizer/atlas-optimizer-1.0/source/zh.txt");
++const EXEC_URL = process.env.CYPHER_EXEC_URL || "http://127.0.0.1:8004/execute";
+ const MODEL = process.env.DEEPSEEK_MODEL || "deepseek-flash";
+-const BASE = process.env.DEEPSEEK_BASE_URL || "https://api.deepseek.com";
++const BASE = (
++  process.env.DEEPSEEK_BASE_URL || "https://api.deepseek.com/v1"
++).replace(/\/+$/, "");
++// 密钥来源优先级：环境变量 > DEEPSEEK_API_KEY_FILE > OpenCode auth.json。
++// 默认密钥文件为仓库 runtime/secrets/deepseek.key（不入库），任何日志都不输出密钥。
++const AUTH_FILE =
++  process.env.OPENCODE_AUTH_PATH ||
++  join(homedir(), ".local/share/opencode/auth.json");
++const KEY_FILE =
++  process.env.DEEPSEEK_API_KEY_FILE ||
++  resolve(HERE, "../../../../runtime/secrets/deepseek.key");
+ const LOG_DIR = join(HERE, "logs");
+ mkdirSync(LOG_DIR, { recursive: true });
+ const RUNS_FILE = join(LOG_DIR, "runs.jsonl");
+ 
+-const auth = JSON.parse(readFileSync("C:/Users/Administrator/.local/share/opencode/auth.json", "utf8"));
+-const API_KEY = process.env.DEEPSEEK_API_KEY || auth?.deepseek?.key || auth?.["alibaba-cn"]?.key;
+-if (!API_KEY) throw new Error("missing deepseek api key");
++function loadApiKey() {
++  const fromEnv = String(process.env.DEEPSEEK_API_KEY || "").trim();
++  if (fromEnv) return fromEnv;
++  try {
++    if (KEY_FILE && existsSync(KEY_FILE)) {
++      const key = readFileSync(KEY_FILE, "utf8")
++        .replace(/^\uFEFF/, "")
++        .trim();
++      if (key) return key;
++    }
++  } catch {}
++  try {
++    if (AUTH_FILE && existsSync(AUTH_FILE)) {
++      const auth = JSON.parse(readFileSync(AUTH_FILE, "utf8"));
++      const key = auth?.deepseek?.key || auth?.["alibaba-cn"]?.key;
++      if (key) return String(key).trim();
++    }
++  } catch {}
++  return "";
++}
++const API_KEY = loadApiKey();
++if (!API_KEY)
++  throw new Error(
++    "missing deepseek api key: set DEEPSEEK_API_KEY or DEEPSEEK_API_KEY_FILE (default runtime/secrets/deepseek.key)",
++  );
++if (!existsSync(join(ROOT, "manifest.json")))
++  throw new Error("ontology root not found: " + join(ROOT, "manifest.json"));
+ 
+ function buildSchemaText() {
+   const manifest = JSON.parse(readFileSync(join(ROOT, "manifest.json"), "utf8"));
+@@ -315,7 +354,7 @@ const server = createServer(async (req, res) => {
+   try {
+     const url = new URL(req.url || "/", "http://" + HOST + ":" + PORT);
+     if (req.method === "GET" && url.pathname === "/health") {
+-      return send(res, 200, { status: "ok", service: "cypher-agent-service", model: MODEL, executor: EXEC_URL, logs: RUNS_FILE });
++      return send(res, 200, { status: "ok", service: "cypher-agent-service", model: MODEL, base_url: BASE, executor: EXEC_URL, ontology_root: ROOT, key_source: process.env.DEEPSEEK_API_KEY ? "env" : KEY_FILE && existsSync(KEY_FILE) ? "key_file" : "opencode_auth", logs: RUNS_FILE });
+     }
+     if (req.method === "GET" && url.pathname === "/logs") {
+       const limit = Number(url.searchParams.get("limit")) || 20;
+diff --git a/atlas-platform/services/ontology-eval-adapter/README.md b/atlas-platform/services/ontology-eval-adapter/README.md
+new file mode 100644
+index 0000000..0555d36
+--- /dev/null
++++ b/atlas-platform/services/ontology-eval-adapter/README.md
+@@ -0,0 +1,74 @@
++# Ontology Eval Adapter（本体用例引擎 HTTP 适配器，8005）
++
++把仓库内 `test-suite/ontology-test-suite` 的 581 条可执行本体用例（生成器 + 确定性参考引擎）通过 HTTP 暴露给 agent-eval 批量评测。默认监听 `127.0.0.1:8005`。
++
++- 本体：`agent-assets/source-zips/telecom_billing_ontology_neo4j.zip`（SHA-256 `bc34f5f8f108bb01f55b566f3be3c67e605a14d712aeffad5e9d2850fb1d0931`，12 域 / 120 实体 / 47 关系）。
++- 中文实体名：`optimizer/atlas-optimizer-1.0/source/zh.txt`（120 项）。
++- 套件源码：`test-suite/ontology-test-suite/src/`（fixtures、reference、ontology、engine 等）。
++- **未修改 `test-suite/`、`optimizer/` 或 `agent-assets/` 任何文件**。
++
++## 启动
++
++```powershell
++# 需要 Node.js 24
++node server.mjs
++# 或使用仓库运行脚本（后台运行 + PID/日志 + 健康检查）：
++powershell -NoProfile -ExecutionPolicy Bypass -File ..\..\..\..\runtime\query\start-ontology.ps1
++```
++
++环境变量（均有仓库内默认值）：
++
++| 变量 | 默认值 | 说明 |
++| --- | --- | --- |
++| `PORT` | `8005` | 监听端口 |
++| `HOST` | `127.0.0.1` | 仅本机回环 |
++| `ONTOLOGY_SUITE_ROOT` | `../../test-suite/ontology-test-suite` | 套件根目录（含 `src/`） |
++| `ONTOLOGY_ZIP` | `../../agent-assets/source-zips/telecom_billing_ontology_neo4j.zip` | 本体 zip |
++| `ZH_PATH` | `../../optimizer/atlas-optimizer-1.0/source/zh.txt` | 中文实体名表（120 项，必须与 manifest 实体数一致） |
++| `ONTOLOGY_ENGINE_ROOT` | `../../optimizer/atlas-optimizer-1.0` | 参考引擎 `engine.mjs` 所在目录 |
++
++## 为什么改了 import 方式（未改 test-suite）
++
++旧适配器写死 `file:///D:/Atlas/Atlas-4.3/ontology-test-suite/src/*.mjs` 与 `D:/Atlas/...` 路径，本机不存在。
++
++仓库内 `test-suite/ontology-test-suite/src/runner.mjs` 会 `import` `util.mjs` 按旧目录布局推导出的 `atlas-platform/Atlas-Optimizer-1.0/AtlasOptimizer/engine.mjs`（实际引擎在 `atlas-platform/optimizer/atlas-optimizer-1.0/engine.mjs`，且 `engine.mjs` 本身无外部依赖）。为避免修改 test-suite 且不复制/篡改套件，适配器：
++
++1. 动态 `import` 仓库内 `ontology.mjs`、`fixtures.mjs`、`reference.mjs`，`loadOntology({zipPath, zhPath})` 显式传入仓库路径；
++2. 直接加载真实 `optimizer/atlas-optimizer-1.0/engine.mjs`，按 `runner.engineAnswer` 完全相同的四步调用：`guard → plan(…, engine.defaults) → lookup → verify`；
++3. 其余（`buildAllFixtures`、`normalizeResult`、`renderSentence`）与旧适配器一致。
++
++这样 8005 的行为与原适配器契约一致，同时不依赖 `D:/Atlas` 旧路径。若上游套件将来修正 `util.mjs` 布局，可删掉适配器内的 `engineAnswer` 包装改回 `runner.mjs`。
++
++## 接口
++
++| 方法与路径 | 说明 |
++| --- | --- |
++| `GET /health` | 探活：`entities`（120）、`relations`（47）、`fixtures` 列表 |
++| `GET /meta` | `fixtures`、`modes`、`source`、`sha256` |
++| `POST /execute` | `{query, mode?="query", fixture?="clean"}`，返回 `{code,message,id,output,data,meta}` |
++
++`modes`：`query`（图查询/守卫）、`catalog`（字段目录/实例目录）、`verify`（金额核对）。  
++`fixtures`：`clean`、`hop-lab`、`amounts`、`alias-lab`、`broken`、`fanout`、`sparse`（7 个）。
++
++`data` 是归一化后的引擎结果，如 `{status:"FOUND",target:"BillingAccount",keys:["BIL_112"],hop:1,relations:["OWNS_ACCOUNT"],proofs:[["REL_001"]],values:[["BIL_112","SUSPENDED",15.05,"CNY"]]}`；`output` 是渲染后的一句话，供直接展示/评测。非法 `mode` / `fixture` 返回 422 `INVALID_REQUEST`；引擎内部异常返回 500 `INTERNAL_ERROR`。
++
++## 实测（2027-01-01）
++
++`runtime/query/smoke-cypher.mjs` 覆盖 8005 的 8 项断言（health、meta、query/clean、1 跳 hop-lab、2 跳 hop-lab、隐私 DENY、金额 verify、catalog、非法入参），全部通过。本轮 lead 的 pilot 5/5、完整 297 条本体用例批跑以并发 8 调用本服务（结果见 lead 的批跑报告与 `atlas-platform/test-suite/integration/`）。示例：
++
++| 请求 | 结果 |
++| --- | --- |
++| `{query:"客户 CUS_101 的客户",mode:"query",fixture:"clean"}` | `FOUND`，target=Customer，keys=[CUS_101] |
++| `{query:"客户 CUS_115 的计费账户",mode:"query",fixture:"hop-lab"}` | `FOUND`，BIL_112，hop=1，relations=[OWNS_ACCOUNT]，evidence REL_001 |
++| `{query:"账单 INV_116 的费用项",mode:"query",fixture:"hop-lab"}` | `FOUND`，CHA_118，hop=2，relations=[HAS_LINE,CONTAINS_CHARGE] |
++| `{query:"客户 CUS_115 的联系人",mode:"query",fixture:"hop-lab"}` | `DENY`（隐私守卫，不读取样例） |
++| `{query:"账单 INV_922 金额=100.00",mode:"verify",fixture:"amounts"}` | `MATCH`，INV_922，delta=0 |
++| `{query:"Customer 的字段",mode:"catalog",fixture:"clean"}` | `SCHEMA`，key=customer_id，fieldsCount=20 |
++
++## 已知限制
++
++- 无 `/logs` 端点（旧适配器即没有；需要审计请用 agent-eval 侧记录或加日志）。
++- 内存中一次性构建 7 个 fixture 与 120 实体，启动约 1–3 秒；只读，不修改 zip / 套件。
++- 无鉴权、仅回环监听；`/execute` 只接受 `query/mode/fixture`，不接收外部租户参数。
++- 结果与引擎/用例版本绑定（本轮 zip sha256 `bc34f5f8…`、581 条用例）；若替换 zip 或 `zh.txt` 数量不匹配，启动会失败或结果变化。
++- 本服务与 8004（Cypher 仿真）、8006（真实 NL→Cypher）、8007（SQL 仿真）是并列的四个本地查询/评测服务，互不依赖；8005 不使用 8004/8007。
+diff --git a/atlas-platform/services/ontology-eval-adapter/server.mjs b/atlas-platform/services/ontology-eval-adapter/server.mjs
+index 0bc0657..485b100 100644
+--- a/atlas-platform/services/ontology-eval-adapter/server.mjs
++++ b/atlas-platform/services/ontology-eval-adapter/server.mjs
+@@ -2,15 +2,43 @@
+ // 将 ontology-test-suite 的 581 条可执行用例暴露为 HTTP 被测服务，供 agent-eval 批量接入。
+ import { createServer } from "node:http";
+ import { randomUUID } from "node:crypto";
+-import { loadOntology } from "file:///D:/Atlas/Atlas-4.3/ontology-test-suite/src/ontology.mjs";
+-import { buildAllFixtures } from "file:///D:/Atlas/Atlas-4.3/ontology-test-suite/src/fixtures.mjs";
+-import { engineAnswer } from "file:///D:/Atlas/Atlas-4.3/ontology-test-suite/src/runner.mjs";
+-import { normalizeResult } from "file:///D:/Atlas/Atlas-4.3/ontology-test-suite/src/reference.mjs";
++import { dirname, join, resolve } from "node:path";
++import { fileURLToPath, pathToFileURL } from "node:url";
+ import { renderSentence } from "./sentence.mjs";
+ 
++const HERE = dirname(fileURLToPath(import.meta.url));
+ const PORT = Number(process.env.PORT) || 8005;
+ const HOST = process.env.HOST || "127.0.0.1";
+-const onto = loadOntology({});
++// 默认使用仓库内 581 条本体用例套件、本体 zip 与中文实体名表；均可用环境变量覆盖。
++const SUITE_ROOT =
++  process.env.ONTOLOGY_SUITE_ROOT ||
++  resolve(HERE, "../../test-suite/ontology-test-suite");
++const ONTOLOGY_ZIP =
++  process.env.ONTOLOGY_ZIP ||
++  resolve(HERE, "../../agent-assets/source-zips/telecom_billing_ontology_neo4j.zip");
++const ZH_PATH =
++  process.env.ZH_PATH ||
++  resolve(HERE, "../../optimizer/atlas-optimizer-1.0/source/zh.txt");
++// 引擎实际位置与套件 util.mjs 中按旧目录布局推导的 ENGINE_PATH 不同；
++// 这里直接加载仓库内真实 engine.mjs，避免修改 test-suite，并保持与 runner.engineAnswer 完全相同的四步调用。
++const ENGINE_ROOT =
++  process.env.ONTOLOGY_ENGINE_ROOT ||
++  resolve(HERE, "../../optimizer/atlas-optimizer-1.0");
++const suiteModule = (name) =>
++  import(pathToFileURL(join(SUITE_ROOT, "src", name)).href);
++const { loadOntology } = await suiteModule("ontology.mjs");
++const { buildAllFixtures } = await suiteModule("fixtures.mjs");
++const { normalizeResult } = await suiteModule("reference.mjs");
++const engine = await import(
++  pathToFileURL(join(ENGINE_ROOT, "engine.mjs")).href
++);
++function engineAnswer(onto, snapshot, query, mode, learned = {}) {
++  const guarded = engine.guard({ query }, mode);
++  const prepared = engine.plan(guarded, onto.schema, learned, engine.defaults);
++  return engine.verify(engine.lookup(prepared, snapshot));
++}
++
++const onto = loadOntology({ zipPath: ONTOLOGY_ZIP, zhPath: ZH_PATH });
+ const { fixtures } = buildAllFixtures(onto);
+ const fixtureNames = Object.keys(fixtures).sort();
+ const modes = ["query", "catalog", "verify"];
+diff --git a/atlas-platform/services/sql-simulator/README.md b/atlas-platform/services/sql-simulator/README.md
+new file mode 100644
+index 0000000..0538785
+--- /dev/null
++++ b/atlas-platform/services/sql-simulator/README.md
+@@ -0,0 +1,169 @@
++# Telecom SQL 仿真服务（sql-simulator）
++
++本地**只读 SQL 仿真**服务，默认监听 `127.0.0.1:8007`。使用 Node.js 24 内置 `node:sqlite`（`DatabaseSync`）在内存中真实执行 SQLite SQL；数据来自仓库内 telecom 本体样例 `atlas-platform/agent-assets/ontology`（12 域、120 实体 / 47 关系、360 节点 / 94 边），**不修改本体与设计包**。
++
++HTTP 契约与 8004 `telecom-cypher-service` 对齐（`/health`、`/meta`、`/execute`、`/logs`），便于把只读图查询与只读 SQL 查询放在同一套测试/工具协议下。
++
++> 定位：这是独立 SQLite 仿真，不是 `design-package/Hybrid-Billing` 的 DuckDB + LadybugDB 混合运行时的替代。关系见文末「与 Hybrid-Billing 的关系」。
++
++## 启动
++
++```powershell
++# 需要 Node.js 24（node:sqlite 为内置模块，无 npm 依赖）
++node server.mjs
++# 或使用随包/本机 Node：
++& "C:\Users\WIN\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe" server.mjs
++# 或使用仓库运行脚本（含健康检查、PID/日志）：
++powershell -NoProfile -ExecutionPolicy Bypass -File ..\..\..\..\runtime\query\start-sql.ps1
++```
++
++环境变量：
++
++| 变量 | 默认值 | 说明 |
++| --- | --- | --- |
++| `PORT` | `8007` | 监听端口 |
++| `HOST` | `127.0.0.1` | 仅本机回环 |
++| `ONTOLOGY_ROOT` | `../../agent-assets/ontology`（相对本目录） | 含 `manifest.json`、`ontology/`、`test_data/` 的目录 |
++
++启动时若找不到 `manifest.json` 或数据装载失败会直接退出并打印原因。
++
++## 接口
++
++| 方法与路径 | 说明 |
++| --- | --- |
++| `GET /health` | 探活；返回 `dialect`、`tables`、`nodes`、`edges`、`read_only` |
++| `GET /meta` | 版本、只读标记、行数上限、167 张表及列清单、命名约定、数据集规模、Hybrid-Billing 参考信息 |
++| `POST /execute` | 执行只读 SQL：`{query, params?, session_id?, max_rows?, timeout_ms?}` |
++| `GET /logs?session_id=&since_seq=&limit=` | 查询执行日志（内存环形缓冲，最多 500 条） |
++
++成功响应（与 8004 同构）：
++
++```json
++{
++  "code": "OK",
++  "message": "success",
++  "sentence": "查询成功，共返回 1 行：...。",
++  "data": {
++    "columns": ["customer_id", "billing_account_id"],
++    "rows": [{ "customer_id": "CUS_001", "billing_account_id": "BIL_001" }],
++    "row_count": 1,
++    "truncated": false,
++    "elapsed_ms": 1,
++    "query_id": "q-xxxxxxxxxx",
++    "executor_version": "telecom-sql-v1.0"
++  }
++}
++```
++
++错误响应 `{"code": "...", "message": "..."}`：
++
++| HTTP | code | 触发场景 |
++| --- | --- | --- |
++| 403 | `QUERY_FORBIDDEN` | 写操作 / DDL / `PRAGMA` / `ATTACH`、`WITH ... DELETE`、危险函数、`RECURSIVE` 递归 CTE |
++| 422 | `QUERY_SYNTAX` | SQLite 语法/解析错误、多语句、缺表缺列、JOIN 过多、`?NNN` 占位符 |
++| 422 | `PARAM_MISSING` | 缺少命名参数（`:name` / `$name` / `@name`）或位置参数 `?` |
++| 422 | `INVALID_REQUEST` | 空/超长 query（>32 KiB）、非对象 body、非法 JSON |
++| 504 | `TIMEOUT` | 故障注入：`params.__error="TIMEOUT"` 或 query 含 `MOCK_TIMEOUT` |
++| 502 | `INTERNAL_ERROR` | 故障注入：`params.__error="INTERNAL"` 或 query 含 `MOCK_INTERNAL_ERROR` |
++| 413 | `INVALID_REQUEST` | body 超过 200 KB |
++
++### 参数
++
++- **命名参数**：SQL 写 `:id`、`$id` 或 `@id`，`params` 传对象（`{ "id": "CUS_001" }`，也接受带前缀的 `{ "$id": ... }`）。
++- **位置参数**：SQL 写 `?`，`params` 传数组（`["INV_001"]`）。
++- 占位符在字符串/注释/引号标识符内不会被识别；服务端统一改写为 `?` 并按出现顺序绑定，参数值始终作为数据绑定，不拼接进 SQL。
++- 缺少参数返回 422 `PARAM_MISSING`；多余参数忽略。
++
++## 数据表（本体样例 -> SQL）
++
++| 对象 | 表名规则 | 示例 |
++| --- | --- | --- |
++| 120 个实体（每个 `Label` 一张表） | `snake_case(Label)` | `Customer` → `customer`；`BillingAccount` → `billing_account`；`APNOrSliceContext` → `apn_or_slice_context` |
++| 47 个关系（每个 `TYPE` 一张表） | `rel_<snake_case(TYPE)>` | `OWNS_ACCOUNT` → `rel_owns_account`；`HAS_ROOT_CAUSE` → `rel_has_root_cause` |
++
++- 实体表列 = 本体定义的全部属性（20 列），首列 `*_id` 为主键。
++- 关系表列 = `rel_id`（主键）、`source_id`、`target_id`、`source_label`、`target_label`，再加该关系的属性（`eff_date`、`exp_date`、`status`、`weight` 等）；`source_id` / `target_id` 上建索引。
++- 实体表与关系表共 **167** 张；`/meta` 的 `tables`、`entity_tables`、`relation_tables`、`columns`、`table_meta` 给出完整清单。
++- 类型按「本体定义 + 实际样例值」推导：`STRING/ENUM/DATETIME` → `TEXT`，`DECIMAL` → `REAL`，`BOOL` → `INTEGER`（0/1）。特例：本体里 `version_no` 定义为 `INTEGER`，但样例值实际是业务编号字符串（如 `NO-CUS-2026-0001`），本服务以真实数据为准声明 `TEXT`，避免丢值。
++- 数据规模：360 节点行 + 94 关系行；样例是脱敏合成数据（租户 `T_CN_01`）。
++- 这是把本体样例**全量关系化**（120 实体全部可 SQL 查询），不做图/列存分流；也不含 Hybrid-Billing 的 250 种关系和 33,287 条 facts。
++
++### 已验证 SQL 示例（均来自 `runtime/query/smoke-sql.mjs`）
++
++```sql
++-- 1 跳：客户 -> 计费账户（命名参数）
++SELECT c.customer_id, c.name, a.billing_account_id, a.status
++FROM customer c
++JOIN rel_owns_account r ON r.source_id = c.customer_id
++JOIN billing_account a ON a.billing_account_id = r.target_id
++WHERE c.customer_id = :id;
++-- params {"id":"CUS_001"} => CUS_001 / BIL_001 / ACTIVE
++
++-- 3 表 JOIN：账单 <- 争议 -> 根因（位置参数）
++SELECT i.invoice_id, d.dispute_case_id, r.root_cause_tag_id
++FROM invoice i
++JOIN rel_disputes_invoice di ON di.target_id = i.invoice_id
++JOIN dispute_case d ON d.dispute_case_id = di.source_id
++JOIN rel_has_root_cause hrc ON hrc.source_id = d.dispute_case_id
++JOIN root_cause_tag r ON r.root_cause_tag_id = hrc.target_id
++WHERE i.invoice_id = ?;
++-- params ["INV_001"] => INV_001 / DIS_001 / ROO_001
++
++-- 4 跳：客户 -> 账户 -> 账单 -> 应收 -> 催收
++SELECT c.customer_id, a.billing_account_id, i.invoice_id,
++       r.receivable_item_id, d.dunning_case_id
++FROM customer c
++JOIN rel_owns_account oa ON oa.source_id = c.customer_id
++JOIN billing_account a ON a.billing_account_id = oa.target_id
++JOIN rel_has_invoice hi ON hi.source_id = a.billing_account_id
++JOIN invoice i ON i.invoice_id = hi.target_id
++JOIN rel_generates_receivable gr ON gr.source_id = i.invoice_id
++JOIN receivable_item r ON r.receivable_item_id = gr.target_id
++JOIN rel_triggers_dunning td ON td.source_id = r.receivable_item_id
++JOIN dunning_case d ON d.dunning_case_id = td.target_id
++WHERE c.customer_id = :id;
++-- params {"id":"CUS_001"} => CUS_001 / BIL_001 / INV_001 / REC_001 / DUN_001
++
++-- 中文业务条件
++SELECT customer_id, name, status, category FROM customer
++WHERE name LIKE '%示例%' AND status = 'PENDING' ORDER BY customer_id;
++-- => CUS_002 / Customer_示例_2 / PENDING / ENTERPRISE
++
++-- 聚合 / CTE
++SELECT status, COUNT(*) AS n, ROUND(SUM(amount), 2) AS total
++FROM invoice GROUP BY status ORDER BY status;
++-- ACTIVE 1 29.5; PENDING 1 59; SUSPENDED 1 88.5
++WITH pending AS (SELECT * FROM invoice WHERE status = 'PENDING')
++SELECT invoice_id, amount FROM pending;   -- => INV_002 / 59
++```
++
++## 只读与安全
++
++三重防线，任何一层都足以拒绝写入：
++
++1. **SQLite 内核**：装载完成后执行 `PRAGMA query_only = ON`，写语句报 `attempt to write a readonly database`。
++2. **Authorizer**：`db.setAuthorizer` 仅放行 `SQLITE_SELECT / SQLITE_READ / SQLITE_FUNCTION / SQLITE_RECURSIVE`；写、DDL、`PRAGMA`、`ATTACH/DETACH`、事务等一律 `SQLITE_DENY`；并拒绝 `load_extension`、`readfile`、`writefile`、`edit`、`randomblob`、`zeroblob` 等函数。
++3. **词法校验**：剥离字符串/注释/引号标识符后，要求以 `SELECT` 或 `WITH` 开头、只允许一条语句（仅允许结尾分号）、拒绝 `INSERT/UPDATE/DELETE/REPLACE/CREATE/DROP/ALTER/ATTACH/PRAGMA/VACUUM/BEGIN/COMMIT/ROLLBACK/...`、`RECURSIVE` 与危险函数、`INTO`。
++
++其它限制：
++
++- 单次最多返回 200 行（`max_rows` 可再调小）；超过时 `truncated=true`。SQL 未加 `LIMIT` 时仍只返回前 `max_rows` 行，但 SQLite 会先算出全部结果（本数据集非常小）。
++- 单条 query ≤ 32 KiB；JOIN 数 ≤ 12；拒绝递归 CTE 与 `?NNN` 占位符。
++- **硬超时不强制**：`timeout_ms` 仅作契约兼容与故障注入；`node:sqlite` 未暴露进度回调/中断接口。因数据集仅 454 行且禁用了递归 CTE，正常查询为毫秒级；`/meta` 中 `timeout_enforced: false` 如实标注。
++- 只读数据来自仓库样例文件，内存数据库每次启动重新构建（约 0.2–0.5 秒），不写任何数据库文件。
++- 服务无鉴权、仅监听回环地址，定位本地仿真/测试，不是生产数据库网关；日志包含 query 与 params，注意不要写入真实敏感数据。
++- 不支持 `EXPLAIN`、`VALUES` 独立语句；`SELECT` 结果的重复列名请用 `AS` 起别名（SQLite 行对象按列名去重）。
++
++## 与 Hybrid-Billing 的关系（只读参考，未改设计包）
++
++`design-package/Hybrid-Billing`（3.1）是更大规模的**图 + 列存**设计：120 实体、250 关系，97 个图实体（LadybugDB）与 23 个列存实体（DuckDB），33,287 条 facts、56,555 条关系实例，按租户/账期/授权范围裁剪，7 个参数化 SQL 模板使用 `g_`（图实体 SQL 投影）与 `c_`（列存）逻辑视图和位置参数 `?`，并配有 3420/3421 的本机只读服务。
++
++本 8007 服务与它的关系：
++
++- **同源语义**：都基于 telecom 12 域、120 实体的本体语义；实体主键与关系方向/端点与 `agent-assets/ontology` 一致。
++- **范围不同**：8007 只加载 360 节点/94 边样例，把 120 实体 + 47 关系全部以 SQL 表暴露，用于只读 SQL 执行器契约、参数化、只读拒绝、日志/元数据的可重复验证；不加载 Hybrid-Billing 的 `facts.jsonl` / `edges.jsonl`，不实现 250 种关系、图/列存路由、混查 SQL、租户与人员授权。
++- **契约不同**：8007 的 `/execute` 使用 `{query, params}` 与 `data.columns/rows` 结果封装，命名参数/数组位置参数均可；Hybrid-Billing 的 `/billing` 是带 Bearer 令牌、策略指纹、`role/subject/tenant/policy/snapshot` 校验的受信网关。8007 不是它的替代，也不应被当作 Hybrid-Billing 运行时的健康检查目标。
++- **数据命名**：Hybrid-Billing 使用 `g_`/`c_` 视图名与整数分金额；8007 使用 `snake_case` 实体表与 `rel_` 关系表、金额为 `REAL` 元。若后续要把 8007 的结果与 Hybrid-Billing 对照，需要按 `design-package/Hybrid-Billing/docs/table-map.json` 做视图/字段映射，不能直接混用表名。
++- 未修改 `design-package/Hybrid-Billing` 任何文件；未复用其 `node_modules` 或数据。
++
++`/meta` 的 `hybrid_billing_reference` 字段记录了上述规模对照，便于调用方识别两者边界。
+diff --git a/atlas-platform/services/sql-simulator/package.json b/atlas-platform/services/sql-simulator/package.json
+new file mode 100644
+index 0000000..58f6606
+--- /dev/null
++++ b/atlas-platform/services/sql-simulator/package.json
+@@ -0,0 +1,13 @@
++{
++  "name": "telecom-sql-simulator",
++  "version": "1.0.0",
++  "private": true,
++  "type": "module",
++  "description": "本地只读 SQL 仿真服务（8007，Node 24 内置 node:sqlite），加载 telecom 本体样例，HTTP 契约对齐 telecom-cypher-service",
++  "engines": {
++    "node": ">=24"
++  },
++  "scripts": {
++    "start": "node server.mjs"
++  }
++}
+diff --git a/atlas-platform/services/sql-simulator/server.mjs b/atlas-platform/services/sql-simulator/server.mjs
+new file mode 100644
+index 0000000..5761832
+--- /dev/null
++++ b/atlas-platform/services/sql-simulator/server.mjs
+@@ -0,0 +1,806 @@
++#!/usr/bin/env node
++// 本地只读 SQL 仿真服务（8007）：使用 Node 24 内置 node:sqlite 真实执行只读 SQL。
++// 数据来自仓库内 telecom 本体样例（agent-assets/ontology：120 实体 / 47 关系 / 360 节点 / 94 边），
++// 每个实体一张表（snake_case），每个关系一张表（rel_<snake_case>），不修改本体与设计包。
++// HTTP 契约与 8004 telecom-cypher-service 对齐：GET /health /meta /logs，POST /execute。
++import { createServer } from "node:http";
++import { readFileSync, existsSync } from "node:fs";
++import { dirname, join, resolve } from "node:path";
++import { fileURLToPath } from "node:url";
++import { randomUUID } from "node:crypto";
++import { DatabaseSync, constants as SQLITE } from "node:sqlite";
++
++const HERE = dirname(fileURLToPath(import.meta.url));
++const PORT = Number(process.env.PORT) || 8007;
++const HOST = process.env.HOST || "127.0.0.1";
++// 默认加载仓库内真实本体样例；可用 ONTOLOGY_ROOT 指向任意含 manifest.json / ontology/ / test_data/ 的目录。
++const DATA_ROOT =
++  process.env.ONTOLOGY_ROOT || resolve(HERE, "../../agent-assets/ontology");
++const TOOL_VERSION = "telecom-sql-v1.0";
++const MAX_ROWS = 200;
++const MAX_QUERY_CHARS = 32 * 1024;
++const MAX_BODY_CHARS = 200 * 1024;
++const MAX_JOINS = 12;
++
++if (!existsSync(join(DATA_ROOT, "manifest.json"))) {
++  console.error(
++    `[telecom-sql-simulator] 未找到本体样例数据: ${join(DATA_ROOT, "manifest.json")}；请设置 ONTOLOGY_ROOT 指向含 manifest.json 的目录。`,
++  );
++  process.exit(1);
++}
++
++// ---------------------------------------------------------------------------
++// 1. 数据加载：本体 JSON 定义 + JSONL 样例 -> SQLite 表
++// ---------------------------------------------------------------------------
++function snakeCase(name) {
++  return String(name)
++    .replace(/([A-Z]+)([A-Z][a-z0-9])/g, "$1_$2")
++    .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
++    .replace(/_+/g, "_")
++    .replace(/^_+|_+$/g, "")
++    .toLowerCase();
++}
++
++function readJsonl(path) {
++  return readFileSync(path, "utf8")
++    .replace(/^\uFEFF/, "")
++    .trim()
++    .split(/\r?\n/)
++    .filter(Boolean)
++    .map((line) => JSON.parse(line));
++}
++
++function readJson(path) {
++  return JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
++}
++
++function sqlType(defType) {
++  switch (String(defType || "").toUpperCase()) {
++    case "INTEGER":
++      return "INTEGER";
++    case "DECIMAL":
++    case "FLOAT":
++    case "DOUBLE":
++      return "REAL";
++    case "BOOLEAN":
++      return "INTEGER"; // SQLite 无布尔类型：true/false 存为 1/0
++    default:
++      return "TEXT";
++  }
++}
++
++// 按“定义类型 + 实际样例值”推导列类型：本体样例中 version_no 定义为 INTEGER，
++// 但样例值实际为业务编号字符串（如 NO-CUS-2026-0001），此时以真实数据为准声明 TEXT，避免丢值。
++function columnSqlType(prop, rows) {
++  const base = sqlType(prop.type);
++  const values = rows
++    .map((row) => row[prop.name])
++    .filter((v) => v !== null && v !== undefined);
++  if (!values.length) return base;
++  if (values.every((v) => typeof v === "string")) return "TEXT";
++  if (values.every((v) => typeof v === "number"))
++    return base === "REAL" ? "REAL" : "INTEGER";
++  if (values.every((v) => typeof v === "boolean")) return "INTEGER";
++  return base;
++}
++
++// 保真写入：布尔 -> 1/0，数值/字符串原样保留，对象转 JSON 文本。
++function toSqlValue(value) {
++  if (value === undefined || value === null) return null;
++  if (typeof value === "boolean") return value ? 1 : 0;
++  if (typeof value === "number") return value;
++  if (typeof value === "string") return value;
++  return JSON.stringify(value);
++}
++
++function quoteIdent(name) {
++  return '"' + String(name).replace(/"/g, '""') + '"';
++}
++
++function loadDataset() {
++  const manifest = readJson(join(DATA_ROOT, "manifest.json"));
++  const entities = manifest.entities.map((entry) => {
++    const def = readJson(join(DATA_ROOT, entry.definition_file));
++    const rows = readJsonl(join(DATA_ROOT, entry.test_data_file));
++    const columns = def.properties.map((p) => ({
++      name: p.name,
++      type: columnSqlType(p, rows),
++      defType: p.type,
++      required: !!p.required,
++    }));
++    return {
++      kind: "entity",
++      label: entry.label,
++      domain: entry.domain_id,
++      domain_name: entry.domain_name,
++      table: snakeCase(entry.label),
++      pk: def.properties[0].name,
++      columns,
++      rows,
++    };
++  });
++  const relations = manifest.relationships.map((entry) => {
++    const def = readJson(join(DATA_ROOT, entry.definition_file));
++    const rows = readJsonl(join(DATA_ROOT, entry.test_data_file));
++    const props = def.properties.filter((p) => p.name !== "rel_id");
++    const columns = [
++      { name: "rel_id", type: "TEXT", defType: "STRING", required: true },
++      { name: "source_id", type: "TEXT", defType: "STRING", required: true },
++      { name: "target_id", type: "TEXT", defType: "STRING", required: true },
++      { name: "source_label", type: "TEXT", defType: "STRING", required: true },
++      { name: "target_label", type: "TEXT", defType: "STRING", required: true },
++      ...props.map((p) => ({
++        name: p.name,
++        type: columnSqlType(p, rows),
++        defType: p.type,
++        required: !!p.required,
++      })),
++    ];
++    return {
++      kind: "relation",
++      type: entry.type,
++      source: entry.source,
++      target: entry.target,
++      table: "rel_" + snakeCase(entry.type),
++      pk: "rel_id",
++      columns,
++      props,
++      rows,
++    };
++  });
++  // 表名唯一性校验（防止 snake_case 归一化造成重名）
++  const seen = new Map();
++  for (const t of [...entities, ...relations]) {
++    if (seen.has(t.table)) {
++      throw new Error(
++        `表名冲突: ${t.table}（${seen.get(t.table)} 与 ${t.kind === "entity" ? t.label : t.type}）`,
++      );
++    }
++    seen.set(t.table, t.kind === "entity" ? t.label : t.type);
++  }
++  return { manifest, entities, relations };
++}
++
++const dataset = loadDataset();
++const tableMeta = [...dataset.entities, ...dataset.relations].map((t) => ({
++  name: t.table,
++  kind: t.kind,
++  ...(t.kind === "entity"
++    ? { label: t.label, domain: t.domain }
++    : { relation: t.type, source: t.source, target: t.target }),
++  primary_key: t.pk,
++  columns: t.columns.map((c) => c.name),
++  row_count: t.rows.length,
++}));
++const tableColumns = Object.fromEntries(
++  tableMeta.map((t) => [t.name, t.columns]),
++);
++
++const db = new DatabaseSync(":memory:");
++db.exec("PRAGMA foreign_keys = OFF");
++db.exec("BEGIN");
++try {
++  for (const ent of dataset.entities) {
++    const defs = ent.columns
++      .map(
++        (c) =>
++          `${quoteIdent(c.name)} ${c.type}${c.name === ent.pk ? " PRIMARY KEY" : ""}`,
++      )
++      .join(", ");
++    db.exec(`CREATE TABLE ${quoteIdent(ent.table)} (${defs})`);
++    const names = ent.columns.map((c) => quoteIdent(c.name)).join(", ");
++    const marks = ent.columns.map(() => "?").join(", ");
++    const ins = db.prepare(
++      `INSERT INTO ${quoteIdent(ent.table)} (${names}) VALUES (${marks})`,
++    );
++    for (const row of ent.rows)
++      ins.run(...ent.columns.map((c) => toSqlValue(row[c.name])));
++  }
++  for (const rel of dataset.relations) {
++    const defs = rel.columns
++      .map(
++        (c) =>
++          `${quoteIdent(c.name)} ${c.type}${c.name === rel.pk ? " PRIMARY KEY" : ""}`,
++      )
++      .join(", ");
++    db.exec(`CREATE TABLE ${quoteIdent(rel.table)} (${defs})`);
++    db.exec(
++      `CREATE INDEX ${quoteIdent("idx_" + rel.table + "_src")} ON ${quoteIdent(rel.table)} (source_id)`,
++    );
++    db.exec(
++      `CREATE INDEX ${quoteIdent("idx_" + rel.table + "_dst")} ON ${quoteIdent(rel.table)} (target_id)`,
++    );
++    const names = rel.columns.map((c) => quoteIdent(c.name)).join(", ");
++    const marks = rel.columns.map(() => "?").join(", ");
++    const ins = db.prepare(
++      `INSERT INTO ${quoteIdent(rel.table)} (${names}) VALUES (${marks})`,
++    );
++    for (const row of rel.rows)
++      ins.run(
++        row.rel_id,
++        row._source_id,
++        row._target_id,
++        rel.source,
++        rel.target,
++        ...rel.props.map((p) => toSqlValue(row[p.name])),
++      );
++  }
++  db.exec("COMMIT");
++} catch (e) {
++  try {
++    db.exec("ROLLBACK");
++  } catch {}
++  console.error("[telecom-sql-simulator] 装载数据失败:", e);
++  process.exit(1);
++}
++
++// 只读三重防线：
++// 1) PRAGMA query_only=ON（SQLite 内核拒绝任何写入）；
++// 2) setAuthorizer 仅放行 SELECT/READ/FUNCTION/RECURSIVE，拒绝写、DDL、PRAGMA、ATTACH 等；
++// 3) 执行前对 SQL 文本做词法检查（单语句、首关键字、写关键字、危险函数）。
++db.exec("PRAGMA query_only = ON");
++db.exec("PRAGMA trusted_schema = OFF");
++const ALLOWED_ACTIONS = new Set([
++  SQLITE.SQLITE_SELECT,
++  SQLITE.SQLITE_READ,
++  SQLITE.SQLITE_FUNCTION,
++  SQLITE.SQLITE_RECURSIVE,
++]);
++const DENIED_FUNCTIONS = new Set([
++  "load_extension",
++  "readfile",
++  "writefile",
++  "edit",
++  "fts3_tokenizer",
++  "randomblob",
++  "zeroblob",
++]);
++db.setAuthorizer((action, arg1, arg2, _dbName, _trigger) => {
++  if (!ALLOWED_ACTIONS.has(action)) return SQLITE.SQLITE_DENY;
++  if (
++    action === SQLITE.SQLITE_FUNCTION &&
++    DENIED_FUNCTIONS.has(String(arg2 || "").toLowerCase())
++  )
++    return SQLITE.SQLITE_DENY;
++  return SQLITE.SQLITE_OK;
++});
++
++const stats = {
++  nodes: dataset.entities.reduce((n, e) => n + e.rows.length, 0),
++  edges: dataset.relations.reduce((n, r) => n + r.rows.length, 0),
++  entities: dataset.entities.length,
++  relationships: dataset.relations.length,
++  tables: tableMeta.length,
++};
++
++// ---------------------------------------------------------------------------
++// 2. 日志（内存环形缓冲，最多 500 条）
++// ---------------------------------------------------------------------------
++const LOGS = [];
++let SEQ = 0;
++function log(entry) {
++  SEQ++;
++  LOGS.push({
++    seq: SEQ,
++    kind: "SQL",
++    created_at: new Date().toISOString(),
++    ...entry,
++  });
++  if (LOGS.length > 500) LOGS.splice(0, LOGS.length - 500);
++}
++
++// ---------------------------------------------------------------------------
++// 3. SQL 词法分析：剥离字符串/注释/引号标识符，重写命名参数为 ?，并收集参数
++// ---------------------------------------------------------------------------
++function analyzeSql(sql) {
++  const placeholders = [];
++  let stripped = "";
++  let rewritten = "";
++  let i = 0;
++  const n = sql.length;
++  const blank = (text) => " ".repeat(text.length);
++  while (i < n) {
++    const ch = sql[i];
++    const next = sql[i + 1];
++    if (ch === "-" && next === "-") {
++      let j = i + 2;
++      while (j < n && sql[j] !== "\n") j++;
++      const chunk = sql.slice(i, j);
++      stripped += blank(chunk);
++      rewritten += chunk;
++      i = j;
++      continue;
++    }
++    if (ch === "/" && next === "*") {
++      let j = i + 2;
++      while (j < n && !(sql[j] === "*" && sql[j + 1] === "/")) j++;
++      j = Math.min(n, j + 2);
++      const chunk = sql.slice(i, j);
++      stripped += blank(chunk);
++      rewritten += chunk;
++      i = j;
++      continue;
++    }
++    if (ch === "'") {
++      let j = i + 1;
++      while (j < n) {
++        if (sql[j] === "'") {
++          if (sql[j + 1] === "'") j += 2;
++          else {
++            j++;
++            break;
++          }
++        } else j++;
++      }
++      const chunk = sql.slice(i, j);
++      stripped += blank(chunk);
++      rewritten += chunk;
++      i = j;
++      continue;
++    }
++    if (ch === '"' || ch === "`" || ch === "[") {
++      const close = ch === "[" ? "]" : ch;
++      let j = i + 1;
++      while (j < n) {
++        if (sql[j] === close) {
++          if (close !== "]" && sql[j + 1] === close) j += 2;
++          else {
++            j++;
++            break;
++          }
++        } else j++;
++      }
++      const chunk = sql.slice(i, j);
++      stripped += blank(chunk); // 标识符内容不参与关键字检查
++      rewritten += chunk;
++      i = j;
++      continue;
++    }
++    if (ch === "?") {
++      placeholders.push({ kind: "positional" });
++      stripped += "?";
++      rewritten += "?";
++      i++;
++      continue;
++    }
++    if (
++      (ch === ":" || ch === "$" || ch === "@") &&
++      /[A-Za-z_]/.test(next || "")
++    ) {
++      let j = i + 1;
++      while (j < n && /[A-Za-z0-9_]/.test(sql[j])) j++;
++      placeholders.push({
++        kind: "named",
++        prefix: ch,
++        name: sql.slice(i + 1, j),
++      });
++      stripped += "?";
++      rewritten += "?";
++      i = j;
++      continue;
++    }
++    stripped += ch;
++    rewritten += ch;
++    i++;
++  }
++  return { stripped, rewritten, placeholders };
++}
++
++const WRITE_KEYWORD_RE =
++  /\b(INSERT|UPDATE|DELETE|REPLACE|CREATE|DROP|ALTER|ATTACH|DETACH|PRAGMA|VACUUM|REINDEX|ANALYZE|BEGIN|COMMIT|ROLLBACK|SAVEPOINT|RELEASE|TRIGGER|RECURSIVE|RETURNING|INTO|LOAD_EXTENSION|WRITEFILE|READFILE|RANDOMBLOB|ZEROBLOB|EDIT)\b/i;
++const DANGEROUS_FN_RE =
++  /\b(load_extension|writefile|readfile|randomblob|zeroblob|fts3_tokenizer)\s*\(/i;
++
++function makeErr(status, code, message) {
++  const err = new Error(message);
++  err.status = status;
++  err.code = code;
++  return err;
++}
++
++function mapSqliteError(e) {
++  const msg = String(e?.message || e);
++  if (
++    /not authorized|readonly|read-only|attempt to write|write access/i.test(msg)
++  )
++    return makeErr(
++      403,
++      "QUERY_FORBIDDEN",
++      "仅支持只读 SELECT 查询，写操作已拒绝：" + msg,
++    );
++  return makeErr(422, "QUERY_SYNTAX", "SQL 解析/执行失败：" + msg);
++}
++
++function bindValues(placeholders, params) {
++  const values = [];
++  let positionalUsed = 0;
++  for (const ph of placeholders) {
++    if (ph.kind === "named") {
++      let found = false;
++      let value;
++      if (params && typeof params === "object" && !Array.isArray(params)) {
++        for (const key of [ph.name, ph.prefix + ph.name]) {
++          if (Object.hasOwn(params, key)) {
++            found = true;
++            value = params[key];
++            break;
++          }
++        }
++      }
++      if (!found)
++        throw makeErr(
++          422,
++          "PARAM_MISSING",
++          `缺少参数 ${ph.prefix}${ph.name}（命名参数请通过 params 对象传入）`,
++        );
++      values.push(value);
++    } else {
++      if (Array.isArray(params)) {
++        if (positionalUsed >= params.length)
++          throw makeErr(
++            422,
++            "PARAM_MISSING",
++            `缺少第 ${positionalUsed + 1} 个位置参数（params 应为数组）`,
++          );
++        values.push(params[positionalUsed++]);
++      } else if (
++        params &&
++        typeof params === "object" &&
++        Object.hasOwn(params, String(positionalUsed + 1))
++      ) {
++        values.push(params[String(++positionalUsed)]);
++      } else {
++        throw makeErr(
++          422,
++          "PARAM_MISSING",
++          `缺少第 ${positionalUsed + 1} 个位置参数（params 应为数组）`,
++        );
++      }
++    }
++  }
++  return values;
++}
++
++// ---------------------------------------------------------------------------
++// 4. 只读校验与执行
++// ---------------------------------------------------------------------------
++function validateReadOnly(rawQuery) {
++  if (typeof rawQuery !== "string" || !rawQuery.trim())
++    throw makeErr(422, "INVALID_REQUEST", "query 不能为空");
++  if (rawQuery.length > MAX_QUERY_CHARS)
++    throw makeErr(422, "INVALID_REQUEST", "query 过长（上限 32 KiB）");
++  const analyzed = analyzeSql(rawQuery);
++  let core = analyzed.stripped.trim();
++  const firstWord = (core.match(/^([A-Za-z]+)/) || [null, ""])[1].toUpperCase();
++  if (/\?\d/.test(core))
++    throw makeErr(
++      422,
++      "QUERY_SYNTAX",
++      "不支持 ?NNN 编号占位符，请使用 ? 或 :name / $name",
++    );
++  if (firstWord !== "SELECT" && firstWord !== "WITH") {
++    if (
++      /^(INSERT|UPDATE|DELETE|REPLACE|CREATE|DROP|ALTER|ATTACH|DETACH|PRAGMA|VACUUM|REINDEX|ANALYZE|BEGIN|COMMIT|ROLLBACK|SAVEPOINT|RELEASE|TRIGGER|EXPLAIN)/.test(
++        firstWord,
++      )
++    )
++      throw makeErr(
++        403,
++        "QUERY_FORBIDDEN",
++        "仅支持只读 SELECT / WITH ... SELECT 查询，写操作与 DDL 已拒绝",
++      );
++    throw makeErr(
++      422,
++      "QUERY_SYNTAX",
++      "仅支持以 SELECT 或 WITH ... SELECT 开头的只读查询",
++    );
++  }
++  // 允许且仅允许一个结尾分号
++  if (core.endsWith(";")) core = core.slice(0, -1).trim();
++  if (core.includes(";"))
++    throw makeErr(
++      422,
++      "QUERY_SYNTAX",
++      "一次仅支持执行一条 SQL 语句（检测到多个分号）",
++    );
++  const hitWrite = core.match(WRITE_KEYWORD_RE);
++  if (hitWrite || DANGEROUS_FN_RE.test(core))
++    throw makeErr(
++      403,
++      "QUERY_FORBIDDEN",
++      `查询包含写操作/危险关键字或函数「${hitWrite ? hitWrite[1] : "dangerous function"}」，仅支持只读 SELECT`,
++    );
++  if (firstWord === "WITH" && !/\bSELECT\b/i.test(core))
++    throw makeErr(422, "QUERY_SYNTAX", "WITH 子句后必须是 SELECT 查询");
++  const joins = (core.match(/\bJOIN\b/gi) || []).length;
++  if (joins > MAX_JOINS)
++    throw makeErr(
++      422,
++      "QUERY_SYNTAX",
++      `JOIN 数量 ${joins} 超过上限 ${MAX_JOINS}`,
++    );
++  return analyzed;
++}
++
++function executeSql(rawQuery, params, options = {}) {
++  const analyzed = validateReadOnly(rawQuery);
++  const values = bindValues(analyzed.placeholders, params);
++  const maxRows = Math.max(
++    1,
++    Math.min(Number(options.max_rows) || MAX_ROWS, MAX_ROWS),
++  );
++  let stmt;
++  try {
++    stmt = db.prepare(analyzed.rewritten);
++  } catch (e) {
++    throw mapSqliteError(e);
++  }
++  let columns = [];
++  try {
++    columns = (stmt.columns() || []).map((c) => c.name);
++  } catch {}
++  let rawRows;
++  try {
++    rawRows = values.length ? stmt.all(...values) : stmt.all();
++  } catch (e) {
++    throw mapSqliteError(e);
++  }
++  const truncated = rawRows.length > maxRows;
++  const rows = rawRows.slice(0, maxRows).map((row) => {
++    const out = {};
++    for (const [k, v] of Object.entries(row))
++      out[k] = typeof v === "bigint" ? Number(v) : v;
++    return out;
++  });
++  if (!columns.length && rows.length) columns = Object.keys(rows[0]);
++  return {
++    columns,
++    rows,
++    row_count: rows.length,
++    truncated,
++    executor_version: TOOL_VERSION,
++  };
++}
++
++function sentenceOf(result) {
++  const preview = result.rows
++    .slice(0, 3)
++    .map((row) =>
++      Object.entries(row)
++        .map(([k, v]) => `${k}=${v === null ? "null" : v}`)
++        .join("，"),
++    )
++    .join("；");
++  return result.rows.length
++    ? `查询成功，共返回 ${result.rows.length} 行${result.truncated ? "（已截断）" : ""}：${preview}${result.rows.length > 3 ? " 等" : ""}。`
++    : "查询成功，未返回数据行（0 行）。";
++}
++
++// ---------------------------------------------------------------------------
++// 5. HTTP 服务
++// ---------------------------------------------------------------------------
++function sendJson(res, status, payload) {
++  res.writeHead(status, {
++    "Content-Type": "application/json; charset=utf-8",
++    "Cache-Control": "no-store",
++  });
++  res.end(JSON.stringify(payload));
++}
++
++async function readRequestBody(req) {
++  let raw = "";
++  for await (const chunk of req) {
++    raw += chunk;
++    if (raw.length > MAX_BODY_CHARS)
++      throw makeErr(413, "INVALID_REQUEST", "body too large");
++  }
++  return JSON.parse(raw || "{}");
++}
++
++const server = createServer(async (req, res) => {
++  try {
++    const url = new URL(req.url || "/", "http://" + HOST + ":" + PORT);
++    if (req.method === "GET" && url.pathname === "/health") {
++      return sendJson(res, 200, {
++        status: "ok",
++        service: "telecom-sql-simulator",
++        tool_version: TOOL_VERSION,
++        dialect: "sqlite",
++        read_only: true,
++        tables: stats.tables,
++        nodes: stats.nodes,
++        edges: stats.edges,
++      });
++    }
++    if (req.method === "GET" && url.pathname === "/meta") {
++      return sendJson(res, 200, {
++        tool_version: TOOL_VERSION,
++        service: "telecom-sql-simulator",
++        dialect: "sqlite",
++        database: "in-memory SQLite (node:sqlite DatabaseSync, read-only)",
++        read_only: true,
++        max_rows: MAX_ROWS,
++        timeout_ms: 10000,
++        timeout_enforced: false,
++        max_joins: MAX_JOINS,
++        table_count: stats.tables,
++        tables: tableMeta.map((t) => t.name),
++        entity_tables: dataset.entities.map((e) => e.table),
++        relation_tables: dataset.relations.map((r) => r.table),
++        columns: tableColumns,
++        table_meta: tableMeta,
++        naming: {
++          entity_table: "snake_case(实体 label)，如 BillingAccount -> billing_account",
++          relation_table:
++            "rel_<snake_case(关系 type)>，如 OWNS_ACCOUNT -> rel_owns_account",
++          relation_columns:
++            "rel_id, source_id, target_id, source_label, target_label, <关系属性>",
++        },
++        dataset: {
++          source: DATA_ROOT,
++          source_kind: "repo-ontology-sample (12 domains, 120 entities, 47 relations)",
++          entities: stats.entities,
++          relationships: stats.relationships,
++          nodes: stats.nodes,
++          edges: stats.edges,
++        },
++        hybrid_billing_reference: {
++          design_package: "design-package/Hybrid-Billing (read-only reference)",
++          design_scale: {
++            entities: 120,
++            relations: 250,
++            graph_entities: 97,
++            column_entities: 23,
++            facts: 33287,
++            edges: 56555,
++            engines: "DuckDB (column/mixed SQL) + LadybugDB (graph)",
++          },
++          relation:
++            "8007 是独立 SQLite 只读 SQL 仿真，加载 360 节点/94 边本体样例，120 实体与 47 关系全部以 SQL 表暴露；不是 Hybrid-Billing DuckDB/LadybugDB 运行时（3420/3421）的替代，也未复用其 33,287 facts。",
++        },
++      });
++    }
++    if (req.method === "GET" && url.pathname === "/logs") {
++      const sessionId = url.searchParams.get("session_id");
++      const since = Number(url.searchParams.get("since_seq")) || 0;
++      const limit = Number(url.searchParams.get("limit")) || 200;
++      let items = LOGS.filter((x) => x.seq > since);
++      if (sessionId) items = items.filter((x) => x.session_id === sessionId);
++      return sendJson(res, 200, {
++        items: items.slice(-Math.max(1, Math.min(limit, 500))),
++      });
++    }
++    if (req.method === "POST" && url.pathname === "/execute") {
++      const started = Date.now();
++      let payload;
++      try {
++        payload = await readRequestBody(req);
++      } catch (e) {
++        return sendJson(res, e.status || 422, {
++          code: e.code || "INVALID_REQUEST",
++          message: "invalid json: " + e.message,
++        });
++      }
++      if (!payload || typeof payload !== "object" || Array.isArray(payload))
++        return sendJson(res, 422, {
++          code: "INVALID_REQUEST",
++          message: "body must be an object",
++        });
++      const query = String(payload.query || "");
++      const rawParams = payload.params;
++      let params =
++        rawParams && typeof rawParams === "object" ? rawParams : {};
++      const sessionId = payload.session_id || null;
++      const injectedFromParams =
++        params && !Array.isArray(params) ? params.__error : undefined;
++      const injected = String(
++        injectedFromParams || payload.__error || "",
++      ).toUpperCase();
++      // 与 8004 对齐的故障注入（演示用，不执行 SQL）
++      if (
++        injected === "TIMEOUT" ||
++        query.includes("MOCK_TIMEOUT")
++      ) {
++        log({
++          session_id: sessionId,
++          query,
++          params: Array.isArray(params) ? params : { ...params, __error: "TIMEOUT" },
++          status: "ERROR",
++          rows: 0,
++          elapsed_ms: Date.now() - started,
++          error: "TIMEOUT",
++        });
++        return sendJson(res, 504, {
++          code: "TIMEOUT",
++          message: "查询超时（演示注入）",
++        });
++      }
++      if (
++        injected === "INTERNAL" ||
++        query.includes("MOCK_INTERNAL_ERROR")
++      ) {
++        log({
++          session_id: sessionId,
++          query,
++          params: Array.isArray(params) ? params : { ...params, __error: "INTERNAL" },
++          status: "ERROR",
++          rows: 0,
++          elapsed_ms: Date.now() - started,
++          error: "INTERNAL_ERROR",
++        });
++        return sendJson(res, 502, {
++          code: "INTERNAL_ERROR",
++          message: "执行器内部错误（演示注入）",
++        });
++      }
++      if (
++        params &&
++        !Array.isArray(params) &&
++        Object.hasOwn(params, "__error")
++      ) {
++        const { __error, ...rest } = params;
++        params = rest;
++      }
++      try {
++        const result = executeSql(query, params, {
++          max_rows: payload.max_rows,
++        });
++        const elapsed = Date.now() - started;
++        log({
++          session_id: sessionId,
++          query,
++          params,
++          status: "SUCCESS",
++          rows: result.row_count,
++          elapsed_ms: elapsed,
++        });
++        return sendJson(res, 200, {
++          code: "OK",
++          message: "success",
++          sentence: sentenceOf(result),
++          data: {
++            ...result,
++            elapsed_ms: elapsed,
++            query_id:
++              "q-" + randomUUID().replace(/-/g, "").slice(0, 10),
++          },
++        });
++      } catch (e) {
++        const elapsed = Date.now() - started;
++        const code = e.code || "QUERY_SYNTAX";
++        const status = e.status || 422;
++        log({
++          session_id: sessionId,
++          query,
++          params,
++          status: "ERROR",
++          rows: 0,
++          elapsed_ms: elapsed,
++          error: code,
++        });
++        return sendJson(res, status, { code, message: e.message });
++      }
++    }
++    return sendJson(res, 404, {
++      code: "NOT_FOUND",
++      message: "未找到接口 " + url.pathname,
++    });
++  } catch (e) {
++    return sendJson(res, 500, {
++      code: "INTERNAL_ERROR",
++      message: String(e.message || e),
++    });
++  }
++});
++
++server.listen(PORT, HOST, () => {
++  console.log(
++    `telecom-sql-simulator ${TOOL_VERSION} http://${HOST}:${PORT} dialect=sqlite`,
++  );
++  console.log(
++    `dataset: entities=${stats.entities} relationships=${stats.relationships} tables=${stats.tables} nodes=${stats.nodes} edges=${stats.edges} source=${DATA_ROOT}`,
++  );
++  console.log(
++    "read-only SQL 仿真服务：POST /execute · GET /logs · GET /health · GET /meta",
++  );
++});
+diff --git a/atlas-platform/services/telecom-cypher-service/README.md b/atlas-platform/services/telecom-cypher-service/README.md
+index db035e8..2fdaf61 100644
+--- a/atlas-platform/services/telecom-cypher-service/README.md
++++ b/atlas-platform/services/telecom-cypher-service/README.md
+@@ -1,16 +1,21 @@
+ # Telecom Cypher 模拟查询服务
+ 
+-本地只读 Cypher 模拟执行服务，加载 `D:\Atlas\telecom_billing_ontology_neo4j` 的样例图数据（12 域、120 实体类型 / 360 节点、47 关系类型 / 94 条边），提供与 agent-eval `CypherToolExecutor` 一致的 HTTP 契约，用于数据查询模拟与 GoldQuery 交叉取证。
++本地只读 Cypher 模拟执行服务，加载仓库内真实本体样例 `atlas-platform/agent-assets/ontology`（12 域、120 实体类型 / 360 节点、47 关系类型 / 94 条边；与 `agent-assets/source-zips/telecom_billing_ontology_neo4j.zip` 同源），提供与 agent-eval `CypherToolExecutor` 一致的 HTTP 契约，用于数据查询模拟与 GoldQuery 交叉取证。
++
++> 历史版本默认读取 `D:/Atlas/telecom_billing_ontology_neo4j`（本机不存在）。现已改为仓库相对路径作为默认值，仍可用 `ONTOLOGY_ROOT` 覆盖。
+ 
+ ## 启动
+ 
+ ```powershell
++# 需要 Node.js 24；默认加载仓库内 agent-assets/ontology
+ node server.mjs                                  # 默认 127.0.0.1:8004
+-# 或使用随包 Node：
+-& "D:\Atlas\Atlas-Optimizer-1.0\AtlasOptimizer\runtime\node.exe" server.mjs
++# 或使用仓库运行脚本（后台运行 + PID/日志 + 健康检查）：
++powershell -NoProfile -ExecutionPolicy Bypass -File ..\..\..\..\runtime\query\start-cypher.ps1
+ ```
+ 
+-环境变量：`PORT`（默认 8004）、`HOST`（默认 127.0.0.1）、`ONTOLOGY_ROOT`（默认 `D:/Atlas/telecom_billing_ontology_neo4j`）。
++环境变量：`PORT`（默认 8004）、`HOST`（默认 127.0.0.1）、`ONTOLOGY_ROOT`（默认相对本目录的 `../../agent-assets/ontology`，即仓库内真实样例）。启动时若 `ONTOLOGY_ROOT/manifest.json` 不存在会直接退出并提示。
++
++数据规模：`GET /health` 返回 `nodes=360, edges=94`；`GET /meta` 返回 120 个 `labels`、47 个 `relationship_types`、`dataset.source` 与 `source_kind`。
+ 
+ ## 接口（契约 v0.1）
+ 
+@@ -60,3 +65,19 @@ curl -s http://127.0.0.1:8004/execute -H "Content-Type: application/json" -d '{
+ 
+ - 数据源：`TELECOM-CYPHER-LOCAL`（id=1，`kind=CYPHER_TOOL`，`endpoint_url=http://127.0.0.1:8004`），探活通过（360 节点 / 94 边，`telecom-cypher-v1.0`）。
+ - 能力：`telecom.customer_billing_accounts`（id=1，`kind=CYPHER`，查询客户计费账户），参数 `customer_id`。
++
++## 实测（2027-01-01，仓库内真实样例）
++
++可重复测试脚本：`runtime/query/smoke-cypher.mjs`（同时覆盖 8005）与 `runtime/query/smoke-agent.mjs`（8006 真实模型链路）。已验证：
++
++- 1 跳：`CUS_001 -[:OWNS_ACCOUNT]-> BIL_001`；
++- 2 跳（反向再正向）：`INV_001 <-[:DISPUTES_INVOICE]- DIS_001 -[:HAS_ROOT_CAUSE]-> ROO_001`；
++- 4 跳：`CUS_001 → BIL_001 → INV_001 → REC_001 → DUN_001`；
++- 参数化 `$id=CUS_002` → `PENDING / ENTERPRISE`；缺参 → 422 `PARAM_MISSING`；
++- 中文条件 `name CONTAINS '示例' AND category='ENTERPRISE'` → `CUS_002`；
++- 聚合 `count(*)` → `PENDING` 账单 1 条；
++- 写操作 `DETACH DELETE`、`SET` → 403 `QUERY_FORBIDDEN`；
++- 语法错误 → 422 `QUERY_SYNTAX`；故障注入 `params.__error=TIMEOUT` → 504 `TIMEOUT`；
++- `/logs` 按 `session_id` 记录成功/拒绝日志。
++
++详细结果见 `reports/query-services.md`。注意本服务是**自有 Cypher 子集解析器**，不是 Neo4j：不支持 `OPTIONAL MATCH`、`WITH`、`UNWIND`、`CALL`、`EXISTS` 子查询等；`(a)-[:R]-(b)` 无向关系、`count(DISTINCT x)`、`collect`、`ORDER BY`、`LIMIT`、`CONTAINS/STARTS WITH/ENDS WITH/IN/IS NULL` 等按上方子集说明。若需要完整 Cypher 语义请接真实 Neo4j；本地仿真与 SQL 仿真（8007 `sql-simulator`）互补。
+diff --git a/atlas-platform/services/telecom-cypher-service/server.mjs b/atlas-platform/services/telecom-cypher-service/server.mjs
+index 9983ece..7d2b40b 100644
+--- a/atlas-platform/services/telecom-cypher-service/server.mjs
++++ b/atlas-platform/services/telecom-cypher-service/server.mjs
+@@ -3,13 +3,23 @@
+ // 提供 agent-eval CypherToolExecutor 契约：POST /execute, GET /logs, /health, /meta。
+ import { createServer } from "node:http";
+ import { readFileSync, existsSync } from "node:fs";
+-import { join } from "node:path";
++import { dirname, join, resolve } from "node:path";
++import { fileURLToPath } from "node:url";
+ import { randomUUID } from "node:crypto";
+ 
++const HERE = dirname(fileURLToPath(import.meta.url));
+ const PORT = Number(process.env.PORT) || 8004;
+ const HOST = process.env.HOST || "127.0.0.1";
++// 默认加载仓库内真实本体样例（atlas-platform/agent-assets/ontology），
++// 可用 ONTOLOGY_ROOT 覆盖为任意含 manifest.json / ontology/ / test_data/ 的目录。
+ const DATA_ROOT =
+-  process.env.ONTOLOGY_ROOT || "D:/Atlas/telecom_billing_ontology_neo4j";
++  process.env.ONTOLOGY_ROOT || resolve(HERE, "../../agent-assets/ontology");
++if (!existsSync(join(DATA_ROOT, "manifest.json"))) {
++  console.error(
++    `[telecom-cypher-service] 未找到本体样例数据: ${join(DATA_ROOT, "manifest.json")}；请设置 ONTOLOGY_ROOT 指向含 manifest.json 的目录。`,
++  );
++  process.exit(1);
++}
+ const TOOL_VERSION = "telecom-cypher-v1.0";
+ const MAX_ROWS = 200;
+ const MAX_QUERY_CHARS = 32 * 1024;
+@@ -559,7 +569,14 @@ const server = createServer(async (req, res) => {
+         timeout_ms: 10000,
+         labels: [...graph.labels.keys()].sort(),
+         relationship_types: [...graph.relTypes.keys()].sort(),
+-        dataset: { source: DATA_ROOT, nodes: graph.nodes.length, edges: graph.edges.length },
++        dataset: {
++          source: DATA_ROOT,
++          nodes: graph.nodes.length,
++          edges: graph.edges.length,
++          entities: graph.manifest.entities.length,
++          relationships: graph.manifest.relationships.length,
++          source_kind: "repo-ontology-sample (12 domains, 120 entities, 47 relations)",
++        },
+       });
+     }
+     if (req.method === "GET" && url.pathname === "/logs") {
+-- 
+2.53.0.windows.2
+

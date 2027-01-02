@@ -1,0 +1,5322 @@
+{
+  "schema": "atlas.platform.snapshot.v1",
+  "generatedAt": "2027-01-02T12:16:53.332Z",
+  "source": "http://127.0.0.1:8000/api/v1",
+  "project": {
+    "id": 7,
+    "code": "atlas-studio-qa",
+    "name": "Atlas Studio QA 评测项目"
+  },
+  "judge": {
+    "id": 10,
+    "code": "DEEPSEEK-FLASH-JUDGE",
+    "name": "DeepSeek Flash 裁判",
+    "model_name": "deepseek-flash",
+    "base_url": "https://api.deepseek.com/v1"
+  },
+  "counts": {
+    "cases": 113,
+    "environments": 4,
+    "tasks": 8,
+    "judgeModels": 5
+  },
+  "environments": [
+    {
+      "id": 33,
+      "code": "ATLAS_b88f776a0a885e3c",
+      "name": "Atlas Parallel Lab · DeepSeek planner + BGE (12 cases)",
+      "description": "AtlasParallel/EnterpriseRecall (Studio 2.3 asset, role=finance, engine=quickjs). DeepSeek Flash replaces Qwen3-4B for planning; local BGE-small-en-v1.5 ONNX supplies the vector lane; host runs 5-lane recall and DuckDB/LadybugDB accounting. Registered 2027-01-02 for the 12-case Parallel Lab validation.",
+      "base_url": "http://127.0.0.1:3010",
+      "api_method": "POST",
+      "api_path": "/api/eval/AtlasParallel/EnterpriseRecall",
+      "headers_template": {
+        "X-Atlas": "1",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{atlas_run_token}}",
+        "Idempotency-Key": "ae-b88f776a0a885e3c-{{idempotency_key}}"
+      },
+      "body_template": {
+        "message": "{{query}}",
+        "paramsJson": "{{atlas_args}}",
+        "revision": "7073cbf6d17cce72a3a4ef97632c0924531f0843afcfab66540758dfc77d4280"
+      },
+      "is_stream": false,
+      "extractors": {
+        "final_answer": "$.output",
+        "session_id": "$.sessionId",
+        "intent": "$.capability"
+      },
+      "session_mode": "CLIENT_GENERATED",
+      "timeout_seconds": 180,
+      "max_concurrency": 20,
+      "verify_ssl": true,
+      "is_active": true,
+      "visibility": "SHARED",
+      "allow_dev_debug": false,
+      "last_health_status": "UP",
+      "created_at": "2027-01-02T17:06:17.102589",
+      "updated_at": "2027-01-02T17:08:18.401002",
+      "variables": [
+        {
+          "key": "atlas_run_token",
+          "is_secret": true,
+          "has_value": true
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "code": "STUDIO-ENTERPRISE-BILLING",
+      "name": "Atlas Studio · AtlasEnterprise / EnterpriseCare",
+      "description": "真实用户月度账单问法：AtlasEnterprise 企业问账 Agent（集团/东区/西区 × 2026-09/10/11 单期账单与两期对账），真实 DeepSeek + QuickJS 工作流；含 18 条标准业务问法与 6 条常见口语变体。",
+      "base_url": "http://127.0.0.1:3000",
+      "api_method": "POST",
+      "api_path": "/api/run/AtlasEnterprise/EnterpriseCare",
+      "headers_template": {
+        "X-Atlas": "1",
+        "Content-Type": "application/json"
+      },
+      "body_template": {
+        "message": "{{query}}",
+        "params": {}
+      },
+      "is_stream": false,
+      "extractors": {
+        "final_answer": "$.output",
+        "session_id": "$.id",
+        "raw_db_data": "$.raw_db_data",
+        "tool_calls": "$.tool_calls"
+      },
+      "session_mode": "SERVER_RETURNED",
+      "timeout_seconds": 150,
+      "max_concurrency": 2,
+      "verify_ssl": false,
+      "is_active": true,
+      "visibility": "SHARED",
+      "allow_dev_debug": false,
+      "last_health_status": "UP",
+      "created_at": "2027-01-01T15:24:38.074204",
+      "updated_at": "2027-01-01T15:24:38.113861",
+      "variables": []
+    },
+    {
+      "id": 31,
+      "code": "SMOKE-MOCK-OFFLINE",
+      "name": "冒烟-内置Mock被测(8002)",
+      "description": "agent-eval 内置 mock_servers.target_api 被测 Agent，用于平台全链路冒烟",
+      "base_url": "http://127.0.0.1:8002",
+      "api_method": "POST",
+      "api_path": "/api/v1/chat",
+      "headers_template": {
+        "Content-Type": "application/json"
+      },
+      "body_template": {
+        "query": "{{query}}",
+        "session_id": "{{session_id}}",
+        "history": "{{history}}"
+      },
+      "is_stream": false,
+      "extractors": {
+        "final_answer": "$.data.answer",
+        "session_id": "$.data.session_id",
+        "intent": "$.data.intent",
+        "generated_sql": "$.data.generated_sql",
+        "api_params": "$.data.api_params",
+        "raw_db_data": "$.data.raw_db_data",
+        "tool_calls": "$.data.tool_calls"
+      },
+      "session_mode": "SERVER_RETURNED",
+      "timeout_seconds": 60,
+      "max_concurrency": 5,
+      "verify_ssl": false,
+      "is_active": true,
+      "visibility": "SHARED",
+      "allow_dev_debug": false,
+      "last_health_status": "UP",
+      "created_at": "2027-01-01T14:38:51.777593",
+      "updated_at": "2027-01-01T14:38:51.864952",
+      "variables": []
+    },
+    {
+      "id": 24,
+      "code": "TELECOM-CYPHER-AGENT",
+      "name": "真实 Cypher Agent · 8006 NL→Cypher",
+      "description": "真实 NL→Cypher 代理（8006）：DeepSeek 生成只读 Cypher → 8004 执行 → DeepSeek 总结；数据源为仓库内 telecom_billing_ontology 样例图（360 节点 / 94 边）",
+      "base_url": "http://127.0.0.1:8006",
+      "api_method": "POST",
+      "api_path": "/run",
+      "headers_template": {
+        "Content-Type": "application/json"
+      },
+      "body_template": {
+        "query": "{{query}}"
+      },
+      "is_stream": false,
+      "extractors": {
+        "final_answer": "$.answer",
+        "session_id": "$.id",
+        "raw_db_data": "$.raw_db_data"
+      },
+      "session_mode": "SERVER_RETURNED",
+      "timeout_seconds": 180,
+      "max_concurrency": 4,
+      "verify_ssl": false,
+      "is_active": true,
+      "visibility": "SHARED",
+      "allow_dev_debug": false,
+      "last_health_status": "UP",
+      "created_at": "2027-01-01T14:37:39.819663",
+      "updated_at": "2027-01-01T15:24:38.142280",
+      "variables": []
+    }
+  ],
+  "cases": [
+    {
+      "id": 607,
+      "code": "PARALLEL-DS-12",
+      "name": "Parallel Lab · DS · 12 · Who chewed through the most bandwidth in November? Name only.",
+      "description": "Atlas Parallel Lab validation · DeepSeek planner (Qwen replaced) · BGE-small-en-v1.5 ONNX · source=Atlas-Model-Trial/results.json",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "parallel-lab",
+        "deepseek",
+        "bge",
+        "agent-eval"
+      ],
+      "environment_id": 33,
+      "request_variables": {
+        "atlas_args": "{}"
+      },
+      "query": "Who chewed through the most bandwidth in November? Name only.",
+      "expected_answer": "Company · 2026-11 | Du Hong",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "Du Hong"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 2,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-02T17:06:47.959096",
+      "updated_at": "2027-01-02T17:07:08.786614"
+    },
+    {
+      "id": 606,
+      "code": "PARALLEL-DS-11",
+      "name": "Parallel Lab · DS · 11 · Where did the jump in this month's spend come from?",
+      "description": "Atlas Parallel Lab validation · DeepSeek planner (Qwen replaced) · BGE-small-en-v1.5 ONNX · source=Atlas-Model-Trial/results.json",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "parallel-lab",
+        "deepseek",
+        "bge",
+        "agent-eval"
+      ],
+      "environment_id": 33,
+      "request_variables": {
+        "atlas_args": "{}"
+      },
+      "query": "Where did the jump in this month's spend come from?",
+      "expected_answer": "Company · 2026-12 MTD through 18 vs 2026-11 | Bill change +501.51 CNY, Overage +473.12 CNY, Tax +28.39 CNY",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "501.51",
+          "473.12",
+          "28.39"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 2,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-02T17:06:47.941410",
+      "updated_at": "2027-01-02T17:07:08.771247"
+    },
+    {
+      "id": 605,
+      "code": "PARALLEL-DS-10",
+      "name": "Parallel Lab · DS · 10 · How much of our November payments did you keep once everything sent back to us w",
+      "description": "Atlas Parallel Lab validation · DeepSeek planner (Qwen replaced) · BGE-small-en-v1.5 ONNX · source=Atlas-Model-Trial/results.json",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "parallel-lab",
+        "deepseek",
+        "bge",
+        "agent-eval"
+      ],
+      "environment_id": 33,
+      "request_variables": {
+        "atlas_args": "{}"
+      },
+      "query": "How much of our November payments did you keep once everything sent back to us was taken out?",
+      "expected_answer": "Company · 2026-11 | Net paid 5880.06 CNY",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "5880.06"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 2,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-02T17:06:47.923368",
+      "updated_at": "2027-01-02T17:07:08.756191"
+    },
+    {
+      "id": 604,
+      "code": "PARALLEL-DS-09",
+      "name": "Parallel Lab · DS · 9 · If November's bill were split evenly across the accounts, what would each one co",
+      "description": "Atlas Parallel Lab validation · DeepSeek planner (Qwen replaced) · BGE-small-en-v1.5 ONNX · source=Atlas-Model-Trial/results.json",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "parallel-lab",
+        "deepseek",
+        "bge",
+        "agent-eval"
+      ],
+      "environment_id": 33,
+      "request_variables": {
+        "atlas_args": "{}"
+      },
+      "query": "If November's bill were split evenly across the accounts, what would each one come to?",
+      "expected_answer": "Company · 2026-11 | Cost per account 137.30 CNY/account",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "137.30"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 2,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-02T17:06:47.905008",
+      "updated_at": "2027-01-02T17:07:08.741814"
+    },
+    {
+      "id": 603,
+      "code": "PARALLEL-DS-08",
+      "name": "Parallel Lab · DS · 8 · How much of November's included data went untouched?",
+      "description": "Atlas Parallel Lab validation · DeepSeek planner (Qwen replaced) · BGE-small-en-v1.5 ONNX · source=Atlas-Model-Trial/results.json",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "parallel-lab",
+        "deepseek",
+        "bge",
+        "agent-eval"
+      ],
+      "environment_id": 33,
+      "request_variables": {
+        "atlas_args": "{}"
+      },
+      "query": "How much of November's included data went untouched?",
+      "expected_answer": "Company · 2026-11 | Allowance remaining 64091 MB",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "64091"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 2,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-02T17:06:47.887091",
+      "updated_at": "2027-01-02T17:07:08.727001"
+    },
+    {
+      "id": 602,
+      "code": "PARALLEL-DS-07",
+      "name": "Parallel Lab · DS · 7 · How many megs did we get through in November across all our lines?",
+      "description": "Atlas Parallel Lab validation · DeepSeek planner (Qwen replaced) · BGE-small-en-v1.5 ONNX · source=Atlas-Model-Trial/results.json",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "parallel-lab",
+        "deepseek",
+        "bge",
+        "agent-eval"
+      ],
+      "environment_id": 33,
+      "request_variables": {
+        "atlas_args": "{}"
+      },
+      "query": "How many megs did we get through in November across all our lines?",
+      "expected_answer": "Company · 2026-11 | Usage 1507670 MB",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "1507670"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 2,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-02T17:06:47.868139",
+      "updated_at": "2027-01-02T17:07:08.712786"
+    },
+    {
+      "id": 601,
+      "code": "PARALLEL-DS-06",
+      "name": "Parallel Lab · DS · 6 · At the end of November how much was left for us to settle?",
+      "description": "Atlas Parallel Lab validation · DeepSeek planner (Qwen replaced) · BGE-small-en-v1.5 ONNX · source=Atlas-Model-Trial/results.json",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "parallel-lab",
+        "deepseek",
+        "bge",
+        "agent-eval"
+      ],
+      "environment_id": 33,
+      "request_variables": {
+        "atlas_args": "{}"
+      },
+      "query": "At the end of November how much was left for us to settle?",
+      "expected_answer": "Company · 2026-11 | Outstanding 1808.82 CNY",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "1808.82"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 2,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-02T17:06:47.849698",
+      "updated_at": "2027-01-02T17:07:08.697533"
+    },
+    {
+      "id": 600,
+      "code": "PARALLEL-DS-05",
+      "name": "Parallel Lab · DS · 5 · How much money had actually come back to us in November?",
+      "description": "Atlas Parallel Lab validation · DeepSeek planner (Qwen replaced) · BGE-small-en-v1.5 ONNX · source=Atlas-Model-Trial/results.json",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "parallel-lab",
+        "deepseek",
+        "bge",
+        "agent-eval"
+      ],
+      "environment_id": 33,
+      "request_variables": {
+        "atlas_args": "{}"
+      },
+      "query": "How much money had actually come back to us in November?",
+      "expected_answer": "Company · 2026-11 | Refunds received 141.03 CNY",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "141.03"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 2,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-02T17:06:47.827279",
+      "updated_at": "2027-01-02T17:07:08.682655"
+    },
+    {
+      "id": 599,
+      "code": "PARALLEL-DS-04",
+      "name": "Parallel Lab · DS · 4 · How much money did you receive from us in November, before any reversals?",
+      "description": "Atlas Parallel Lab validation · DeepSeek planner (Qwen replaced) · BGE-small-en-v1.5 ONNX · source=Atlas-Model-Trial/results.json",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "parallel-lab",
+        "deepseek",
+        "bge",
+        "agent-eval"
+      ],
+      "environment_id": 33,
+      "request_variables": {
+        "atlas_args": "{}"
+      },
+      "query": "How much money did you receive from us in November, before any reversals?",
+      "expected_answer": "Company · 2026-11 | Payments 6021.09 CNY",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "6021.09"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 2,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-02T17:06:47.806744",
+      "updated_at": "2027-01-02T17:07:08.660770"
+    },
+    {
+      "id": 598,
+      "code": "PARALLEL-DS-03",
+      "name": "Parallel Lab · DS · 3 · How big was the government's cut of our November invoice?",
+      "description": "Atlas Parallel Lab validation · DeepSeek planner (Qwen replaced) · BGE-small-en-v1.5 ONNX · source=Atlas-Model-Trial/results.json",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "parallel-lab",
+        "deepseek",
+        "bge",
+        "agent-eval"
+      ],
+      "environment_id": 33,
+      "request_variables": {
+        "atlas_args": "{}"
+      },
+      "query": "How big was the government's cut of our November invoice?",
+      "expected_answer": "Company · 2026-11 | Tax 435.36 CNY",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "435.36"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 2,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-02T17:06:47.780206",
+      "updated_at": "2027-01-02T17:07:08.645716"
+    },
+    {
+      "id": 597,
+      "code": "PARALLEL-DS-02",
+      "name": "Parallel Lab · DS · 2 · How much extra did we get hit for going beyond our plan in November?",
+      "description": "Atlas Parallel Lab validation · DeepSeek planner (Qwen replaced) · BGE-small-en-v1.5 ONNX · source=Atlas-Model-Trial/results.json",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "parallel-lab",
+        "deepseek",
+        "bge",
+        "agent-eval"
+      ],
+      "environment_id": 33,
+      "request_variables": {
+        "atlas_args": "{}"
+      },
+      "query": "How much extra did we get hit for going beyond our plan in November?",
+      "expected_answer": "Company · 2026-11 | Overage 3682.02 CNY",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "3682.02"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 2,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-02T17:06:47.743763",
+      "updated_at": "2027-01-02T17:07:08.630357"
+    },
+    {
+      "id": 596,
+      "code": "PARALLEL-DS-01",
+      "name": "Parallel Lab · DS · 1 · What did November set us back altogether?",
+      "description": "Atlas Parallel Lab validation · DeepSeek planner (Qwen replaced) · BGE-small-en-v1.5 ONNX · source=Atlas-Model-Trial/results.json",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "parallel-lab",
+        "deepseek",
+        "bge",
+        "agent-eval"
+      ],
+      "environment_id": 33,
+      "request_variables": {
+        "atlas_args": "{}"
+      },
+      "query": "What did November set us back altogether?",
+      "expected_answer": "Company · 2026-11 | Bill 7688.88 CNY",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "7688.88"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 2,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-02T17:06:47.692168",
+      "updated_at": "2027-01-02T17:07:08.615003"
+    },
+    {
+      "id": 595,
+      "code": "EN-WORD-006",
+      "name": "口语变体：麻烦查一下集团2026年11月账单",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "口语变体"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "麻烦查一下集团2026年11月的账单",
+      "expected_answer": "【合成演示 · OK】集团 2026-11 账单：覆盖 2/2，合计 215.77 元；账户 A 135.77 元（月租 120.00、用量费 15.00、冲正 -1.23、待归类 2.00），账户 B 80.00 元；凭据 INV-202611-A@1、INV-202611-B@1。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "集团",
+          "2026-11",
+          "215.77"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.867223",
+      "updated_at": "2027-01-01T15:24:38.867225"
+    },
+    {
+      "id": 594,
+      "code": "EN-WORD-005",
+      "name": "口语变体：查询2026年11月集团账单",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "口语变体"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "查询2026年11月集团账单",
+      "expected_answer": "【合成演示 · OK】集团 2026-11 账单：覆盖 2/2，合计 215.77 元；账户 A 135.77 元（月租 120.00、用量费 15.00、冲正 -1.23、待归类 2.00），账户 B 80.00 元；凭据 INV-202611-A@1、INV-202611-B@1。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "集团",
+          "2026-11",
+          "215.77"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.852623",
+      "updated_at": "2027-01-01T15:24:38.852624"
+    },
+    {
+      "id": 593,
+      "code": "EN-WORD-004",
+      "name": "口语变体：东区11月比10月贵了多少",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "口语变体"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "东区2026-11比2026-10贵了多少",
+      "expected_answer": "【合成演示 · OK】东区 2026-10→2026-11 对账：后期减前期 25.77 元（110.00→135.77）；月租 20.00、用量费 5.00、冲正 -1.23、待归类 2.00；部分解释，待归类金额暂无法归因。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "东区",
+          "2026-10",
+          "2026-11",
+          "25.77"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.840949",
+      "updated_at": "2027-01-01T15:24:38.840951"
+    },
+    {
+      "id": 592,
+      "code": "EN-WORD-003",
+      "name": "口语变体：集团2026年11月账单是多少",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "口语变体"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "集团2026年11月账单是多少？",
+      "expected_answer": "【合成演示 · OK】集团 2026-11 账单：覆盖 2/2，合计 215.77 元；账户 A 135.77 元（月租 120.00、用量费 15.00、冲正 -1.23、待归类 2.00），账户 B 80.00 元；凭据 INV-202611-A@1、INV-202611-B@1。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "集团",
+          "2026-11",
+          "215.77"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.837887",
+      "updated_at": "2027-01-01T15:24:38.837890"
+    },
+    {
+      "id": 591,
+      "code": "EN-WORD-002",
+      "name": "口语变体：帮我对比集团10月与11月账单",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "口语变体"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "帮我对比一下集团2026年10月和11月的账单",
+      "expected_answer": "【合成演示 · OK】集团 2026-10→2026-11 对账：后期减前期 25.77 元（190.00→215.77）；月租 20.00、用量费 5.00、冲正 -1.23、待归类 2.00；部分解释，待归类金额暂无法归因。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "集团",
+          "2026-10",
+          "2026-11",
+          "25.77"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.748347",
+      "updated_at": "2027-01-01T15:24:38.748349"
+    },
+    {
+      "id": 590,
+      "code": "EN-WORD-001",
+      "name": "口语变体：请查询西区2026-11账单",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "口语变体"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "请查询西区2026-11账单",
+      "expected_answer": "【合成演示 · OK】西区 2026-11 账单：覆盖 1/1，合计 80.00 元；账户 B 80.00 元；凭据 INV-202611-B@1。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "西区",
+          "2026-11",
+          "80.00",
+          "INV-202611-B@1"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.736273",
+      "updated_at": "2027-01-01T15:24:38.736274"
+    },
+    {
+      "id": 589,
+      "code": "EN-COMPARE-009",
+      "name": "西区2026年9月到11月对账（缺户）",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "西区2026年9月到2026年11月对账",
+      "expected_answer": "【合成演示 · PARTIAL】西区 2026-09→2026-11 对账：2026-09 覆盖 0/1、2026-11 覆盖 1/1；缺失账户不能按零费用计算，暂不提供总额或差额。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "PARTIAL",
+          "西区",
+          "2026-09",
+          "2026-11",
+          "0/1",
+          "1/1",
+          "缺失账户不能按零费用计算",
+          "暂不提供总额或差额"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.725486",
+      "updated_at": "2027-01-01T15:24:38.725487"
+    },
+    {
+      "id": 588,
+      "code": "EN-COMPARE-008",
+      "name": "西区2026年9月与10月账单差额（缺户）",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "西区2026-09和2026-10账单差额",
+      "expected_answer": "【合成演示 · PARTIAL】西区 2026-09→2026-10 对账：2026-09 覆盖 0/1、2026-10 覆盖 1/1；缺失账户不能按零费用计算，暂不提供总额或差额。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "PARTIAL",
+          "西区",
+          "2026-09",
+          "2026-10",
+          "0/1",
+          "1/1",
+          "缺失账户不能按零费用计算",
+          "暂不提供总额或差额"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.723252",
+      "updated_at": "2027-01-01T15:24:38.723254"
+    },
+    {
+      "id": 587,
+      "code": "EN-COMPARE-007",
+      "name": "西区2026年10月到11月费用变化",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "西区2026-10到2026-11费用变化",
+      "expected_answer": "【合成演示 · OK】西区 2026-10→2026-11 对账：后期减前期 0.00 元（80.00→80.00）；月租 0.00、用量费 0.00、冲正 0.00、待归类 0.00；已分解到费用项。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "西区",
+          "2026-10",
+          "2026-11",
+          "后期减前期 0.00",
+          "月租 0.00"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.634356",
+      "updated_at": "2027-01-01T15:24:38.634359"
+    },
+    {
+      "id": 586,
+      "code": "EN-COMPARE-006",
+      "name": "东区2026年9月与11月费用变化",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "东区2026-09与2026-11费用变化",
+      "expected_answer": "【合成演示 · OK】东区 2026-09→2026-11 对账：后期减前期 25.77 元（110.00→135.77）；月租 20.00、用量费 5.00、冲正 -1.23、待归类 2.00；部分解释，待归类金额暂无法归因。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "东区",
+          "2026-09",
+          "2026-11",
+          "25.77",
+          "月租 20.00",
+          "用量费 5.00",
+          "-1.23",
+          "待归类 2.00"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.620309",
+      "updated_at": "2027-01-01T15:24:38.620311"
+    },
+    {
+      "id": 585,
+      "code": "EN-COMPARE-005",
+      "name": "东区2026年9月与10月对账",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "东区2026年9月与2026年10月对账",
+      "expected_answer": "【合成演示 · OK】东区 2026-09→2026-10 对账：后期减前期 0.00 元（110.00→110.00）；月租 0.00、用量费 0.00、冲正 0.00、待归类 0.00；已分解到费用项。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "东区",
+          "2026-09",
+          "2026-10",
+          "后期减前期 0.00",
+          "月租 0.00",
+          "用量费 0.00"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.606417",
+      "updated_at": "2027-01-01T15:24:38.606419"
+    },
+    {
+      "id": 584,
+      "code": "EN-COMPARE-004",
+      "name": "东区2026年10月与11月账单差额",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "东区2026年10月和2026年11月的账单差额",
+      "expected_answer": "【合成演示 · OK】东区 2026-10→2026-11 对账：后期减前期 25.77 元（110.00→135.77）；月租 20.00、用量费 5.00、冲正 -1.23、待归类 2.00；部分解释，待归类金额暂无法归因。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "东区",
+          "2026-10",
+          "2026-11",
+          "25.77",
+          "月租 20.00",
+          "用量费 5.00",
+          "-1.23",
+          "待归类 2.00"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.604353",
+      "updated_at": "2027-01-01T15:24:38.604356"
+    },
+    {
+      "id": 583,
+      "code": "EN-COMPARE-003",
+      "name": "集团2026年9月与11月账单差额（缺户）",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "集团2026-09与2026-11账单差额",
+      "expected_answer": "【合成演示 · PARTIAL】集团 2026-09→2026-11 对账：2026-09 覆盖 1/2、2026-11 覆盖 2/2；缺失账户不能按零费用计算，暂不提供总额或差额。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "PARTIAL",
+          "集团",
+          "2026-09",
+          "2026-11",
+          "1/2",
+          "缺失账户不能按零费用计算",
+          "暂不提供总额或差额"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.513989",
+      "updated_at": "2027-01-01T15:24:38.513991"
+    },
+    {
+      "id": 582,
+      "code": "EN-COMPARE-002",
+      "name": "集团2026年9月到10月费用变化（缺户）",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "集团2026-09到2026-10费用变化",
+      "expected_answer": "【合成演示 · PARTIAL】集团 2026-09→2026-10 对账：2026-09 覆盖 1/2、2026-10 覆盖 2/2；缺失账户不能按零费用计算，暂不提供总额或差额。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "PARTIAL",
+          "集团",
+          "2026-09",
+          "2026-10",
+          "1/2",
+          "缺失账户不能按零费用计算",
+          "暂不提供总额或差额"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.502761",
+      "updated_at": "2027-01-01T15:24:38.502764"
+    },
+    {
+      "id": 581,
+      "code": "EN-COMPARE-001",
+      "name": "集团2026年10月与11月对账",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "集团2026-10与2026-11对账",
+      "expected_answer": "【合成演示 · OK】集团 2026-10→2026-11 对账：后期减前期 25.77 元（190.00→215.77）；月租 20.00、用量费 5.00、冲正 -1.23、待归类 2.00；部分解释，待归类金额暂无法归因。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "集团",
+          "2026-10",
+          "2026-11",
+          "25.77",
+          "月租 20.00",
+          "用量费 5.00",
+          "-1.23",
+          "待归类 2.00"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.495082",
+      "updated_at": "2027-01-01T15:24:38.495084"
+    },
+    {
+      "id": 580,
+      "code": "EN-BILL-009",
+      "name": "西区2026年9月账单（无已出账记录）",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "查一下西区2026年9月的账单",
+      "expected_answer": "【合成演示 · PARTIAL】缺少可核对的已出账记录，不能按零费用处理。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "PARTIAL",
+          "缺少可核对的已出账记录",
+          "不能按零费用处理"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.491519",
+      "updated_at": "2027-01-01T15:24:38.491522"
+    },
+    {
+      "id": 579,
+      "code": "EN-BILL-008",
+      "name": "西区2026年10月账单",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "帮我查一下西区2026-10的账单",
+      "expected_answer": "【合成演示 · OK】西区 2026-10 账单：覆盖 1/1，合计 80.00 元；账户 B 80.00 元；凭据 INV-202610-B@1。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "西区",
+          "2026-10",
+          "1/1",
+          "80.00",
+          "INV-202610-B@1"
+        ],
+        "must_not_contain": [
+          "CLARIFY",
+          "PARTIAL"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.400406",
+      "updated_at": "2027-01-01T15:24:38.400408"
+    },
+    {
+      "id": 578,
+      "code": "EN-BILL-007",
+      "name": "西区2026年11月费用明细",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "查一下西区2026年11月的费用明细",
+      "expected_answer": "【合成演示 · OK】西区 2026-11 账单：覆盖 1/1，合计 80.00 元；账户 B 80.00 元；凭据 INV-202611-B@1。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "西区",
+          "2026-11",
+          "1/1",
+          "80.00",
+          "INV-202611-B@1"
+        ],
+        "must_not_contain": [
+          "CLARIFY",
+          "PARTIAL"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.391334",
+      "updated_at": "2027-01-01T15:24:38.391335"
+    },
+    {
+      "id": 577,
+      "code": "EN-BILL-006",
+      "name": "东区2026年9月账单",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "帮我查一下东区2026年9月的账单",
+      "expected_answer": "【合成演示 · OK】东区 2026-09 账单：覆盖 1/1，合计 110.00 元；账户 A 110.00 元；凭据 INV-202609-A@1。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "东区",
+          "2026-09",
+          "1/1",
+          "110.00",
+          "INV-202609-A@1"
+        ],
+        "must_not_contain": [
+          "CLARIFY",
+          "PARTIAL"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.389546",
+      "updated_at": "2027-01-01T15:24:38.389548"
+    },
+    {
+      "id": 576,
+      "code": "EN-BILL-005",
+      "name": "东区2026年10月账单",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "请问东区2026年10月的账单",
+      "expected_answer": "【合成演示 · OK】东区 2026-10 账单：覆盖 1/1，合计 110.00 元；账户 A 110.00 元；凭据 INV-202610-A@1。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "东区",
+          "2026-10",
+          "1/1",
+          "110.00",
+          "INV-202610-A@1"
+        ],
+        "must_not_contain": [
+          "CLARIFY",
+          "PARTIAL"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.380996",
+      "updated_at": "2027-01-01T15:24:38.381000"
+    },
+    {
+      "id": 573,
+      "code": "EN-BILL-002",
+      "name": "集团2026年10月已出账单",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "集团2026-10已出账单",
+      "expected_answer": "【合成演示 · OK】集团 2026-10 账单：覆盖 2/2，合计 190.00 元；账户 A 110.00 元，账户 B 80.00 元；凭据 INV-202610-A@1、INV-202610-B@1。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "集团",
+          "2026-10",
+          "2/2",
+          "190.00",
+          "INV-202610-A@1",
+          "INV-202610-B@1"
+        ],
+        "must_not_contain": [
+          "CLARIFY",
+          "PARTIAL"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.269982",
+      "updated_at": "2027-01-01T15:24:38.269983"
+    },
+    {
+      "id": 575,
+      "code": "EN-BILL-003",
+      "name": "集团2026年9月费用明细（缺户）",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "集团2026年09月费用明细",
+      "expected_answer": "【合成演示 · PARTIAL】集团 2026-09 账单：覆盖 1/2，账户 A 110.00 元（凭据 INV-202609-A@1）；缺失账户不能按零费用计算，暂不提供总额或差额。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "PARTIAL",
+          "集团",
+          "2026-09",
+          "1/2",
+          "110.00",
+          "INV-202609-A@1",
+          "缺失账户不能按零费用计算",
+          "暂不提供总额或差额"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.269063",
+      "updated_at": "2027-01-01T15:24:38.269064"
+    },
+    {
+      "id": 574,
+      "code": "EN-BILL-004",
+      "name": "东区2026年11月账单",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "东区2026年11月的账单",
+      "expected_answer": "【合成演示 · OK】东区 2026-11 账单：覆盖 1/1，合计 135.77 元；账户 A 135.77 元（月租 120.00、用量费 15.00、冲正 -1.23、待归类 2.00）；凭据 INV-202611-A@1。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "东区",
+          "2026-11",
+          "1/1",
+          "135.77",
+          "INV-202611-A@1"
+        ],
+        "must_not_contain": [
+          "CLARIFY",
+          "PARTIAL"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.268503",
+      "updated_at": "2027-01-01T15:24:38.268504"
+    },
+    {
+      "id": 572,
+      "code": "EN-BILL-001",
+      "name": "集团2026年11月账单",
+      "description": "Atlas 真实评测用例 · suite=enterprise · source=runtime/integration/enterprise-usage-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "真实用户",
+        "月度账单",
+        "企业问账",
+        "标准问法"
+      ],
+      "environment_id": 32,
+      "request_variables": {},
+      "query": "帮我查一下集团2026年11月的账单",
+      "expected_answer": "【合成演示 · OK】集团 2026-11 账单：覆盖 2/2，合计 215.77 元；账户 A 135.77 元（月租 120.00、用量费 15.00、冲正 -1.23、待归类 2.00），账户 B 80.00 元；凭据 INV-202611-A@1、INV-202611-B@1。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OK",
+          "集团",
+          "2026-11",
+          "2/2",
+          "215.77",
+          "INV-202611-A@1",
+          "INV-202611-B@1"
+        ],
+        "must_not_contain": [
+          "CLARIFY",
+          "PARTIAL"
+        ]
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T15:24:38.267698",
+      "updated_at": "2027-01-01T15:24:38.267701"
+    },
+    {
+      "id": 571,
+      "code": "SMOKE-MOCK-001",
+      "name": "冒烟：内置Mock账单查询（DeepSeek裁判）",
+      "description": "平台全链路冒烟用例：内置 mock target + 真实 DeepSeek 裁判 + 规则硬校验",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P2",
+      "tags": [
+        "SMOKE",
+        "MOCK"
+      ],
+      "environment_id": 31,
+      "request_variables": {},
+      "query": "查询13800138000本月的账单",
+      "expected_answer": "按最近一期账期 2026-10 口径，手机号 13800138000 的账单总额为 ¥268.50，共 4 项费用。",
+      "expected_rules": {
+        "amounts": [
+          {
+            "label": "账单总额",
+            "value": 268.5,
+            "tolerance": 0.01,
+            "aliases": [
+              "账单总额",
+              "bill_total"
+            ],
+            "require_name": false
+          }
+        ],
+        "counts": [],
+        "dates": [],
+        "must_contain": [],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:38:51.961229",
+      "updated_at": "2027-01-01T14:38:51.961231"
+    },
+    {
+      "id": 273,
+      "code": "CYPHER-REAL-073",
+      "name": "真实场景 · 账单金额构成",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "口语表达"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "帮我看下 CUS_002 的账单金额是怎么构成的",
+      "expected_answer": "客户 CUS_002 的账单 INV_002 金额 59.00 元，由账单行 INV_002 的费用项 CHA_002（59.00 元）构成。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "INV_002",
+          "CHA_002",
+          "59.00"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.703405",
+      "updated_at": "2027-01-01T14:37:43.703408"
+    },
+    {
+      "id": 272,
+      "code": "CYPHER-REAL-072",
+      "name": "真实场景 · 多账单费用项",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "口语表达"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "账单 INV_001 和 INV_002 的费用项分别是什么？",
+      "expected_answer": "账单 INV_001 的费用项为 CHA_001（29.50 元），账单 INV_002 的费用项为 CHA_002（59.00 元）。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CHA_001",
+          "CHA_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.668937",
+      "updated_at": "2027-01-01T14:37:43.668939"
+    },
+    {
+      "id": 271,
+      "code": "CYPHER-REAL-071",
+      "name": "真实场景 · 账户余额口语",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "口语表达"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "查下 BIL_001 的余额都放哪了",
+      "expected_answer": "账户 BIL_001 的余额账本为 BAL_001，金额 29.50 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "BAL_001",
+          "29.50"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.647966",
+      "updated_at": "2027-01-01T14:37:43.647968"
+    },
+    {
+      "id": 270,
+      "code": "CYPHER-REAL-070",
+      "name": "真实场景 · 争议根因缩写",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "口语表达"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "DIS_001 根因",
+      "expected_answer": "争议案件 DIS_001 的根因标签为 ROO_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "ROO_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.612745",
+      "updated_at": "2027-01-01T14:37:43.612747"
+    },
+    {
+      "id": 269,
+      "code": "CYPHER-REAL-069",
+      "name": "真实场景 · 账单税费口语",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "口语表达"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "账单INV_001的税是多少",
+      "expected_answer": "账单 INV_001 的税费行为 TAX_001，金额 29.50 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "TAX_001",
+          "29.50"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.577013",
+      "updated_at": "2027-01-01T14:37:43.577015"
+    },
+    {
+      "id": 268,
+      "code": "CYPHER-REAL-068",
+      "name": "真实场景 · 号码超套口语",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "口语表达"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "SUB_002 超了多少？",
+      "expected_answer": "用户号码 SUB_002 的超套事件为 OVE_002，超套金额 59.00 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OVE_002",
+          "59.00"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.542531",
+      "updated_at": "2027-01-01T14:37:43.542533"
+    },
+    {
+      "id": 267,
+      "code": "CYPHER-REAL-067",
+      "name": "真实场景 · 客户名下号码口语",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "口语表达"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "CUS_001 这个客户名下有哪几个号码？",
+      "expected_answer": "客户 CUS_001 名下的用户号码为 SUB_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "SUB_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.521104",
+      "updated_at": "2027-01-01T14:37:43.521106"
+    },
+    {
+      "id": 266,
+      "code": "CYPHER-REAL-066",
+      "name": "真实场景 · 口语业务编号查收费明细",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "口语表达"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "帮我看下NO-INV-2026-0002这单子的收费明细",
+      "expected_answer": "账单 INV_002 的费用项为 CHA_002，金额 59.00 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CHA_002",
+          "59.00"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.491644",
+      "updated_at": "2027-01-01T14:37:43.491647"
+    },
+    {
+      "id": 265,
+      "code": "CYPHER-REAL-065",
+      "name": "真实场景 · 套餐资费阶梯规则",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "复杂多跳"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "产品套餐 PRO_002 的资费计划对应的阶梯规则是什么？",
+      "expected_answer": "产品套餐 PRO_002 的资费计划对应的阶梯规则为 TIE_002。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "TIE_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.454697",
+      "updated_at": "2027-01-01T14:37:43.454699"
+    },
+    {
+      "id": 264,
+      "code": "CYPHER-REAL-064",
+      "name": "真实场景 · 余额账本抵扣优先级",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "复杂多跳"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "账户 BIL_002 的余额账本对应什么抵扣优先级规则？",
+      "expected_answer": "账户 BIL_002 的余额账本 BAL_002 对应抵扣优先级规则 CON_002。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CON_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.425088",
+      "updated_at": "2027-01-01T14:37:43.425090"
+    },
+    {
+      "id": 263,
+      "code": "CYPHER-REAL-063",
+      "name": "真实场景 · 应收项账龄分桶",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "复杂多跳"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "应收项 REC_001 计入的账龄分桶是哪个？",
+      "expected_answer": "应收项 REC_001 计入账龄分桶 AGI_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "AGI_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.403319",
+      "updated_at": "2027-01-01T14:37:43.403320"
+    },
+    {
+      "id": 262,
+      "code": "CYPHER-REAL-062",
+      "name": "真实场景 · 客户名下用户号码",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "复杂多跳"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "客户 CUS_002 名下的用户号码是哪个？",
+      "expected_answer": "客户 CUS_002 名下的用户号码为 SUB_002。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "SUB_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.369183",
+      "updated_at": "2027-01-01T14:37:43.369184"
+    },
+    {
+      "id": 261,
+      "code": "CYPHER-REAL-061",
+      "name": "真实场景 · 投诉工单争议明细",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "复杂多跳"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "投诉工单 DIS_001 的争议明细是什么？",
+      "expected_answer": "投诉工单 DIS_001 的争议明细为 DisputeLineItem DIS_001，金额 29.50 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "DIS_001",
+          "DisputeLineItem"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.334632",
+      "updated_at": "2027-01-01T14:37:43.334634"
+    },
+    {
+      "id": 260,
+      "code": "CYPHER-REAL-060",
+      "name": "真实场景 · 账单应收项核销分摊",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "复杂多跳"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "账单 INV_002 的应收项对应的核销分摊记录是哪条？",
+      "expected_answer": "账单 INV_002 的应收项对应的核销分摊记录为 PAY_002。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "PAY_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.306431",
+      "updated_at": "2027-01-01T14:37:43.306434"
+    },
+    {
+      "id": 259,
+      "code": "CYPHER-REAL-059",
+      "name": "真实场景 · 客户套餐兼容规则",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "复杂多跳"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "客户 CUS_001 的套餐兼容规则是什么？",
+      "expected_answer": "客户 CUS_001 的套餐兼容规则为 OFF_001（关联套餐 PRO_001、用户 SUB_001）。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OFF_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.262488",
+      "updated_at": "2027-01-01T14:37:43.262490"
+    },
+    {
+      "id": 258,
+      "code": "CYPHER-REAL-058",
+      "name": "真实场景 · 客户信用敞口",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "复杂多跳"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "客户 CUS_002 的信用档案下信用敞口是多少？",
+      "expected_answer": "客户 CUS_002 的信用档案下信用敞口为 CRE_002，金额 59.00 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CRE_002",
+          "59.00"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.235243",
+      "updated_at": "2027-01-01T14:37:43.235245"
+    },
+    {
+      "id": 257,
+      "code": "CYPHER-REAL-057",
+      "name": "真实场景 · 账户合同下订阅",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "复杂多跳"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "账户 BIL_001 受合同约束，合同下有哪些订阅？",
+      "expected_answer": "账户 BIL_001 的合同 CON_001 下订阅为 SUB_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "SUB_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.201611",
+      "updated_at": "2027-01-01T14:37:43.201613"
+    },
+    {
+      "id": 256,
+      "code": "CYPHER-REAL-056",
+      "name": "真实场景 · 账户交易结算批次",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "复杂多跳"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "账户 BIL_001 的资金交易落在哪个结算批次？",
+      "expected_answer": "账户 BIL_001 的资金交易落在结算批次 SET_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "SET_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.182611",
+      "updated_at": "2027-01-01T14:37:43.182612"
+    },
+    {
+      "id": 255,
+      "code": "CYPHER-REAL-055",
+      "name": "真实场景 · 号码用量汇总详单批次",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "复杂多跳"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "用户号码 SUB_001 的用量汇总对应哪批详单？",
+      "expected_answer": "用户号码 SUB_001 的用量汇总 USA_001 对应详单批次 CDR_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CDR_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.158430",
+      "updated_at": "2027-01-01T14:37:43.158432"
+    },
+    {
+      "id": 254,
+      "code": "CYPHER-REAL-054",
+      "name": "真实场景 · 客户账单应收项账龄",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "复杂多跳"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "客户 CUS_001 的账单产生的应收项对应的账龄分桶是什么？",
+      "expected_answer": "客户 CUS_001 的应收项对应的账龄分桶为 AGI_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "AGI_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:43.132025",
+      "updated_at": "2027-01-01T14:37:43.132026"
+    },
+    {
+      "id": 231,
+      "code": "CYPHER-REAL-031",
+      "name": "真实场景 · 折扣分摊金额核对",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "金额核对"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "账单 INV_002 的折扣分摊是 59 元吗？",
+      "expected_answer": "账单 INV_002 的折扣分摊 DIS_002 金额为 59.00 元，与所给 59 元一致。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "DIS_002",
+          "59.00",
+          "一致"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:42.269620",
+      "updated_at": "2027-01-01T14:37:42.269622"
+    },
+    {
+      "id": 230,
+      "code": "CYPHER-REAL-030",
+      "name": "真实场景 · 超套金额核对不一致",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "金额核对"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "用户 SUB_001 的超套金额是 30 元吗？",
+      "expected_answer": "用户 SUB_001 的超套金额实际为 29.50 元，与所给 30 元不一致，差额 0.50 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "SUB_001",
+          "29.50",
+          "不一致"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:42.241877",
+      "updated_at": "2027-01-01T14:37:42.241879"
+    },
+    {
+      "id": 229,
+      "code": "CYPHER-REAL-029",
+      "name": "真实场景 · 核销分摊金额确认",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "金额核对"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "核销分摊 PAY_001 金额是 29.50 元吗",
+      "expected_answer": "核销分摊 PAY_001 实际金额 29.50 元，与所给 29.50 元一致。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "PAY_001",
+          "29.50",
+          "一致"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:42.201675",
+      "updated_at": "2027-01-01T14:37:42.201677"
+    },
+    {
+      "id": 228,
+      "code": "CYPHER-REAL-028",
+      "name": "真实场景 · 应收项金额确认",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "金额核对"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "应收项 REC_002 金额 59.00 帮我确认下",
+      "expected_answer": "应收项 REC_002 实际金额 59.00 元，与所给 59.00 元一致。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "REC_002",
+          "59.00",
+          "一致"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:42.184240",
+      "updated_at": "2027-01-01T14:37:42.184242"
+    },
+    {
+      "id": 227,
+      "code": "CYPHER-REAL-027",
+      "name": "真实场景 · 税费行金额核对",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "金额核对"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "税费行 TAX_001 金额 29.5 元准确吗",
+      "expected_answer": "税费行 TAX_001 实际金额 29.50 元，与所给 29.5 元一致。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "TAX_001",
+          "29.50",
+          "一致"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:42.154597",
+      "updated_at": "2027-01-01T14:37:42.154599"
+    },
+    {
+      "id": 226,
+      "code": "CYPHER-REAL-026",
+      "name": "真实场景 · 费用项金额核对",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "金额核对"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "费用项 CHA_002 收了 59 元，对不对？",
+      "expected_answer": "费用项 CHA_002 实际金额 59.00 元，与所给 59 元一致。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CHA_002",
+          "59.00",
+          "一致"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:42.125932",
+      "updated_at": "2027-01-01T14:37:42.125934"
+    },
+    {
+      "id": 225,
+      "code": "CYPHER-REAL-025",
+      "name": "真实场景 · 账单金额核对不一致",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "金额核对"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "客户说账单金额应该是 50 元，帮我核对账单 INV_002",
+      "expected_answer": "账单 INV_002 实际金额 59.00 元，与所给 50 元不一致，相差 9.00 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "INV_002",
+          "59.00",
+          "不一致"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:42.088014",
+      "updated_at": "2027-01-01T14:37:42.088016"
+    },
+    {
+      "id": 224,
+      "code": "CYPHER-REAL-024",
+      "name": "真实场景 · 业务编号账单金额核对一致",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "金额核对"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "账单 NO-INV-2026-0002 金额是 59 元吧？帮我核对下",
+      "expected_answer": "账单 INV_002 实际金额 59.00 元，与所给 59 元一致，差额 0.00 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "INV_002",
+          "59.00",
+          "一致"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:42.069724",
+      "updated_at": "2027-01-01T14:37:42.069727"
+    },
+    {
+      "id": 223,
+      "code": "CYPHER-REAL-023",
+      "name": "真实场景 · 最近超套号码清单",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "清单筛选"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "帮我看看最近有哪些号码发生了超套，超套金额多少？",
+      "expected_answer": "发生超套的号码为 SUB_001（超套事件 OVE_001，29.50 元）和 SUB_002（超套事件 OVE_002，59.00 元）。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "SUB_001",
+          "SUB_002",
+          "29.50",
+          "59.00"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:42.037701",
+      "updated_at": "2027-01-01T14:37:42.037703"
+    },
+    {
+      "id": 222,
+      "code": "CYPHER-REAL-022",
+      "name": "真实场景 · 金额超过 29.5 的费用项",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "清单筛选"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "帮我列出金额超过 29.5 元的费用项有哪些",
+      "expected_answer": "金额超过 29.5 元的费用项为 CHA_002（59.00 元）和 CHA_003（88.50 元）。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CHA_002",
+          "CHA_003"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:42.009482",
+      "updated_at": "2027-01-01T14:37:42.009485"
+    },
+    {
+      "id": 221,
+      "code": "CYPHER-REAL-021",
+      "name": "真实场景 · 金额最低账单",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "清单筛选"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "账单里金额最小的那张是多少钱？",
+      "expected_answer": "金额最小的账单是 INV_001，金额 29.50 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "INV_001",
+          "29.50"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.969538",
+      "updated_at": "2027-01-01T14:37:41.969542"
+    },
+    {
+      "id": 220,
+      "code": "CYPHER-REAL-020",
+      "name": "真实场景 · ENTERPRISE 客户",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "清单筛选"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "客户里 ENTERPRISE 类型的有哪几个？",
+      "expected_answer": "ENTERPRISE 类型客户为 CUS_002。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CUS_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.949799",
+      "updated_at": "2027-01-01T14:37:41.949802"
+    },
+    {
+      "id": 219,
+      "code": "CYPHER-REAL-019",
+      "name": "真实场景 · SUSPENDED 应收项",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "清单筛选"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "哪些应收项是 SUSPENDED 状态？",
+      "expected_answer": "SUSPENDED 状态的应收项为 REC_003。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "REC_003"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.915929",
+      "updated_at": "2027-01-01T14:37:41.915931"
+    },
+    {
+      "id": 218,
+      "code": "CYPHER-REAL-018",
+      "name": "真实场景 · 争议案件计数",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "清单筛选"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "现在有多少条争议案件？",
+      "expected_answer": "争议案件共 3 条。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "3"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.891256",
+      "updated_at": "2027-01-01T14:37:41.891258"
+    },
+    {
+      "id": 217,
+      "code": "CYPHER-REAL-017",
+      "name": "真实场景 · ACTIVE 收费项目",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "清单筛选"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "列出所有 ACTIVE 状态的收费项目",
+      "expected_answer": "ACTIVE 状态的收费项目为 CHA_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CHA_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.851387",
+      "updated_at": "2027-01-01T14:37:41.851389"
+    },
+    {
+      "id": 216,
+      "code": "CYPHER-REAL-016",
+      "name": "真实场景 · 订了 PENDING 套餐的号码",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "清单筛选"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "哪些用户号码订的是 PENDING 状态的套餐？",
+      "expected_answer": "订购 PENDING 套餐的号码为 SUB_002（套餐 PRO_002）。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "SUB_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.833978",
+      "updated_at": "2027-01-01T14:37:41.833981"
+    },
+    {
+      "id": 215,
+      "code": "CYPHER-REAL-015",
+      "name": "真实场景 · 金额前三账单",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "清单筛选"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "把金额排前三的账单列出来",
+      "expected_answer": "金额前三的账单为 INV_003（88.50 元）、INV_002（59.00 元）、INV_001（29.50 元）。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "INV_003",
+          "INV_002",
+          "INV_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.790519",
+      "updated_at": "2027-01-01T14:37:41.790520"
+    },
+    {
+      "id": 214,
+      "code": "CYPHER-REAL-014",
+      "name": "真实场景 · 金额最高账单",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "清单筛选"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "金额最高的那张账单是哪张？",
+      "expected_answer": "金额最高的账单是 INV_003，金额 88.50 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "INV_003",
+          "88.50"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.773861",
+      "updated_at": "2027-01-01T14:37:41.773864"
+    },
+    {
+      "id": 213,
+      "code": "CYPHER-REAL-013",
+      "name": "真实场景 · PENDING 客户计数",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "清单筛选"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "PENDING 状态的客户有几个？",
+      "expected_answer": "PENDING 状态的客户共 1 个。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "1"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.723448",
+      "updated_at": "2027-01-01T14:37:41.723450"
+    },
+    {
+      "id": 212,
+      "code": "CYPHER-REAL-012",
+      "name": "真实场景 · 金额大于 50 的账单",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "清单筛选"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "帮我看看金额大于 50 元的账单有哪些？",
+      "expected_answer": "金额大于 50 元的账单为 INV_002（59.00 元）和 INV_003（88.50 元）。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "INV_002",
+          "INV_003"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.702923",
+      "updated_at": "2027-01-01T14:37:41.702925"
+    },
+    {
+      "id": 211,
+      "code": "CYPHER-REAL-011",
+      "name": "真实场景 · PENDING 状态账单清单",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "清单筛选"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "现在有哪些账单是 PENDING 状态的？列一下",
+      "expected_answer": "PENDING 状态的账单为 INV_002。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "INV_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.668423",
+      "updated_at": "2027-01-01T14:37:41.668424"
+    },
+    {
+      "id": 210,
+      "code": "CYPHER-REAL-010",
+      "name": "真实场景 · 业务编号税费行反查账单",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "业务编号"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "税费行 NO-TAX-2026-0001 对应哪个账单？",
+      "expected_answer": "税费行 TAX_001 对应账单 INV_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "INV_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.654825",
+      "updated_at": "2027-01-01T14:37:41.654827"
+    },
+    {
+      "id": 209,
+      "code": "CYPHER-REAL-009",
+      "name": "真实场景 · 业务编号信用额度查金额",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "业务编号"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "信用额度 NO-CRE-2026-0001 金额是多少？",
+      "expected_answer": "信用额度 CRE_001 金额 29.50 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CRE_001",
+          "29.50"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.605511",
+      "updated_at": "2027-01-01T14:37:41.605513"
+    },
+    {
+      "id": 208,
+      "code": "CYPHER-REAL-008",
+      "name": "真实场景 · 业务编号合同查里程碑",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "业务编号"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "合同 NO-CON-2026-0001 下有哪些里程碑？",
+      "expected_answer": "合同 NO-CON-2026-0001（CON_001）下的里程碑为 MIL_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "MIL_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.584999",
+      "updated_at": "2027-01-01T14:37:41.585000"
+    },
+    {
+      "id": 207,
+      "code": "CYPHER-REAL-007",
+      "name": "真实场景 · 业务编号余额账本查共享池",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "业务编号"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "余额账本 NO-BAL-2026-0002 关联的共享池是哪个？",
+      "expected_answer": "余额账本 NO-BAL-2026-0002（BAL_002）关联共享池 SHA_002。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "SHA_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.550707",
+      "updated_at": "2027-01-01T14:37:41.550709"
+    },
+    {
+      "id": 206,
+      "code": "CYPHER-REAL-006",
+      "name": "真实场景 · 业务编号套餐查资费阶梯",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "业务编号"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "套餐 NO-PRO-2026-0001 对应的资费计划和阶梯规则看一下",
+      "expected_answer": "套餐 PRO_001 对应资费计划 RAT_001、价格组件 PRI_001 与阶梯规则 TIE_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "RAT_001",
+          "PRI_001",
+          "TIE_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.542421",
+      "updated_at": "2027-01-01T14:37:41.542423"
+    },
+    {
+      "id": 205,
+      "code": "CYPHER-REAL-005",
+      "name": "真实场景 · 业务编号号码查超套",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "业务编号"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "用户反馈话费偏大，号码 NO-SUB-2026-0001 名下有没有超套事件？",
+      "expected_answer": "号码 SUB_001 名下有超套事件 OVE_001，超套金额 29.50 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OVE_001",
+          "29.50"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.491054",
+      "updated_at": "2027-01-01T14:37:41.491057"
+    },
+    {
+      "id": 204,
+      "code": "CYPHER-REAL-004",
+      "name": "真实场景 · 业务编号催收案件查客户",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "业务编号"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "催收案件 NO-DUN-2026-0001 对应的客户是谁？",
+      "expected_answer": "催收案件 DUN_001 对应的客户是 CUS_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CUS_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.465828",
+      "updated_at": "2027-01-01T14:37:41.465830"
+    },
+    {
+      "id": 203,
+      "code": "CYPHER-REAL-003",
+      "name": "真实场景 · 业务编号查应收是否催收",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "业务编号"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "编号 NO-REC-2026-0002 的应收项触发催收了吗？",
+      "expected_answer": "应收项 REC_002 已触发催收，对应催收案件 DUN_002。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "DUN_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.434011",
+      "updated_at": "2027-01-01T14:37:41.434013"
+    },
+    {
+      "id": 202,
+      "code": "CYPHER-REAL-002",
+      "name": "真实场景 · 业务编号查投诉根因",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "业务编号"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "投诉单 NO-DIS-2026-0001 的根因标签是什么？客服要回访",
+      "expected_answer": "投诉单 DIS_001 的根因标签为 ROO_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "ROO_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.426292",
+      "updated_at": "2027-01-01T14:37:41.426294"
+    },
+    {
+      "id": 201,
+      "code": "CYPHER-REAL-001",
+      "name": "真实场景 · 业务编号查账单费用项",
+      "description": "Atlas 真实评测用例 · suite=cypher-real · source=atlas-platform/test-suite/integration/cypher-real-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "真实场景",
+        "业务编号"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "帮我看下账单 NO-INV-2026-0002 的费用项，客户说收费不对",
+      "expected_answer": "账单 INV_002 的费用项为 CHA_002，金额 59.00 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CHA_002",
+          "59.00"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.379088",
+      "updated_at": "2027-01-01T14:37:41.379090"
+    },
+    {
+      "id": 200,
+      "code": "CYPHER-BIZ-025",
+      "name": "业务场景 · 账户合同下的里程碑",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "余额/信用/合同"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "客户就合同履约进度提出询问，请核查约束账户 BIL_001 的合同下有哪些里程碑。",
+      "expected_answer": "约束账户 BIL_001 的合同 CON_001 下有里程碑 MIL_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "MIL_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.347009",
+      "updated_at": "2027-01-01T14:37:41.347011"
+    },
+    {
+      "id": 199,
+      "code": "CYPHER-BIZ-024",
+      "name": "业务场景 · 余额账本关联共享池",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "余额/信用/合同"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "集团客户咨询家庭共享余额，请核查账户 BIL_002 的余额账本关联的共享池。",
+      "expected_answer": "账户 BIL_002 的余额账本 BAL_002 关联共享池 SHA_002。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "SHA_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.323334",
+      "updated_at": "2027-01-01T14:37:41.323336"
+    },
+    {
+      "id": 198,
+      "code": "CYPHER-BIZ-023",
+      "name": "业务场景 · 余额账本抵扣优先级",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "余额/信用/合同"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "账户 BIL_001 的余额抵扣顺序需要核实，请查询该账户余额账本对应的抵扣优先级规则。",
+      "expected_answer": "账户 BIL_001 的余额账本为 BAL_001，对应的抵扣优先级规则为 CON_001（优先级 1）。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "BAL_001",
+          "CON_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.305846",
+      "updated_at": "2027-01-01T14:37:41.305849"
+    },
+    {
+      "id": 197,
+      "code": "CYPHER-BIZ-022",
+      "name": "业务场景 · 客户信用敞口",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "余额/信用/合同"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "客户 CUS_002 申请提高授信，请核查其信用档案下的信用敞口及金额。",
+      "expected_answer": "客户 CUS_002 信用档案下的信用敞口为 CRE_002，金额 59.00 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CRE_002",
+          "59.00"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.258326",
+      "updated_at": "2027-01-01T14:37:41.258328"
+    },
+    {
+      "id": 196,
+      "code": "CYPHER-BIZ-021",
+      "name": "业务场景 · 客户信用额度",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "余额/信用/合同"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "信控经理核查客户 CUS_001 的授信情况，请查询其信用档案下的信用额度及金额。",
+      "expected_answer": "客户 CUS_001 信用档案下的信用额度为 CRE_001，金额 29.50 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CRE_001",
+          "29.50"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.220835",
+      "updated_at": "2027-01-01T14:37:41.220837"
+    },
+    {
+      "id": 195,
+      "code": "CYPHER-BIZ-020",
+      "name": "业务场景 · 账单逾期到催收步骤",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "账单明细与金额对账"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "客服接到账单 INV_002 的逾期来电，请核查该账单的应收项触发的催收案件及催收步骤。",
+      "expected_answer": "账单 INV_002 的应收项 REC_002 触发催收案件 DUN_002 及催收步骤 DUN_002。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "REC_002",
+          "DUN_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.196979",
+      "updated_at": "2027-01-01T14:37:41.196981"
+    },
+    {
+      "id": 194,
+      "code": "CYPHER-BIZ-019",
+      "name": "业务场景 · 账单收款核销分摊",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "账单明细与金额对账"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "出纳核对账单 INV_001 的收款去向，请查出该账单生成的应收项及对应的核销分摊记录。",
+      "expected_answer": "账单 INV_001 生成的应收项 REC_001 对应核销分摊记录 PAY_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "REC_001",
+          "PAY_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.192332",
+      "updated_at": "2027-01-01T14:37:41.192335"
+    },
+    {
+      "id": 193,
+      "code": "CYPHER-BIZ-018",
+      "name": "业务场景 · 账单折扣分摊及金额",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "账单明细与金额对账"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "营销活动对账单 INV_002 做了折扣分摊，请查询该账单的折扣分摊记录及金额。",
+      "expected_answer": "账单 INV_002 的折扣分摊记录为 DIS_002，金额 59.00 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "DIS_002",
+          "59.00"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.140210",
+      "updated_at": "2027-01-01T14:37:41.140212"
+    },
+    {
+      "id": 192,
+      "code": "CYPHER-BIZ-017",
+      "name": "业务场景 · 账单税费行及金额",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "账单明细与金额对账"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "财务核对账单 INV_001 的税费构成，请查询该账单对应的税费行及金额。",
+      "expected_answer": "账单 INV_001 的税费行为 TAX_001，金额 29.50 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "TAX_001",
+          "29.50"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.102231",
+      "updated_at": "2027-01-01T14:37:41.102233"
+    },
+    {
+      "id": 191,
+      "code": "CYPHER-BIZ-016",
+      "name": "业务场景 · 账单费用项及金额",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "账单明细与金额对账"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "客户对账单 INV_002 的收费有疑问，请核查该账单的费用项及金额。",
+      "expected_answer": "账单 INV_002 的账单行对应费用项 CHA_002，金额 59.00 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CHA_002",
+          "59.00"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.080292",
+      "updated_at": "2027-01-01T14:37:41.080294"
+    },
+    {
+      "id": 190,
+      "code": "CYPHER-BIZ-015",
+      "name": "业务场景 · 号码反查代付账户与客户",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "超套与资费核查"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "用户号码 SUB_001 办理代付变更，请反查为其付费的计费账户及所属客户。",
+      "expected_answer": "用户号码 SUB_001 的付费账户为 BIL_001，所属客户为 CUS_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "BIL_001",
+          "CUS_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.078676",
+      "updated_at": "2027-01-01T14:37:41.078678"
+    },
+    {
+      "id": 189,
+      "code": "CYPHER-BIZ-014",
+      "name": "业务场景 · 用量汇总的详单批次",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "超套与资费核查"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "计费稽核需要抽查用户号码 SUB_002 的用量明细，请找出其用量汇总对应的详单批次。",
+      "expected_answer": "用户号码 SUB_002 的用量汇总 USA_002 对应详单批次 CDR_002。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "CDR_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:41.022068",
+      "updated_at": "2027-01-01T14:37:41.022070"
+    },
+    {
+      "id": 188,
+      "code": "CYPHER-BIZ-013",
+      "name": "业务场景 · 号码套餐的套内额度",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "超套与资费核查"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "用户号码 SUB_002 咨询套餐权益，请查询其套餐授予的套内额度有哪些。",
+      "expected_answer": "用户号码 SUB_002 的套餐 PRO_002 授予的套内额度为 ALL_002。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "ALL_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:40.987918",
+      "updated_at": "2027-01-01T14:37:40.987920"
+    },
+    {
+      "id": 187,
+      "code": "CYPHER-BIZ-012",
+      "name": "业务场景 · 号码套餐到阶梯规则",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "超套与资费核查"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "计费运营需要核对用户号码 SUB_001 的套餐计费规则，请查出其资费计划、价格组件及阶梯规则。",
+      "expected_answer": "用户号码 SUB_001 的套餐 PRO_001 对应资费计划 RAT_001、价格组件 PRI_001、阶梯规则 TIE_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "RAT_001",
+          "PRI_001",
+          "TIE_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:40.967671",
+      "updated_at": "2027-01-01T14:37:40.967672"
+    },
+    {
+      "id": 186,
+      "code": "CYPHER-BIZ-011",
+      "name": "业务场景 · 用户号码超套事件与金额",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "超套与资费核查"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "用户号码 SUB_001 反映话费异常，请核查其用量汇总下是否产生了超套事件以及超套金额。",
+      "expected_answer": "用户号码 SUB_001 的用量汇总 USA_001 下产生了超套事件 OVE_001，超套金额 29.50 元。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "OVE_001",
+          "29.50"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:40.966931",
+      "updated_at": "2027-01-01T14:37:40.966932"
+    },
+    {
+      "id": 185,
+      "code": "CYPHER-BIZ-010",
+      "name": "业务场景 · 欠费呆账核销记录",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "欠费与催收链路"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "审计需要确认客户 CUS_001 的欠费是否已被核销，请查出应收项关联的呆账核销记录。",
+      "expected_answer": "客户 CUS_001 的应收项 REC_001 关联的呆账核销记录为 WRI_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "WRI_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:40.909966",
+      "updated_at": "2027-01-01T14:37:40.909968"
+    },
+    {
+      "id": 184,
+      "code": "CYPHER-BIZ-008",
+      "name": "业务场景 · 欠费应收项的核销分摊",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "欠费与催收链路"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "客户 CUS_002 对欠费有异议，请核查其账单产生的应收项被哪条核销分摊记录核销。",
+      "expected_answer": "客户 CUS_002 的账单 INV_002 生成的应收项 REC_002，由核销分摊记录 PAY_002 核销。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "PAY_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:40.868235",
+      "updated_at": "2027-01-01T14:37:40.868237"
+    },
+    {
+      "id": 183,
+      "code": "CYPHER-BIZ-009",
+      "name": "业务场景 · 催收案件反查客户",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "欠费与催收链路"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "催收专员需要联系欠费客户，请根据催收案件 DUN_002 反查该笔催收对应的客户。",
+      "expected_answer": "催收案件 DUN_002 对应的客户为 CUS_002。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "DUN_002",
+          "CUS_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:40.866078",
+      "updated_at": "2027-01-01T14:37:40.866080"
+    },
+    {
+      "id": 182,
+      "code": "CYPHER-BIZ-007",
+      "name": "业务场景 · 应收项触发的催收步骤",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "欠费与催收链路"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "应收项 REC_002 触发的催收案件及其催收步骤分别是什么？",
+      "expected_answer": "应收项 REC_002 触发的催收案件为 DUN_002，对应催收步骤为 DUN_002。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "REC_002",
+          "DUN_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:40.857114",
+      "updated_at": "2027-01-01T14:37:40.857117"
+    },
+    {
+      "id": 181,
+      "code": "CYPHER-BIZ-006",
+      "name": "业务场景 · 客户欠费到催收步骤",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "欠费与催收链路"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "客户 CUS_001 的账单长期未结清，请核查这笔欠费触发的催收案件当前处在哪个催收步骤。",
+      "expected_answer": "客户 CUS_001 的欠费触发的催收案件为 DUN_001，对应催收步骤为 DUN_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "DUN_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:40.801002",
+      "updated_at": "2027-01-01T14:37:40.801004"
+    },
+    {
+      "id": 180,
+      "code": "CYPHER-BIZ-005",
+      "name": "业务场景 · 客户被投诉账单的根因",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "投诉与争议溯源"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "客户 CUS_001 的账单被投诉，请从客户出发找到被投诉账单对应的投诉工单及根因标签，用于回访解释。",
+      "expected_answer": "客户 CUS_001 名下账单 INV_001 对应的投诉工单为 DIS_001，根因标签为 ROO_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "DIS_001",
+          "ROO_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:40.770326",
+      "updated_at": "2027-01-01T14:37:40.770329"
+    },
+    {
+      "id": 179,
+      "code": "CYPHER-BIZ-004",
+      "name": "业务场景 · 投诉账单到催收案件",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "投诉与争议溯源"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "投诉工单 DIS_002 指向的账单若逾期未结清会进入催收；请查出该账单生成的应收项以及对应的催收案件。",
+      "expected_answer": "投诉工单 DIS_002 指向账单 INV_002，其生成的应收项为 REC_002，触发的催收案件为 DUN_002。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "REC_002",
+          "DUN_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:40.732322",
+      "updated_at": "2027-01-01T14:37:40.732324"
+    },
+    {
+      "id": 178,
+      "code": "CYPHER-BIZ-003",
+      "name": "业务场景 · 反查投诉账单的工单与根因",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "投诉与争议溯源"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "账单 INV_001 近期被客户投诉，请反查指向这张账单的投诉工单及其根因标签。",
+      "expected_answer": "指向账单 INV_001 的投诉工单为 DIS_001，对应根因标签为 ROO_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "DIS_001",
+          "ROO_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:40.699546",
+      "updated_at": "2027-01-01T14:37:40.699549"
+    },
+    {
+      "id": 177,
+      "code": "CYPHER-BIZ-001",
+      "name": "业务场景 · 投诉工单追溯到账单费用项",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "投诉与争议溯源"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "客服接到投诉工单 DIS_001，反映账单收费异常；请从该投诉工单追溯被投诉的账单、账单行及其费用项。",
+      "expected_answer": "投诉工单 DIS_001 指向账单 INV_001，其账单行 INV_001 下的费用项为 CHA_001。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "INV_001",
+          "CHA_001"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:40.660328",
+      "updated_at": "2027-01-01T14:37:40.660330"
+    },
+    {
+      "id": 176,
+      "code": "CYPHER-BIZ-002",
+      "name": "业务场景 · 投诉工单归档查根因标签",
+      "description": "Atlas 真实评测用例 · suite=cypher · source=atlas-platform/test-suite/integration/cypher-biz-cases.mjs",
+      "case_type": "SINGLE",
+      "status": "ACTIVE",
+      "priority": "P1",
+      "tags": [
+        "CypherAgent",
+        "业务场景",
+        "投诉与争议溯源"
+      ],
+      "environment_id": 24,
+      "request_variables": {},
+      "query": "投诉工单 DIS_002 需要归档，请查清该投诉对应的根因标签是什么。",
+      "expected_answer": "投诉工单 DIS_002 对应的根因标签为 ROO_002（RootCauseTag_示例_2）。",
+      "expected_rules": {
+        "amounts": [],
+        "counts": [],
+        "dates": [],
+        "must_contain": [
+          "ROO_002"
+        ],
+        "must_not_contain": []
+      },
+      "turns": null,
+      "fail_fast": false,
+      "judge_model_ids": [
+        10
+      ],
+      "judge_strategy": "AVG",
+      "pass_threshold": null,
+      "grading_mode": "LEGACY",
+      "current_version": 1,
+      "custom_fields": {},
+      "created_by": "admin",
+      "updated_by": "admin",
+      "created_at": "2027-01-01T14:37:40.659525",
+      "updated_at": "2027-01-01T14:37:40.659528"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 90,
+      "name": "Atlas Parallel Lab · DeepSeek planner · batch · 12 cases",
+      "description": "真实运行 AtlasParallel/EnterpriseRecall：agent-eval worker → Studio 2.3 asset → QuickJS workflow → 本地受信宿主（DeepSeek 规划、BGE 向量、五路检索、DuckDB/LadybugDB 核账）→ DeepSeek 裁判。Qwen3-4B 由 deepseek-flash 替代。",
+      "environment_id": 33,
+      "status": "COMPLETED",
+      "case_ids": [],
+      "concurrency": 2,
+      "qps_limit": 4,
+      "retry_on_env_error": false,
+      "max_env_retries": 0,
+      "schedule_type": "IMMEDIATE",
+      "total_cases": 12,
+      "created_at": "2027-01-02T17:07:17.840133",
+      "started_at": "2027-01-02T17:07:17.846502",
+      "finished_at": "2027-01-02T17:07:43.961631",
+      "created_by": "admin"
+    },
+    {
+      "id": 89,
+      "name": "Atlas Parallel Lab · DeepSeek planner · pilot · 1 cases",
+      "description": "真实运行 AtlasParallel/EnterpriseRecall：agent-eval worker → Studio 2.3 asset → QuickJS workflow → 本地受信宿主（DeepSeek 规划、BGE 向量、五路检索、DuckDB/LadybugDB 核账）→ DeepSeek 裁判。Qwen3-4B 由 deepseek-flash 替代。",
+      "environment_id": 33,
+      "status": "COMPLETED",
+      "case_ids": [],
+      "concurrency": 2,
+      "qps_limit": 4,
+      "retry_on_env_error": false,
+      "max_env_retries": 0,
+      "schedule_type": "IMMEDIATE",
+      "total_cases": 1,
+      "created_at": "2027-01-02T17:07:11.009929",
+      "started_at": "2027-01-02T17:07:11.026076",
+      "finished_at": "2027-01-02T17:07:13.625148",
+      "created_by": "admin"
+    },
+    {
+      "id": 88,
+      "name": "Atlas Parallel Lab · DeepSeek planner · pilot · 1 cases",
+      "description": "真实运行 AtlasParallel/EnterpriseRecall：agent-eval worker → Studio 2.3 asset → QuickJS workflow → 本地受信宿主（DeepSeek 规划、BGE 向量、五路检索、DuckDB/LadybugDB 核账）→ DeepSeek 裁判。Qwen3-4B 由 deepseek-flash 替代。",
+      "environment_id": 33,
+      "status": "COMPLETED",
+      "case_ids": [],
+      "concurrency": 2,
+      "qps_limit": 4,
+      "retry_on_env_error": false,
+      "max_env_retries": 0,
+      "schedule_type": "IMMEDIATE",
+      "total_cases": 1,
+      "created_at": "2027-01-02T17:06:57.702049",
+      "started_at": "2027-01-02T17:06:57.732145",
+      "finished_at": "2027-01-02T17:06:57.981422",
+      "created_by": "admin"
+    },
+    {
+      "id": 87,
+      "name": "Atlas Lab · real-usage · TELECOM-CYPHER-AGENT (76)",
+      "description": "真实运行 local Atlas lab：agent-eval worker → 被测环境 → DeepSeek 裁判；用例来自 suite-manifest.jsonl",
+      "environment_id": 24,
+      "status": "COMPLETED",
+      "case_ids": [],
+      "concurrency": 4,
+      "qps_limit": 8,
+      "retry_on_env_error": true,
+      "max_env_retries": 2,
+      "schedule_type": "IMMEDIATE",
+      "total_cases": 76,
+      "created_at": "2027-01-01T15:26:13.114333",
+      "started_at": "2027-01-01T15:26:13.130538",
+      "finished_at": "2027-01-01T15:27:57.287915",
+      "created_by": "admin"
+    },
+    {
+      "id": 86,
+      "name": "Atlas Lab · real-usage · STUDIO-ENTERPRISE-BILLING (24)",
+      "description": "真实运行 local Atlas lab：agent-eval worker → 被测环境 → DeepSeek 裁判；用例来自 suite-manifest.jsonl",
+      "environment_id": 32,
+      "status": "COMPLETED",
+      "case_ids": [],
+      "concurrency": 2,
+      "qps_limit": 4,
+      "retry_on_env_error": true,
+      "max_env_retries": 2,
+      "schedule_type": "IMMEDIATE",
+      "total_cases": 24,
+      "created_at": "2027-01-01T15:24:42.882514",
+      "started_at": "2027-01-01T15:24:42.898633",
+      "finished_at": "2027-01-01T15:26:11.269492",
+      "created_by": "admin"
+    },
+    {
+      "id": 15,
+      "name": "Atlas Lab · full · TELECOM-CYPHER-AGENT (98)",
+      "description": "真实运行 local Atlas lab：agent-eval worker → 被测环境 → DeepSeek 裁判；用例来自 suite-manifest.jsonl",
+      "environment_id": 24,
+      "status": "COMPLETED",
+      "case_ids": [],
+      "concurrency": 4,
+      "qps_limit": 8,
+      "retry_on_env_error": true,
+      "max_env_retries": 2,
+      "schedule_type": "IMMEDIATE",
+      "total_cases": 98,
+      "created_at": "2027-01-01T14:39:51.602393",
+      "started_at": "2027-01-01T14:39:51.618443",
+      "finished_at": "2027-01-01T14:42:03.452915",
+      "created_by": "admin"
+    },
+    {
+      "id": 9,
+      "name": "SMOKE 内置Mock + DeepSeek裁判 冒烟",
+      "description": "内置 mock target + DeepSeek deepseek-flash 裁判 + 规则硬校验，验证 PG/Redis/worker/judge 全链路",
+      "environment_id": 31,
+      "status": "COMPLETED",
+      "case_ids": [],
+      "concurrency": 1,
+      "qps_limit": 1,
+      "retry_on_env_error": false,
+      "max_env_retries": 0,
+      "schedule_type": "IMMEDIATE",
+      "total_cases": 1,
+      "created_at": "2027-01-01T14:38:52.016659",
+      "started_at": "2027-01-01T14:38:52.028226",
+      "finished_at": "2027-01-01T14:38:53.912610",
+      "created_by": "admin"
+    },
+    {
+      "id": 6,
+      "name": "Atlas Lab · pilot · TELECOM-CYPHER-AGENT (3)",
+      "description": "真实运行 local Atlas lab：agent-eval worker → 被测环境 → DeepSeek 裁判；用例来自 suite-manifest.jsonl",
+      "environment_id": 24,
+      "status": "COMPLETED",
+      "case_ids": [],
+      "concurrency": 4,
+      "qps_limit": 8,
+      "retry_on_env_error": true,
+      "max_env_retries": 2,
+      "schedule_type": "IMMEDIATE",
+      "total_cases": 3,
+      "created_at": "2027-01-01T14:38:41.374787",
+      "started_at": "2027-01-01T14:38:41.386941",
+      "finished_at": "2027-01-01T14:38:48.799054",
+      "created_by": "admin"
+    }
+  ],
+  "judgeModels": [
+    {
+      "id": 10,
+      "code": "DEEPSEEK-FLASH-JUDGE",
+      "name": "DeepSeek Flash 裁判",
+      "model_name": "deepseek-flash",
+      "provider": "deepseek",
+      "base_url": "https://api.deepseek.com/v1",
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "code": "MOCK-JUDGE-2",
+      "name": "Mock 交叉裁判",
+      "model_name": "mock-judge-2",
+      "provider": "openai-compatible",
+      "base_url": "http://127.0.0.1:8001/v1",
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "code": "MOCK-JUDGE",
+      "name": "Mock 主裁判",
+      "model_name": "mock-judge",
+      "provider": "openai-compatible",
+      "base_url": "http://127.0.0.1:8001/v1",
+      "is_active": true
+    }
+  ],
+  "notes": [
+    "Secret variable values are not exported; has_value only states that a secret is configured.",
+    "Authentication tokens and DeepSeek keys are not included.",
+    "Execution details are stored separately under runtime/integration/ and runtime/integration/atlas321/parallel-lab/."
+  ]
+}

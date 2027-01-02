@@ -1,0 +1,1 @@
+{"batch":"1535b3bc-5c9a-4fc6-b169-c0160faea03a","id":"B02","slice":"L2","attempts":1,"ms":39,"tokens":0,"queueMs":0,"serverMs":0,"traceId":"faf50922-0330-400f-88dd-c0cb9a1874f7","status":"REVIEW","route":null,"tools":[],"pass":false,"wrongComplete":false,"critical":false,"errors":["output.status","output.rows","route"]}

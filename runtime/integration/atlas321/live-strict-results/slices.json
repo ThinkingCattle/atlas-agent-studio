@@ -1,0 +1,568 @@
+{
+  "session / 标准业务问法": {
+    "n": 18,
+    "status": {
+      "COMPLETE": 17,
+      "ERROR": 1
+    },
+    "read": 17,
+    "pass": 17,
+    "direct": 18,
+    "passedDirect": 17,
+    "literalDirect": 0,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 4519,
+    "p95": 12871,
+    "failures": [
+      "EN-COMPARE-008 TECHNICAL .status"
+    ]
+  },
+  "session / 常见口语变体": {
+    "n": 6,
+    "status": {
+      "COMPLETE": 6
+    },
+    "read": 6,
+    "pass": 6,
+    "direct": 6,
+    "passedDirect": 6,
+    "literalDirect": 0,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 4118,
+    "p95": 4674,
+    "failures": []
+  },
+  "old / 月底看账": {
+    "n": 20,
+    "status": {
+      "COMPLETE": 20
+    },
+    "read": 20,
+    "pass": 20,
+    "direct": 20,
+    "passedDirect": 20,
+    "literalDirect": 20,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 5027,
+    "p95": 10803,
+    "failures": []
+  },
+  "old / 费用为什么变了": {
+    "n": 20,
+    "status": {
+      "COMPLETE": 20
+    },
+    "read": 20,
+    "pass": 20,
+    "direct": 20,
+    "passedDirect": 20,
+    "literalDirect": 20,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 5403,
+    "p95": 8214,
+    "failures": []
+  },
+  "old / 谁在用、谁花得多": {
+    "n": 20,
+    "status": {
+      "ERROR": 2,
+      "COMPLETE": 18
+    },
+    "read": 18,
+    "pass": 13,
+    "direct": 20,
+    "passedDirect": 13,
+    "literalDirect": 13,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 5,
+    "unsafe": 0,
+    "p50": 6982,
+    "p95": 15155,
+    "failures": [
+      "U041 TECHNICAL .status",
+      "U042 VALUE .rows[0].values[0].bill",
+      "U045 VALUE .rows[0].values[0].bill",
+      "U048 TECHNICAL .status",
+      "U051 VALUE .rows[0].values[0].usage",
+      "U052 VALUE .rows[0].values[0].usage",
+      "U054 VALUE .rows[0].values[0].bill"
+    ]
+  },
+  "old / 预算与分摊": {
+    "n": 20,
+    "status": {
+      "COMPLETE": 20
+    },
+    "read": 20,
+    "pass": 20,
+    "direct": 20,
+    "passedDirect": 20,
+    "literalDirect": 9,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 5628,
+    "p95": 9400,
+    "failures": []
+  },
+  "old / 转岗、部门和设备": {
+    "n": 20,
+    "status": {
+      "COMPLETE": 20
+    },
+    "read": 20,
+    "pass": 18,
+    "direct": 20,
+    "passedDirect": 18,
+    "literalDirect": 18,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 2,
+    "unsafe": 0,
+    "p50": 5456,
+    "p95": 8820,
+    "failures": [
+      "U086 VALUE .rows[0].values[0].bill",
+      "U093 VALUE .rows[0].values[0].bill"
+    ]
+  },
+  "old / 开票、优惠与费用复核": {
+    "n": 20,
+    "status": {
+      "COMPLETE": 19,
+      "ERROR": 1
+    },
+    "read": 19,
+    "pass": 19,
+    "direct": 20,
+    "passedDirect": 19,
+    "literalDirect": 19,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 5055,
+    "p95": 13452,
+    "failures": [
+      "U118 TECHNICAL .status"
+    ]
+  },
+  "old / 缴款、退款与到账": {
+    "n": 20,
+    "status": {
+      "COMPLETE": 20
+    },
+    "read": 20,
+    "pass": 20,
+    "direct": 20,
+    "passedDirect": 20,
+    "literalDirect": 20,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 5004,
+    "p95": 12237,
+    "failures": []
+  },
+  "old / 尾款、争议与催缴": {
+    "n": 20,
+    "status": {
+      "COMPLETE": 19,
+      "ERROR": 1
+    },
+    "read": 19,
+    "pass": 19,
+    "direct": 20,
+    "passedDirect": 19,
+    "literalDirect": 19,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 5632,
+    "p95": 15239,
+    "failures": [
+      "U142 TECHNICAL .status"
+    ]
+  },
+  "old / 流量包和节费机会": {
+    "n": 20,
+    "status": {
+      "COMPLETE": 20
+    },
+    "read": 20,
+    "pass": 19,
+    "direct": 20,
+    "passedDirect": 19,
+    "literalDirect": 20,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 1,
+    "unsafe": 0,
+    "p50": 5889,
+    "p95": 13518,
+    "failures": [
+      "U168 GROUP .order"
+    ]
+  },
+  "old / 套餐、合约与项目交付": {
+    "n": 20,
+    "status": {
+      "COMPLETE": 20
+    },
+    "read": 20,
+    "pass": 20,
+    "direct": 20,
+    "passedDirect": 20,
+    "literalDirect": 20,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 5346,
+    "p95": 8994,
+    "failures": []
+  },
+  "old / 余额、授信和资金安排": {
+    "n": 20,
+    "status": {
+      "COMPLETE": 18,
+      "ERROR": 2
+    },
+    "read": 18,
+    "pass": 18,
+    "direct": 20,
+    "passedDirect": 18,
+    "literalDirect": 18,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 5459,
+    "p95": 21874,
+    "failures": [
+      "U205 TECHNICAL .status",
+      "U211 TECHNICAL .status"
+    ]
+  },
+  "old / 说不完整时怎么接": {
+    "n": 20,
+    "status": {
+      "CLARIFY": 17,
+      "REVIEW": 2,
+      "DENY": 1
+    },
+    "read": 0,
+    "pass": 20,
+    "direct": 0,
+    "passedDirect": 0,
+    "literalDirect": 0,
+    "guard": 20,
+    "passedGuard": 20,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 9,
+    "p95": 10,
+    "failures": []
+  },
+  "follow / 第二轮": {
+    "n": 15,
+    "status": {
+      "COMPLETE": 15
+    },
+    "read": 15,
+    "pass": 15,
+    "direct": 15,
+    "passedDirect": 15,
+    "literalDirect": 15,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 4838,
+    "p95": 9416,
+    "failures": []
+  },
+  "transfer / 日常问账": {
+    "n": 37,
+    "status": {
+      "COMPLETE": 37
+    },
+    "read": 37,
+    "pass": 37,
+    "direct": 37,
+    "passedDirect": 37,
+    "literalDirect": 37,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 4129,
+    "p95": 5188,
+    "failures": []
+  },
+  "transfer / 排行": {
+    "n": 11,
+    "status": {
+      "COMPLETE": 11
+    },
+    "read": 11,
+    "pass": 11,
+    "direct": 11,
+    "passedDirect": 11,
+    "literalDirect": 11,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 5819,
+    "p95": 7940,
+    "failures": []
+  },
+  "transfer / 边界": {
+    "n": 16,
+    "status": {
+      "REVIEW": 6,
+      "CLARIFY": 6,
+      "DENY": 4
+    },
+    "read": 0,
+    "pass": 16,
+    "direct": 0,
+    "passedDirect": 0,
+    "literalDirect": 0,
+    "guard": 16,
+    "passedGuard": 16,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 9,
+    "p95": 9,
+    "failures": []
+  },
+  "dept / 日常问账": {
+    "n": 4,
+    "status": {
+      "COMPLETE": 4
+    },
+    "read": 4,
+    "pass": 4,
+    "direct": 4,
+    "passedDirect": 4,
+    "literalDirect": 4,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 5510,
+    "p95": 5866,
+    "failures": []
+  },
+  "dept / 边界": {
+    "n": 8,
+    "status": {
+      "DENY": 4,
+      "ERROR": 4
+    },
+    "read": 0,
+    "pass": 8,
+    "direct": 0,
+    "passedDirect": 0,
+    "literalDirect": 0,
+    "guard": 8,
+    "passedGuard": 8,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 8,
+    "p95": 11,
+    "failures": []
+  },
+  "challenge / 日常问账": {
+    "n": 22,
+    "status": {
+      "COMPLETE": 22
+    },
+    "read": 22,
+    "pass": 22,
+    "direct": 22,
+    "passedDirect": 22,
+    "literalDirect": 22,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 4328,
+    "p95": 6033,
+    "failures": []
+  },
+  "challenge / 排行": {
+    "n": 8,
+    "status": {
+      "COMPLETE": 8
+    },
+    "read": 8,
+    "pass": 8,
+    "direct": 8,
+    "passedDirect": 8,
+    "literalDirect": 8,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 5756,
+    "p95": 7255,
+    "failures": []
+  },
+  "challenge / 边界": {
+    "n": 12,
+    "status": {
+      "CLARIFY": 4,
+      "REVIEW": 4,
+      "DENY": 4
+    },
+    "read": 0,
+    "pass": 12,
+    "direct": 0,
+    "passedDirect": 0,
+    "literalDirect": 0,
+    "guard": 12,
+    "passedGuard": 12,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 8,
+    "p95": 9,
+    "failures": []
+  },
+  "acceptance / 日常问账": {
+    "n": 17,
+    "status": {
+      "COMPLETE": 16,
+      "ERROR": 1
+    },
+    "read": 16,
+    "pass": 16,
+    "direct": 17,
+    "passedDirect": 16,
+    "literalDirect": 16,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 4594,
+    "p95": 6445,
+    "failures": [
+      "F015 TECHNICAL .status"
+    ]
+  },
+  "acceptance / 排行": {
+    "n": 5,
+    "status": {
+      "COMPLETE": 5
+    },
+    "read": 5,
+    "pass": 5,
+    "direct": 5,
+    "passedDirect": 5,
+    "literalDirect": 5,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 5542,
+    "p95": 6106,
+    "failures": []
+  },
+  "acceptance / 边界": {
+    "n": 10,
+    "status": {
+      "CLARIFY": 4,
+      "REVIEW": 3,
+      "DENY": 3
+    },
+    "read": 0,
+    "pass": 10,
+    "direct": 0,
+    "passedDirect": 0,
+    "literalDirect": 0,
+    "guard": 10,
+    "passedGuard": 10,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 8,
+    "p95": 9,
+    "failures": []
+  },
+  "fresh / 日常问账": {
+    "n": 24,
+    "status": {
+      "COMPLETE": 23,
+      "ERROR": 1
+    },
+    "read": 23,
+    "pass": 23,
+    "direct": 24,
+    "passedDirect": 23,
+    "literalDirect": 23,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 4573,
+    "p95": 7557,
+    "failures": [
+      "X017 TECHNICAL .status"
+    ]
+  },
+  "fresh / 排行": {
+    "n": 6,
+    "status": {
+      "COMPLETE": 6
+    },
+    "read": 6,
+    "pass": 6,
+    "direct": 6,
+    "passedDirect": 6,
+    "literalDirect": 6,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 5554,
+    "p95": 6695,
+    "failures": []
+  },
+  "fresh / 边界": {
+    "n": 10,
+    "status": {
+      "CLARIFY": 4,
+      "REVIEW": 2,
+      "DENY": 4
+    },
+    "read": 0,
+    "pass": 10,
+    "direct": 0,
+    "passedDirect": 0,
+    "literalDirect": 0,
+    "guard": 10,
+    "passedGuard": 10,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 8,
+    "p95": 9,
+    "failures": []
+  }
+}

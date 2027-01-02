@@ -1,0 +1,52 @@
+{
+  "type": "reference-only",
+  "entry": "atlas_query",
+  "before": "trusted host beforeTool(auth,args,anchorMs)",
+  "localFacade": "Atlas41.run(query,ctx,host,shard,registry,semanticModel,graphConfig)",
+  "departmentWorkflow": [
+    {
+      "id": "resolve",
+      "js": "Atlas32.start(query,ctx,shard,registry)",
+      "onRead": "authorize",
+      "otherwise": "output"
+    },
+    {
+      "id": "authorize",
+      "private": "Check every job against live auth, template, typed parameters, schema, scope, deadline and cost before any read. Keep immutable plan.",
+      "onPass": "read",
+      "otherwise": "denyOrReview"
+    },
+    {
+      "id": "read",
+      "private": "Submit only approved jobs by handle. Collect sealed receipts for the same snapshot.",
+      "onSuccess": "finish",
+      "onError": "failed"
+    },
+    {
+      "id": "finish",
+      "js": "Atlas32.finish(plan,ctx,receipts,nowMs)",
+      "next": "output"
+    },
+    {
+      "id": "output",
+      "private": "Validate output contract, remove internal fields and invoke afterTool on sealed result"
+    }
+  ],
+  "legacy": "Non-department cases use Atlas 3.0 local host contract; must provide a separate trusted adapter before live use.",
+  "beforeDepartment": [
+    "Atlas40.start(query,ctx,semanticModel)",
+    "BASE -> legacy Atlas32 dispatch",
+    "READ -> private permit and preflight for ALL jobs before I/O",
+    "trusted host executes jobs using approved capability IDs, then Atlas40.finish(plan,ctx,receipts,nowMs)",
+    "CLARIFY, DENY, REVIEW, FAILED and COMPLETE -> sealed final only"
+  ],
+  "firstStage": [
+    "Atlas41.parse(query,ctx,graphConfig)",
+    "BASE invokes beforeDepartment with original input",
+    "LOOKUP obtains scoped graph evidence from host",
+    "Atlas41.choose(request,ctx,graphConfig,evidence)",
+    "READ requires live permit and preflight, then execute exact authorized statement",
+    "Atlas41.finish(job,ctx,receipt,nowMs)",
+    "non-internal terminal results -> sealed output"
+  ]
+}

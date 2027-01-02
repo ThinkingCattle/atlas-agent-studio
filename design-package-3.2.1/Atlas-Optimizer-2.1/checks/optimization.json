@@ -1,0 +1,152 @@
+{
+  "evidence": "synthetic",
+  "deploy": false,
+  "direct": {
+    "before": 1,
+    "after": 5,
+    "total": 5,
+    "insert": {
+      "inserted": 5,
+      "skipped": 0
+    },
+    "duplicate": {
+      "inserted": 0,
+      "skipped": 5
+    },
+    "stats": [
+      {
+        "task": "other",
+        "issue": "INPUT_BINDING",
+        "method": "bind_original",
+        "pairs": 5,
+        "families": 5,
+        "fresh": 5,
+        "eligible": 4,
+        "fixes": 4,
+        "unfixed": 0,
+        "stable": 1,
+        "batches": 1,
+        "checks": 0,
+        "losses": 0,
+        "critical": 0,
+        "reopened": 0,
+        "validUntil": 1806192000000,
+        "expired": false,
+        "ms": null,
+        "tokens": null,
+        "costAlert": false,
+        "verdict": "WEAK"
+      }
+    ],
+    "advice": {
+      "id": "try01",
+      "costReview": [],
+      "trial": [],
+      "avoid": [],
+      "action": "KEEP"
+    }
+  },
+  "repeated": {
+    "spans": 3,
+    "traces": 1,
+    "families": 1,
+    "propose": false
+  },
+  "path": {
+    "decision": "UNIFY_CANDIDATE",
+    "primary": "graph.v3",
+    "segments": [
+      {
+        "context": {
+          "tenant": "demo",
+          "permission": "buyer.self",
+          "state": "current",
+          "scale": "small",
+          "freshness": "snapshot",
+          "version": "bundle.1"
+        },
+        "n": 40,
+        "stats": [
+          {
+            "path": "apiMerge.v2",
+            "missing": 0,
+            "blocked": 0,
+            "bad": 0,
+            "valid": 40,
+            "p95": 93,
+            "ok": true
+          },
+          {
+            "path": "graph.v3",
+            "missing": 0,
+            "blocked": 0,
+            "bad": 0,
+            "valid": 40,
+            "p95": 56,
+            "ok": true
+          },
+          {
+            "path": "template.v1",
+            "missing": 0,
+            "blocked": 0,
+            "bad": 0,
+            "valid": 40,
+            "p95": 53,
+            "ok": true
+          }
+        ],
+        "ready": true,
+        "best": "template.v1",
+        "allowed": [
+          "template.v1",
+          "graph.v3"
+        ]
+      },
+      {
+        "context": {
+          "tenant": "demo",
+          "permission": "buyer.self",
+          "state": "archived",
+          "scale": "small",
+          "freshness": "snapshot",
+          "version": "bundle.1"
+        },
+        "n": 40,
+        "stats": [
+          {
+            "path": "apiMerge.v2",
+            "missing": 0,
+            "blocked": 0,
+            "bad": 0,
+            "valid": 40,
+            "p95": 68,
+            "ok": true
+          },
+          {
+            "path": "graph.v3",
+            "missing": 0,
+            "blocked": 0,
+            "bad": 0,
+            "valid": 40,
+            "p95": 54,
+            "ok": true
+          },
+          {
+            "path": "template.v1",
+            "missing": 0,
+            "blocked": 0,
+            "bad": 0,
+            "valid": 40,
+            "p95": 103,
+            "ok": true
+          }
+        ],
+        "ready": true,
+        "best": "graph.v3",
+        "allowed": [
+          "graph.v3"
+        ]
+      }
+    ]
+  }
+}

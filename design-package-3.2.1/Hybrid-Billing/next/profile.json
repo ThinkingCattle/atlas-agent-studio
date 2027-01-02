@@ -1,0 +1,27 @@
+{
+  "version":"3.2",
+  "units":{"技术总监":"技术中心","技术协作群":"技术中心协作群","销售那边":"销售一部那边","交付那边":"华东交付那边","财务那边":"财务部那边","研发一组":"研发一部","研发二组":"研发二部","研发1部":"研发一部","研发2部":"研发二部","研究二部":"研发二部","销一部":"销售一部","销售1部":"销售一部","网络运维部":"网络运维中心"},
+  "expand":{
+    "gbcost":["bill","usage"],"per":["bill","people"],"mbper":["usage","people"],"avg":["bill","lines"],
+    "pct":["bill"],"taxpct":["tax","bill"],"basepct":["base","bill"],"outpct":["out","bill"],
+    "discpct":["disc","pre"],"netpct":["bill","netpaid"],"invpct":["issued","bill"],
+    "usepct":["quota","used"],"latepct":["late","stages"],"bonuspct":["balance","bonus"],"creditratio":["open","limit"],
+    "netpaid":["paid","refund"],"gap":["main","open"],"beyond":["usage","used"],"budget":["bill"],"saving":["out"]
+  },
+  "groups":{
+    "billBreakdown":["bill","base","out","disc","tax"],
+    "billReconcile":["bill","summary","fees","detail"],
+    "discountReconcile":["disc","discfee","disctotal","bill"],
+    "taxReconcile":["tax","taxlines","taxfield","taxsum"],
+    "taxBreakdown":["tax","taxbase","taxextra","taxdisc"],
+    "paymentReconcile":["paid","paydetail","payevent"],
+    "deposit":["depapply","deppaid","deprelease","depdue"],
+    "resources":["quota","used","free"],
+    "invoice":["issued","issuedn","issuedtax"],
+    "collection":["duns","targets","dun","open"],
+    "credit":["initial","temp","limit"],
+    "balance":["main","bonus","balance"],
+    "milestone":["stages","late","latefee","stageamt"],
+    "offeringRelations":["dependency","conflict","retired"]
+  }
+}

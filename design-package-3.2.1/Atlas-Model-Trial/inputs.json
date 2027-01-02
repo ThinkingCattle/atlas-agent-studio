@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "question": "What did November set us back altogether?"
+  },
+  {
+    "id": 2,
+    "question": "How much extra did we get hit for going beyond our plan in November?"
+  },
+  {
+    "id": 3,
+    "question": "How big was the government's cut of our November invoice?"
+  },
+  {
+    "id": 4,
+    "question": "How much money did you receive from us in November, before any reversals?"
+  },
+  {
+    "id": 5,
+    "question": "How much money had actually come back to us in November?"
+  },
+  {
+    "id": 6,
+    "question": "At the end of November how much was left for us to settle?"
+  },
+  {
+    "id": 7,
+    "question": "How many megs did we get through in November across all our lines?"
+  },
+  {
+    "id": 8,
+    "question": "How much of November's included data went untouched?"
+  },
+  {
+    "id": 9,
+    "question": "If November's bill were split evenly across the accounts, what would each one come to?"
+  },
+  {
+    "id": 10,
+    "question": "How much of our November payments did you keep once everything sent back to us was taken out?"
+  },
+  {
+    "id": 11,
+    "question": "Where did the jump in this month's spend come from?"
+  },
+  {
+    "id": 12,
+    "question": "Who chewed through the most bandwidth in November? Name only."
+  }
+]

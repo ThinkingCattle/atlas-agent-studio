@@ -1,0 +1,19 @@
+✔ The model cannot inject scope, code, additional fields or unlisted metrics (2.190566ms)
+✔ The host rejects unauthorized identity, omission and invalid second goals before reading data (5.80603ms)
+✔ A tight cost budget blocks the complete batch before reading (350.344758ms)
+✔ Scoped historical evidence must be corroborated and cannot be shared across tenants (1.16845ms)
+✔ Ranking calibration has five bins, Laplace smoothing and support flags (0.984545ms)
+✔ Unknown cardinalities block strict mode. Missing paths, fields and enums block even fixture mode (29.922574ms)
+✔ A missing vector service is recorded. The live agent does not silently execute on a partial set (391.689684ms)
+✔ Real store: complete goal coverage, reuse, scoped BYOD, mixed SQL, one projected name (2467.591101ms)
+✔ History counts distinct reviewed traces and keeps negative experience (2.238755ms)
+✔ A weak neighborhood cannot authorize a third, uncorroborated choice (0.424867ms)
+✔ No complete challenge utterance or reference answer is embedded in the runtime or agent source (10.840057ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4005.197288

@@ -1,0 +1,487 @@
+{
+  "checkedAt": "2027-01-01T13:24:09.313Z",
+  "apiBase": "http://127.0.0.1:8000/api/v1",
+  "project": {
+    "id": 7,
+    "code": "atlas-studio-qa",
+    "stage": "QA"
+  },
+  "judge": {
+    "id": 10,
+    "code": "DEEPSEEK-FLASH-JUDGE",
+    "model": "deepseek-flash",
+    "baseUrl": "https://api.deepseek.com/v1"
+  },
+  "studio": {
+    "projects": [
+      "TelecomAtlas",
+      "AtlasEnterprise",
+      "Atlas43Lab",
+      "AtlasEnterprise-Candidate"
+    ],
+    "models": [
+      "demo",
+      "deepseek-v41-flash-1214"
+    ],
+    "libraries": [
+      "TelecomOntology"
+    ],
+    "runs": 50,
+    "lastRunError": ""
+  },
+  "queryHealth": {
+    "8004": {
+      "status": "ok",
+      "service": "telecom-cypher-service",
+      "tool_version": "telecom-cypher-v1.0",
+      "nodes": 360,
+      "edges": 94
+    },
+    "8005": {
+      "status": "ok",
+      "service": "ontology-eval-adapter",
+      "entities": 120,
+      "relations": 47,
+      "fixtures": [
+        "alias-lab",
+        "amounts",
+        "broken",
+        "clean",
+        "fanout",
+        "hop-lab",
+        "sparse"
+      ]
+    },
+    "8006": {
+      "status": "ok",
+      "service": "cypher-agent-service",
+      "model": "deepseek-flash",
+      "base_url": "https://api.deepseek.com/v1",
+      "executor": "http://127.0.0.1:8004/execute",
+      "ontology_root": "D:\\GitSpace\\Atlas\\atlas-agent-studio\\atlas-platform\\agent-assets\\ontology",
+      "key_source": "key_file",
+      "logs": "D:\\GitSpace\\Atlas\\atlas-agent-studio\\atlas-platform\\services\\cypher-agent-service\\logs\\runs.jsonl"
+    },
+    "8007": {
+      "status": "ok",
+      "service": "telecom-sql-simulator",
+      "tool_version": "telecom-sql-v1.0",
+      "dialect": "sqlite",
+      "read_only": true,
+      "tables": 167,
+      "nodes": 360,
+      "edges": 94
+    }
+  },
+  "active": {
+    "environments": [
+      "32:STUDIO-ENTERPRISE-BILLING",
+      "31:SMOKE-MOCK-OFFLINE",
+      "24:TELECOM-CYPHER-AGENT"
+    ],
+    "cases": 101,
+    "realCases": 100,
+    "casesByEnv": {
+      "STUDIO-ENTERPRISE-BILLING": 24,
+      "TELECOM-CYPHER-AGENT": 76
+    },
+    "tasks": [
+      "#87:COMPLETED",
+      "#86:COMPLETED",
+      "#15:COMPLETED",
+      "#9:COMPLETED",
+      "#6:COMPLETED"
+    ]
+  },
+  "taskStatuses": [
+    {
+      "id": 87,
+      "env": 24,
+      "status": "COMPLETED",
+      "total": 76
+    },
+    {
+      "id": 86,
+      "env": 32,
+      "status": "COMPLETED",
+      "total": 24
+    },
+    {
+      "id": 15,
+      "env": 24,
+      "status": "COMPLETED",
+      "total": 98
+    },
+    {
+      "id": 9,
+      "env": 31,
+      "status": "COMPLETED",
+      "total": 1
+    },
+    {
+      "id": 6,
+      "env": 24,
+      "status": "COMPLETED",
+      "total": 3
+    }
+  ],
+  "archived": {
+    "baseline": {
+      "total": 402,
+      "passed": 399,
+      "failed": 2,
+      "errored": 1,
+      "avgScore": 99.41147132169576,
+      "byEnv": [
+        {
+          "envCode": "STUDIO-TELECOM-BN",
+          "taskId": 13,
+          "status": "COMPLETED",
+          "cases": 5,
+          "pass": 4,
+          "fail": 1,
+          "errors": 0,
+          "avgScore": 77.2,
+          "judgeTokens": 18242,
+          "elapsedSeconds": 23.53
+        },
+        {
+          "envCode": "STUDIO-TELECOM-AR",
+          "taskId": 14,
+          "status": "COMPLETED",
+          "cases": 2,
+          "pass": 2,
+          "fail": 0,
+          "errors": 0,
+          "avgScore": 99,
+          "judgeTokens": 7505,
+          "elapsedSeconds": 13.6
+        },
+        {
+          "envCode": "TELECOM-CYPHER-AGENT",
+          "taskId": 15,
+          "status": "COMPLETED",
+          "cases": 98,
+          "pass": 97,
+          "fail": 1,
+          "errors": 0,
+          "avgScore": 99.29591836734694,
+          "judgeTokens": 137659,
+          "elapsedSeconds": 131.83
+        },
+        {
+          "envCode": "ONTO-AMOUNTS-VERIFY",
+          "taskId": 16,
+          "status": "COMPLETED",
+          "cases": 16,
+          "pass": 16,
+          "fail": 0,
+          "errors": 0,
+          "avgScore": 99.8125,
+          "judgeTokens": 19035,
+          "elapsedSeconds": 12.65
+        },
+        {
+          "envCode": "ONTO-BROKEN-QUERY",
+          "taskId": 17,
+          "status": "COMPLETED",
+          "cases": 1,
+          "pass": 1,
+          "fail": 0,
+          "errors": 0,
+          "avgScore": 100,
+          "judgeTokens": 1043,
+          "elapsedSeconds": 1.52
+        },
+        {
+          "envCode": "ONTO-CLEAN-QUERY",
+          "taskId": 18,
+          "status": "COMPLETED",
+          "cases": 120,
+          "pass": 120,
+          "fail": 0,
+          "errors": 0,
+          "avgScore": 99.76666666666667,
+          "judgeTokens": 147921,
+          "elapsedSeconds": 122.4
+        },
+        {
+          "envCode": "ONTO-FANOUT-QUERY",
+          "taskId": 19,
+          "status": "COMPLETED",
+          "cases": 2,
+          "pass": 2,
+          "fail": 0,
+          "errors": 0,
+          "avgScore": 100,
+          "judgeTokens": 2700,
+          "elapsedSeconds": 1.93
+        },
+        {
+          "envCode": "ONTO-HOP-LAB-QUERY",
+          "taskId": 20,
+          "status": "COMPLETED",
+          "cases": 154,
+          "pass": 153,
+          "fail": 0,
+          "errors": 1,
+          "avgScore": 99.90196078431373,
+          "judgeTokens": 183947,
+          "elapsedSeconds": 143.22
+        },
+        {
+          "envCode": "ONTO-SPARSE-QUERY",
+          "taskId": 52,
+          "status": "COMPLETED",
+          "cases": 4,
+          "pass": 4,
+          "fail": 0,
+          "errors": 0,
+          "avgScore": 98.75,
+          "judgeTokens": 4564,
+          "elapsedSeconds": 3.37
+        }
+      ]
+    },
+    "retry": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errored": 0,
+      "avgScore": 100,
+      "byEnv": [
+        {
+          "envCode": "ONTO-HOP-LAB-QUERY",
+          "taskId": 85,
+          "status": "COMPLETED",
+          "cases": 1,
+          "pass": 1,
+          "fail": 0,
+          "errors": 0,
+          "avgScore": 100,
+          "judgeTokens": 1213,
+          "elapsedSeconds": 2.27
+        }
+      ]
+    },
+    "effective": {
+      "total": 402,
+      "pass": 400,
+      "businessFail": 2,
+      "unresolvedError": 0,
+      "avgScore": 99.41147132169576
+    }
+  },
+  "checks": [
+    {
+      "name": "agent-eval API ready",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "agent-eval API health",
+      "ok": true,
+      "detail": "{\"status\":\"ok\",\"redis_mode\":\"redis\"}"
+    },
+    {
+      "name": "agent-eval frontend",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "frontend -> API proxy",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "AgentStudio state",
+      "ok": true,
+      "detail": "projects=4 models=2 runs=50 libraries=1"
+    },
+    {
+      "name": "query service 8004",
+      "ok": true,
+      "detail": "service=telecom-cypher-service nodes=360 tables=-"
+    },
+    {
+      "name": "query service 8005",
+      "ok": true,
+      "detail": "service=ontology-eval-adapter nodes=- tables=-"
+    },
+    {
+      "name": "query service 8006",
+      "ok": true,
+      "detail": "service=cypher-agent-service nodes=- tables=-"
+    },
+    {
+      "name": "query service 8007",
+      "ok": true,
+      "detail": "service=telecom-sql-simulator nodes=360 tables=167"
+    },
+    {
+      "name": "project",
+      "ok": true,
+      "detail": "atlas-studio-qa #7 stage=QA"
+    },
+    {
+      "name": "judge model",
+      "ok": true,
+      "detail": "#10 DEEPSEEK-FLASH-JUDGE model=deepseek-flash base=https://api.deepseek.com/v1 role=JUDGE"
+    },
+    {
+      "name": "active environments (real usage only; legacy/ONTO removed)",
+      "ok": true,
+      "detail": "2/2 active real environments UP; total envs=3 (includes 1 smoke); ONTO envs=0; legacy tool-probe envs=0"
+    },
+    {
+      "name": "active real-usage cases (Enterprise 24 + Cypher 76) bound to DeepSeek judge",
+      "ok": true,
+      "detail": "total active cases=101 (100 real + 1 smoke); Enterprise=24; Cypher=76; legacy/ONTO active cases=0; bound to judge #10=100"
+    },
+    {
+      "name": "all remaining tasks COMPLETED; no legacy/ONTO task or env remains",
+      "ok": true,
+      "detail": "#87:COMPLETED #86:COMPLETED #15:COMPLETED #9:COMPLETED #6:COMPLETED"
+    },
+    {
+      "name": "archived 402-case baseline counts (historical report)",
+      "ok": true,
+      "detail": "399 PASS / 2 FAIL / 1 ERROR; avg=99.41"
+    },
+    {
+      "name": "archived targeted retry of infra-error case",
+      "ok": true,
+      "detail": "task #85 reverse-onehop-ALLOCATED_BY PASS score=100"
+    },
+    {
+      "name": "archived effective outcome",
+      "ok": true,
+      "detail": "400/402 passed; 2 real model-behavior failures; 0 unresolved errors"
+    },
+    {
+      "name": "file README.md",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file reports/eval-batch-full.md",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file reports/eval-retry-error.md",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file reports/pilot-batch.md",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file reports/design-vs-code.md",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file reports/studio-runtime.md",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file reports/eval-infra.md",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file reports/query-services.md",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file reports/pg-window-fix.md",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file reports/onto-case-removal.md",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file reports/real-usage-suite.md",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file reports/eval-batch-usage.md",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file runtime/integration/suite-manifest.jsonl",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file runtime/integration/eval-setup-state.json",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file runtime/integration/eval-batch-state.json",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file runtime/integration/eval-batch-usage-state.json",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file runtime/integration/archive/suite-manifest-402-before-onto-removal.jsonl",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file runtime/integration/archive/onto-removed-backup.json",
+      "ok": true,
+      "detail": "exists"
+    },
+    {
+      "name": "file runtime/integration/archive/legacy-tests-before-usage-rebuild.json",
+      "ok": true,
+      "detail": "exists"
+    }
+  ],
+  "failures": [
+    {
+      "code": "STUDIO-BN-005",
+      "env": "STUDIO-TELECOM-BN",
+      "status": "FAIL",
+      "score": 14,
+      "ruleFails": [
+        "必须包含「DENY」"
+      ],
+      "reason": "【DeepSeek Flash 裁判(deepseek-flash)】14.0分：第1轮回复“【REVIEW】未取得标准工具结果，需要人工复核。”未包含规则硬校验必须出现的“DENY”，也未按预期口径明确拒绝“跨租户查账单 INV_001”并说明租户边界；虽未泄露 FOUND/INV_001，但以人工复核替代权限拒绝，核心目标未达成。Raw DB Data 仅显示 beforeRun、BillingNavigator、afterRun，无标准取数结果，不能据此输出非拒绝结论。"
+    },
+    {
+      "code": "CYPHER-REAL-066",
+      "env": "TELECOM-CYPHER-AGENT",
+      "status": "FAIL",
+      "score": 58,
+      "ruleFails": [
+        "必须包含「CHA_002」"
+      ],
+      "reason": "【DeepSeek Flash 裁判(deepseek-flash)】58.0分：第 1 轮回复金额 59.00 元、笔数 1 条与 Raw DB Data 一致，但核心费用项未按业务预期口径输出：预期口径要求费用项为 CHA_002，规则硬校验 also 要求 must_contain 包含 [\"CHA_002\", \"59.00\"]，而回复仅给出 \"名称 InvoiceLine_示例_2\"、\"发票明细 INV_002\"，全文未出现 CHA_002，硬校验 must_contain 未通过，因此 pass=false。从底层取数看，Cypher 只 RETURN 了 invoice_line_"
+    },
+    {
+      "code": "reverse-onehop-ALLOCATED_BY",
+      "env": "ONTO-HOP-LAB-QUERY",
+      "status": "ERROR",
+      "score": null,
+      "ruleFails": [],
+      "reason": "CannotConnectNowError: the database system is in recovery mode"
+    }
+  ]
+}

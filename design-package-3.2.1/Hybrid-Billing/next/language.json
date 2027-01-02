@@ -1,0 +1,11 @@
+{
+ "schema":"atlas.approved-language.v1",
+ "entries":[
+  {"key":"disc","phrase":"打的折"},
+  {"key":"disc","phrase":"折合优惠"},
+  {"key":"tax","phrase":"交税"},
+  {"key":"tax","phrase":"税款"},
+  {"key":"bill","phrase":"单子合计"},
+  {"key":"bill","phrase":"几个钱"}
+ ]
+}

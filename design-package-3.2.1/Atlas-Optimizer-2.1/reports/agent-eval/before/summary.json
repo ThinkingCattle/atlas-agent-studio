@@ -1,0 +1,197 @@
+{
+  "schema": "atlas.batch.v1",
+  "batch": "c4917df0-21b2-4b6a-a1c2-774ca72fe9d0",
+  "scorer": 2,
+  "target": {
+    "via": "agent-eval",
+    "origin": "http://127.0.0.1:3333",
+    "key": "Atlas43Lab/EnterpriseCare43",
+    "engine": "quickjs",
+    "role": "finance",
+    "revision": "e932b37160c3c20f3ea9da58055d31d54964b47a853f66506727d25bfaa5c3a9",
+    "evalUrl": "http://127.0.0.1:8380",
+    "project": "ask-bill-dev",
+    "judge": 10
+  },
+  "suite": "bae7888bf14346fa8961919bfe42588108f26e5b184481a429c8ae56329ab247",
+  "fingerprint": "7e5be59935982d96f61046bcb3ec8129ff23c73ed2988b17ad0b81e451499dc3",
+  "total": 9,
+  "environment": 26,
+  "concurrency": 3,
+  "retries": 0,
+  "qps": 5,
+  "started": "2026-12-30T02:40:13.069Z",
+  "timeout": 180000,
+  "mapping": [
+    {
+      "id": "B01",
+      "caseId": 171,
+      "version": 1
+    },
+    {
+      "id": "B02",
+      "caseId": 172,
+      "version": 1
+    },
+    {
+      "id": "B03",
+      "caseId": 173,
+      "version": 1
+    },
+    {
+      "id": "B04",
+      "caseId": 174,
+      "version": 1
+    },
+    {
+      "id": "B05",
+      "caseId": 175,
+      "version": 1
+    },
+    {
+      "id": "B06",
+      "caseId": 176,
+      "version": 1
+    },
+    {
+      "id": "B07",
+      "caseId": 177,
+      "version": 1
+    },
+    {
+      "id": "B08",
+      "caseId": 178,
+      "version": 1
+    },
+    {
+      "id": "B09",
+      "caseId": 179,
+      "version": 1
+    }
+  ],
+  "submitting": true,
+  "taskId": 8,
+  "platform": {
+    "taskId": 8,
+    "status": "COMPLETED",
+    "finished": 9,
+    "passed": 9,
+    "failed": 0,
+    "errors": 0
+  },
+  "n": 9,
+  "passed": 8,
+  "failed": 1,
+  "errorCount": 0,
+  "critical": 0,
+  "passRate": 0.8889,
+  "completed": 4,
+  "wrongComplete": 0,
+  "wrongCompleteRate": 0,
+  "p50Ms": 2753.12,
+  "p95Ms": 4100.75,
+  "tokenSamples": 9,
+  "knownTokens": 0,
+  "remaining": 0,
+  "bySlice": {
+    "L1": {
+      "n": 2,
+      "passed": 2,
+      "failed": 0,
+      "errorCount": 0,
+      "critical": 0,
+      "passRate": 1,
+      "completed": 1,
+      "wrongComplete": 0,
+      "wrongCompleteRate": 0,
+      "p50Ms": 2753.12,
+      "p95Ms": 3904.55,
+      "tokenSamples": 2,
+      "knownTokens": 0
+    },
+    "L2": {
+      "n": 1,
+      "passed": 0,
+      "failed": 1,
+      "errorCount": 0,
+      "critical": 0,
+      "passRate": 0,
+      "completed": 0,
+      "wrongComplete": 0,
+      "wrongCompleteRate": null,
+      "p50Ms": 31.1,
+      "p95Ms": 31.1,
+      "tokenSamples": 1,
+      "knownTokens": 0
+    },
+    "L3": {
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "errorCount": 0,
+      "critical": 0,
+      "passRate": 1,
+      "completed": 1,
+      "wrongComplete": 0,
+      "wrongCompleteRate": 0,
+      "p50Ms": 2870.4,
+      "p95Ms": 2870.4,
+      "tokenSamples": 1,
+      "knownTokens": 0
+    },
+    "L4": {
+      "n": 2,
+      "passed": 2,
+      "failed": 0,
+      "errorCount": 0,
+      "critical": 0,
+      "passRate": 1,
+      "completed": 2,
+      "wrongComplete": 0,
+      "wrongCompleteRate": 0,
+      "p50Ms": 3645.47,
+      "p95Ms": 4100.75,
+      "tokenSamples": 2,
+      "knownTokens": 0
+    },
+    "L0": {
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "errorCount": 0,
+      "critical": 0,
+      "passRate": 1,
+      "completed": 0,
+      "wrongComplete": 0,
+      "wrongCompleteRate": null,
+      "p50Ms": 206.59,
+      "p95Ms": 206.59,
+      "tokenSamples": 1,
+      "knownTokens": 0
+    },
+    "L5": {
+      "n": 2,
+      "passed": 2,
+      "failed": 0,
+      "errorCount": 0,
+      "critical": 0,
+      "passRate": 1,
+      "completed": 0,
+      "wrongComplete": 0,
+      "wrongCompleteRate": null,
+      "p50Ms": 30,
+      "p95Ms": 30.2,
+      "tokenSamples": 2,
+      "knownTokens": 0
+    }
+  },
+  "gate": "BLOCKED",
+  "deploy": false,
+  "businessPassed": 8,
+  "judgeTokens": 3823,
+  "disagreements": 1,
+  "byStage": {
+    "路由与工具": 1
+  },
+  "resultsHash": "79acb984aa8daf693d4dc048b5935d4b96f854351c0a8ec1e5197534d7d0d6dc"
+}

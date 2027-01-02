@@ -1,0 +1,28 @@
+{
+  "type": "asset and protocol checks only; no model inference",
+  "passed": 22,
+  "results": [
+    "prompt assets loaded",
+    "no unregistered skill",
+    "on demand budget",
+    "catalog read only",
+    "combined answers reuse 2 reads",
+    "query fast path",
+    "catalog then approved alias",
+    "different families",
+    "partial goal",
+    "wrong metric",
+    "fabricated quote",
+    "identity spoof",
+    "rewritten input",
+    "requires join",
+    "dropped grouping",
+    "hidden capability",
+    "no authorization",
+    "expired",
+    "preflight",
+    "different snapshots",
+    "incomplete receipt",
+    "read failure"
+  ]
+}

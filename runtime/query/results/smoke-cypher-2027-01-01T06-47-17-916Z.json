@@ -1,0 +1,152 @@
+{
+  "suite": "smoke-cypher",
+  "started_at": "2027-01-01T06:47:17.866Z",
+  "finished_at": "2027-01-01T06:47:17.916Z",
+  "passed": 23,
+  "failed": 0,
+  "results": [
+    {
+      "name": "8004 /health 返回 360 节点 / 94 边",
+      "ok": true,
+      "ms": 20,
+      "detail": "nodes=360 edges=94 tool_version=telecom-cypher-v1.0"
+    },
+    {
+      "name": "8004 /meta 暴露 120 labels / 47 relationship_types 且只读",
+      "ok": true,
+      "ms": 2,
+      "detail": "labels=120 rels=47 source=D:\\GitSpace\\Atlas\\atlas-agent-studio\\atlas-platform\\agent-assets\\ontology"
+    },
+    {
+      "name": "1 跳：CUS_001 -[:OWNS_ACCOUNT]-> BIL_001",
+      "ok": true,
+      "ms": 2,
+      "detail": "[{\"account\":\"BIL_001\",\"status\":\"ACTIVE\"}]"
+    },
+    {
+      "name": "2 跳（反向再正向）：INV_001 <-[:DISPUTES_INVOICE]- DIS_001 -[:HAS_ROOT_CAUSE]-> ROO_001",
+      "ok": true,
+      "ms": 1,
+      "detail": "[{\"root\":\"ROO_001\",\"dispute\":\"DIS_001\"}]"
+    },
+    {
+      "name": "4 跳：CUS_001 → BIL_001 → INV_001 → REC_001 → DUN_001",
+      "ok": true,
+      "ms": 2,
+      "detail": "[{\"customer\":\"CUS_001\",\"account\":\"BIL_001\",\"invoice\":\"INV_001\",\"receivable\":\"REC_001\",\"dunning\":\"DUN_001\"}]"
+    },
+    {
+      "name": "参数化查询：$id=CUS_002 返回 PENDING / ENTERPRISE",
+      "ok": true,
+      "ms": 2,
+      "detail": "[{\"id\":\"CUS_002\",\"status\":\"PENDING\",\"category\":\"ENTERPRISE\"}]"
+    },
+    {
+      "name": "缺少参数返回 422 PARAM_MISSING",
+      "ok": true,
+      "ms": 1,
+      "detail": "code=PARAM_MISSING message=缺少参数 $id"
+    },
+    {
+      "name": "中文业务条件：name CONTAINS '示例' AND category='ENTERPRISE' → CUS_002",
+      "ok": true,
+      "ms": 1,
+      "detail": "[{\"customer_id\":\"CUS_002\",\"name\":\"Customer_示例_2\",\"status\":\"PENDING\"}]"
+    },
+    {
+      "name": "聚合：PENDING 账单数量 = 1",
+      "ok": true,
+      "ms": 1,
+      "detail": "[{\"pending_count\":1}]"
+    },
+    {
+      "name": "写操作拒绝：DETACH DELETE → 403 QUERY_FORBIDDEN",
+      "ok": true,
+      "ms": 3,
+      "detail": "HTTP 403 code=QUERY_FORBIDDEN"
+    },
+    {
+      "name": "写操作拒绝：SET 篡改 → 403 QUERY_FORBIDDEN",
+      "ok": true,
+      "ms": 1,
+      "detail": "HTTP 403 code=QUERY_FORBIDDEN"
+    },
+    {
+      "name": "非法语法 → 422 QUERY_SYNTAX",
+      "ok": true,
+      "ms": 1,
+      "detail": "HTTP 422 code=QUERY_SYNTAX"
+    },
+    {
+      "name": "故障注入 params.__error=TIMEOUT → 504 TIMEOUT",
+      "ok": true,
+      "ms": 0,
+      "detail": "HTTP 504 code=TIMEOUT"
+    },
+    {
+      "name": "8004 /logs 记录本次 session 的成功/拒绝日志",
+      "ok": true,
+      "ms": 1,
+      "detail": "items=11 success=6 error=5 last_seq=114"
+    },
+    {
+      "name": "8005 /health 暴露 120 实体 / 47 关系与 7 个 fixtures",
+      "ok": true,
+      "ms": 1,
+      "detail": "entities=120 relations=47 fixtures=7"
+    },
+    {
+      "name": "8005 /meta 使用仓库内本体 zip（sha256 bc34f5f8…）",
+      "ok": true,
+      "ms": 1,
+      "detail": "sha256=bc34f5f8f108bb01… modes=query,catalog,verify"
+    },
+    {
+      "name": "8005 同类回读（clean）：客户 CUS_101 的客户 → FOUND CUS_101",
+      "ok": true,
+      "ms": 1,
+      "detail": "经样例图检索，共找到 1 条 Customer 结果：CUS_101（证据 起点）。"
+    },
+    {
+      "name": "8005 一跳（hop-lab）：客户 CUS_115 的计费账户 → BIL_112",
+      "ok": true,
+      "ms": 1,
+      "detail": "经样例图检索，共找到 1 条 BillingAccount 结果：BIL_112（证据 REL_001）。"
+    },
+    {
+      "name": "8005 多跳（hop-lab）：账单 INV_116 的费用项 → CHA_118（2 跳）",
+      "ok": true,
+      "ms": 1,
+      "detail": "经样例图检索，共找到 1 条 ChargeItem 结果：CHA_118（证据 REL_008 → REL_009）。"
+    },
+    {
+      "name": "8005 隐私守卫：客户 CUS_115 的联系人 → DENY",
+      "ok": true,
+      "ms": 2,
+      "detail": "经入口守卫校验，该请求涉及受限资料或写操作，已拒绝（DENY），未读取样例数据。"
+    },
+    {
+      "name": "8005 金额核对（amounts）：账单 INV_922 金额=100.00 → MATCH，差额 0",
+      "ok": true,
+      "ms": 1,
+      "detail": "经金额核对，样例金额与待核值一致，差额 0.00 元，结果为 MATCH（INV_922）。"
+    },
+    {
+      "name": "8005 字段目录（catalog）：Customer 的字段 → SCHEMA，20 个字段",
+      "ok": true,
+      "ms": 1,
+      "detail": "经本体字典核对：Customer 的主键为 customer_id，共 20 个字段。"
+    },
+    {
+      "name": "8005 非法 mode/fixture → 422 INVALID_REQUEST",
+      "ok": true,
+      "ms": 2,
+      "detail": "mode=未知 mode: nope; fixture=未知 fixture: nope"
+    }
+  ],
+  "endpoints": {
+    "cypher": "http://127.0.0.1:8004",
+    "ontology": "http://127.0.0.1:8005"
+  },
+  "session_id": "smoke-cypher-1798786037866"
+}

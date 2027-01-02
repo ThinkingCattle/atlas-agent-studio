@@ -1,0 +1,168 @@
+{
+  "from": "1baaaa5de1d104d366abaa1a450d3aa5f40c5b0c33fd6137819e6f3cd0476d65",
+  "to": "5dd58b33f212e5f74bebfcc2ae530e7dbe0b8edbf7d16a349f977b230bf155b5",
+  "count": 469,
+  "changed": [
+    {
+      "id": "X020",
+      "from": {
+        "spec": {
+          "name": "景和数科",
+          "scope": "tenant",
+          "subject": "90501372",
+          "tree": "ACCOUNT"
+        },
+        "periods": [
+          "2026-11"
+        ],
+        "implicit": false,
+        "metrics": [
+          "disc"
+        ],
+        "allKeys": [
+          "disc",
+          "disctotal",
+          "discfee"
+        ],
+        "dim": "-",
+        "limit": 0,
+        "order": [
+          "desc",
+          "disc"
+        ],
+        "asc": false,
+        "cmp": false,
+        "tests": []
+      },
+      "to": {
+        "spec": {
+          "name": "景和数科",
+          "scope": "tenant",
+          "subject": "90501372",
+          "tree": "ACCOUNT"
+        },
+        "periods": [
+          "2026-11"
+        ],
+        "implicit": false,
+        "metrics": [
+          "disc",
+          "tax"
+        ],
+        "allKeys": [
+          "disc",
+          "tax",
+          "taxfield",
+          "taxlines",
+          "taxsum",
+          "disctotal",
+          "discfee"
+        ],
+        "dim": "-",
+        "limit": 0,
+        "order": [
+          "desc",
+          "disc"
+        ],
+        "asc": false,
+        "cmp": false,
+        "tests": []
+      }
+    },
+    {
+      "id": "X027",
+      "from": {
+        "spec": {
+          "name": "景和数科",
+          "scope": "tenant",
+          "subject": "90501372",
+          "tree": "ACCOUNT"
+        },
+        "periods": [
+          "2026-10"
+        ],
+        "implicit": false,
+        "metrics": [
+          "usage"
+        ],
+        "allKeys": [
+          "usage"
+        ],
+        "dim": "D",
+        "limit": 0,
+        "order": [
+          "desc",
+          "usage"
+        ],
+        "asc": false,
+        "cmp": false,
+        "tests": []
+      },
+      "to": {
+        "spec": {
+          "name": "景和数科",
+          "scope": "tenant",
+          "subject": "90501372",
+          "tree": "ACCOUNT"
+        },
+        "periods": [
+          "2026-10"
+        ],
+        "implicit": false,
+        "metrics": [
+          "usage"
+        ],
+        "allKeys": [
+          "usage"
+        ],
+        "dim": "D",
+        "limit": 1,
+        "order": [
+          "desc",
+          "usage"
+        ],
+        "asc": false,
+        "cmp": false,
+        "tests": []
+      }
+    },
+    {
+      "id": "X039",
+      "from": {
+        "spec": {
+          "name": "景和数科",
+          "scope": "tenant",
+          "subject": "90501372",
+          "tree": "ACCOUNT"
+        },
+        "periods": [
+          "2026-10"
+        ],
+        "implicit": false,
+        "metrics": [
+          "bill"
+        ],
+        "allKeys": [
+          "bill",
+          "detail",
+          "fees",
+          "summary"
+        ],
+        "dim": "-",
+        "limit": 0,
+        "order": [
+          "desc",
+          "bill"
+        ],
+        "asc": false,
+        "cmp": false,
+        "tests": []
+      },
+      "to": {
+        "status": "DENY",
+        "code": "READ_ONLY",
+        "message": "这里只能查询，不能执行资金或数据变更。"
+      }
+    }
+  ]
+}

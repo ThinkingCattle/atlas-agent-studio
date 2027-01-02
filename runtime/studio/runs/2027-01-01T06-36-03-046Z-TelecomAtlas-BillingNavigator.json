@@ -1,0 +1,1098 @@
+{
+  "id": "ca8bbebc-d293-49de-ad61-c371767b0489",
+  "key": "TelecomAtlas/BillingNavigator",
+  "start": 1798785363067,
+  "trace": [
+    {
+      "type": "hook",
+      "name": "beforeRun",
+      "at": 88
+    },
+    {
+      "type": "opencode",
+      "name": "BillingNavigator",
+      "at": 1410
+    },
+    {
+      "type": "hook",
+      "name": "beforeRun",
+      "at": 2191
+    },
+    {
+      "type": "opencode",
+      "name": "AmountReview",
+      "at": 3500
+    },
+    {
+      "type": "tool",
+      "name": "compareAmount",
+      "at": 3988
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool",
+      "at": 3988
+    },
+    {
+      "type": "workflow",
+      "name": "inquiry",
+      "at": 4024
+    },
+    {
+      "type": "node",
+      "name": "tool",
+      "at": 4024
+    },
+    {
+      "type": "tool",
+      "name": "checkScope",
+      "at": 4025
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool",
+      "at": 4025
+    },
+    {
+      "type": "hook",
+      "name": "afterTool",
+      "at": 4041
+    },
+    {
+      "type": "node",
+      "name": "branch",
+      "at": 4055
+    },
+    {
+      "type": "node",
+      "name": "workflow",
+      "at": 4066
+    },
+    {
+      "type": "workflow",
+      "name": "resolve",
+      "at": 4066
+    },
+    {
+      "type": "node",
+      "name": "tool",
+      "at": 4066
+    },
+    {
+      "type": "tool",
+      "name": "resolvePath",
+      "at": 4066
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool",
+      "at": 4066
+    },
+    {
+      "type": "hook",
+      "name": "afterTool",
+      "at": 4113
+    },
+    {
+      "type": "node",
+      "name": "branch",
+      "at": 4120
+    },
+    {
+      "type": "node",
+      "name": "tool",
+      "at": 4126
+    },
+    {
+      "type": "tool",
+      "name": "readSample",
+      "at": 4126
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool",
+      "at": 4126
+    },
+    {
+      "type": "hook",
+      "name": "afterTool",
+      "at": 4143
+    },
+    {
+      "type": "node",
+      "name": "tool",
+      "at": 4149
+    },
+    {
+      "type": "tool",
+      "name": "checkProof",
+      "at": 4149
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool",
+      "at": 4149
+    },
+    {
+      "type": "hook",
+      "name": "afterTool",
+      "at": 4166
+    },
+    {
+      "type": "node",
+      "name": "tool",
+      "at": 4170
+    },
+    {
+      "type": "tool",
+      "name": "render",
+      "at": 4170
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool",
+      "at": 4170
+    },
+    {
+      "type": "hook",
+      "name": "afterTool",
+      "at": 4181
+    },
+    {
+      "type": "hook",
+      "name": "afterTool",
+      "at": 4186
+    },
+    {
+      "type": "opencode",
+      "name": "AmountReview",
+      "at": 4211
+    },
+    {
+      "type": "hook",
+      "name": "afterRun",
+      "at": 4846
+    },
+    {
+      "type": "opencode",
+      "name": "BillingNavigator",
+      "at": 4883
+    },
+    {
+      "type": "hook",
+      "name": "afterRun",
+      "at": 5513
+    }
+  ],
+  "message": "账单 INV_001 金额=29.50",
+  "output": "【样例 · MATCH】Invoice INV_001 · ACTIVE · amount CNY 29.50\n证据 Invoice#INV_001\n起点 Invoice#INV_001\nInvoice\n核对 29.50 元，样例减去待核值 0.00 元。\n来源 test_data · T_CN_01。有效期异常，仅供联调，不能确认当前应缴、有效性或因果关系。",
+  "duration": 5517,
+  "tool_calls": [
+    {
+      "index": 1,
+      "kind": "hook",
+      "name": "beforeRun",
+      "tool": "hook",
+      "summary": "hook:beforeRun",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 88
+    },
+    {
+      "index": 2,
+      "kind": "opencode",
+      "name": "BillingNavigator",
+      "tool": "opencode",
+      "summary": "opencode:BillingNavigator",
+      "phase": "规划",
+      "status": "SUCCESS",
+      "latency_ms": 1322
+    },
+    {
+      "index": 3,
+      "kind": "hook",
+      "name": "beforeRun",
+      "tool": "hook",
+      "summary": "hook:beforeRun",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 781
+    },
+    {
+      "index": 4,
+      "kind": "opencode",
+      "name": "AmountReview",
+      "tool": "opencode",
+      "summary": "opencode:AmountReview",
+      "phase": "规划",
+      "status": "SUCCESS",
+      "latency_ms": 1309
+    },
+    {
+      "index": 5,
+      "kind": "tool",
+      "name": "compareAmount",
+      "tool": "compareAmount",
+      "summary": "tool:compareAmount",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 488
+    },
+    {
+      "index": 6,
+      "kind": "hook",
+      "name": "beforeTool",
+      "tool": "hook",
+      "summary": "hook:beforeTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 7,
+      "kind": "workflow",
+      "name": "inquiry",
+      "tool": "workflow",
+      "summary": "workflow:inquiry",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 36
+    },
+    {
+      "index": 8,
+      "kind": "node",
+      "name": "tool",
+      "tool": "node",
+      "summary": "node:tool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 9,
+      "kind": "tool",
+      "name": "checkScope",
+      "tool": "checkScope",
+      "summary": "tool:checkScope",
+      "phase": "口径校验",
+      "status": "SUCCESS",
+      "latency_ms": 1
+    },
+    {
+      "index": 10,
+      "kind": "hook",
+      "name": "beforeTool",
+      "tool": "hook",
+      "summary": "hook:beforeTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 11,
+      "kind": "hook",
+      "name": "afterTool",
+      "tool": "hook",
+      "summary": "hook:afterTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 16
+    },
+    {
+      "index": 12,
+      "kind": "node",
+      "name": "branch",
+      "tool": "node",
+      "summary": "node:branch",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 14
+    },
+    {
+      "index": 13,
+      "kind": "node",
+      "name": "workflow",
+      "tool": "node",
+      "summary": "node:workflow",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 11
+    },
+    {
+      "index": 14,
+      "kind": "workflow",
+      "name": "resolve",
+      "tool": "workflow",
+      "summary": "workflow:resolve",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 15,
+      "kind": "node",
+      "name": "tool",
+      "tool": "node",
+      "summary": "node:tool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 16,
+      "kind": "tool",
+      "name": "resolvePath",
+      "tool": "resolvePath",
+      "summary": "tool:resolvePath",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 17,
+      "kind": "hook",
+      "name": "beforeTool",
+      "tool": "hook",
+      "summary": "hook:beforeTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 18,
+      "kind": "hook",
+      "name": "afterTool",
+      "tool": "hook",
+      "summary": "hook:afterTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 47
+    },
+    {
+      "index": 19,
+      "kind": "node",
+      "name": "branch",
+      "tool": "node",
+      "summary": "node:branch",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 7
+    },
+    {
+      "index": 20,
+      "kind": "node",
+      "name": "tool",
+      "tool": "node",
+      "summary": "node:tool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 6
+    },
+    {
+      "index": 21,
+      "kind": "tool",
+      "name": "readSample",
+      "tool": "readSample",
+      "summary": "tool:readSample",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 22,
+      "kind": "hook",
+      "name": "beforeTool",
+      "tool": "hook",
+      "summary": "hook:beforeTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 23,
+      "kind": "hook",
+      "name": "afterTool",
+      "tool": "hook",
+      "summary": "hook:afterTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 17
+    },
+    {
+      "index": 24,
+      "kind": "node",
+      "name": "tool",
+      "tool": "node",
+      "summary": "node:tool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 6
+    },
+    {
+      "index": 25,
+      "kind": "tool",
+      "name": "checkProof",
+      "tool": "checkProof",
+      "summary": "tool:checkProof",
+      "phase": "口径校验",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 26,
+      "kind": "hook",
+      "name": "beforeTool",
+      "tool": "hook",
+      "summary": "hook:beforeTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 27,
+      "kind": "hook",
+      "name": "afterTool",
+      "tool": "hook",
+      "summary": "hook:afterTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 17
+    },
+    {
+      "index": 28,
+      "kind": "node",
+      "name": "tool",
+      "tool": "node",
+      "summary": "node:tool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 4
+    },
+    {
+      "index": 29,
+      "kind": "tool",
+      "name": "render",
+      "tool": "render",
+      "summary": "tool:render",
+      "phase": "组织回复",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 30,
+      "kind": "hook",
+      "name": "beforeTool",
+      "tool": "hook",
+      "summary": "hook:beforeTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 31,
+      "kind": "hook",
+      "name": "afterTool",
+      "tool": "hook",
+      "summary": "hook:afterTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 11
+    },
+    {
+      "index": 32,
+      "kind": "hook",
+      "name": "afterTool",
+      "tool": "hook",
+      "summary": "hook:afterTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 5
+    },
+    {
+      "index": 33,
+      "kind": "opencode",
+      "name": "AmountReview",
+      "tool": "opencode",
+      "summary": "opencode:AmountReview",
+      "phase": "规划",
+      "status": "SUCCESS",
+      "latency_ms": 25
+    },
+    {
+      "index": 34,
+      "kind": "hook",
+      "name": "afterRun",
+      "tool": "hook",
+      "summary": "hook:afterRun",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 635
+    },
+    {
+      "index": 35,
+      "kind": "opencode",
+      "name": "BillingNavigator",
+      "tool": "opencode",
+      "summary": "opencode:BillingNavigator",
+      "phase": "规划",
+      "status": "SUCCESS",
+      "latency_ms": 37
+    },
+    {
+      "index": 36,
+      "kind": "hook",
+      "name": "afterRun",
+      "tool": "hook",
+      "summary": "hook:afterRun",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 630
+    }
+  ],
+  "raw_db_data": {
+    "trace": [
+      {
+        "type": "hook",
+        "name": "beforeRun",
+        "at": 88
+      },
+      {
+        "type": "opencode",
+        "name": "BillingNavigator",
+        "at": 1410
+      },
+      {
+        "type": "hook",
+        "name": "beforeRun",
+        "at": 2191
+      },
+      {
+        "type": "opencode",
+        "name": "AmountReview",
+        "at": 3500
+      },
+      {
+        "type": "tool",
+        "name": "compareAmount",
+        "at": 3988
+      },
+      {
+        "type": "hook",
+        "name": "beforeTool",
+        "at": 3988
+      },
+      {
+        "type": "workflow",
+        "name": "inquiry",
+        "at": 4024
+      },
+      {
+        "type": "node",
+        "name": "tool",
+        "at": 4024
+      },
+      {
+        "type": "tool",
+        "name": "checkScope",
+        "at": 4025
+      },
+      {
+        "type": "hook",
+        "name": "beforeTool",
+        "at": 4025
+      },
+      {
+        "type": "hook",
+        "name": "afterTool",
+        "at": 4041
+      },
+      {
+        "type": "node",
+        "name": "branch",
+        "at": 4055
+      },
+      {
+        "type": "node",
+        "name": "workflow",
+        "at": 4066
+      },
+      {
+        "type": "workflow",
+        "name": "resolve",
+        "at": 4066
+      },
+      {
+        "type": "node",
+        "name": "tool",
+        "at": 4066
+      },
+      {
+        "type": "tool",
+        "name": "resolvePath",
+        "at": 4066
+      },
+      {
+        "type": "hook",
+        "name": "beforeTool",
+        "at": 4066
+      },
+      {
+        "type": "hook",
+        "name": "afterTool",
+        "at": 4113
+      },
+      {
+        "type": "node",
+        "name": "branch",
+        "at": 4120
+      },
+      {
+        "type": "node",
+        "name": "tool",
+        "at": 4126
+      },
+      {
+        "type": "tool",
+        "name": "readSample",
+        "at": 4126
+      },
+      {
+        "type": "hook",
+        "name": "beforeTool",
+        "at": 4126
+      },
+      {
+        "type": "hook",
+        "name": "afterTool",
+        "at": 4143
+      },
+      {
+        "type": "node",
+        "name": "tool",
+        "at": 4149
+      },
+      {
+        "type": "tool",
+        "name": "checkProof",
+        "at": 4149
+      },
+      {
+        "type": "hook",
+        "name": "beforeTool",
+        "at": 4149
+      },
+      {
+        "type": "hook",
+        "name": "afterTool",
+        "at": 4166
+      },
+      {
+        "type": "node",
+        "name": "tool",
+        "at": 4170
+      },
+      {
+        "type": "tool",
+        "name": "render",
+        "at": 4170
+      },
+      {
+        "type": "hook",
+        "name": "beforeTool",
+        "at": 4170
+      },
+      {
+        "type": "hook",
+        "name": "afterTool",
+        "at": 4181
+      },
+      {
+        "type": "hook",
+        "name": "afterTool",
+        "at": 4186
+      },
+      {
+        "type": "opencode",
+        "name": "AmountReview",
+        "at": 4211
+      },
+      {
+        "type": "hook",
+        "name": "afterRun",
+        "at": 4846
+      },
+      {
+        "type": "opencode",
+        "name": "BillingNavigator",
+        "at": 4883
+      },
+      {
+        "type": "hook",
+        "name": "afterRun",
+        "at": 5513
+      }
+    ],
+    "tool_calls": [
+      {
+        "index": 1,
+        "kind": "hook",
+        "name": "beforeRun",
+        "tool": "hook",
+        "summary": "hook:beforeRun",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 88
+      },
+      {
+        "index": 2,
+        "kind": "opencode",
+        "name": "BillingNavigator",
+        "tool": "opencode",
+        "summary": "opencode:BillingNavigator",
+        "phase": "规划",
+        "status": "SUCCESS",
+        "latency_ms": 1322
+      },
+      {
+        "index": 3,
+        "kind": "hook",
+        "name": "beforeRun",
+        "tool": "hook",
+        "summary": "hook:beforeRun",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 781
+      },
+      {
+        "index": 4,
+        "kind": "opencode",
+        "name": "AmountReview",
+        "tool": "opencode",
+        "summary": "opencode:AmountReview",
+        "phase": "规划",
+        "status": "SUCCESS",
+        "latency_ms": 1309
+      },
+      {
+        "index": 5,
+        "kind": "tool",
+        "name": "compareAmount",
+        "tool": "compareAmount",
+        "summary": "tool:compareAmount",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 488
+      },
+      {
+        "index": 6,
+        "kind": "hook",
+        "name": "beforeTool",
+        "tool": "hook",
+        "summary": "hook:beforeTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 7,
+        "kind": "workflow",
+        "name": "inquiry",
+        "tool": "workflow",
+        "summary": "workflow:inquiry",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 36
+      },
+      {
+        "index": 8,
+        "kind": "node",
+        "name": "tool",
+        "tool": "node",
+        "summary": "node:tool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 9,
+        "kind": "tool",
+        "name": "checkScope",
+        "tool": "checkScope",
+        "summary": "tool:checkScope",
+        "phase": "口径校验",
+        "status": "SUCCESS",
+        "latency_ms": 1
+      },
+      {
+        "index": 10,
+        "kind": "hook",
+        "name": "beforeTool",
+        "tool": "hook",
+        "summary": "hook:beforeTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 11,
+        "kind": "hook",
+        "name": "afterTool",
+        "tool": "hook",
+        "summary": "hook:afterTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 16
+      },
+      {
+        "index": 12,
+        "kind": "node",
+        "name": "branch",
+        "tool": "node",
+        "summary": "node:branch",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 14
+      },
+      {
+        "index": 13,
+        "kind": "node",
+        "name": "workflow",
+        "tool": "node",
+        "summary": "node:workflow",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 11
+      },
+      {
+        "index": 14,
+        "kind": "workflow",
+        "name": "resolve",
+        "tool": "workflow",
+        "summary": "workflow:resolve",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 15,
+        "kind": "node",
+        "name": "tool",
+        "tool": "node",
+        "summary": "node:tool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 16,
+        "kind": "tool",
+        "name": "resolvePath",
+        "tool": "resolvePath",
+        "summary": "tool:resolvePath",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 17,
+        "kind": "hook",
+        "name": "beforeTool",
+        "tool": "hook",
+        "summary": "hook:beforeTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 18,
+        "kind": "hook",
+        "name": "afterTool",
+        "tool": "hook",
+        "summary": "hook:afterTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 47
+      },
+      {
+        "index": 19,
+        "kind": "node",
+        "name": "branch",
+        "tool": "node",
+        "summary": "node:branch",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 7
+      },
+      {
+        "index": 20,
+        "kind": "node",
+        "name": "tool",
+        "tool": "node",
+        "summary": "node:tool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 6
+      },
+      {
+        "index": 21,
+        "kind": "tool",
+        "name": "readSample",
+        "tool": "readSample",
+        "summary": "tool:readSample",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 22,
+        "kind": "hook",
+        "name": "beforeTool",
+        "tool": "hook",
+        "summary": "hook:beforeTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 23,
+        "kind": "hook",
+        "name": "afterTool",
+        "tool": "hook",
+        "summary": "hook:afterTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 17
+      },
+      {
+        "index": 24,
+        "kind": "node",
+        "name": "tool",
+        "tool": "node",
+        "summary": "node:tool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 6
+      },
+      {
+        "index": 25,
+        "kind": "tool",
+        "name": "checkProof",
+        "tool": "checkProof",
+        "summary": "tool:checkProof",
+        "phase": "口径校验",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 26,
+        "kind": "hook",
+        "name": "beforeTool",
+        "tool": "hook",
+        "summary": "hook:beforeTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 27,
+        "kind": "hook",
+        "name": "afterTool",
+        "tool": "hook",
+        "summary": "hook:afterTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 17
+      },
+      {
+        "index": 28,
+        "kind": "node",
+        "name": "tool",
+        "tool": "node",
+        "summary": "node:tool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 4
+      },
+      {
+        "index": 29,
+        "kind": "tool",
+        "name": "render",
+        "tool": "render",
+        "summary": "tool:render",
+        "phase": "组织回复",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 30,
+        "kind": "hook",
+        "name": "beforeTool",
+        "tool": "hook",
+        "summary": "hook:beforeTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 31,
+        "kind": "hook",
+        "name": "afterTool",
+        "tool": "hook",
+        "summary": "hook:afterTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 11
+      },
+      {
+        "index": 32,
+        "kind": "hook",
+        "name": "afterTool",
+        "tool": "hook",
+        "summary": "hook:afterTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 5
+      },
+      {
+        "index": 33,
+        "kind": "opencode",
+        "name": "AmountReview",
+        "tool": "opencode",
+        "summary": "opencode:AmountReview",
+        "phase": "规划",
+        "status": "SUCCESS",
+        "latency_ms": 25
+      },
+      {
+        "index": 34,
+        "kind": "hook",
+        "name": "afterRun",
+        "tool": "hook",
+        "summary": "hook:afterRun",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 635
+      },
+      {
+        "index": 35,
+        "kind": "opencode",
+        "name": "BillingNavigator",
+        "tool": "opencode",
+        "summary": "opencode:BillingNavigator",
+        "phase": "规划",
+        "status": "SUCCESS",
+        "latency_ms": 37
+      },
+      {
+        "index": 36,
+        "kind": "hook",
+        "name": "afterRun",
+        "tool": "hook",
+        "summary": "hook:afterRun",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 630
+      }
+    ]
+  }
+}

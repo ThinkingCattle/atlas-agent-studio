@@ -1,0 +1,2183 @@
+{
+  "short": {
+    "stats": {
+      "n": 12,
+      "strict": 11,
+      "answer": 11,
+      "plan": 11,
+      "wrongDirect": 1,
+      "stops": 0,
+      "samplePath": 9,
+      "tokens": 3544,
+      "promptTokens": 3182,
+      "p50model": 27324,
+      "p95model": 35515,
+      "sumP50": 27409,
+      "sumP95": 35749
+    },
+    "data": [
+      {
+        "id": 1,
+        "question": "What did November set us back altogether?",
+        "plan": {
+          "measure": "write",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "bill",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "RECALL",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Write-offs 5880.06 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Bill 7688.88 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "472417ad2cde598ebe0c1decb2843d5233568422567125fd63f425ccce63f093",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "write",
+              "rows": 112,
+              "reused": false,
+              "proof": "41fba76c78d954fc3665fefac8d9677883a58735df71209c094c7cb5bb1561f7",
+              "recovered": 1,
+              "sampleOnly": [
+                "WriteOffDetail"
+              ]
+            }
+          ]
+        },
+        "resultMatch": false,
+        "planMatch": false,
+        "strict": false,
+        "catalog": {
+          "bucket": 2,
+          "margin": 0.41747,
+          "n": 20,
+          "correct": 20,
+          "smoothed": 0.9545454545454546,
+          "lowSupport": true,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 38.85171599999967,
+        "pathMs": 31287,
+        "modelMs": 31215,
+        "tokens": 281,
+        "inTokens": 251
+      },
+      {
+        "id": 2,
+        "question": "How much extra did we get hit for going beyond our plan in November?",
+        "plan": {
+          "measure": "out",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "out",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Overage 3682.02 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Overage 3682.02 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "4d2ac8121c1a7c96200ce02f17b647defa8be99065112c00973b7436a5def0c7",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "out",
+              "rows": 338,
+              "reused": false,
+              "proof": "f9ef8b8f8720b38ddc87103400ae5927dae55bf44dac35c02f05fd0df095b5a8",
+              "recovered": 0,
+              "sampleOnly": []
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 2,
+          "margin": 0.58332,
+          "n": 20,
+          "correct": 20,
+          "smoothed": 0.9545454545454546,
+          "lowSupport": true,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 152.4449179999997,
+        "pathMs": 23092,
+        "modelMs": 22884,
+        "tokens": 296,
+        "inTokens": 266
+      },
+      {
+        "id": 3,
+        "question": "How big was the government's cut of our November invoice?",
+        "plan": {
+          "measure": "tax",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "tax",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Tax 435.36 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Tax 435.36 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "3b2fd958152a8acc714eae870006956be039bcee13f6fff03216378b0874ac50",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "tax",
+              "rows": 618,
+              "reused": false,
+              "proof": "2fde6023ae38f59c889ae7caaa5f71c8e00999c8f7f6f782b309ef95610b9592",
+              "recovered": 2,
+              "sampleOnly": [
+                "TaxBill",
+                "BillTaxSummary"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 0,
+          "margin": 0.17403,
+          "n": 72,
+          "correct": 53,
+          "smoothed": 0.7297297297297297,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 100.57682700000032,
+        "pathMs": 28201,
+        "modelMs": 28040,
+        "tokens": 310,
+        "inTokens": 280
+      },
+      {
+        "id": 4,
+        "question": "How much money did you receive from us in November, before any reversals?",
+        "plan": {
+          "measure": "paid",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "paid",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Payments 6021.09 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Payments 6021.09 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "17895ad20d6bfdaa42cdb272fadf9d692441cb9aab245a5e66305ccc44fbf0ea",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "paid",
+              "rows": 336,
+              "reused": false,
+              "proof": "9ba65101683fc456588aff81ad6abf468790ba4532e0b6c32ad3fe16624236a6",
+              "recovered": 2,
+              "sampleOnly": [
+                "PaymentTransaction",
+                "PaymentDetail"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 1,
+          "margin": 0.23628,
+          "n": 69,
+          "correct": 65,
+          "smoothed": 0.9295774647887324,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 25.993540999999823,
+        "pathMs": 29117,
+        "modelMs": 28999,
+        "tokens": 300,
+        "inTokens": 270
+      },
+      {
+        "id": 5,
+        "question": "How much money had actually come back to us in November?",
+        "plan": {
+          "measure": "refund",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "refund",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Refunds received 141.03 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Refunds received 141.03 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "1ab8afe81d89edbe4a235ec5dc99a8d91b616328388fd9b704a0623ec47f8b86",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "refund",
+              "rows": 86,
+              "reused": false,
+              "proof": "7016bfd2099cef7a06a94b25789230b04cd817b6831b6695fabf2a7bb2c612e0",
+              "recovered": 2,
+              "sampleOnly": [
+                "RefundRecord",
+                "RefundDetail"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 0,
+          "margin": 0.11513,
+          "n": 72,
+          "correct": 53,
+          "smoothed": 0.7297297297297297,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 17.403622999999698,
+        "pathMs": 28725,
+        "modelMs": 28600,
+        "tokens": 307,
+        "inTokens": 277
+      },
+      {
+        "id": 6,
+        "question": "At the end of November how much was left for us to settle?",
+        "plan": {
+          "measure": "open",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "open",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Outstanding 1808.82 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Outstanding 1808.82 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "5912279ba0157ca56708723db0be2a2c6aacf7cf9cf369c24da5dbbf541e513f",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "open",
+              "rows": 282,
+              "reused": false,
+              "proof": "327e8da0255169542fe3e5a82696f5577837c4202c171c2b14a806383b73b079",
+              "recovered": 0,
+              "sampleOnly": []
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 0,
+          "margin": 0.08335,
+          "n": 72,
+          "correct": 53,
+          "smoothed": 0.7297297297297297,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 49.27963299999965,
+        "pathMs": 27409,
+        "modelMs": 27324,
+        "tokens": 303,
+        "inTokens": 273
+      },
+      {
+        "id": 7,
+        "question": "How many megs did we get through in November across all our lines?",
+        "plan": {
+          "measure": "usage",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "usage",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Usage 1507670 MB"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Usage 1507670 MB"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "ebe6de041b316771640b0ac42dfd99276f981081293d9ad2a5f5c7fe7e34f8b5",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "usage",
+              "rows": 672,
+              "reused": false,
+              "proof": "c3ce5e246331be101003e68c3acffc845a6d146d5f25b9620c20240130a932a8",
+              "recovered": 0,
+              "sampleOnly": []
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 0,
+          "margin": 0.18326,
+          "n": 72,
+          "correct": 53,
+          "smoothed": 0.7297297297297297,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 26.986143000000084,
+        "pathMs": 21304,
+        "modelMs": 21244,
+        "tokens": 277,
+        "inTokens": 247
+      },
+      {
+        "id": 8,
+        "question": "How much of November's included data went untouched?",
+        "plan": {
+          "measure": "free",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "free",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Allowance remaining 64091 MB"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Allowance remaining 64091 MB"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "3c51aa8c1e62287ba9133b3e979089b5042c443e2f9603f96b513665d7b287a1",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "free",
+              "rows": 226,
+              "reused": false,
+              "proof": "1f475d0256c88fb09ea107751d260f3c11d0b87a7ae0d16dd052297db347b803",
+              "recovered": 1,
+              "sampleOnly": [
+                "FreeResourceInstance"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 0,
+          "margin": 0.16742,
+          "n": 72,
+          "correct": 53,
+          "smoothed": 0.7297297297297297,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 44.14541499999996,
+        "pathMs": 26183,
+        "modelMs": 26102,
+        "tokens": 286,
+        "inTokens": 256
+      },
+      {
+        "id": 9,
+        "question": "If November's bill were split evenly across the accounts, what would each one come to?",
+        "plan": {
+          "measure": "avg",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "avg",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Cost per account 137.30 CNY/account"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Cost per account 137.30 CNY/account"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "cb6054f41c2bf8e3b7728b73926d75962dfd10dd5f92ddf29852d564bc34bad8",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "avg",
+              "rows": 562,
+              "reused": false,
+              "proof": "05ad07efc1d6e8ddfbed201e336f0a2105bf935667e153a508f11fcb4b0e09fc",
+              "recovered": 1,
+              "sampleOnly": [
+                "StatementSummary"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 1,
+          "margin": 0.2436,
+          "n": 69,
+          "correct": 65,
+          "smoothed": 0.9295774647887324,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 86.71657400000004,
+        "pathMs": 35749,
+        "modelMs": 35515,
+        "tokens": 301,
+        "inTokens": 271
+      },
+      {
+        "id": 10,
+        "question": "How much of our November payments did you keep once everything sent back to us was taken out?",
+        "plan": {
+          "measure": "netpaid",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "netpaid",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Net paid 5880.06 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Net paid 5880.06 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "7798493e83460a3ecfce1c36b87aced02383501c3c33fb5cec817b0b0ff60244",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "netpaid",
+              "rows": 422,
+              "reused": false,
+              "proof": "46eab4498fcbf45377ae880bf3b30e8ce6170453d5aed191370a5efcefd9d33a",
+              "recovered": 6,
+              "sampleOnly": [
+                "PaymentTransaction",
+                "RefundRecord",
+                "PaymentDetail",
+                "RefundDetail"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 1,
+          "margin": 0.36078,
+          "n": 69,
+          "correct": 65,
+          "smoothed": 0.9295774647887324,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 47.33914700000014,
+        "pathMs": 29744,
+        "modelMs": 29668,
+        "tokens": 305,
+        "inTokens": 274
+      },
+      {
+        "id": 11,
+        "question": "Where did the jump in this month's spend come from?",
+        "plan": {
+          "measure": "bill",
+          "operation": "explain",
+          "month": "2026-12"
+        },
+        "expectedPlan": {
+          "measure": "bill",
+          "operation": "explain",
+          "month": "2026-12"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-12 MTD through 18 vs 2026-11 | Bill change +501.51 CNY, Overage +473.12 CNY, Tax +28.39 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-12 MTD through 18 vs 2026-11 | Bill change +501.51 CNY, Overage +473.12 CNY, Tax +28.39 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "e81a17288262ead220851b80d9043a8a7c9200c7478270a84f0a99eda7e85d86",
+              "periods": [
+                "2026-12",
+                "2026-11"
+              ],
+              "measure": "bill",
+              "rows": 1908,
+              "reused": false,
+              "proof": "9d910e7ab157a4360cdf2ff97b85e335d060399f9eca4bdc93f31f763868bb4b",
+              "recovered": 4,
+              "sampleOnly": [
+                "StatementSummary",
+                "BillDiscountSummary",
+                "TaxBill",
+                "BillTaxSummary"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 0,
+          "margin": 0.03302,
+          "n": 72,
+          "correct": 53,
+          "smoothed": 0.7297297297297297,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 251.9952400000002,
+        "pathMs": 23746,
+        "modelMs": 23437,
+        "tokens": 295,
+        "inTokens": 265
+      },
+      {
+        "id": 12,
+        "question": "Who chewed through the most bandwidth in November? Name only.",
+        "plan": {
+          "measure": "usage",
+          "operation": "top_person",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "usage",
+          "operation": "top_person",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Du Hong"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Du Hong"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "ebe6de041b316771640b0ac42dfd99276f981081293d9ad2a5f5c7fe7e34f8b5",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "usage",
+              "rows": 672,
+              "reused": false,
+              "proof": "a3739821dcc16f080399792f581e0f03fb72b50ba41f4287582405098491fbf6",
+              "recovered": 1,
+              "sampleOnly": [
+                "Employee"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 2,
+          "margin": 0.47114,
+          "n": 20,
+          "correct": 20,
+          "smoothed": 0.9545454545454546,
+          "lowSupport": true,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 44.34261500000002,
+        "pathMs": 23279,
+        "modelMs": 23160,
+        "tokens": 283,
+        "inTokens": 252
+      }
+    ]
+  },
+  "full": {
+    "stats": {
+      "n": 12,
+      "strict": 9,
+      "answer": 9,
+      "plan": 9,
+      "wrongDirect": 2,
+      "stops": 1,
+      "samplePath": 7,
+      "tokens": 8587,
+      "promptTokens": 8228,
+      "p50model": 18527,
+      "p95model": 55610,
+      "sumP50": 18553,
+      "sumP95": 55683
+    },
+    "data": [
+      {
+        "id": 1,
+        "question": "What did November set us back altogether?",
+        "plan": {
+          "measure": "out",
+          "operation": "difference",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "bill",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "SELECTION",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 vs 2026-10 | Overage change -66.88 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Bill 7688.88 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "0cbda0859468995b65204db31b123a2addb990549ee93468302f38171191e667",
+              "periods": [
+                "2026-11",
+                "2026-10"
+              ],
+              "measure": "out",
+              "rows": 676,
+              "reused": false,
+              "proof": "216a8c4e207453f64540e616c323bc30c4ca72df275181213c34c8d9bf7496ae",
+              "recovered": 0,
+              "sampleOnly": []
+            }
+          ]
+        },
+        "resultMatch": false,
+        "planMatch": false,
+        "strict": false,
+        "catalog": null,
+        "dbMs": 73.14912499999991,
+        "pathMs": 55683,
+        "modelMs": 55610,
+        "tokens": 710,
+        "inTokens": 680
+      },
+      {
+        "id": 2,
+        "question": "How much extra did we get hit for going beyond our plan in November?",
+        "plan": {
+          "measure": "out",
+          "operation": "difference",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "out",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "SELECTION",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 vs 2026-10 | Overage change -66.88 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Overage 3682.02 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "0cbda0859468995b65204db31b123a2addb990549ee93468302f38171191e667",
+              "periods": [
+                "2026-11",
+                "2026-10"
+              ],
+              "measure": "out",
+              "rows": 676,
+              "reused": false,
+              "proof": "6c361f67958c803ad6b5bff60074e6848a6ef1bdde5e5f1701baf4786947c56d",
+              "recovered": 0,
+              "sampleOnly": []
+            }
+          ]
+        },
+        "resultMatch": false,
+        "planMatch": false,
+        "strict": false,
+        "catalog": null,
+        "dbMs": 88.4906390000001,
+        "pathMs": 16327,
+        "modelMs": 16239,
+        "tokens": 717,
+        "inTokens": 687
+      },
+      {
+        "id": 3,
+        "question": "How big was the government's cut of our November invoice?",
+        "plan": {
+          "measure": "tax",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "tax",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Tax 435.36 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Tax 435.36 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "3b2fd958152a8acc714eae870006956be039bcee13f6fff03216378b0874ac50",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "tax",
+              "rows": 618,
+              "reused": false,
+              "proof": "f4e4f6c5defd1708605a648a7698140c3bf3f330675fc2c6b99799c1e6be6056",
+              "recovered": 2,
+              "sampleOnly": [
+                "TaxBill",
+                "BillTaxSummary"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": null,
+        "dbMs": 87.22236400000065,
+        "pathMs": 17611,
+        "modelMs": 17524,
+        "tokens": 714,
+        "inTokens": 684
+      },
+      {
+        "id": 4,
+        "question": "How much money did you receive from us in November, before any reversals?",
+        "plan": {
+          "measure": "paid",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "paid",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Payments 6021.09 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Payments 6021.09 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "17895ad20d6bfdaa42cdb272fadf9d692441cb9aab245a5e66305ccc44fbf0ea",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "paid",
+              "rows": 336,
+              "reused": false,
+              "proof": "9ba65101683fc456588aff81ad6abf468790ba4532e0b6c32ad3fe16624236a6",
+              "recovered": 2,
+              "sampleOnly": [
+                "PaymentTransaction",
+                "PaymentDetail"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": null,
+        "dbMs": 14.375465999999506,
+        "pathMs": 18603,
+        "modelMs": 18589,
+        "tokens": 718,
+        "inTokens": 688
+      },
+      {
+        "id": 5,
+        "question": "How much money had actually come back to us in November?",
+        "plan": {
+          "measure": "refund",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "refund",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Refunds received 141.03 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Refunds received 141.03 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "1ab8afe81d89edbe4a235ec5dc99a8d91b616328388fd9b704a0623ec47f8b86",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "refund",
+              "rows": 86,
+              "reused": false,
+              "proof": "7016bfd2099cef7a06a94b25789230b04cd817b6831b6695fabf2a7bb2c612e0",
+              "recovered": 2,
+              "sampleOnly": [
+                "RefundRecord",
+                "RefundDetail"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": null,
+        "dbMs": 11.311838999999964,
+        "pathMs": 19800,
+        "modelMs": 19789,
+        "tokens": 714,
+        "inTokens": 684
+      },
+      {
+        "id": 6,
+        "question": "At the end of November how much was left for us to settle?",
+        "plan": {
+          "measure": "open",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "open",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Outstanding 1808.82 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Outstanding 1808.82 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "5912279ba0157ca56708723db0be2a2c6aacf7cf9cf369c24da5dbbf541e513f",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "open",
+              "rows": 282,
+              "reused": false,
+              "proof": "327e8da0255169542fe3e5a82696f5577837c4202c171c2b14a806383b73b079",
+              "recovered": 0,
+              "sampleOnly": []
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": null,
+        "dbMs": 43.54117099999985,
+        "pathMs": 19594,
+        "modelMs": 19550,
+        "tokens": 716,
+        "inTokens": 686
+      },
+      {
+        "id": 7,
+        "question": "How many megs did we get through in November across all our lines?",
+        "plan": {
+          "measure": "usage",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "usage",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Usage 1507670 MB"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Usage 1507670 MB"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "ebe6de041b316771640b0ac42dfd99276f981081293d9ad2a5f5c7fe7e34f8b5",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "usage",
+              "rows": 672,
+              "reused": false,
+              "proof": "c3ce5e246331be101003e68c3acffc845a6d146d5f25b9620c20240130a932a8",
+              "recovered": 0,
+              "sampleOnly": []
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": null,
+        "dbMs": 19.383895999999368,
+        "pathMs": 20694,
+        "modelMs": 20675,
+        "tokens": 717,
+        "inTokens": 687
+      },
+      {
+        "id": 8,
+        "question": "How much of November's included data went untouched?",
+        "plan": {
+          "measure": "free",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "free",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Allowance remaining 64091 MB"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Allowance remaining 64091 MB"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "3c51aa8c1e62287ba9133b3e979089b5042c443e2f9603f96b513665d7b287a1",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "free",
+              "rows": 226,
+              "reused": false,
+              "proof": "597c17da36444c1f08031b9b00d4bdfebedf605f6a8885e79cb6487a2ddd121b",
+              "recovered": 1,
+              "sampleOnly": [
+                "FreeResourceInstance"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": null,
+        "dbMs": 37.45710400000007,
+        "pathMs": 20823,
+        "modelMs": 20786,
+        "tokens": 712,
+        "inTokens": 682
+      },
+      {
+        "id": 9,
+        "question": "If November's bill were split evenly across the accounts, what would each one come to?",
+        "plan": {
+          "measure": "avg",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "avg",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Cost per account 137.30 CNY/account"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Cost per account 137.30 CNY/account"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "cb6054f41c2bf8e3b7728b73926d75962dfd10dd5f92ddf29852d564bc34bad8",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "avg",
+              "rows": 562,
+              "reused": false,
+              "proof": "05ad07efc1d6e8ddfbed201e336f0a2105bf935667e153a508f11fcb4b0e09fc",
+              "recovered": 1,
+              "sampleOnly": [
+                "StatementSummary"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": null,
+        "dbMs": 84.87570800000049,
+        "pathMs": 18005,
+        "modelMs": 17920,
+        "tokens": 720,
+        "inTokens": 690
+      },
+      {
+        "id": 10,
+        "question": "How much of our November payments did you keep once everything sent back to us was taken out?",
+        "plan": {
+          "measure": "netpaid",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "netpaid",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Net paid 5880.06 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Net paid 5880.06 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "7798493e83460a3ecfce1c36b87aced02383501c3c33fb5cec817b0b0ff60244",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "netpaid",
+              "rows": 422,
+              "reused": false,
+              "proof": "46eab4498fcbf45377ae880bf3b30e8ce6170453d5aed191370a5efcefd9d33a",
+              "recovered": 6,
+              "sampleOnly": [
+                "PaymentTransaction",
+                "RefundRecord",
+                "PaymentDetail",
+                "RefundDetail"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": null,
+        "dbMs": 22.184946999999738,
+        "pathMs": 18126,
+        "modelMs": 18104,
+        "tokens": 722,
+        "inTokens": 691
+      },
+      {
+        "id": 11,
+        "question": "Where did the jump in this month's spend come from?",
+        "plan": {
+          "measure": "out",
+          "operation": "explain",
+          "month": "2026-12"
+        },
+        "expectedPlan": {
+          "measure": "bill",
+          "operation": "explain",
+          "month": "2026-12"
+        },
+        "issue": "SELECTION",
+        "answer": {
+          "status": "REVIEW",
+          "code": "GRAIN"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-12 MTD through 18 vs 2026-11 | Bill change +501.51 CNY, Overage +473.12 CNY, Tax +28.39 CNY"
+        },
+        "resultMatch": false,
+        "planMatch": false,
+        "strict": false,
+        "catalog": null,
+        "dbMs": 0.19416300000011688,
+        "pathMs": 18130,
+        "modelMs": 18130,
+        "tokens": 714,
+        "inTokens": 684
+      },
+      {
+        "id": 12,
+        "question": "Who chewed through the most bandwidth in November? Name only.",
+        "plan": {
+          "measure": "usage",
+          "operation": "top_person",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "usage",
+          "operation": "top_person",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Du Hong"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Du Hong"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "ebe6de041b316771640b0ac42dfd99276f981081293d9ad2a5f5c7fe7e34f8b5",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "usage",
+              "rows": 672,
+              "reused": false,
+              "proof": "a3739821dcc16f080399792f581e0f03fb72b50ba41f4287582405098491fbf6",
+              "recovered": 1,
+              "sampleOnly": [
+                "Employee"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": null,
+        "dbMs": 26.44868200000019,
+        "pathMs": 18553,
+        "modelMs": 18527,
+        "tokens": 713,
+        "inTokens": 685
+      }
+    ]
+  },
+  "adaptive": {
+    "stats": {
+      "n": 12,
+      "strict": 10,
+      "answer": 11,
+      "plan": 10,
+      "wrongDirect": 1,
+      "stops": 0,
+      "samplePath": 9,
+      "tokens": 3740,
+      "promptTokens": 3356,
+      "p50model": 28040,
+      "p95model": 62897,
+      "sumP50": 28185,
+      "sumP95": 63163
+    },
+    "data": [
+      {
+        "id": 1,
+        "question": "What did November set us back altogether?",
+        "plan": {
+          "measure": "write",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "bill",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "RECALL",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Write-offs 5880.06 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Bill 7688.88 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "472417ad2cde598ebe0c1decb2843d5233568422567125fd63f425ccce63f093",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "write",
+              "rows": 112,
+              "reused": false,
+              "proof": "41fba76c78d954fc3665fefac8d9677883a58735df71209c094c7cb5bb1561f7",
+              "recovered": 1,
+              "sampleOnly": [
+                "WriteOffDetail"
+              ]
+            }
+          ]
+        },
+        "resultMatch": false,
+        "planMatch": false,
+        "strict": false,
+        "catalog": {
+          "bucket": 2,
+          "margin": 0.41747,
+          "n": 20,
+          "correct": 20,
+          "smoothed": 0.9545454545454546,
+          "lowSupport": true,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 11.965503000000353,
+        "pathMs": 63163,
+        "modelMs": 62897,
+        "tokens": 376,
+        "inTokens": 333,
+        "hint": "November set us back altogether"
+      },
+      {
+        "id": 2,
+        "question": "How much extra did we get hit for going beyond our plan in November?",
+        "plan": {
+          "measure": "out",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "out",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Overage 3682.02 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Overage 3682.02 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "4d2ac8121c1a7c96200ce02f17b647defa8be99065112c00973b7436a5def0c7",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "out",
+              "rows": 338,
+              "reused": false,
+              "proof": "f9ef8b8f8720b38ddc87103400ae5927dae55bf44dac35c02f05fd0df095b5a8",
+              "recovered": 0,
+              "sampleOnly": []
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 2,
+          "margin": 0.58332,
+          "n": 20,
+          "correct": 20,
+          "smoothed": 0.9545454545454546,
+          "lowSupport": true,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 44.86830699999973,
+        "pathMs": 22985,
+        "modelMs": 22884,
+        "tokens": 296,
+        "inTokens": 266
+      },
+      {
+        "id": 3,
+        "question": "How big was the government's cut of our November invoice?",
+        "plan": {
+          "measure": "tax",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "tax",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Tax 435.36 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Tax 435.36 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "3b2fd958152a8acc714eae870006956be039bcee13f6fff03216378b0874ac50",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "tax",
+              "rows": 618,
+              "reused": false,
+              "proof": "2fde6023ae38f59c889ae7caaa5f71c8e00999c8f7f6f782b309ef95610b9592",
+              "recovered": 2,
+              "sampleOnly": [
+                "TaxBill",
+                "BillTaxSummary"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 0,
+          "margin": 0.17403,
+          "n": 72,
+          "correct": 53,
+          "smoothed": 0.7297297297297297,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 84.58770800000002,
+        "pathMs": 28185,
+        "modelMs": 28040,
+        "tokens": 310,
+        "inTokens": 280
+      },
+      {
+        "id": 4,
+        "question": "How much money did you receive from us in November, before any reversals?",
+        "plan": {
+          "measure": "paid",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "paid",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Payments 6021.09 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Payments 6021.09 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "17895ad20d6bfdaa42cdb272fadf9d692441cb9aab245a5e66305ccc44fbf0ea",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "paid",
+              "rows": 336,
+              "reused": false,
+              "proof": "9ba65101683fc456588aff81ad6abf468790ba4532e0b6c32ad3fe16624236a6",
+              "recovered": 2,
+              "sampleOnly": [
+                "PaymentTransaction",
+                "PaymentDetail"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 1,
+          "margin": 0.23628,
+          "n": 69,
+          "correct": 65,
+          "smoothed": 0.9295774647887324,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 27.57015700000011,
+        "pathMs": 29119,
+        "modelMs": 28999,
+        "tokens": 300,
+        "inTokens": 270
+      },
+      {
+        "id": 5,
+        "question": "How much money had actually come back to us in November?",
+        "plan": {
+          "measure": "refund",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "refund",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Refunds received 141.03 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Refunds received 141.03 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "1ab8afe81d89edbe4a235ec5dc99a8d91b616328388fd9b704a0623ec47f8b86",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "refund",
+              "rows": 86,
+              "reused": false,
+              "proof": "7016bfd2099cef7a06a94b25789230b04cd817b6831b6695fabf2a7bb2c612e0",
+              "recovered": 2,
+              "sampleOnly": [
+                "RefundRecord",
+                "RefundDetail"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 0,
+          "margin": 0.11513,
+          "n": 72,
+          "correct": 53,
+          "smoothed": 0.7297297297297297,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 21.05481200000031,
+        "pathMs": 28729,
+        "modelMs": 28600,
+        "tokens": 307,
+        "inTokens": 277
+      },
+      {
+        "id": 6,
+        "question": "At the end of November how much was left for us to settle?",
+        "plan": {
+          "measure": "open",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "open",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Outstanding 1808.82 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Outstanding 1808.82 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "5912279ba0157ca56708723db0be2a2c6aacf7cf9cf369c24da5dbbf541e513f",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "open",
+              "rows": 282,
+              "reused": false,
+              "proof": "57724a3c325066949346afbef9acee396b9d3c4c58c1981eec49ea0086bd88c6",
+              "recovered": 0,
+              "sampleOnly": []
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 0,
+          "margin": 0.08335,
+          "n": 72,
+          "correct": 53,
+          "smoothed": 0.7297297297297297,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 46.781543000000056,
+        "pathMs": 27406,
+        "modelMs": 27324,
+        "tokens": 303,
+        "inTokens": 273
+      },
+      {
+        "id": 7,
+        "question": "How many megs did we get through in November across all our lines?",
+        "plan": {
+          "measure": "usage",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "usage",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Usage 1507670 MB"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Usage 1507670 MB"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "ebe6de041b316771640b0ac42dfd99276f981081293d9ad2a5f5c7fe7e34f8b5",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "usage",
+              "rows": 672,
+              "reused": false,
+              "proof": "c3ce5e246331be101003e68c3acffc845a6d146d5f25b9620c20240130a932a8",
+              "recovered": 0,
+              "sampleOnly": []
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 0,
+          "margin": 0.18326,
+          "n": 72,
+          "correct": 53,
+          "smoothed": 0.7297297297297297,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 41.34346100000039,
+        "pathMs": 21318,
+        "modelMs": 21244,
+        "tokens": 277,
+        "inTokens": 247
+      },
+      {
+        "id": 8,
+        "question": "How much of November's included data went untouched?",
+        "plan": {
+          "measure": "free",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "free",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Allowance remaining 64091 MB"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Allowance remaining 64091 MB"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "3c51aa8c1e62287ba9133b3e979089b5042c443e2f9603f96b513665d7b287a1",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "free",
+              "rows": 226,
+              "reused": false,
+              "proof": "1f475d0256c88fb09ea107751d260f3c11d0b87a7ae0d16dd052297db347b803",
+              "recovered": 1,
+              "sampleOnly": [
+                "FreeResourceInstance"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 0,
+          "margin": 0.16742,
+          "n": 72,
+          "correct": 53,
+          "smoothed": 0.7297297297297297,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 44.03682200000003,
+        "pathMs": 26183,
+        "modelMs": 26102,
+        "tokens": 286,
+        "inTokens": 256
+      },
+      {
+        "id": 9,
+        "question": "If November's bill were split evenly across the accounts, what would each one come to?",
+        "plan": {
+          "measure": "avg",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "avg",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Cost per account 137.30 CNY/account"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Cost per account 137.30 CNY/account"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "cb6054f41c2bf8e3b7728b73926d75962dfd10dd5f92ddf29852d564bc34bad8",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "avg",
+              "rows": 562,
+              "reused": false,
+              "proof": "05ad07efc1d6e8ddfbed201e336f0a2105bf935667e153a508f11fcb4b0e09fc",
+              "recovered": 1,
+              "sampleOnly": [
+                "StatementSummary"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 1,
+          "margin": 0.2436,
+          "n": 69,
+          "correct": 65,
+          "smoothed": 0.9295774647887324,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 94.21852200000012,
+        "pathMs": 35756,
+        "modelMs": 35515,
+        "tokens": 301,
+        "inTokens": 271
+      },
+      {
+        "id": 10,
+        "question": "How much of our November payments did you keep once everything sent back to us was taken out?",
+        "plan": {
+          "measure": "netpaid",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "netpaid",
+          "operation": "value",
+          "month": "2026-11"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Net paid 5880.06 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Net paid 5880.06 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "COLUMN_SQL",
+              "query": "7798493e83460a3ecfce1c36b87aced02383501c3c33fb5cec817b0b0ff60244",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "netpaid",
+              "rows": 422,
+              "reused": false,
+              "proof": "46eab4498fcbf45377ae880bf3b30e8ce6170453d5aed191370a5efcefd9d33a",
+              "recovered": 6,
+              "sampleOnly": [
+                "PaymentTransaction",
+                "RefundRecord",
+                "PaymentDetail",
+                "RefundDetail"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 1,
+          "margin": 0.36078,
+          "n": 69,
+          "correct": 65,
+          "smoothed": 0.9295774647887324,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 44.482074999999895,
+        "pathMs": 29741,
+        "modelMs": 29668,
+        "tokens": 305,
+        "inTokens": 274
+      },
+      {
+        "id": 11,
+        "question": "Where did the jump in this month's spend come from?",
+        "plan": {
+          "measure": "bill",
+          "operation": "explain",
+          "month": "2026-12"
+        },
+        "expectedPlan": {
+          "measure": "bill",
+          "operation": "explain",
+          "month": "2026-12"
+        },
+        "issue": "OK",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-12 MTD through 18 vs 2026-11 | Bill change +501.51 CNY, Overage +473.12 CNY, Tax +28.39 CNY"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-12 MTD through 18 vs 2026-11 | Bill change +501.51 CNY, Overage +473.12 CNY, Tax +28.39 CNY"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "GRAPH",
+              "query": "e81a17288262ead220851b80d9043a8a7c9200c7478270a84f0a99eda7e85d86",
+              "periods": [
+                "2026-12",
+                "2026-11"
+              ],
+              "measure": "bill",
+              "rows": 1908,
+              "reused": false,
+              "proof": "9d910e7ab157a4360cdf2ff97b85e335d060399f9eca4bdc93f31f763868bb4b",
+              "recovered": 4,
+              "sampleOnly": [
+                "StatementSummary",
+                "BillDiscountSummary",
+                "TaxBill",
+                "BillTaxSummary"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": true,
+        "strict": true,
+        "catalog": {
+          "bucket": 0,
+          "margin": 0.03302,
+          "n": 72,
+          "correct": 53,
+          "smoothed": 0.7297297297297297,
+          "lowSupport": false,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 132.66898899999978,
+        "pathMs": 23627,
+        "modelMs": 23437,
+        "tokens": 295,
+        "inTokens": 265
+      },
+      {
+        "id": 12,
+        "question": "Who chewed through the most bandwidth in November? Name only.",
+        "plan": {
+          "measure": "mbper",
+          "operation": "top_person",
+          "month": "2026-11"
+        },
+        "expectedPlan": {
+          "measure": "usage",
+          "operation": "top_person",
+          "month": "2026-11"
+        },
+        "issue": "SELECTION",
+        "answer": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Du Hong"
+        },
+        "reference": {
+          "status": "COMPLETE",
+          "message": "Company · 2026-11 | Du Hong"
+        },
+        "trace": {
+          "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+          "reads": 1,
+          "receipts": [
+            {
+              "ordinal": 0,
+              "route": "MIXED_SQL",
+              "query": "050f1706225e0b22e070a7718a270b84af61ea45e81174642b624039f763604b",
+              "periods": [
+                "2026-11"
+              ],
+              "measure": "mbper",
+              "rows": 784,
+              "reused": false,
+              "proof": "a48095d29613e7154c355f9db17f758c0511d9de9847f666a4d5679f98923749",
+              "recovered": 2,
+              "sampleOnly": [
+                "Employee"
+              ]
+            }
+          ]
+        },
+        "resultMatch": true,
+        "planMatch": false,
+        "strict": false,
+        "catalog": {
+          "bucket": 2,
+          "margin": 0.47114,
+          "n": 20,
+          "correct": 20,
+          "smoothed": 0.9545454545454546,
+          "lowSupport": true,
+          "recommendation": "CHECK"
+        },
+        "dbMs": 25.101122000000032,
+        "pathMs": 49142,
+        "modelMs": 48768,
+        "tokens": 384,
+        "inTokens": 344,
+        "hint": "bandwidth consumption"
+      }
+    ]
+  }
+}

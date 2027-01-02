@@ -1,0 +1,79 @@
+{
+  "canvas": "enterprise_read-canvas.json",
+  "name": "enterprise_read",
+  "description": "保留原问，按宿主计划调用子流程，核验结果后原样返回。",
+  "outputPath": "$receipt",
+  "steps": [
+    {
+      "type": "script",
+      "nodeId": "request",
+      "inputPath": "$start.query",
+      "script": "RunScript/enterprise_read-1.js"
+    },
+    {
+      "type": "tool",
+      "ref": "verify_request",
+      "nodeId": "accepted",
+      "inputPath": "$request"
+    },
+    {
+      "type": "workflow",
+      "ref": "read_facts",
+      "nodeId": "receipt",
+      "inputPath": "$accepted"
+    },
+    {
+      "type": "branch",
+      "condition": "return input.status === 'COMPLETE';",
+      "then": [
+        {
+          "type": "loop",
+          "times": 3,
+          "body": [
+            {
+              "type": "script",
+              "nodeId": "verifyField",
+              "inputs": {
+                "tree": "$receipt.tree",
+                "status": "$receipt.status",
+                "metric": "$receipt.metric",
+                "mode": "$receipt.mode",
+                "periods": "$receipt.periods"
+              },
+              "script": "RunScript/enterprise_read-2.js"
+            }
+          ],
+          "nodeId": "checked"
+        },
+        {
+          "type": "branch",
+          "condition": "return !!input.rows && input.rows.length > 1;",
+          "then": [
+            {
+              "type": "llm",
+              "prompt": "仅给出该复合指标的展示顺序建议。禁止输出数值或改写回执。",
+              "nodeId": "hint",
+              "inputPath": "$receipt.metric"
+            }
+          ],
+          "else": [
+            {
+              "type": "checkpoint",
+              "key": "singleResult"
+            }
+          ],
+          "nodeId": "multi",
+          "inputPath": "$receipt"
+        }
+      ],
+      "else": [
+        {
+          "type": "checkpoint",
+          "key": "stopped"
+        }
+      ],
+      "nodeId": "gate",
+      "inputPath": "$receipt"
+    }
+  ]
+}

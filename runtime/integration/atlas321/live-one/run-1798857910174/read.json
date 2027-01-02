@@ -1,0 +1,1 @@
+{"target":"AtlasNext/EnterpriseCare","role":"finance","subject":"finance-team","tenant":"DEMO","snapshot":"S01","policy":"985e34cafc2c87d50ea5c06df95b45f94b090977b1832246d99c2031c70408c7","resolve":true,"allow":["STATEMENT_SQL"],"url":"http://127.0.0.1:61497/billing"}

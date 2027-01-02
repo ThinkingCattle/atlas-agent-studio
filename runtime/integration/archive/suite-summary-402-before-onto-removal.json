@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2027-01-01T06:31:14.004Z",
+  "total": 402,
+  "byEnv": {
+    "STUDIO-TELECOM-BN": {
+      "total": 5,
+      "suite": "studio"
+    },
+    "STUDIO-TELECOM-AR": {
+      "total": 2,
+      "suite": "studio"
+    },
+    "TELECOM-CYPHER-AGENT": {
+      "total": 98,
+      "suite": "cypher"
+    },
+    "ONTO-AMOUNTS-VERIFY": {
+      "total": 16,
+      "suite": "ontology"
+    },
+    "ONTO-BROKEN-QUERY": {
+      "total": 1,
+      "suite": "ontology"
+    },
+    "ONTO-CLEAN-QUERY": {
+      "total": 120,
+      "suite": "ontology"
+    },
+    "ONTO-FANOUT-QUERY": {
+      "total": 2,
+      "suite": "ontology"
+    },
+    "ONTO-HOP-LAB-QUERY": {
+      "total": 154,
+      "suite": "ontology"
+    },
+    "ONTO-SPARSE-QUERY": {
+      "total": 4,
+      "suite": "ontology"
+    }
+  },
+  "bySuite": {
+    "studio": 7,
+    "cypher": 25,
+    "cypher-real": 73,
+    "ontology": 297
+  },
+  "warnings": [
+    {
+      "code": "STUDIO-BN-001",
+      "token": "REL_HAS_IN_11_1",
+      "note": "source rubric token is not in the prose expected_answer; preserved verbatim from repository; actual agent answer is expected to include evidence IDs"
+    },
+    {
+      "code": "STUDIO-BN-002",
+      "token": "REL_HAS_LI_12_1",
+      "note": "source rubric token is not in the prose expected_answer; preserved verbatim from repository; actual agent answer is expected to include evidence IDs"
+    }
+  ],
+  "note": "402 source-traceable cases: 7 Studio (ae-setup.mjs), 98 Cypher (biz 25 + real 73), 297 ontology (subset of 581 present in prior agent-eval batch). Four Studio cases BN-006..009 exist only as prior results, not source definitions, and are intentionally excluded."
+}

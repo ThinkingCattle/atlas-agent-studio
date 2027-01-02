@@ -1,0 +1,2066 @@
+[
+  {
+    "message": "查询上月账单",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "bill",
+      "subject": "景和数科",
+      "periods": [
+        "2026-11"
+      ],
+      "mode": "GRAPH",
+      "value": "7688.88",
+      "unit": "元",
+      "verified": 3,
+      "message": "账户树 · 景和数科 2026-11 账单总额 7688.88 元。"
+    }
+  },
+  {
+    "message": "我这月的费用为什么变多了？",
+    "output": {
+      "status": "REVIEW",
+      "code": "ANALYSIS",
+      "message": "需要进一步分析变动原因。"
+    }
+  },
+  {
+    "message": "帮我看下上月那些员工用量更多，把前十的员工列一下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "账单出来了吗？还没出的话先报个数吧",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上次交付那边报的数对不上，11月的月租、超套、优惠还有税给我拆开",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "我给老板填表，11月含税不含税各是多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "销售一部上月通信费摊到一个人头上大概多少？",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "bill",
+      "subject": "华东销售一部",
+      "periods": [
+        "2026-11"
+      ],
+      "mode": "GRAPH",
+      "value": "911.06",
+      "unit": "元",
+      "verified": 3,
+      "message": "账户树 · 华东销售一部 2026-11 账单总额 911.06 元。"
+    }
+  },
+  {
+    "message": "财务共享上期平均一个结算户多少钱，分了几户？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "小周说他上个月交的钱和账单不一样，能帮我把两边的数摆一起吗？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "陈小雨上月那笔电话费现在该找哪个部门签字？金额也带上",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "bill",
+      "subject": "陈小雨",
+      "periods": [
+        "2026-11"
+      ],
+      "mode": "GRAPH",
+      "value": "81.12",
+      "unit": "元",
+      "verified": 3,
+      "message": "账户树 · 陈小雨 2026-11 账单总额 81.12 元。"
+    }
+  },
+  {
+    "message": "西南分公司上月花了多少，占全公司几成？",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "bill",
+      "subject": "西南分公司",
+      "periods": [
+        "2026-11"
+      ],
+      "mode": "GRAPH",
+      "value": "893.74",
+      "unit": "元",
+      "verified": 3,
+      "message": "账户树 · 西南分公司 2026-11 账单总额 893.74 元。"
+    }
+  },
+  {
+    "message": "杜宏说他的两张卡怎么都扣钱了，上月分开帮我看一下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上个月一共给我们出了多少账，算了多少户、多少个人？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "客成那张单，给我个打完折没含税的数，我还得手动加税",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上月网运每个G平均花了多少？我拿去和采购谈",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI_SCOPE",
+      "message": "涉及多个对象，请确认要查的对象及是否分别展示。"
+    }
+  },
+  {
+    "message": "二研上月出了多少、到款多少，现在还差多少没结？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "报表里上月有撤掉重开的，我就想知道刨掉作废的还剩多少，作废几张",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "供应链这边11月多少是固定要付的？在账单里占多大头？",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "bill",
+      "subject": "采购与供应链部",
+      "periods": [
+        "2026-11"
+      ],
+      "mode": "GRAPH",
+      "value": "691.43",
+      "unit": "元",
+      "verified": 3,
+      "message": "账户树 · 采购与供应链部 2026-11 账单总额 691.43 元。"
+    }
+  },
+  {
+    "message": "11月的总表跟各户账单加起来能对上吗？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "月结会上我就讲三个数，11月花了多少、净交进去多少、没结清多少",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上月又涨了吧？帮我查一下到底哪块涨的",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "销售一部11月跟10月差在哪儿，优惠变了还是套餐外的多了？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "PERIOD",
+      "message": "需要分月列出、合计还是比较差额？"
+    }
+  },
+  {
+    "message": "采购这边这个月怎么感觉贵了，是多了人还是每个人花得多了？",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "perHead",
+      "subject": "采购与供应链部",
+      "periods": [
+        "2026-12"
+      ],
+      "mode": "GRAPH",
+      "value": "152.94",
+      "unit": "元",
+      "verified": 1,
+      "message": "账户树 · 采购与供应链部 2026-12 人均费用 152.94 元。本月为截至 12 月 18 日的累计值，未封账。"
+    }
+  },
+  {
+    "message": "研一少了一个人，电话费跟着降了吗？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "小雨换部门后，费用算在哪边了？对比一下她调动前后",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "bill",
+      "subject": "陈小雨",
+      "periods": [
+        "2026-12"
+      ],
+      "mode": "GRAPH",
+      "value": "165.40",
+      "unit": "元",
+      "verified": 3,
+      "message": "账户树 · 陈小雨 2026-12 账单总额 165.40 元。本月为截至 12 月 18 日的累计值，未封账。"
+    }
+  },
+  {
+    "message": "上次财务会上说有几个部门涨得猛，11月比10月多花钱最多的是哪三个？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "METRIC",
+      "message": "需要比较哪项指标？"
+    }
+  },
+  {
+    "message": "上个月哪三个团队省的钱最多？人均顺带看下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "现在比上一整月还多花的，涨得最多的五个人列给我，带上超套和优惠",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "11月额外那块钱比10月蹿得最厉害的是谁？先给我五个",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "单项汇总无法回答分组、排序或极值。"
+    }
+  },
+  {
+    "message": "有没有流量少了，反倒花得更多的？先看差额最大的五个人",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上个月谁用得更多还省了钱？挑流量增加最多的五个",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "人数应该没变吧？怎么上月的人均和户均看起来都不一样？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "方晓跟我说她月租没动，这个月怎么多出来这么多？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "罗毅11月交钱少了，是消费少了还是退过钱？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "市场部上月税钱跟着变，是税占比变了还是总费用变了？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "采供上个月每G更贵了吗？流量和超套费也拿来比一比",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "财务部上月少花的钱有多少是多打了折？优惠前也给我看一下",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "rebate",
+      "subject": "财务共享中心",
+      "periods": [
+        "2026-11"
+      ],
+      "mode": "GRAPH",
+      "value": "20.00",
+      "unit": "元",
+      "verified": 1,
+      "message": "账户树 · 财务共享中心 2026-11 优惠 20.00 元。"
+    }
+  },
+  {
+    "message": "年初第一张账单跟去年年底差多少？大头是哪一项？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "九十十一这三个月是不是一个月比一个月贵？超套和优惠也看看",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上月各部门的总费用和人均跟10月比，都给我一份，我想找反着走的",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上个月话费榜前十发我，旁边放上流量",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "11月比10月，谁的流量多用得最多？前十个就好",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "哪个同事超套餐花钱最多？给我看上月前五和他们一共用了多少流量",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "研发一部上月最费流量的仨人是谁，话费高不高？",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "usage",
+      "subject": "研发一部",
+      "periods": [
+        "2026-11"
+      ],
+      "mode": "COLUMN_SQL",
+      "value": "177809",
+      "unit": "MB",
+      "verified": 1,
+      "message": "账户树 · 研发一部 2026-11 数据用量 177809 MB。"
+    }
+  },
+  {
+    "message": "上月NOC按流量从多到少排一下，用两张卡的合到一行",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "usage",
+      "subject": "网络运维中心",
+      "periods": [
+        "2026-11"
+      ],
+      "mode": "COLUMN_SQL",
+      "value": "170975",
+      "unit": "MB",
+      "verified": 1,
+      "message": "账户树 · 网络运维中心 2026-11 数据用量 170975 MB。"
+    }
+  },
+  {
+    "message": "上月哪几个部门跑的流量多？前五名带上人数、人均用量",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "还是上个月，把人多的因素去掉，平均每人用得最多的前三个部门呢？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "这个月到今天谁用得最快？按已用流量给我五个人，看看还剩几兆赠的",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上月完全没跑流量但还在交月租的，名单和金额给我",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上个月用过50G的都有哪些同事？每人花了多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上个月花到两百块和两百以上的，全列给我，我找部门核对",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上月有好几张卡的人里，谁话费排前五？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "只看一人一号的，上月用流量最多的五个是谁？",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "需要核实筛选范围，不能直接套用账单总额。"
+    }
+  },
+  {
+    "message": "11月用量最少的五个人给我，没用的先别算",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "需要核实筛选范围，不能直接套用账单总额。"
+    }
+  },
+  {
+    "message": "至少用了1G的人里，上个月摊下来一G最贵的五个是谁？",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "单项汇总无法回答分组、排序或极值。"
+    }
+  },
+  {
+    "message": "上月话费占全公司最多的五个人，每人占多少？",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "bill",
+      "subject": "景和数科",
+      "periods": [
+        "2026-11"
+      ],
+      "mode": "GRAPH",
+      "value": "7688.88",
+      "unit": "元",
+      "verified": 3,
+      "message": "账户树 · 景和数科 2026-11 账单总额 7688.88 元。"
+    }
+  },
+  {
+    "message": "上个月优惠拿得最多的五个人是谁？最后实际出了多少账单？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上月还有没结掉的，按金额找出前五位，方便我追一下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "还有赠送流量没用完的人里，11月总用量最多的五位呢？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "RESOURCE",
+      "message": "请明确免费流量总量、已抵扣量或剩余量。"
+    }
+  },
+  {
+    "message": "上个月哪个部门每G最划算？把大家都排出来",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "财务给的月预算八千，上个月够吗？还有多少空间？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "这月八千块额度是不是已经用穿了？别算预测，就看现在",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "需要核实筛选范围，不能直接套用账单总额。"
+    }
+  },
+  {
+    "message": "西南上月预算一千，花超了没？每人摊多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "一个部门每月批八百，11月哪几家超了？分别差多少钱",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "11月份人均通信费超过150的部门报一下，带上人数",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上月人均花得最多的三个部门，换成按户看分别是多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上月花钱最多的三个部门，各占公司百分之几？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "预算会上要看哪些部门固定成本偏重，上个月都按月租占比排一下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上月哪些部门最容易花在套餐外？看比例最高的三家",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "单项汇总无法回答分组、排序或极值。"
+    }
+  },
+  {
+    "message": "上月打折力度最大的三个部门，原价和优惠额一起给我",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "研一上个月批了九百，想知道钱主要花在哪，还有没有余量",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "公司要把月费控在七千五，拿11月的数看差多少，人均现在是多少",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "十月和十一月如果都按7800预算，各月能剩多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "PERIOD",
+      "message": "需要分月列出、合计还是比较差额？"
+    }
+  },
+  {
+    "message": "上月员工每人通信补助180，按公司账单看哪些人超过标准？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "如果一个人最多报150，上月超得最多的三位各差多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "把上月优惠拿掉，税前要付多少，现在相当于便宜了百分之几？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "11月收的钱扣完退款，能覆盖那个月账单的百分之几？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "如果把上月套餐外这块压掉一成，税前大概能省多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "主管想压一压超套开支，按11月少花一成算，先找哪五个部门最有用？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "老板问按人摊跟按号摊怎么能差这么多，拿上个月给个例子",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "按平时财务的分法，技术中心11月多少人、几个户，一共花了多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI_SCOPE",
+      "message": "涉及多个对象，请确认要查的对象及是否分别展示。"
+    }
+  },
+  {
+    "message": "技术中心上月财务、协作群、管理报表三个数对不上，能并排给我吗？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI_SCOPE",
+      "message": "涉及多个对象，请确认要查的对象及是否分别展示。"
+    }
+  },
+  {
+    "message": "按工作群来算，技术线11月总费用和用量多少？有人在两个群里",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "按管理线给技术总监出份上月话费最高的五人名单，带用量",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "单项汇总无法回答分组、排序或极值。"
+    }
+  },
+  {
+    "message": "按管理报表，综合运营上月占全司费用多少？管了多少人在用？",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "share",
+      "subject": "综合运营中心",
+      "periods": [
+        "2026-11"
+      ],
+      "mode": "GRAPH",
+      "value": "79.21",
+      "unit": "%",
+      "verified": 1,
+      "message": "账户树 · 综合运营中心 2026-11 占全司比重 79.21 %。"
+    }
+  },
+  {
+    "message": "研二的群里上月谁用得多？跨组协作的人也要算上",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "采购经理说上月挂在他名下的有人编制不在采购，能对下名单和费用吗？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "蔡晴上个月到底挂在哪个部门？怎么两个研发组都提到她那笔话费？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "AMBIGUOUS",
+      "message": "有重名或简称冲突，请补充完整部门或员工工号。"
+    }
+  },
+  {
+    "message": "何珊的11月费用怎么运维、采购两边都看得见？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI_SCOPE",
+      "message": "涉及多个对象，请确认要查的对象及是否分别展示。"
+    }
+  },
+  {
+    "message": "小雨调去采购之后，她这两个月的流量和费用分别落在哪？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI_SCOPE",
+      "message": "涉及多个对象，请确认要查的对象及是否分别展示。"
+    }
+  },
+  {
+    "message": "新同事调过来以后，采购的户数和人均账单各变了多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上个月公司配的手机和大家自己带来的，哪边花钱多、哪边用得多？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "METRIC",
+      "message": "要查看企业负担的哪项指标？"
+    }
+  },
+  {
+    "message": "只看自带手机走公司报账的，上个月流量前五给我",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "需要核实筛选范围，不能直接套用账单总额。"
+    }
+  },
+  {
+    "message": "上月各部门的单位配机支出，挑最高的三个看看人头数",
+    "output": {
+      "status": "CLARIFY",
+      "code": "METRIC",
+      "message": "要查看企业负担的哪项指标？"
+    }
+  },
+  {
+    "message": "技术协作群上月有多少人自带手机？公司这边给他们出了多少钱、跑了多少流量？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "网运这五个人，11月怎么会有六份账？每个人平均花多少？",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "perHead",
+      "subject": "网络运维中心",
+      "periods": [
+        "2026-11"
+      ],
+      "mode": "GRAPH",
+      "value": "172.53",
+      "unit": "元",
+      "verified": 1,
+      "message": "账户树 · 网络运维中心 2026-11 人均费用 172.53 元。"
+    }
+  },
+  {
+    "message": "杜宏11月两台设备，自己带的和公司配的分开报下费用和用量",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "江澄说这月换了手机，帮我看下登记有没变、话费跟超套变多少",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上月一个人名下结了不止一户的，都有哪些人，话费和流量合起来多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "华东交付那个陈晨，上个月的几张卡加起来多少钱？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "AMBIGUOUS",
+      "message": "有重名或简称冲突，请补充完整部门或员工工号。"
+    }
+  },
+  {
+    "message": "会计要上月税前、税额和价税合计，税占到几成也帮我算下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上个月财务从明细算出来的税和总表到底对不对得上？",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "需要核实筛选范围，不能直接套用账单总额。"
+    }
+  },
+  {
+    "message": "销售那边说总表比自己一行行加起来贵，十一月帮我对对",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "研二十一月折扣会不会在总账和明细上各减了一回？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "11月如果从原价开始，一步步怎么算到票面一样的含税账单？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "税额上月排前三的部门，各自总账单多大，税占多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上月谁的折扣比例最大？前五位分别省了多少",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上月能查到的发票一共几张，票面合计和税额多少？",
+    "output": {
+      "status": "REVIEW",
+      "code": "INVOICE",
+      "message": "发票与费用账单需单独核对。"
+    }
+  },
+  {
+    "message": "我准备装订11月的发票，系统能找到的按员工给我列下，票上金额跟账上各多少",
+    "output": {
+      "status": "REVIEW",
+      "code": "INVOICE",
+      "message": "发票与费用账单需单独核对。"
+    }
+  },
+  {
+    "message": "许航那笔十一月的报销，发票和账单的价税都能对起来吗？是合并开的吗？",
+    "output": {
+      "status": "REVIEW",
+      "code": "INVOICE",
+      "message": "发票与费用账单需单独核对。"
+    }
+  },
+  {
+    "message": "11月已经能找到的票，大概覆盖了当月账单的百分之多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上月能翻出来的发票跟10月比，张数和合计金额有什么变化？",
+    "output": {
+      "status": "REVIEW",
+      "code": "INVOICE",
+      "message": "发票与费用账单需单独核对。"
+    }
+  },
+  {
+    "message": "小周11月说套餐给他减了钱，账上少收的和返利明细是一回事吗？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "审计要11月原价、折扣、税和最后合计，顺便看下有几张作废的没算",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上月税费最多的三位员工，是否因为名下不止一个户？带上户数就行",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "蔡晴上月账上有税，我手里却没票，系统里能不能找到？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上月各部门优惠算得公平吗？先按折扣力度从小到大给我明细",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "周工说11月套餐优惠跟10月不一样了，约定减的和实际减的分别变多少",
+    "output": {
+      "status": "CLARIFY",
+      "code": "PERIOD",
+      "message": "需要分月列出、合计还是比较差额？"
+    }
+  },
+  {
+    "message": "税务同事问11月比10月多交多少税，按账上列的税额先对一下，税前也带上",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上月的税里，有多少来自月租、多少来自超套？打折抵掉了多少税？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "出纳说上月有几笔没付上。成功的交了多少，失败几笔，退回来以后还净付多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "11月银行那边我还没拿到单子，你先看看系统里收款流水和支付明细能不能互相对上",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "销一上月退了几笔钱到手？还有多少在路上？算净付时别把路上的扣掉",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "afterRefund",
+      "subject": "华东销售一部",
+      "periods": [
+        "2026-11"
+      ],
+      "mode": "COLUMN_SQL",
+      "value": "662.11",
+      "unit": "元",
+      "verified": 1,
+      "message": "账户树 · 华东销售一部 2026-11 净支付 662.11 元。"
+    }
+  },
+  {
+    "message": "11月退款最多的五个同事，对应原来一共交了多少，现在净交多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上个月申请退的钱，显示成功的跟真正到账对得上吗？没到的单独放一边",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "老罗说退过钱怎么还显示有尾款？把11月来龙去脉算给我",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "周远上个月是刷卡还是转账交的？成功几次，有多少分到了那个月的单子上？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "我得抽查11月交的钱都摊哪儿了，有分配凭据的按人列一下，带支付方式",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上月扣掉退回来的钱，哪三个部门实际净交得最多？还差多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "11月净到账和财务做掉的核销合计一样吗？再帮我对一下核销明细",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "采购上月调账合下来是往上调还是往下调？明细能对起来吗，账单多少？",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "所问粒度需额外核实。"
+    }
+  },
+  {
+    "message": "11月份调高金额最大的五个人，主单和细项分别多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "11月谁的调账是往下减得最多的？前五个人和当月账单一起",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "11月哪三个部门转出去的钱最多？明细有没有少算？把费用也列上",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上月银行流水看起来小了，先按系统里10月和11月净收、收款和实退对一下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "PERIOD",
+      "message": "需要分月列出、合计还是比较差额？"
+    }
+  },
+  {
+    "message": "押金那块十一月申请了多少，实收多少，放回来多少？还有挂着的款吗？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上月涉及押金的同事帮我列一下，我要知道谁的有付款记录、谁的已经释放",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上个月有些交费提示失败了，失败那批合计多少钱？成功入账多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "跟十月比，十一月转出去的、调过的、退回来的各差多少？别混成一个数",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上月里既有退款到账又还没结清的，给我个名单和数，我让财务逐笔看",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "11月这笔账，到底还差多少没平？从出账和收款两边各算一遍",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上月没结掉的金额哪三个部门最大？这些部门的钱各收回了几成？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上月还有超过五十块没平掉的员工都列一下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "11月尾款比上月多出来多少？是单子变大还是收到的钱少了？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "PERIOD",
+      "message": "需要分月列出、合计还是比较差额？"
+    }
+  },
+  {
+    "message": "许航11月交的款有多少已经核掉？没平的部分账龄上怎么标？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "11月有多少钱被同事提过异议？多少笔还没处理完，涉及多少钱？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上个月还没处理完的投诉都在谁那边？异议款和没结的账分开写",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "11月哪三个部门提异议的金额最高？看看争议明细加起来对不对",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "单项汇总无法回答分组、排序或极值。"
+    }
+  },
+  {
+    "message": "上月有哪些争议真的挂到了应收上？把冻结部分跟同事报的数列一起",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "11月同事说有争议的数是不是都能先扣下来不交？实际挂在争议里的有多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "收到催款、又有没结案的异议，上月这种人有哪些？我想先回电话解释",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上月一共有几次催缴，涉及几个结算户，催的金额占了哪些未清账？先给合计",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "11月被催的那批里还有余额没平的，按催的金额从高到低给我",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上月还有哪些催缴通知排着没执行？我怕同事再发一遍",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "11月谁有催款通知已经发出的记录？给我个名单，别把待发的放进来",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上月出了多少催缴单？待发的和有发送记录的各有几笔？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上个月没处理完的费用投诉比10月更多吗？催单数也帮我对照一下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "研一那边说有争议的上月费用都不能算钱了，账单、异议和未清分别多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上月还没平、系统里又没见到催缴单的，按余额挑最大的三位",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "按部门把上个月提过异议的单数、还没结的单数和没结的金额给我",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上月我们有多少免费流量，抵了多少，还剩多少？顺手看看实际跑了多少",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上个月谁的赠送流量浪费得最多？挑剩得最多的五人看看",
+    "output": {
+      "status": "CLARIFY",
+      "code": "RESOURCE",
+      "message": "请明确免费流量总量、已抵扣量或剩余量。"
+    }
+  },
+  {
+    "message": "上月赠的都用完了的人里，用量前五是谁？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上个月还有流量没用完，却交了套餐外费用的都有谁？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "杜宏上个月两张卡，能分别拆下用了多少、抵了多少、还剩多少和套餐外金额吗？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "11月余下来的免费流量主要在哪三个部门？配了多少、用了多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "RESOURCE",
+      "message": "请明确免费流量总量、已抵扣量或剩余量。"
+    }
+  },
+  {
+    "message": "按用掉的比例看，上月哪三个部门的免费量用得最充分？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "11月一兆都没用但有赠送流量的员工帮我找出来，还剩多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "RESOURCE",
+      "message": "请明确免费流量总量、已抵扣量或剩余量。"
+    }
+  },
+  {
+    "message": "上个月我们剩下的流量少了，是发得少还是抵得多？跟10月比",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "二研上月显示抵掉的流量，跟实际扣掉的赠送资源能对得上吗？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "小周说11月的流量和组里共用，系统里能看出共享关系吗？他的份额还剩多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "周工套餐说有赠送，十一月规则里送的、账上发的和配额对得上吗？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "十一月实际用量扣掉免费抵扣后，剩的流量最多的五个人给我",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上个月用量超过30G的人里，套餐外花费最高的五个人是哪几个？",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "单项汇总无法回答分组、排序或极值。"
+    }
+  },
+  {
+    "message": "还有赠送额度的，11月实际用得最少的五位找出来，月租也列下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上月免费包使用比例最低的三位是谁，原来每人配了多少？",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "单项汇总无法回答分组、排序或极值。"
+    }
+  },
+  {
+    "message": "这月到今天，哪个部门用掉的赠送流量最多？前五同时给剩余量、实际总量",
+    "output": {
+      "status": "CLARIFY",
+      "code": "RESOURCE",
+      "message": "请明确免费流量总量、已抵扣量或剩余量。"
+    }
+  },
+  {
+    "message": "上月实际流量减掉免费抵扣后还剩多少？用扣减记录再算一遍",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上月超过40G的用户里谁用得最多？前三的人均一G成本和包里余额也给我",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上月自带机和配发机各跑了多少？免费包哪类用得更充分？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上月有多少份尊享版？所有在用套餐的标价加起来跟收的月租一样吗？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "我想跟运营商谈团购，先找上月套餐原价最高的三个部门，列下在用和尊享各多少",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "单项汇总无法回答分组、排序或极值。"
+    }
+  },
+  {
+    "message": "上月订了尊享但用量不到5G的人找出来，月租原价带上",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上月套餐本身最贵的五位员工，实际总账单和用量各多少？",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "单项汇总无法回答分组、排序或极值。"
+    }
+  },
+  {
+    "message": "小周上个月办的到底是哪档？标价、方案里的月租和实际收的固定费能不能对上？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "许航这个企业套餐流量按什么单位算，有阶梯门槛吗？不满月有没有按天算的约定？",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "单项汇总无法回答分组、排序或极值。"
+    }
+  },
+  {
+    "message": "小周现在这个包能不能把基础语音拿掉，另加独立流量包？老流量包还在卖吗？",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "usage",
+      "subject": "周远",
+      "periods": [
+        "2026-12"
+      ],
+      "mode": "COLUMN_SQL",
+      "value": "27746",
+      "unit": "MB",
+      "verified": 1,
+      "message": "账户树 · 周远 2026-12 数据用量 27746 MB。本月为截至 12 月 18 日的累计值，未封账。"
+    }
+  },
+  {
+    "message": "郭鹏说有两种优惠，十一月到底有多少钱直接减在账单上？还有没有按量的折扣规则？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "十一月各个套餐加总的固定费，能不能把合同标价、计费记录和账单三边对一遍？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上个月哪三个部门没按期验收的节点最多，牵涉多少钱？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "西南上月该验几个节点？延期几个，延期那部分合同款一共多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "11月哪些同事名下项目有延期？按关联款挑最大的五个，交付项总数也列下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "11月项目验收情况比10月好点没？节点总数、逾期数和比例对一下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "METRIC",
+      "message": "需要比较哪项指标？"
+    }
+  },
+  {
+    "message": "上月节点款最高的三个部门，节点数和延期交付项各有多少？",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "单项汇总无法回答分组、排序或极值。"
+    }
+  },
+  {
+    "message": "小周那单合同是按验收走的吗？11月挂了几个节点、几份交付，多少钱？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上月合同节点款有多少压在延期项上？交付件数也分总的和延期的",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "一个部门项目多不能就说它差，按11月延期比例看最需要关注的前三家",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "本月项目会前看一眼，目前计费节点多少、逾期多少、交付项多少、对应金额多少",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上月既有交付延期、账又没结清的同事分别关联多少节点款、账单和未清金额？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "想优先跟金额大的项目，11月按延期节点款汇总，先找哪三个部门？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上月账上结余多少？本金和送的各多少，能对得起来吗？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "11月底余额最高的五个员工，都有多少是送的？本金也标下",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "单项汇总无法回答分组、排序或极值。"
+    }
+  },
+  {
+    "message": "十一月底剩下的钱里，赠款占多大比例？如果只看本金还有多少？",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "需要核实筛选范围，不能直接套用账单总额。"
+    }
+  },
+  {
+    "message": "如果上月尾款全靠各部门自己账上的本金，哪些部门不够？差多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "先找上月本金盖不住尾款的人，缺口最大的五个",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上月账上看着多了不少钱，和10月比是本金变了还是赠款变了？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "METRIC",
+      "message": "需要比较哪项指标？"
+    }
+  },
+  {
+    "message": "许航上月调账调在本金还是赠送那里？两边余额和调账流水给我对下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "11月两类余额账本分别有多少转出记录金额？全公司交易侧记了多少转出？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "上月有赠款发放记录的同事，赠了多少？月末还有多少赠款和本金？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "11月底公司名下各户合计授信多少？有多少是临时给的？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "上月底哪些部门临时提额用得多？按给到的临额排前三，带上原始额度",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "11月能找到提额变更记录的人，变更金额和临时额度能对上吗？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "11月的总授信跟10月比变了多少？基础和临时两块分别看",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "想看看哪些人的未清金额跟额度比偏高，11月比例最大的五个给我",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "周工上月缴的钱，占限额累计那笔、系统实扣和核销能对上吗？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上月企业账上结余最少的五位，账单多少、还有多少尾款？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请明确部门、员工或公司范围和指标。"
+    }
+  },
+  {
+    "message": "这月到今天对比11月底，只看本金，覆盖掉未清款后还能多出多少？",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "需要核实筛选范围，不能直接套用账单总额。"
+    }
+  },
+  {
+    "message": "上月哪些部门的余额最依赖赠款？占比最高的三个就行",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "单项汇总无法回答分组、排序或极值。"
+    }
+  },
+  {
+    "message": "11月底完全没临额的人里，基础授信最高的五位是谁？",
+    "output": {
+      "status": "REVIEW",
+      "code": "FILTER",
+      "message": "单项汇总无法回答分组、排序或极值。"
+    }
+  },
+  {
+    "message": "我得给财务写一句话，十一月底账上余额、可见本金、赠送和没结的款各多少",
+    "output": {
+      "status": "CLARIFY",
+      "code": "MULTI",
+      "message": "请确认查询范围和每项口径。"
+    }
+  },
+  {
+    "message": "研发上月花了多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "AMBIGUOUS",
+      "message": "有重名或简称冲突，请补充完整部门或员工工号。"
+    }
+  },
+  {
+    "message": "陈晨上个月的情况发我下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "AMBIGUOUS",
+      "message": "有重名或简称冲突，请补充完整部门或员工工号。"
+    }
+  },
+  {
+    "message": "西南上个月平均多少啊？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上个月还得交多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "这月最后要出多少钱啊？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上个月用得多的十个给我",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "哪些人用量长得快？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "我看技术中心的账怎么跟你们不一样？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上月送的包有多少？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "华东上月开了多少钱？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "AMBIGUOUS",
+      "message": "有重名或简称冲突，请补充完整部门或员工工号。"
+    }
+  },
+  {
+    "message": "财务那边十月十一月的数给下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "PERIOD",
+      "message": "需要分月列出、合计还是比较差额？"
+    }
+  },
+  {
+    "message": "上月采购申请退的到哪儿了？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "自带机上月这块帮我出一下",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上个月一个G合多少钱来着？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上月投诉多少钱？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "查下我自己的费用，别发全公司的",
+    "output": {
+      "status": "COMPLETE",
+      "tree": "ACCOUNT",
+      "metric": "bill",
+      "subject": "景和数科",
+      "periods": [
+        "2026-12"
+      ],
+      "mode": "GRAPH",
+      "value": "8190.39",
+      "unit": "元",
+      "verified": 3,
+      "message": "账户树 · 景和数科 2026-12 账单总额 8190.39 元。本月为截至 12 月 18 日的累计值，未封账。"
+    }
+  },
+  {
+    "message": "截至今天，跟上个月同一天比，多花的钱主要在哪？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "上个月流量第一的那个人，晚上都在刷什么？",
+    "output": {
+      "status": "CLARIFY",
+      "code": "UNKNOWN",
+      "message": "请确认主体和统计指标。"
+    }
+  },
+  {
+    "message": "要是现在把大家都换成最便宜的套餐，下个月保证能省多少？",
+    "output": {
+      "status": "REVIEW",
+      "code": "DATE",
+      "message": "账期超出当前快照或时间范围需要复核。"
+    }
+  },
+  {
+    "message": "上个月账单上写欠费，跟财务说的没平是同一笔吗？",
+    "output": {
+      "status": "REVIEW",
+      "code": "AR_POLICY",
+      "message": "请先确认账单欠费与未结应收的统计规则。"
+    }
+  }
+]

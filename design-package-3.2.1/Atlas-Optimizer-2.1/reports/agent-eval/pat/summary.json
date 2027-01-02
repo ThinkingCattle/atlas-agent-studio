@@ -1,0 +1,80 @@
+{
+  "schema": "atlas.batch.v1",
+  "batch": "39df8c46-a4ba-430b-82f9-0adee5868cba",
+  "scorer": 2,
+  "target": {
+    "via": "agent-eval",
+    "origin": "http://127.0.0.1:3333",
+    "key": "Atlas43Lab/EnterpriseCare43",
+    "engine": "quickjs",
+    "role": "finance",
+    "revision": "7f598723d1eebddf322c0a8fdadeb5d14587db5e183249b0e53b615cb8d6d33f",
+    "evalUrl": "http://127.0.0.1:8380",
+    "project": "ask-bill-dev",
+    "judge": 10
+  },
+  "suite": "0710e351f2a324e7418c3bd3346a3f7a54c95c25d129bc5d8d1a7bb41ec2cc93",
+  "fingerprint": "643cf5ebc091f81abf6d1888868214eb2825ea03fcd922ff888fbc4cbd38914a",
+  "total": 1,
+  "environment": 27,
+  "concurrency": 2,
+  "retries": 0,
+  "qps": 5,
+  "started": "2026-12-30T02:42:10.163Z",
+  "timeout": 180000,
+  "mapping": [
+    {
+      "id": "B07",
+      "caseId": 177,
+      "version": 1
+    }
+  ],
+  "submitting": true,
+  "taskId": 10,
+  "platform": {
+    "taskId": 10,
+    "status": "COMPLETED",
+    "finished": 1,
+    "passed": 1,
+    "failed": 0,
+    "errors": 0
+  },
+  "n": 1,
+  "passed": 1,
+  "failed": 0,
+  "errorCount": 0,
+  "critical": 0,
+  "passRate": 1,
+  "completed": 0,
+  "wrongComplete": 0,
+  "wrongCompleteRate": null,
+  "p50Ms": 23.11,
+  "p95Ms": 23.11,
+  "tokenSamples": 1,
+  "knownTokens": 0,
+  "remaining": 0,
+  "bySlice": {
+    "L0": {
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "errorCount": 0,
+      "critical": 0,
+      "passRate": 1,
+      "completed": 0,
+      "wrongComplete": 0,
+      "wrongCompleteRate": null,
+      "p50Ms": 23.11,
+      "p95Ms": 23.11,
+      "tokenSamples": 1,
+      "knownTokens": 0
+    }
+  },
+  "gate": "SUITE_PASS",
+  "deploy": false,
+  "businessPassed": 1,
+  "judgeTokens": 397,
+  "disagreements": 0,
+  "byStage": {},
+  "resultsHash": "c8d06223c6f8148b2b150526c403c22a0d879432ebae719e7919c8681b0930e8"
+}

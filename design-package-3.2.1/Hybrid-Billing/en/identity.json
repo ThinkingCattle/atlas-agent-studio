@@ -1,0 +1,523 @@
+{
+  "tenant": "90501372",
+  "org": "Company",
+  "units": [
+    {
+      "id": "BB2EA4DE0704DC66F34B8",
+      "name": "East Delivery",
+      "labels": [
+        "East Delivery",
+        "Delivery East",
+        "Delivery"
+      ]
+    },
+    {
+      "id": "e5ee9e7f-615a-2e77-97a0-f65e9d9577cb",
+      "name": "East Sales",
+      "labels": [
+        "East Sales",
+        "Sales East",
+        "Sales"
+      ]
+    },
+    {
+      "id": "87C72855D4C6-e048",
+      "name": "Engineering One",
+      "labels": [
+        "Engineering One",
+        "Eng 1",
+        "Engineering 1",
+        "R&D 1"
+      ]
+    },
+    {
+      "id": "1158621720960154913",
+      "name": "Engineering Two",
+      "labels": [
+        "Engineering Two",
+        "Eng 2",
+        "Engineering 2",
+        "R&D 2"
+      ]
+    },
+    {
+      "id": "1140748490678286026",
+      "name": "Customer Success",
+      "labels": [
+        "Customer Success",
+        "CS team"
+      ]
+    },
+    {
+      "id": "2e5ce/481fb4c5ea",
+      "name": "Network Operations",
+      "labels": [
+        "Network Operations",
+        "NetOps",
+        "NOC"
+      ]
+    },
+    {
+      "id": "f7abd/036abd7163",
+      "name": "Procurement",
+      "labels": [
+        "Procurement",
+        "Supply Chain"
+      ]
+    },
+    {
+      "id": "a2b3c/7dc32c72c1",
+      "name": "Finance",
+      "labels": [
+        "Finance",
+        "Shared Finance"
+      ]
+    },
+    {
+      "id": "937e9279-ed6c-f6b7-6246-74adbc7d592a",
+      "name": "Marketing",
+      "labels": [
+        "Marketing",
+        "Growth team"
+      ]
+    },
+    {
+      "id": "07dc1/04cfd111f8",
+      "name": "Southwest",
+      "labels": [
+        "Southwest",
+        "SW branch"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "id": "1921919952840158332",
+      "name": "Technology",
+      "labels": [
+        "Technology",
+        "Tech division"
+      ]
+    },
+    {
+      "id": "1210104882131841751",
+      "name": "Operations Division",
+      "labels": [
+        "Operations Division",
+        "Corporate Operations"
+      ]
+    }
+  ],
+  "employees": [
+    {
+      "name": "Chen Chen",
+      "id": "1665744569216330197",
+      "labels": [
+        "Chen Chen"
+      ],
+      "staffNo": "E246871"
+    },
+    {
+      "name": "Zhou Yuan",
+      "id": "197E213744AB4854D389C",
+      "labels": [
+        "Zhou Yuan"
+      ],
+      "staffNo": "E247044"
+    },
+    {
+      "name": "Gu Wenqi",
+      "id": "666F7BEA143C-d6b8",
+      "labels": [
+        "Gu Wenqi"
+      ],
+      "staffNo": "E247217"
+    },
+    {
+      "name": "Shen Jianing",
+      "id": "7FE8A6D6971CBD9BE3E47",
+      "labels": [
+        "Shen Jianing"
+      ],
+      "staffNo": "E247390"
+    },
+    {
+      "name": "Gao Lei",
+      "id": "BF2123FBDD80-394c",
+      "labels": [
+        "Gao Lei"
+      ],
+      "staffNo": "E247563"
+    },
+    {
+      "name": "Liang Yue",
+      "id": "032A43BBD3E7-8ba6",
+      "labels": [
+        "Liang Yue"
+      ],
+      "staffNo": "E247736"
+    },
+    {
+      "name": "Xu Hang",
+      "id": "23C6DBA449C8-2001",
+      "labels": [
+        "Xu Hang"
+      ],
+      "staffNo": "E247909"
+    },
+    {
+      "name": "Zheng Zi'ang",
+      "id": "1672790815117975549",
+      "labels": [
+        "Zheng Zi'ang"
+      ],
+      "staffNo": "E248082"
+    },
+    {
+      "name": "Fang Ke",
+      "id": "1442708025539462912",
+      "labels": [
+        "Fang Ke"
+      ],
+      "staffNo": "E248255"
+    },
+    {
+      "name": "Ye Xiaoning",
+      "id": "1976680837934670118",
+      "labels": [
+        "Ye Xiaoning"
+      ],
+      "staffNo": "E248428"
+    },
+    {
+      "name": "Liang Zhe",
+      "id": "4E79600201AD-860b",
+      "labels": [
+        "Liang Zhe"
+      ],
+      "staffNo": "E248601"
+    },
+    {
+      "name": "Cai Qing",
+      "id": "19622/9b24b75814",
+      "labels": [
+        "Cai Qing"
+      ],
+      "staffNo": "E248774"
+    },
+    {
+      "name": "Yuan Shuai",
+      "id": "2114778050266206985",
+      "labels": [
+        "Yuan Shuai"
+      ],
+      "staffNo": "E248947"
+    },
+    {
+      "name": "Jiang Cheng",
+      "id": "1F0615680542-8bef",
+      "labels": [
+        "Jiang Cheng"
+      ],
+      "staffNo": "E249120"
+    },
+    {
+      "name": "Shao Min",
+      "id": "5412e66d-9437-4992-6c3b-966c9878a8fb",
+      "labels": [
+        "Shao Min"
+      ],
+      "staffNo": "E249293"
+    },
+    {
+      "name": "Meng Fan",
+      "id": "4dbda/ec6dd6ceb9",
+      "labels": [
+        "Meng Fan"
+      ],
+      "staffNo": "E249466"
+    },
+    {
+      "name": "Luo Yi",
+      "id": "27EDB7EFC5231A7C0DE78",
+      "labels": [
+        "Luo Yi"
+      ],
+      "staffNo": "E249639"
+    },
+    {
+      "name": "Sun Yue",
+      "id": "C748178BF3E4-0ca3",
+      "labels": [
+        "Sun Yue"
+      ],
+      "staffNo": "E249812"
+    },
+    {
+      "name": "Wu Han",
+      "id": "35AA0D70B8655926536ED",
+      "labels": [
+        "Wu Han"
+      ],
+      "staffNo": "E249985"
+    },
+    {
+      "name": "Chen Chen",
+      "id": "EC3A018882DB2E32A3D64",
+      "labels": [
+        "Chen Chen"
+      ],
+      "staffNo": "E250158"
+    },
+    {
+      "name": "Li Ting",
+      "id": "2270CAFF6952-edeb",
+      "labels": [
+        "Li Ting"
+      ],
+      "staffNo": "E250331"
+    },
+    {
+      "name": "Tang Qing",
+      "id": "e141795c-efff-4d82-7720-3c611e446fba",
+      "labels": [
+        "Tang Qing"
+      ],
+      "staffNo": "E250504"
+    },
+    {
+      "name": "Zhu Lei",
+      "id": "BEDB3BD0C2AE-f6ab",
+      "labels": [
+        "Zhu Lei"
+      ],
+      "staffNo": "E250677"
+    },
+    {
+      "name": "Deng Qian",
+      "id": "ec7c6/30c5948e75",
+      "labels": [
+        "Deng Qian"
+      ],
+      "staffNo": "E250850"
+    },
+    {
+      "name": "Xu Xiangnan",
+      "id": "19BAA268FD0DFAE18D6B1",
+      "labels": [
+        "Xu Xiangnan"
+      ],
+      "staffNo": "E251023"
+    },
+    {
+      "name": "He Shan",
+      "id": "1a576ba7-d17d-1ffc-6c07-b8dd4309ab9a",
+      "labels": [
+        "He Shan"
+      ],
+      "staffNo": "E251196"
+    },
+    {
+      "name": "Guo Peng",
+      "id": "fa23c409-9f29-0fed-d248-e21178401d02",
+      "labels": [
+        "Guo Peng"
+      ],
+      "staffNo": "E251369"
+    },
+    {
+      "name": "Du Hong",
+      "id": "738A2DC713DB-8d57",
+      "labels": [
+        "Du Hong"
+      ],
+      "staffNo": "E251542"
+    },
+    {
+      "name": "Yuan Yue",
+      "id": "C9FEBDB4AB0F85A188E96",
+      "labels": [
+        "Yuan Yue"
+      ],
+      "staffNo": "E251715"
+    },
+    {
+      "name": "Ye Lin",
+      "id": "1167920951783822178",
+      "labels": [
+        "Ye Lin"
+      ],
+      "staffNo": "E251888"
+    },
+    {
+      "name": "Bai Song",
+      "id": "A5E0B37A28B9-76db",
+      "labels": [
+        "Bai Song"
+      ],
+      "staffNo": "E252061"
+    },
+    {
+      "name": "Chen Xiaoyu",
+      "id": "54ED4E679A97-9e6a",
+      "labels": [
+        "Chen Xiaoyu"
+      ],
+      "staffNo": "E252234"
+    },
+    {
+      "name": "Shao Jie",
+      "id": "4505968031893FC79D3BB",
+      "labels": [
+        "Shao Jie"
+      ],
+      "staffNo": "E252407"
+    },
+    {
+      "name": "Song Bai",
+      "id": "1431779805844492067",
+      "labels": [
+        "Song Bai"
+      ],
+      "staffNo": "E252580"
+    },
+    {
+      "name": "Zhou Rong",
+      "id": "6B2AF0E2AD6A0F6C587A0",
+      "labels": [
+        "Zhou Rong"
+      ],
+      "staffNo": "E252753"
+    },
+    {
+      "name": "Xu Lu",
+      "id": "8E8CB35CCEE917DA38C40",
+      "labels": [
+        "Xu Lu"
+      ],
+      "staffNo": "E252926"
+    },
+    {
+      "name": "Wang Jia",
+      "id": "285dc715-b324-1fc2-5248-2341e159d267",
+      "labels": [
+        "Wang Jia"
+      ],
+      "staffNo": "E253099"
+    },
+    {
+      "name": "Lin Jiayi",
+      "id": "b8611/57ea385916",
+      "labels": [
+        "Lin Jiayi"
+      ],
+      "staffNo": "E253272"
+    },
+    {
+      "name": "Yu Ping",
+      "id": "05314B6DC0D2-152f",
+      "labels": [
+        "Yu Ping"
+      ],
+      "staffNo": "E253445"
+    },
+    {
+      "name": "Hu Zhuo",
+      "id": "1769506975793126779",
+      "labels": [
+        "Hu Zhuo"
+      ],
+      "staffNo": "E253618"
+    },
+    {
+      "name": "Li Lan",
+      "id": "8acb3/e5d5f0921e",
+      "labels": [
+        "Li Lan"
+      ],
+      "staffNo": "E253791"
+    },
+    {
+      "name": "Huang Yutong",
+      "id": "35da1/fbc6a38313",
+      "labels": [
+        "Huang Yutong"
+      ],
+      "staffNo": "E253964"
+    },
+    {
+      "name": "Liang Yu",
+      "id": "428cb/11d59bee79",
+      "labels": [
+        "Liang Yu"
+      ],
+      "staffNo": "E254137"
+    },
+    {
+      "name": "Fang Xiao",
+      "id": "1329120322199598262",
+      "labels": [
+        "Fang Xiao"
+      ],
+      "staffNo": "E254310"
+    },
+    {
+      "name": "Bai Ping",
+      "id": "5C86310EA530-ee4c",
+      "labels": [
+        "Bai Ping"
+      ],
+      "staffNo": "E254483"
+    },
+    {
+      "name": "Qiu Yan",
+      "id": "19b82/b3022b4e37",
+      "labels": [
+        "Qiu Yan"
+      ],
+      "staffNo": "E254656"
+    },
+    {
+      "name": "Wei Chuan",
+      "id": "AF8CB2962897-c584",
+      "labels": [
+        "Wei Chuan"
+      ],
+      "staffNo": "E254829"
+    },
+    {
+      "name": "Yu Shan",
+      "id": "6624b83e-2c3c-42be-8710-06d102370f37",
+      "labels": [
+        "Yu Shan"
+      ],
+      "staffNo": "E255002"
+    },
+    {
+      "name": "Wang Yan",
+      "id": "00AD2E3C57C04C8C2817E",
+      "labels": [
+        "Wang Yan"
+      ],
+      "staffNo": "E255175"
+    },
+    {
+      "name": "Zeng Tao",
+      "id": "3e7cd/57e0619b97",
+      "labels": [
+        "Zeng Tao"
+      ],
+      "staffNo": "E255348"
+    }
+  ],
+  "months": [
+    "2025-12",
+    "2026-01",
+    "2026-09",
+    "2026-10",
+    "2026-11",
+    "2026-12"
+  ],
+  "asOf": "2026-12-18T18:00:00+08:00",
+  "defaultTree": "ACCOUNT"
+}

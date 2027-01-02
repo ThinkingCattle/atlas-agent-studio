@@ -1,0 +1,9 @@
+{
+ "schema":"po.v1","version":"order.region.v1","grain":"orderId",
+ "topic":"采购订单筛选","question":"Q03",
+ "cities":{"上海":"SH","北京":"BJ","深圳":"SZ"},
+ "plans":[
+   {"id":"REGION_NODE","cap":"po.area.node.v1","cost":55},
+   {"id":"REGION_FIELD","cap":"po.area.field.v1","cost":30}
+ ]
+}

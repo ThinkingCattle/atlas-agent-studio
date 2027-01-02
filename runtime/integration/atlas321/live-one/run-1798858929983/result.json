@@ -1,0 +1,51 @@
+{
+  "message": "集团2026-10已出账单",
+  "fixture": "S01",
+  "http": 200,
+  "ms": 7447,
+  "traceId": "6ebe994e-441c-4e2b-b2e0-fd1ab90d8da8",
+  "output": {
+    "status": "COMPLETE",
+    "statementStatus": "OK",
+    "periods": [
+      "2026-10"
+    ],
+    "subject": "集团",
+    "tree": "ACCOUNT",
+    "mode": "STATEMENT_SQL",
+    "metric": "bill",
+    "verified": 1,
+    "buckets": [
+      {
+        "period": "2026-10",
+        "coverage": "2/2",
+        "entries": [
+          {
+            "account": "A",
+            "amount": "110.00",
+            "receipt": "INV-202610-A@1",
+            "lines": {
+              "冲正": "0.00",
+              "待归类": "0.00",
+              "月租": "100.00",
+              "用量费": "10.00"
+            }
+          },
+          {
+            "account": "B",
+            "amount": "80.00",
+            "receipt": "INV-202610-B@1",
+            "lines": {
+              "冲正": "0.00",
+              "待归类": "0.00",
+              "月租": "80.00",
+              "用量费": "0.00"
+            }
+          }
+        ],
+        "total": "190.00"
+      }
+    ],
+    "message": "OK。集团。CNY 含税。S01。2026-10 覆盖 2/2 合计 190.00 元 账户 A 110.00 元，凭据 INV-202610-A@1 冲正 0.00，待归类 0.00，月租 100.00，用量费 10.00 账户 B 80.00 元，凭据 INV-202610-B@1 冲正 0.00，待归类 0.00，月租 80.00，用量费 0.00"
+  }
+}

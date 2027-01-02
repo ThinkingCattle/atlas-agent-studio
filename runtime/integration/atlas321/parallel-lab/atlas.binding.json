@@ -1,0 +1,12 @@
+{
+  "schema": "atlas.agent-eval.v1",
+  "url": "http://127.0.0.1:8000",
+  "project": "atlas-studio-qa",
+  "environment": 33,
+  "code": "ATLAS_b88f776a0a885e3c",
+  "worker": "http://127.0.0.1:3010",
+  "key": "AtlasParallel/EnterpriseRecall",
+  "revision": "7073cbf6d17cce72a3a4ef97632c0924531f0843afcfab66540758dfc77d4280",
+  "engine": "quickjs",
+  "role": "finance"
+}

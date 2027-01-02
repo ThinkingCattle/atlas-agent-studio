@@ -1,0 +1,199 @@
+{
+  "metrics": {
+    "entity": {
+      "n": 4,
+      "base": {
+        "hit": 0,
+        "total": 1,
+        "recall": 0,
+        "precision": 0,
+        "top1": 0,
+        "recall3": 0
+      },
+      "history": {
+        "hit": 2,
+        "total": 4,
+        "recall": 0.5,
+        "precision": 0.5,
+        "top1": 0.25,
+        "recall3": 0.5
+      },
+      "ranked": {
+        "hit": 2,
+        "total": 4,
+        "recall": 0.5,
+        "precision": 0.5,
+        "top1": 0.5,
+        "recall3": 0.5
+      },
+      "suggestions": {
+        "issued": 2,
+        "wrong": 0,
+        "coverage": 0.5,
+        "precision": 1
+      }
+    },
+    "attr": {
+      "n": 4,
+      "base": {
+        "hit": 1,
+        "total": 2,
+        "recall": 0.25,
+        "precision": 0.5,
+        "top1": 0.25,
+        "recall3": 0.25
+      },
+      "history": {
+        "hit": 0,
+        "total": 0,
+        "recall": 0,
+        "precision": null,
+        "top1": 0,
+        "recall3": 0
+      },
+      "ranked": {
+        "hit": 1,
+        "total": 2,
+        "recall": 0.25,
+        "precision": 0.5,
+        "top1": 0.25,
+        "recall3": 0.25
+      },
+      "suggestions": {
+        "issued": 0,
+        "wrong": 0,
+        "coverage": 0,
+        "precision": null
+      }
+    },
+    "all": {
+      "n": 8,
+      "base": {
+        "hit": 1,
+        "total": 3,
+        "recall": 0.125,
+        "precision": 0.3333333333333333,
+        "top1": 0.125,
+        "recall3": 0.125
+      },
+      "history": {
+        "hit": 2,
+        "total": 4,
+        "recall": 0.25,
+        "precision": 0.5,
+        "top1": 0.125,
+        "recall3": 0.25
+      },
+      "ranked": {
+        "hit": 3,
+        "total": 6,
+        "recall": 0.375,
+        "precision": 0.5,
+        "top1": 0.375,
+        "recall3": 0.375
+      },
+      "suggestions": {
+        "issued": 2,
+        "wrong": 0,
+        "coverage": 0.25,
+        "precision": 1
+      }
+    }
+  },
+  "records": [
+    {
+      "trace": "t0",
+      "kind": "entity",
+      "gold": "PO",
+      "base": [
+        "PR"
+      ],
+      "history": [
+        "PR",
+        "PO"
+      ],
+      "ranked": [
+        "PO",
+        "PR"
+      ],
+      "suggested": "PO"
+    },
+    {
+      "trace": "t1",
+      "kind": "entity",
+      "gold": "PR",
+      "base": [],
+      "history": [
+        "PR",
+        "PO"
+      ],
+      "ranked": [
+        "PR",
+        "PO"
+      ],
+      "suggested": "PR"
+    },
+    {
+      "trace": "t2",
+      "kind": "attr",
+      "gold": "PO.amount",
+      "base": [
+        "PO.paid"
+      ],
+      "history": [],
+      "ranked": [
+        "PO.paid"
+      ],
+      "suggested": null
+    },
+    {
+      "trace": "t3",
+      "kind": "attr",
+      "gold": "PO.paid",
+      "base": [],
+      "history": [],
+      "ranked": [],
+      "suggested": null
+    },
+    {
+      "trace": "t4",
+      "kind": "entity",
+      "gold": "PO",
+      "base": [],
+      "history": [],
+      "ranked": [],
+      "suggested": null
+    },
+    {
+      "trace": "t5",
+      "kind": "attr",
+      "gold": "PO.paidAt",
+      "base": [],
+      "history": [],
+      "ranked": [],
+      "suggested": null
+    },
+    {
+      "trace": "t6",
+      "kind": "entity",
+      "gold": "PR",
+      "base": [],
+      "history": [],
+      "ranked": [],
+      "suggested": null
+    },
+    {
+      "trace": "t7",
+      "kind": "attr",
+      "gold": "PO.delivery",
+      "base": [
+        "PO.delivery"
+      ],
+      "history": [],
+      "ranked": [
+        "PO.delivery"
+      ],
+      "suggested": null
+    }
+  ]
+}

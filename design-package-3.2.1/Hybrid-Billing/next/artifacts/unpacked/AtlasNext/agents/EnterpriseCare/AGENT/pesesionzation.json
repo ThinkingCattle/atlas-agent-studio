@@ -1,0 +1,166 @@
+{
+  "controls": {
+    "strict": true,
+    "resolve": true,
+    "es5": true,
+    "maxSkills": 2,
+    "modelCalls": 5,
+    "maxSteps": 40,
+    "timeoutMs": 90000,
+    "maxTokens": 18000,
+    "cards": [
+      {
+        "id": "STATEMENT_SQL",
+        "title": "封账账本核对",
+        "route": "L2",
+        "phrases": [
+          "麻烦看下本期集团对账明细"
+        ],
+        "roles": [
+          "finance"
+        ],
+        "skills": [
+          "scope",
+          "statement"
+        ],
+        "tool": "atlas_query",
+        "required": [
+          "metric",
+          "subject",
+          "periods",
+          "mode",
+          "verified",
+          "tree"
+        ],
+        "goals": [],
+        "enabled": true,
+        "grain": "授权对象 × 原账期 × 指标",
+        "unit": "",
+        "bindings": [],
+        "exclude": "不按相似度扩大授权，不为未确认的查询补金额。"
+      },
+      {
+        "id": "GRAPH",
+        "title": "图表费用及关系",
+        "route": "L1",
+        "phrases": [
+          "帮我看看研一上个月的税费"
+        ],
+        "roles": [
+          "finance"
+        ],
+        "skills": [
+          "scope",
+          "graph"
+        ],
+        "tool": "atlas_query",
+        "required": [
+          "metric",
+          "subject",
+          "periods",
+          "mode",
+          "verified",
+          "tree"
+        ],
+        "goals": [],
+        "enabled": true,
+        "grain": "授权对象 × 原账期 × 指标",
+        "unit": "",
+        "bindings": [],
+        "exclude": "不按相似度扩大授权，不为未确认的查询补金额。"
+      },
+      {
+        "id": "COLUMN_SQL",
+        "title": "支付、退款、用量",
+        "route": "L2",
+        "phrases": [
+          "查一下销一上期退款到账多少"
+        ],
+        "roles": [
+          "finance"
+        ],
+        "skills": [
+          "scope",
+          "column"
+        ],
+        "tool": "atlas_query",
+        "required": [
+          "metric",
+          "subject",
+          "periods",
+          "mode",
+          "verified",
+          "tree"
+        ],
+        "goals": [],
+        "enabled": true,
+        "grain": "授权对象 × 原账期 × 指标",
+        "unit": "",
+        "bindings": [],
+        "exclude": "不按相似度扩大授权，不为未确认的查询补金额。"
+      },
+      {
+        "id": "MIXED_SQL",
+        "title": "费用联合列存",
+        "route": "L3",
+        "phrases": [
+          "财务部上个月每GB摊多少费用"
+        ],
+        "roles": [
+          "finance"
+        ],
+        "skills": [
+          "scope",
+          "mixed"
+        ],
+        "tool": "atlas_query",
+        "required": [
+          "metric",
+          "subject",
+          "periods",
+          "mode",
+          "verified",
+          "tree"
+        ],
+        "goals": [],
+        "enabled": true,
+        "grain": "授权对象 × 原账期 × 指标",
+        "unit": "",
+        "bindings": [],
+        "exclude": "不按相似度扩大授权，不为未确认的查询补金额。"
+      }
+    ]
+  },
+  "name": "EnterpriseCare",
+  "coreRules": "服务由登录主体绑定企业和部门，未指定对象取授权根。未绑定员工的个人请求不能退回整企。受信 custId 由宿主校验，禁止从原问覆盖。账户树与群树以客户为根，OPV 按管理客户过滤。COPE 与 BYOD 只标记设备，不能推断付款人，严禁披露私人活动。你为企业财务提供只读账务核对。必须保留原问和全部限制。默认企业上下文不等于个人。重名或指标不明须澄清。多口径冲突转人工复核。",
+  "systemPrompt": "分清总量和增量、成功和在途、暂计和同期。按员工先合卡，按期先分组；缺户不推定为零。只调用一次 atlas_query，参数 query 必须完整复制当前原问。无权改写查询对象、账期、指标或执行语句。以授权回执为准。图加列全走 SQL。分清税额与税率，区分户均和人均，净付款不等于应收，未封账只报告暂计。",
+  "model": "demo",
+  "contextLimit": 24000,
+  "compactAt": 16000,
+  "compress": "return input;",
+  "sandbox": {
+    "min": 0,
+    "max": 4
+  },
+  "useTools": [
+    "atlas_query"
+  ],
+  "useSkills": [
+    "scope",
+    "graph",
+    "column",
+    "mixed",
+    "statement"
+  ],
+  "knowledge": [],
+  "subagents": [],
+  "permissions": {
+    "tools": true,
+    "skills": true,
+    "knowledge": false,
+    "subagents": false,
+    "llm": true,
+    "deniedTools": []
+  },
+  "bindings": []
+}

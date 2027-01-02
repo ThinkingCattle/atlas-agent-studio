@@ -1,0 +1,1300 @@
+{
+  "schema": "atlas.binding-diff.v1",
+  "from": "4608c049cb6337002790cc0d624e11cd981073dd596ac8bce9fffba6c893d305",
+  "to": "a2fe4de0efe7a57597831d6d8514153cd565fc9c942be4ef116e8999711779bf",
+  "decision": "REPLAY_REQUIRED",
+  "publish": false,
+  "matched": 120,
+  "edges": 250,
+  "mapping": {
+    "Customer": "B2B_Customer",
+    "Subscriber": "B2B_Subscriber",
+    "Employee": "B2B_Employee",
+    "SubscriberIdentifier": "B2B_SubscriberIdentifier",
+    "SubscriberGroup": "B2B_SubscriberGroup",
+    "SubscriberGroupMembership": "B2B_SubscriberGroupMembership",
+    "OrganizationPerspectiveView": "B2B_OrganizationPerspectiveView",
+    "DeviceEnrollment": "B2B_DeviceEnrollment",
+    "PropertyHistory": "B2B_PropertyHistory",
+    "StatusHistory": "B2B_StatusHistory",
+    "BillingAccount": "B2B_Account",
+    "PayRelation": "B2B_PayRelation",
+    "AccountStatusHistory": "B2B_AccountStatusHistory",
+    "AccountProperties": "B2B_AccountProperties",
+    "BillCycleChangeHistory": "B2B_BillCycleChangeHistory",
+    "PaymentMethod": "B2B_PaymentMethod",
+    "TaxProfile": "B2B_TaxProfile",
+    "BillingArrangement": "B2B_BillingArrangement",
+    "CoBillingRelation": "B2B_CoBillingRelation",
+    "ProductOffering": "B2B_Offering",
+    "OfferingVersion": "B2B_OfferingVersion",
+    "OfferingPlan": "B2B_OfferingPlan",
+    "MonthlyPricePlan": "B2B_MonthlyPricePlan",
+    "RatePlan": "B2B_PricePlan",
+    "PriceComponent": "B2B_PriceComponent",
+    "TieredPricingRule": "B2B_TieredPricingRule",
+    "EligibilityRule": "B2B_EligibilityRule",
+    "OfferingPropertyDefinition": "B2B_OfferingPropertyDefinition",
+    "OfferingPropertyValue": "B2B_OfferingPropertyValue",
+    "UsagePricePlan": "B2B_UsagePricePlan",
+    "FeeDiscountPlan": "B2B_FeeDiscountPlan",
+    "TariffDiscountPlan": "B2B_TariffDiscountPlan",
+    "GiftPricePlan": "B2B_GiftPricePlan",
+    "BillCycle": "B2B_BillCycleDefinition",
+    "BillRun": "B2B_BillRun",
+    "Invoice": "B2B_Bill",
+    "InvoiceLine": "B2B_BillFeeDetail",
+    "ChargeItem": "B2B_ChargeItem",
+    "TaxLine": "B2B_BillFeeTaxDetail",
+    "DiscountAllocation": "B2B_BillFeeDiscountDetail",
+    "StatementSummary": "B2B_StatementSummary",
+    "TaxBill": "B2B_TaxBill",
+    "BillTaxSummary": "B2B_BillTaxSummary",
+    "BillDiscountSummary": "B2B_BillDiscountSummary",
+    "TaxInvoice": "B2B_TaxInvoice",
+    "InvoiceArrangement": "B2B_InvoiceArrangement",
+    "ProrationRule": "B2B_ProrationRule",
+    "ReceivableItem": "B2B_ReceivableItem",
+    "OpenItem": "B2B_OpenItem",
+    "DisputeCase": "B2B_Dispute",
+    "DisputeLineItem": "B2B_DisputeLineItem",
+    "ReceivableFeeDetail": "B2B_ReceivableFeeDetail",
+    "WrittenOffArrearDetail": "B2B_WrittenOffArrearDetail",
+    "BusinessTransactionArrear": "B2B_BusinessTransactionArrear",
+    "DebitAdjustmentArrear": "B2B_DebitAdjustmentArrear",
+    "DepositApplicationArrear": "B2B_DepositApplicationArrear",
+    "DisputeArrear": "B2B_DisputeArrear",
+    "LateFeeArrear": "B2B_LateFeeArrear",
+    "AgingBucket": "B2B_AgingBucket",
+    "BalanceBucket": "B2B_BalanceBucket",
+    "BalanceSnapshot": "B2B_BalanceSnapshot",
+    "MainMoneyLedger": "B2B_MainMoneyLedger",
+    "BonusMoneyLedger": "B2B_BonusMoneyLedger",
+    "MainLedgerAdjustment": "B2B_MainLedgerAdjustment",
+    "BonusLedgerAdjustment": "B2B_BonusLedgerAdjustment",
+    "MainLedgerTransfer": "B2B_MainLedgerTransfer",
+    "BonusLedgerTransfer": "B2B_BonusLedgerTransfer",
+    "PaymentLimitAccumulator": "B2B_PaymentLimitAccumulator",
+    "Loan": "B2B_Loan",
+    "WriteOffRecord": "B2B_WriteOff",
+    "RefundRecord": "B2B_Refund",
+    "FinancialTransaction": "B2B_FinancialTransaction",
+    "PaymentTransaction": "B2B_Payment",
+    "TransferRecord": "B2B_Transfer",
+    "RefundFulfillment": "B2B_RefundFulfillment",
+    "PaymentDetail": "B2B_PaymentDetail",
+    "RefundDetail": "B2B_RefundDetail",
+    "Adjustment": "B2B_Adjustment",
+    "AdjustmentDetail": "B2B_AdjustmentDetail",
+    "TransferDetail": "B2B_TransferDetail",
+    "WriteOffDetail": "B2B_WriteOffDetail",
+    "DepositApplication": "B2B_DepositApplication",
+    "DepositPayment": "B2B_DepositPayment",
+    "DepositRelease": "B2B_DepositRelease",
+    "PaymentAllocation": "B2B_PaymentAllocation",
+    "UsageSummary": "B2B_DailyUsageSummary",
+    "MonthlyRentalCharge": "B2B_MonthlyRentalCharge",
+    "ResourceDeduction": "B2B_ResourceDeduction",
+    "OneTimeCharge": "B2B_OneTimeCharge",
+    "AmountDeduction": "B2B_AmountDeduction",
+    "RebateInstance": "B2B_RebateInstance",
+    "RebateDetail": "B2B_RebateDetail",
+    "FreeResourceInstance": "B2B_FreeResourceInstance",
+    "FreeResourceType": "B2B_FreeResourceType",
+    "FreeResourceUsageRule": "B2B_FreeResourceUsageRule",
+    "ResourcePaymentDetail": "B2B_ResourcePaymentDetail",
+    "ResourceQuota": "B2B_ResourceQuota",
+    "PlanGift": "B2B_PlanGift",
+    "SharedPool": "B2B_SharedPool",
+    "ResourceRelation": "B2B_ResourceRelation",
+    "ResourceGift": "B2B_ResourceGift",
+    "MoneyGift": "B2B_MoneyGift",
+    "ResourceAdjustment": "B2B_ResourceAdjustment",
+    "ResourceTransfer": "B2B_ResourceTransfer",
+    "CreditProfile": "B2B_CreditProfile",
+    "CreditLimit": "B2B_CreditLimitInstance",
+    "InitialCredit": "B2B_InitialCredit",
+    "TemporaryCredit": "B2B_TemporaryCredit",
+    "CreditAdjustment": "B2B_CreditAdjustment",
+    "DunningCase": "B2B_DunningInstance",
+    "DunningTarget": "B2B_DunningTarget",
+    "PendingDunningOrderView": "B2B_PendingDunningOrderView",
+    "DunningActionLog": "B2B_DunningActionLog",
+    "DunningStep": "B2B_DunningStep",
+    "Contract": "B2B_Contract",
+    "Subscription": "B2B_Subscription",
+    "Milestone": "B2B_MilestoneNode",
+    "MilestoneAgreement": "B2B_MilestoneAgreement",
+    "MilestoneDeliverable": "B2B_MilestoneDeliverable",
+    "CommitmentSchedule": "B2B_CommitmentSchedule"
+  },
+  "renamed": [
+    {
+      "from": "Customer",
+      "to": "B2B_Customer",
+      "concept": "Customer"
+    },
+    {
+      "from": "Subscriber",
+      "to": "B2B_Subscriber",
+      "concept": "Subscriber"
+    },
+    {
+      "from": "Employee",
+      "to": "B2B_Employee",
+      "concept": "Employee"
+    },
+    {
+      "from": "SubscriberIdentifier",
+      "to": "B2B_SubscriberIdentifier",
+      "concept": "SubscriberIdentifier"
+    },
+    {
+      "from": "SubscriberGroup",
+      "to": "B2B_SubscriberGroup",
+      "concept": "SubscriberGroup"
+    },
+    {
+      "from": "SubscriberGroupMembership",
+      "to": "B2B_SubscriberGroupMembership",
+      "concept": "SubscriberGroupMembership"
+    },
+    {
+      "from": "OrganizationPerspectiveView",
+      "to": "B2B_OrganizationPerspectiveView",
+      "concept": "OrganizationPerspectiveView"
+    },
+    {
+      "from": "DeviceEnrollment",
+      "to": "B2B_DeviceEnrollment",
+      "concept": "DeviceEnrollment"
+    },
+    {
+      "from": "PropertyHistory",
+      "to": "B2B_PropertyHistory",
+      "concept": "PropertyHistory"
+    },
+    {
+      "from": "StatusHistory",
+      "to": "B2B_StatusHistory",
+      "concept": "StatusHistory"
+    },
+    {
+      "from": "BillingAccount",
+      "to": "B2B_Account",
+      "concept": "Account"
+    },
+    {
+      "from": "PayRelation",
+      "to": "B2B_PayRelation",
+      "concept": "PayRelation"
+    },
+    {
+      "from": "AccountStatusHistory",
+      "to": "B2B_AccountStatusHistory",
+      "concept": "AccountStatusHistory"
+    },
+    {
+      "from": "AccountProperties",
+      "to": "B2B_AccountProperties",
+      "concept": "AccountProperties"
+    },
+    {
+      "from": "BillCycleChangeHistory",
+      "to": "B2B_BillCycleChangeHistory",
+      "concept": "BillCycleChangeHistory"
+    },
+    {
+      "from": "PaymentMethod",
+      "to": "B2B_PaymentMethod",
+      "concept": "PaymentMethod"
+    },
+    {
+      "from": "TaxProfile",
+      "to": "B2B_TaxProfile",
+      "concept": "TaxProfile"
+    },
+    {
+      "from": "BillingArrangement",
+      "to": "B2B_BillingArrangement",
+      "concept": "BillingArrangement"
+    },
+    {
+      "from": "CoBillingRelation",
+      "to": "B2B_CoBillingRelation",
+      "concept": "CoBillingRelation"
+    },
+    {
+      "from": "ProductOffering",
+      "to": "B2B_Offering",
+      "concept": "Offering"
+    },
+    {
+      "from": "OfferingVersion",
+      "to": "B2B_OfferingVersion",
+      "concept": "OfferingVersion"
+    },
+    {
+      "from": "OfferingPlan",
+      "to": "B2B_OfferingPlan",
+      "concept": "OfferingPlan"
+    },
+    {
+      "from": "MonthlyPricePlan",
+      "to": "B2B_MonthlyPricePlan",
+      "concept": "MonthlyPricePlan"
+    },
+    {
+      "from": "RatePlan",
+      "to": "B2B_PricePlan",
+      "concept": "PricePlan"
+    },
+    {
+      "from": "PriceComponent",
+      "to": "B2B_PriceComponent",
+      "concept": "PriceComponent"
+    },
+    {
+      "from": "TieredPricingRule",
+      "to": "B2B_TieredPricingRule",
+      "concept": "TieredPricingRule"
+    },
+    {
+      "from": "EligibilityRule",
+      "to": "B2B_EligibilityRule",
+      "concept": "EligibilityRule"
+    },
+    {
+      "from": "OfferingPropertyDefinition",
+      "to": "B2B_OfferingPropertyDefinition",
+      "concept": "OfferingPropertyDefinition"
+    },
+    {
+      "from": "OfferingPropertyValue",
+      "to": "B2B_OfferingPropertyValue",
+      "concept": "OfferingPropertyValue"
+    },
+    {
+      "from": "UsagePricePlan",
+      "to": "B2B_UsagePricePlan",
+      "concept": "UsagePricePlan"
+    },
+    {
+      "from": "FeeDiscountPlan",
+      "to": "B2B_FeeDiscountPlan",
+      "concept": "FeeDiscountPlan"
+    },
+    {
+      "from": "TariffDiscountPlan",
+      "to": "B2B_TariffDiscountPlan",
+      "concept": "TariffDiscountPlan"
+    },
+    {
+      "from": "GiftPricePlan",
+      "to": "B2B_GiftPricePlan",
+      "concept": "GiftPricePlan"
+    },
+    {
+      "from": "BillCycle",
+      "to": "B2B_BillCycleDefinition",
+      "concept": "BillCycleDefinition"
+    },
+    {
+      "from": "BillRun",
+      "to": "B2B_BillRun",
+      "concept": "BillRun"
+    },
+    {
+      "from": "Invoice",
+      "to": "B2B_Bill",
+      "concept": "Bill"
+    },
+    {
+      "from": "InvoiceLine",
+      "to": "B2B_BillFeeDetail",
+      "concept": "BillFeeDetail"
+    },
+    {
+      "from": "ChargeItem",
+      "to": "B2B_ChargeItem",
+      "concept": "ChargeItem"
+    },
+    {
+      "from": "TaxLine",
+      "to": "B2B_BillFeeTaxDetail",
+      "concept": "BillFeeTaxDetail"
+    },
+    {
+      "from": "DiscountAllocation",
+      "to": "B2B_BillFeeDiscountDetail",
+      "concept": "BillFeeDiscountDetail"
+    },
+    {
+      "from": "StatementSummary",
+      "to": "B2B_StatementSummary",
+      "concept": "StatementSummary"
+    },
+    {
+      "from": "TaxBill",
+      "to": "B2B_TaxBill",
+      "concept": "TaxBill"
+    },
+    {
+      "from": "BillTaxSummary",
+      "to": "B2B_BillTaxSummary",
+      "concept": "BillTaxSummary"
+    },
+    {
+      "from": "BillDiscountSummary",
+      "to": "B2B_BillDiscountSummary",
+      "concept": "BillDiscountSummary"
+    },
+    {
+      "from": "TaxInvoice",
+      "to": "B2B_TaxInvoice",
+      "concept": "TaxInvoice"
+    },
+    {
+      "from": "InvoiceArrangement",
+      "to": "B2B_InvoiceArrangement",
+      "concept": "InvoiceArrangement"
+    },
+    {
+      "from": "ProrationRule",
+      "to": "B2B_ProrationRule",
+      "concept": "ProrationRule"
+    },
+    {
+      "from": "ReceivableItem",
+      "to": "B2B_ReceivableItem",
+      "concept": "ReceivableItem"
+    },
+    {
+      "from": "OpenItem",
+      "to": "B2B_OpenItem",
+      "concept": "OpenItem"
+    },
+    {
+      "from": "DisputeCase",
+      "to": "B2B_Dispute",
+      "concept": "Dispute"
+    },
+    {
+      "from": "DisputeLineItem",
+      "to": "B2B_DisputeLineItem",
+      "concept": "DisputeLineItem"
+    },
+    {
+      "from": "ReceivableFeeDetail",
+      "to": "B2B_ReceivableFeeDetail",
+      "concept": "ReceivableFeeDetail"
+    },
+    {
+      "from": "WrittenOffArrearDetail",
+      "to": "B2B_WrittenOffArrearDetail",
+      "concept": "WrittenOffArrearDetail"
+    },
+    {
+      "from": "BusinessTransactionArrear",
+      "to": "B2B_BusinessTransactionArrear",
+      "concept": "BusinessTransactionArrear"
+    },
+    {
+      "from": "DebitAdjustmentArrear",
+      "to": "B2B_DebitAdjustmentArrear",
+      "concept": "DebitAdjustmentArrear"
+    },
+    {
+      "from": "DepositApplicationArrear",
+      "to": "B2B_DepositApplicationArrear",
+      "concept": "DepositApplicationArrear"
+    },
+    {
+      "from": "DisputeArrear",
+      "to": "B2B_DisputeArrear",
+      "concept": "DisputeArrear"
+    },
+    {
+      "from": "LateFeeArrear",
+      "to": "B2B_LateFeeArrear",
+      "concept": "LateFeeArrear"
+    },
+    {
+      "from": "AgingBucket",
+      "to": "B2B_AgingBucket",
+      "concept": "AgingBucket"
+    },
+    {
+      "from": "BalanceBucket",
+      "to": "B2B_BalanceBucket",
+      "concept": "BalanceBucket"
+    },
+    {
+      "from": "BalanceSnapshot",
+      "to": "B2B_BalanceSnapshot",
+      "concept": "BalanceSnapshot"
+    },
+    {
+      "from": "MainMoneyLedger",
+      "to": "B2B_MainMoneyLedger",
+      "concept": "MainMoneyLedger"
+    },
+    {
+      "from": "BonusMoneyLedger",
+      "to": "B2B_BonusMoneyLedger",
+      "concept": "BonusMoneyLedger"
+    },
+    {
+      "from": "MainLedgerAdjustment",
+      "to": "B2B_MainLedgerAdjustment",
+      "concept": "MainLedgerAdjustment"
+    },
+    {
+      "from": "BonusLedgerAdjustment",
+      "to": "B2B_BonusLedgerAdjustment",
+      "concept": "BonusLedgerAdjustment"
+    },
+    {
+      "from": "MainLedgerTransfer",
+      "to": "B2B_MainLedgerTransfer",
+      "concept": "MainLedgerTransfer"
+    },
+    {
+      "from": "BonusLedgerTransfer",
+      "to": "B2B_BonusLedgerTransfer",
+      "concept": "BonusLedgerTransfer"
+    },
+    {
+      "from": "PaymentLimitAccumulator",
+      "to": "B2B_PaymentLimitAccumulator",
+      "concept": "PaymentLimitAccumulator"
+    },
+    {
+      "from": "Loan",
+      "to": "B2B_Loan",
+      "concept": "Loan"
+    },
+    {
+      "from": "WriteOffRecord",
+      "to": "B2B_WriteOff",
+      "concept": "WriteOff"
+    },
+    {
+      "from": "RefundRecord",
+      "to": "B2B_Refund",
+      "concept": "Refund"
+    },
+    {
+      "from": "FinancialTransaction",
+      "to": "B2B_FinancialTransaction",
+      "concept": "FinancialTransaction"
+    },
+    {
+      "from": "PaymentTransaction",
+      "to": "B2B_Payment",
+      "concept": "Payment"
+    },
+    {
+      "from": "TransferRecord",
+      "to": "B2B_Transfer",
+      "concept": "Transfer"
+    },
+    {
+      "from": "RefundFulfillment",
+      "to": "B2B_RefundFulfillment",
+      "concept": "RefundFulfillment"
+    },
+    {
+      "from": "PaymentDetail",
+      "to": "B2B_PaymentDetail",
+      "concept": "PaymentDetail"
+    },
+    {
+      "from": "RefundDetail",
+      "to": "B2B_RefundDetail",
+      "concept": "RefundDetail"
+    },
+    {
+      "from": "Adjustment",
+      "to": "B2B_Adjustment",
+      "concept": "Adjustment"
+    },
+    {
+      "from": "AdjustmentDetail",
+      "to": "B2B_AdjustmentDetail",
+      "concept": "AdjustmentDetail"
+    },
+    {
+      "from": "TransferDetail",
+      "to": "B2B_TransferDetail",
+      "concept": "TransferDetail"
+    },
+    {
+      "from": "WriteOffDetail",
+      "to": "B2B_WriteOffDetail",
+      "concept": "WriteOffDetail"
+    },
+    {
+      "from": "DepositApplication",
+      "to": "B2B_DepositApplication",
+      "concept": "DepositApplication"
+    },
+    {
+      "from": "DepositPayment",
+      "to": "B2B_DepositPayment",
+      "concept": "DepositPayment"
+    },
+    {
+      "from": "DepositRelease",
+      "to": "B2B_DepositRelease",
+      "concept": "DepositRelease"
+    },
+    {
+      "from": "PaymentAllocation",
+      "to": "B2B_PaymentAllocation",
+      "concept": "PaymentAllocation"
+    },
+    {
+      "from": "UsageSummary",
+      "to": "B2B_DailyUsageSummary",
+      "concept": "DailyUsageSummary"
+    },
+    {
+      "from": "MonthlyRentalCharge",
+      "to": "B2B_MonthlyRentalCharge",
+      "concept": "MonthlyRentalCharge"
+    },
+    {
+      "from": "ResourceDeduction",
+      "to": "B2B_ResourceDeduction",
+      "concept": "ResourceDeduction"
+    },
+    {
+      "from": "OneTimeCharge",
+      "to": "B2B_OneTimeCharge",
+      "concept": "OneTimeCharge"
+    },
+    {
+      "from": "AmountDeduction",
+      "to": "B2B_AmountDeduction",
+      "concept": "AmountDeduction"
+    },
+    {
+      "from": "RebateInstance",
+      "to": "B2B_RebateInstance",
+      "concept": "RebateInstance"
+    },
+    {
+      "from": "RebateDetail",
+      "to": "B2B_RebateDetail",
+      "concept": "RebateDetail"
+    },
+    {
+      "from": "FreeResourceInstance",
+      "to": "B2B_FreeResourceInstance",
+      "concept": "FreeResourceInstance"
+    },
+    {
+      "from": "FreeResourceType",
+      "to": "B2B_FreeResourceType",
+      "concept": "FreeResourceType"
+    },
+    {
+      "from": "FreeResourceUsageRule",
+      "to": "B2B_FreeResourceUsageRule",
+      "concept": "FreeResourceUsageRule"
+    },
+    {
+      "from": "ResourcePaymentDetail",
+      "to": "B2B_ResourcePaymentDetail",
+      "concept": "ResourcePaymentDetail"
+    },
+    {
+      "from": "ResourceQuota",
+      "to": "B2B_ResourceQuota",
+      "concept": "ResourceQuota"
+    },
+    {
+      "from": "PlanGift",
+      "to": "B2B_PlanGift",
+      "concept": "PlanGift"
+    },
+    {
+      "from": "SharedPool",
+      "to": "B2B_SharedPool",
+      "concept": "SharedPool"
+    },
+    {
+      "from": "ResourceRelation",
+      "to": "B2B_ResourceRelation",
+      "concept": "ResourceRelation"
+    },
+    {
+      "from": "ResourceGift",
+      "to": "B2B_ResourceGift",
+      "concept": "ResourceGift"
+    },
+    {
+      "from": "MoneyGift",
+      "to": "B2B_MoneyGift",
+      "concept": "MoneyGift"
+    },
+    {
+      "from": "ResourceAdjustment",
+      "to": "B2B_ResourceAdjustment",
+      "concept": "ResourceAdjustment"
+    },
+    {
+      "from": "ResourceTransfer",
+      "to": "B2B_ResourceTransfer",
+      "concept": "ResourceTransfer"
+    },
+    {
+      "from": "CreditProfile",
+      "to": "B2B_CreditProfile",
+      "concept": "CreditProfile"
+    },
+    {
+      "from": "CreditLimit",
+      "to": "B2B_CreditLimitInstance",
+      "concept": "CreditLimitInstance"
+    },
+    {
+      "from": "InitialCredit",
+      "to": "B2B_InitialCredit",
+      "concept": "InitialCredit"
+    },
+    {
+      "from": "TemporaryCredit",
+      "to": "B2B_TemporaryCredit",
+      "concept": "TemporaryCredit"
+    },
+    {
+      "from": "CreditAdjustment",
+      "to": "B2B_CreditAdjustment",
+      "concept": "CreditAdjustment"
+    },
+    {
+      "from": "DunningCase",
+      "to": "B2B_DunningInstance",
+      "concept": "DunningInstance"
+    },
+    {
+      "from": "DunningTarget",
+      "to": "B2B_DunningTarget",
+      "concept": "DunningTarget"
+    },
+    {
+      "from": "PendingDunningOrderView",
+      "to": "B2B_PendingDunningOrderView",
+      "concept": "PendingDunningOrderView"
+    },
+    {
+      "from": "DunningActionLog",
+      "to": "B2B_DunningActionLog",
+      "concept": "DunningActionLog"
+    },
+    {
+      "from": "DunningStep",
+      "to": "B2B_DunningStep",
+      "concept": "DunningStep"
+    },
+    {
+      "from": "Contract",
+      "to": "B2B_Contract",
+      "concept": "Contract"
+    },
+    {
+      "from": "Subscription",
+      "to": "B2B_Subscription",
+      "concept": "Subscription"
+    },
+    {
+      "from": "Milestone",
+      "to": "B2B_MilestoneNode",
+      "concept": "MilestoneNode"
+    },
+    {
+      "from": "MilestoneAgreement",
+      "to": "B2B_MilestoneAgreement",
+      "concept": "MilestoneAgreement"
+    },
+    {
+      "from": "MilestoneDeliverable",
+      "to": "B2B_MilestoneDeliverable",
+      "concept": "MilestoneDeliverable"
+    },
+    {
+      "from": "CommitmentSchedule",
+      "to": "B2B_CommitmentSchedule",
+      "concept": "CommitmentSchedule"
+    }
+  ],
+  "issues": [],
+  "impacts": [
+    {
+      "metric": "bill",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "base",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "out",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "disc",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "tax",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "summary",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "void",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "taxlines",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "taxfield",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "taxsum",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "taxbase",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "taxextra",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "taxdisc",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "detail",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "fees",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "discfee",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "disctotal",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "issued",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "issuedn",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "issuedtax",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "paid",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "pays",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "failed",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "failedamt",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "paydetail",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "payevent",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "refund",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "refn",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "refundrow",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "wait",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "fulfilled",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "allocated",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "write",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "writerow",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "adjust",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "adjustrow",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "transfer",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "transferrow",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "depapply",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "deppaid",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "deprelease",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "depdue",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "open",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "receivable",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "wrAR",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "ardetail",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "disputed",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "caseN",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "pendingN",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "pendingAmt",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "disputeline",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "freeze",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "duns",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "dun",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "targets",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "todo",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "notified",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "usage",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "quota",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "used",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "debit",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "free",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "gift",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "plangift",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "giftprice",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "monthly",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "rent",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "plan",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "pro",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "planoff",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "rebate",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "rebatedetail",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "stages",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "late",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "latefee",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "stageamt",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "deliver",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "delLate",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "balance",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "bucket",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "main",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "bonus",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "mainadj",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "bonusadj",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "mtransfer",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "btransfer",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "moneygift",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "initial",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "temp",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "limit",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "creditadj",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "capused",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "amountded",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "people",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "lines",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "home",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "groups",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "views",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "device",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "channel",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "aging",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "step",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "arrange",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "taxkind",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "tariff",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "shared",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "rule",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "eligible",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "priceunit",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "tier",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "prorate",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "schedule",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "level",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "dependency",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "conflict",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "retired",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "net",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "pre",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "per",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "avg",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "mbper",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "gbcost",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "netpaid",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "gap",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "beyond",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "taxpct",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "basepct",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "outpct",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "discpct",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "netpct",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "invpct",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "usepct",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "latepct",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "bonuspct",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "creditratio",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "pct",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "budget",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "saving",
+      "action": "REPLAY"
+    },
+    {
+      "metric": "usageLines",
+      "action": "REPLAY"
+    }
+  ],
+  "required": [
+    "授权根与各期归属",
+    "缺账和无记录",
+    "同义表达与反向条件",
+    "纯图、列存与混合路由",
+    "单位、币种、正负号和重复计数",
+    "独立数值与证据复验"
+  ]
+}

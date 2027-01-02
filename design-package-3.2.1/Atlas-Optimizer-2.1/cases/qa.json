@@ -1,0 +1,1 @@
+[{"id":"Q01","slice":"售后","message":"如何申请退货？","expect":{"status":"RETURNED"},"includes":["7 天","申请退货"]},{"id":"Q02","slice":"售后","message":"订单什么时候发货？","expect":{"status":"RETURNED"},"includes":["48 小时"]}]

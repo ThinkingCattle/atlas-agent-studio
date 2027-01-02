@@ -1,0 +1,28 @@
+{
+  "version":"sem.demo.1",
+  "schema":"po.v1",
+  "scope":"department",
+  "models":[
+    {"id":"open.total","question":"Q05","topic":"应付管理","concept":"openBalance","route":"L3","patterns":[["还有多少钱没付","未付款余额是多少","还欠供应商多少钱","未支付金额合计","应付未付总额","还有多少款没付"]]},
+    {"id":"open.count","question":"Q05","topic":"应付管理","concept":"openCount","route":"L3","patterns":[["还有多少笔结算单没付清","未结清结算单有几笔","未付清的结算单有多少笔"]]},
+    {"id":"cost.change","question":"Q09","topic":"采购成本","concept":"costDelta","route":"L4","patterns":[[ "上月","上个月" ],["比上上月","相比上上月"],["采购成本为什么上涨","采购成本为何增加","采购成本变化原因","采购成本为什么下降","采购成本变化了多少"]]},
+    {"id":"cost.reason","question":"Q09","topic":"采购成本","concept":"costDelta","route":"L4","patterns":[["为什么","为何"],["上月","上个月"],["采购成本","采购费用"],["比上上月","相比上上月"],["上涨","增加","下降","变化"]]},
+    {"id":"cost.unknown","route":"L5","ask":"请确认要分析的是采购成本，并指定比较期间，例如上月和上上月。","patterns":[["为什么采购成本上涨","为什么成本上涨","为什么最近采购成本上涨","上月采购成本为什么上涨","为什么上个月采购成本上涨"]]},
+    {"id":"open.unknown","route":"L5","ask":"想看未付款余额，还是未结清的结算单笔数？","patterns":[["还有多少没付","查一下未付款情况"]]}
+  ],
+  "concepts":{
+    "openBalance":{"formula":"SUM_OPEN","grain":"settlementId","needs":["payable","netPaid"]},
+    "openCount":{"formula":"COUNT_OPEN","grain":"settlementId","needs":["payable","netPaid"]},
+    "costDelta":{"formula":"COMPONENT_DELTA","grain":"month","needs":["goods","freight"]},
+    "payable":{"source":"approvedSettlements"},
+    "netPaid":{"source":"effectivePayments"},
+    "goods":{"source":"goodsLedger"},
+    "freight":{"source":"freightLedger"}
+  },
+  "bindings":{
+    "approvedSettlements":{"cap":"approved.v1","entity":"Settlement","fields":["id","payableFen"],"filter":"APPROVED","grain":"settlementId"},
+    "effectivePayments":{"cap":"netPayments.v1","entity":"Payment","fields":["id","settlementId","signedFen"],"filter":"POSTED_FOR_APPROVED","grain":"paymentId"},
+    "goodsLedger":{"cap":"goods.v1","entity":"PurchaseLine","fields":["id","day","fen"],"filter":"RECOGNIZED","grain":"lineId"},
+    "freightLedger":{"cap":"freight.v1","entity":"Freight","fields":["id","day","fen"],"filter":"RECOGNIZED","grain":"feeId"}
+  }
+}

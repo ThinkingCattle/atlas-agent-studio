@@ -1,0 +1,225 @@
+{
+  "metrics": {
+    "entity": {
+      "n": 4,
+      "base": {
+        "hit": 0,
+        "total": 1,
+        "recall": 0,
+        "precision": 0,
+        "top1": 0,
+        "recall3": 0
+      },
+      "history": {
+        "hit": 4,
+        "total": 7,
+        "recall": 1,
+        "precision": 0.5714285714285714,
+        "top1": 0.5,
+        "recall3": 1
+      },
+      "ranked": {
+        "hit": 4,
+        "total": 7,
+        "recall": 1,
+        "precision": 0.5714285714285714,
+        "top1": 0.75,
+        "recall3": 1
+      },
+      "suggestions": {
+        "issued": 2,
+        "wrong": 0,
+        "coverage": 0.5,
+        "precision": 1
+      }
+    },
+    "attr": {
+      "n": 4,
+      "base": {
+        "hit": 1,
+        "total": 2,
+        "recall": 0.25,
+        "precision": 0.5,
+        "top1": 0.25,
+        "recall3": 0.25
+      },
+      "history": {
+        "hit": 3,
+        "total": 6,
+        "recall": 0.75,
+        "precision": 0.5,
+        "top1": 0.25,
+        "recall3": 0.75
+      },
+      "ranked": {
+        "hit": 4,
+        "total": 7,
+        "recall": 1,
+        "precision": 0.5714285714285714,
+        "top1": 0.75,
+        "recall3": 1
+      },
+      "suggestions": {
+        "issued": 2,
+        "wrong": 0,
+        "coverage": 0.5,
+        "precision": 1
+      }
+    },
+    "all": {
+      "n": 8,
+      "base": {
+        "hit": 1,
+        "total": 3,
+        "recall": 0.125,
+        "precision": 0.3333333333333333,
+        "top1": 0.125,
+        "recall3": 0.125
+      },
+      "history": {
+        "hit": 7,
+        "total": 13,
+        "recall": 0.875,
+        "precision": 0.5384615384615384,
+        "top1": 0.375,
+        "recall3": 0.875
+      },
+      "ranked": {
+        "hit": 8,
+        "total": 14,
+        "recall": 1,
+        "precision": 0.5714285714285714,
+        "top1": 0.75,
+        "recall3": 1
+      },
+      "suggestions": {
+        "issued": 4,
+        "wrong": 0,
+        "coverage": 0.5,
+        "precision": 1
+      }
+    }
+  },
+  "records": [
+    {
+      "trace": "t0",
+      "kind": "entity",
+      "gold": "PO",
+      "base": [
+        "PR"
+      ],
+      "history": [
+        "PR",
+        "PO"
+      ],
+      "ranked": [
+        "PO",
+        "PR"
+      ],
+      "suggested": "PO"
+    },
+    {
+      "trace": "t1",
+      "kind": "entity",
+      "gold": "PR",
+      "base": [],
+      "history": [
+        "PR",
+        "PO"
+      ],
+      "ranked": [
+        "PR",
+        "PO"
+      ],
+      "suggested": "PR"
+    },
+    {
+      "trace": "t2",
+      "kind": "attr",
+      "gold": "PO.amount",
+      "base": [
+        "PO.paid"
+      ],
+      "history": [
+        "PO.paid",
+        "PO.amount"
+      ],
+      "ranked": [
+        "PO.amount",
+        "PO.paid"
+      ],
+      "suggested": "PO.amount"
+    },
+    {
+      "trace": "t3",
+      "kind": "attr",
+      "gold": "PO.paid",
+      "base": [],
+      "history": [
+        "PO.paid",
+        "PO.amount"
+      ],
+      "ranked": [
+        "PO.paid",
+        "PO.amount"
+      ],
+      "suggested": "PO.paid"
+    },
+    {
+      "trace": "t4",
+      "kind": "entity",
+      "gold": "PO",
+      "base": [],
+      "history": [
+        "PO"
+      ],
+      "ranked": [
+        "PO"
+      ],
+      "suggested": null
+    },
+    {
+      "trace": "t5",
+      "kind": "attr",
+      "gold": "PO.paidAt",
+      "base": [],
+      "history": [
+        "PO.created",
+        "PO.paidAt"
+      ],
+      "ranked": [
+        "PO.created",
+        "PO.paidAt"
+      ],
+      "suggested": null
+    },
+    {
+      "trace": "t6",
+      "kind": "entity",
+      "gold": "PR",
+      "base": [],
+      "history": [
+        "PO",
+        "PR"
+      ],
+      "ranked": [
+        "PO",
+        "PR"
+      ],
+      "suggested": null
+    },
+    {
+      "trace": "t7",
+      "kind": "attr",
+      "gold": "PO.delivery",
+      "base": [
+        "PO.delivery"
+      ],
+      "history": [],
+      "ranked": [
+        "PO.delivery"
+      ],
+      "suggested": null
+    }
+  ]
+}

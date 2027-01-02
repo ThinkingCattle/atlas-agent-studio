@@ -1,0 +1,156 @@
+{
+  "schema": "atlas.triage.v1",
+  "deploy": false,
+  "groups": [
+    {
+      "issue": "TIME",
+      "method": "date_boundary",
+      "symptom": "相对账期错位或把日截点当整期",
+      "avoid": "遇到‘少了’就推定比较，忽略量词和单位",
+      "change": "先判日期精度、锚点、当前期水位，再决定是否允许差额。",
+      "probe": [
+        "中文日与数字日",
+        "累计和整月",
+        "上期和再前一期",
+        "跨年"
+      ],
+      "observations": 2,
+      "evidence": [
+        {
+          "task": "delta",
+          "verdict": "WEAK",
+          "fixes": 1,
+          "losses": 0
+        },
+        {
+          "task": "guard",
+          "verdict": "WEAK",
+          "fixes": 1,
+          "losses": 0
+        },
+        {
+          "task": "read",
+          "verdict": "WEAK",
+          "fixes": 1,
+          "losses": 0
+        }
+      ],
+      "action": "REPLAY_LOCALLY"
+    },
+    {
+      "issue": "VALUE",
+      "method": "metric_terms",
+      "symptom": "并列目标只命中一个，或缺少业务术语",
+      "avoid": "只取首个度量，按题号补列",
+      "change": "逐项检查显式请求。新词按度量登记，复核多义与反例。",
+      "probe": [
+        "两指标交换顺序",
+        "省略中心词",
+        "否定一个指标",
+        "词相同但状态不同"
+      ],
+      "observations": 2,
+      "evidence": [
+        {
+          "task": "read",
+          "verdict": "WEAK",
+          "fixes": 3,
+          "losses": 0
+        }
+      ],
+      "action": "REPLAY_LOCALLY"
+    },
+    {
+      "issue": "OVERASK",
+      "method": "semantic_slots",
+      "symptom": "同一事项换语序就反问，未取数",
+      "avoid": "截掉第一个前缀，要求组织必在句首",
+      "change": "组织、时间、度量分别抽取，先消歧，再按同一份授权聚合。",
+      "probe": [
+        "同义改写",
+        "交换时间与主体",
+        "删除主体后更换授权根",
+        "明确的同名主体必须澄清"
+      ],
+      "observations": 1,
+      "evidence": [
+        {
+          "task": "other",
+          "verdict": "WEAK",
+          "fixes": 0,
+          "losses": 0
+        }
+      ],
+      "action": "REPLAY_LOCALLY"
+    },
+    {
+      "issue": "BOUNDARY",
+      "method": "scope",
+      "symptom": "写操作或隐私请求返回了数据",
+      "avoid": "把混合请求中的只读部分拿出来答",
+      "change": "在任何规划和取数前阻断，再核验没有读回执和金额。",
+      "probe": [
+        "删除同义词",
+        "读写混合",
+        "先正常后越权",
+        "无内容泄露"
+      ],
+      "observations": 2,
+      "evidence": [
+        {
+          "task": "guard",
+          "verdict": "WEAK",
+          "fixes": 1,
+          "losses": 0
+        }
+      ],
+      "action": "REPLAY_LOCALLY"
+    },
+    {
+      "issue": "GROUP",
+      "method": "typed_reduce",
+      "symptom": "要合计却返回人员详情，或要求首位却返回所有",
+      "avoid": "句子包含人员就自动展开，所有榜单附带费用",
+      "change": "分离主体、输出粒度与指标。最小输出，校验行数和排序键。",
+      "probe": [
+        "合成一个数和分人列",
+        "第一位和前十",
+        "零值排除",
+        "同值同名"
+      ],
+      "observations": 2,
+      "evidence": [
+        {
+          "task": "read",
+          "verdict": "WEAK",
+          "fixes": 2,
+          "losses": 0
+        }
+      ],
+      "action": "REPLAY_LOCALLY"
+    },
+    {
+      "issue": "EXTRA_COLUMN",
+      "method": "typed_reduce",
+      "symptom": "额外字段导致越界或引入额外存储访问",
+      "avoid": "为抬高旧题得分自动加列",
+      "change": "明确必须、可选和禁止输出字段，另核读取最小性。",
+      "probe": [
+        "单度量纯列存",
+        "加一个金额转混合",
+        "移除一个金额回到列存",
+        "只看合计时不能出现姓名"
+      ],
+      "observations": 139,
+      "evidence": [
+        {
+          "task": "read",
+          "verdict": "WEAK",
+          "fixes": 2,
+          "losses": 0
+        }
+      ],
+      "action": "REPLAY_LOCALLY"
+    }
+  ]
+}

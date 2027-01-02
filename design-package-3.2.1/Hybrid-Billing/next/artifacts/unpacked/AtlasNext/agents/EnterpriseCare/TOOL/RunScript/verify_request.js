@@ -1,0 +1,1 @@
+if(!input.check||typeof input.query!=='string'||!input.query.trim())throw Error('empty');return input;

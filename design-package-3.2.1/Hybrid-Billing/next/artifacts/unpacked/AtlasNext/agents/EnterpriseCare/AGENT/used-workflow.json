@@ -1,0 +1,10 @@
+[
+  {
+    "name": "enterprise_read",
+    "description": "保留原问，按宿主计划调用子流程，核验结果后原样返回。"
+  },
+  {
+    "name": "read_facts",
+    "description": "由宿主校验能力、图表与列存路由、跨口径对账。"
+  }
+]

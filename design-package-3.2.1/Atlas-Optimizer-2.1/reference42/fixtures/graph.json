@@ -1,0 +1,17 @@
+{
+ "q":"查询去年采购金额超过100万元，已审批但尚未付款，且供应商所属地区为上海或北京的采购订单，返回订单编号、供应商名称和采购金额，按金额降序排列",
+ "pool":{
+  "entities":["Contract","PurchaseOrder","Supplier","Region","Payment"],
+  "attributes":["Contract.amount","PurchaseOrder.id","PurchaseOrder.orderNo","PurchaseOrder.createdDay","PurchaseOrder.amountFen","PurchaseOrder.approvalStatus","PurchaseOrder.paymentStatus","Supplier.name","Supplier.regionCode","Region.code"],
+  "edges":["PurchaseOrder>BELONGS_TO>Supplier:1","Supplier>LOCATED_IN>Region:1","Supplier>BELONGS_TO>PurchaseOrder:1"],
+  "values":["PurchaseOrder.approvalStatus=APPROVED","PurchaseOrder.paymentStatus=UNPAID","Supplier.regionCode=SH","Supplier.regionCode=BJ","Region.code=SH","Region.code=BJ"]
+ },
+ "orders":[
+  ["A","2025-01-01",110000000,"S1"],["B","2025-12-31",190000000,"S2"],["C","2025-06-01",100000000,"S1"],
+  ["D","2025-07-01",210000000,"S3"],["E","2026-01-01",140000000,"S1"],["F","2025-04-01",130000000,"S1","PAID"],
+  ["G","2025-04-01",130000000,"S1","UNPAID","D2"],["H","2025-04-01",150000000,"S1","UNPAID","D1","PENDING"],
+  ["I","2025-08-01",135000000,"S1","UNPAID","D1","APPROVED","other"]
+ ],
+ "suppliers":{"S1":["甲","SH","r1"],"S2":["乙","BJ","r2"],"S3":["丙","SZ","r3"]},
+ "regions":{"r1":"SH","r2":"BJ","r3":"SZ"}
+}

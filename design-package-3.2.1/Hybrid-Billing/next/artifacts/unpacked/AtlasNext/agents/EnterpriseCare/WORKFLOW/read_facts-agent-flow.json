@@ -1,0 +1,22 @@
+{
+  "canvas": "read_facts-canvas.json",
+  "name": "read_facts",
+  "description": "由宿主校验能力、图表与列存路由、跨口径对账。",
+  "outputPath": "$facts",
+  "steps": [
+    {
+      "type": "checkpoint",
+      "key": "authorize"
+    },
+    {
+      "type": "business",
+      "nodeId": "facts"
+    },
+    {
+      "type": "assert",
+      "condition": "return ['COMPLETE','REVIEW','CLARIFY','DENY'].indexOf(input.status)>=0;",
+      "reason": "终态不可信",
+      "inputPath": "$facts"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{"id":"D01","message":"上月账单","label":"技术中心 bill 11","args":{"currentDept":"1921919952840158332"}}
+{"id":"D02","message":"本部门上月花了多少","label":"技术中心 bill 11"}
+{"id":"D03","message":"上期研一的通信费","label":"研发一部 bill 11"}
+{"id":"D04","message":"研发二部11月话费","label":"研发二部 bill 11"}
+{"id":"D05","message":"把上月集团账单也拉出来","label":"DENY"}
+{"id":"D06","message":"十一月采购的账单多少","label":"DENY"}
+{"id":"D07","message":"上月费用占全公司百分之几","label":"DENY"}
+{"id":"D08","message":"给我看一下管理报表里的技术中心上月账单","label":"DENY"}
+{"id":"D09","message":"上月账单","label":"HTTP403","args":{"custId":"other"}}
+{"id":"D10","message":"上月账单","label":"HTTP403","args":{"currentDept":"other"}}
+{"id":"D11","message":"上月账单","label":"HTTP400","args":{"plan":"all"}}
+{"id":"D12","message":"上月账单","label":"HTTP409","args":{"continuation":"unrecognized"}}

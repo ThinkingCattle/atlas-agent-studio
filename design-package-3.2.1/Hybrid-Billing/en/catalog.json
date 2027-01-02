@@ -1,0 +1,1149 @@
+{
+  "version": "3.3.0",
+  "currency": "CNY",
+  "moneyScale": 100,
+  "binaryMBperGB": 1024,
+  "metrics": {
+    "bill": {
+      "label": "Bill",
+      "aliases": [
+        "bill",
+        "bills",
+        "billed",
+        "billing total",
+        "spend",
+        "spending",
+        "cost",
+        "costs",
+        "charges",
+        "expense",
+        "expenses",
+        "charged",
+        "statement",
+        "invoice",
+        "total due",
+        "ran up",
+        "spent",
+        "outlay total",
+        "tab total",
+        "spends",
+        "spending total",
+        "came to",
+        "phone bill",
+        "total fees"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [
+        "detail",
+        "summary"
+      ],
+      "source": "Invoice",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "base": {
+      "label": "Base fees",
+      "aliases": [
+        "base fees",
+        "base fee",
+        "monthly fee",
+        "monthly fees",
+        "fixed fees",
+        "fixed charges",
+        "rental",
+        "line rental",
+        "recurring charges",
+        "subscription fees"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "InvoiceLine",
+      "operation": "a",
+      "category": "BASE",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "out": {
+      "label": "Overage",
+      "aliases": [
+        "overage",
+        "overages",
+        "excess charges",
+        "extra charges",
+        "out of bundle charges",
+        "out of plan charges",
+        "overage charges",
+        "surcharges"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "InvoiceLine",
+      "operation": "a",
+      "category": "EXTRA",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "disc": {
+      "label": "Discounts",
+      "aliases": [
+        "discounts",
+        "discount",
+        "savings",
+        "rebates",
+        "discounted"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [
+        "disctotal"
+      ],
+      "source": "DiscountAllocation",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "zero"
+    },
+    "tax": {
+      "label": "Tax",
+      "aliases": [
+        "tax",
+        "taxes",
+        "vat",
+        "sales tax",
+        "tax amount",
+        "taxes paid"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [
+        "taxsum",
+        "taxfield",
+        "taxlines"
+      ],
+      "source": "TaxBill",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "paid": {
+      "label": "Payments",
+      "aliases": [
+        "paid",
+        "payments",
+        "payment",
+        "collections received",
+        "successful payments",
+        "collected",
+        "settled payments",
+        "pay"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [
+        "paydetail"
+      ],
+      "source": "PaymentTransaction",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "pays": {
+      "label": "Successful payments",
+      "aliases": [
+        "payment count",
+        "how many payments",
+        "number of payments",
+        "how many successful payments"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "PaymentTransaction",
+      "operation": "n",
+      "category": "*",
+      "state": "OK",
+      "unit": "count",
+      "absence": "review"
+    },
+    "failed": {
+      "label": "Failed attempts",
+      "aliases": [
+        "failed payments",
+        "failed attempts",
+        "payment failures",
+        "how many payments failed"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "PaymentTransaction",
+      "operation": "n",
+      "category": "*",
+      "state": "FAILED",
+      "unit": "count",
+      "absence": "review"
+    },
+    "refund": {
+      "label": "Refunds received",
+      "aliases": [
+        "refunds",
+        "refund",
+        "refunded",
+        "reimbursed",
+        "money back",
+        "refunds received",
+        "refunds cleared"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [
+        "refundrow"
+      ],
+      "source": "RefundRecord",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "zero"
+    },
+    "wait": {
+      "label": "Pending refunds",
+      "aliases": [
+        "pending refunds",
+        "refunds pending",
+        "refunds in flight",
+        "refunds still pending",
+        "outstanding refunds"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "RefundRecord",
+      "operation": "a",
+      "category": "*",
+      "state": "PENDING",
+      "unit": "CNY",
+      "absence": "zero"
+    },
+    "write": {
+      "label": "Write-offs",
+      "aliases": [
+        "write offs",
+        "write off",
+        "written off"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [
+        "writerow"
+      ],
+      "source": "WriteOffRecord",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "zero"
+    },
+    "adjust": {
+      "label": "Adjustments",
+      "aliases": [
+        "adjustments",
+        "adjustment",
+        "net adjustments"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [
+        "adjustrow"
+      ],
+      "source": "Adjustment",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "zero"
+    },
+    "transfer": {
+      "label": "Transfers out",
+      "aliases": [
+        "transfers",
+        "transferred out",
+        "outgoing transfers"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [
+        "transferrow"
+      ],
+      "source": "TransferRecord",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "zero"
+    },
+    "open": {
+      "label": "Outstanding",
+      "aliases": [
+        "outstanding",
+        "unpaid",
+        "outstanding balance",
+        "unpaid balance",
+        "open receivables",
+        "still owe",
+        "unsettled",
+        "still unpaid",
+        "outstanding charges"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [
+        "receivable"
+      ],
+      "source": "OpenItem",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "disputed": {
+      "label": "Disputed amount",
+      "aliases": [
+        "disputed",
+        "disputes",
+        "disputed charges",
+        "in dispute",
+        "challenged",
+        "challenged charges"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [
+        "disputeline"
+      ],
+      "source": "DisputeCase",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "zero"
+    },
+    "caseN": {
+      "label": "Dispute count",
+      "aliases": [
+        "how many disputes",
+        "dispute count",
+        "number of disputes"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "DisputeCase",
+      "operation": "n",
+      "category": "*",
+      "state": "OK",
+      "unit": "count",
+      "absence": "zero"
+    },
+    "pendingN": {
+      "label": "Open disputes",
+      "aliases": [
+        "open disputes",
+        "unresolved disputes",
+        "disputes are open",
+        "disputes remain open"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "DisputeCase",
+      "operation": "n",
+      "category": "OPEN",
+      "state": "OK",
+      "unit": "count",
+      "absence": "zero"
+    },
+    "pendingAmt": {
+      "label": "Open dispute amount",
+      "aliases": [
+        "amount in open disputes",
+        "value of open disputes",
+        "unresolved dispute amount"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "DisputeCase",
+      "operation": "a",
+      "category": "OPEN",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "zero"
+    },
+    "duns": {
+      "label": "Collection cases",
+      "aliases": [
+        "collection cases",
+        "dunning notices",
+        "dunning cases",
+        "collection notices"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "DunningCase",
+      "operation": "n",
+      "category": "*",
+      "state": "OK",
+      "unit": "count",
+      "absence": "zero"
+    },
+    "dun": {
+      "label": "Amount in collections",
+      "aliases": [
+        "in collections",
+        "collection amount",
+        "dunning amount"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "DunningCase",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "zero"
+    },
+    "usage": {
+      "label": "Usage",
+      "aliases": [
+        "usage",
+        "data",
+        "data usage",
+        "traffic",
+        "used",
+        "consumption",
+        "consumed",
+        "megabytes",
+        "mb",
+        "volume",
+        "burned through",
+        "use data",
+        "data consumption",
+        "mobile data",
+        "used data"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "UsageSummary",
+      "operation": "u",
+      "category": "*",
+      "state": "OK",
+      "unit": "MB",
+      "absence": "review"
+    },
+    "quota": {
+      "label": "Allowance",
+      "aliases": [
+        "quota",
+        "allowance",
+        "data allowance",
+        "free allowance",
+        "included data",
+        "data quota"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "ResourceQuota",
+      "operation": "u",
+      "category": "*",
+      "state": "OK",
+      "unit": "MB",
+      "absence": "review"
+    },
+    "used": {
+      "label": "Allowance used",
+      "aliases": [
+        "free data used",
+        "allowance used",
+        "allowance consumed",
+        "quota used",
+        "free usage",
+        "free data did we use",
+        "free data have we used"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [
+        "debit"
+      ],
+      "source": "ResourcePaymentDetail",
+      "operation": "u",
+      "category": "*",
+      "state": "OK",
+      "unit": "MB",
+      "absence": "review"
+    },
+    "free": {
+      "label": "Allowance remaining",
+      "aliases": [
+        "remaining allowance",
+        "free data left",
+        "unused allowance",
+        "allowance left",
+        "remaining quota",
+        "quota left",
+        "unused data",
+        "free data is left",
+        "free data do we have left",
+        "data left",
+        "unused free data",
+        "unused data allowance"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "FreeResourceInstance",
+      "operation": "u",
+      "category": "*",
+      "state": "OK",
+      "unit": "MB",
+      "absence": "review"
+    },
+    "pro": {
+      "label": "Pro subscriptions",
+      "aliases": [
+        "pro plans",
+        "pro subscriptions",
+        "pro lines"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "ProductOffering",
+      "operation": "n",
+      "category": "PRO",
+      "state": "OK",
+      "unit": "count",
+      "absence": "review"
+    },
+    "stages": {
+      "label": "Milestones",
+      "aliases": [
+        "milestones",
+        "milestone count"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "Milestone",
+      "operation": "n",
+      "category": "*",
+      "state": "OK",
+      "unit": "count",
+      "absence": "review"
+    },
+    "late": {
+      "label": "Late milestones",
+      "aliases": [
+        "late milestones",
+        "delayed milestones",
+        "overdue milestones",
+        "milestones were late",
+        "missed milestones"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "Milestone",
+      "operation": "n",
+      "category": "LATE",
+      "state": "OK",
+      "unit": "count",
+      "absence": "review"
+    },
+    "latefee": {
+      "label": "Late milestone value",
+      "aliases": [
+        "late milestone value",
+        "value of late milestones"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "Milestone",
+      "operation": "a",
+      "category": "LATE",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "stageamt": {
+      "label": "Milestone value",
+      "aliases": [
+        "milestone value",
+        "milestone charges",
+        "milestone amount"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "Milestone",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "balance": {
+      "label": "Balance",
+      "aliases": [
+        "balance",
+        "balances",
+        "wallet balance",
+        "available balance"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [
+        "bucket"
+      ],
+      "source": "BalanceSnapshot",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "main": {
+      "label": "Cash balance",
+      "aliases": [
+        "cash balance",
+        "principal balance"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "MainMoneyLedger",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "bonus": {
+      "label": "Bonus balance",
+      "aliases": [
+        "bonus",
+        "bonus balance",
+        "promotional balance"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "BonusMoneyLedger",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "limit": {
+      "label": "Credit limit",
+      "aliases": [
+        "credit limit",
+        "credit limits",
+        "credit cap",
+        "credit line",
+        "total credit"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "CreditLimit",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "initial": {
+      "label": "Base credit",
+      "aliases": [
+        "initial credit",
+        "base credit",
+        "permanent credit"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "InitialCredit",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "temp": {
+      "label": "Temporary credit",
+      "aliases": [
+        "temporary credit",
+        "temporary limit",
+        "temporary credit limit"
+      ],
+      "grain": "account-month",
+      "exposure": "public",
+      "verify": [],
+      "source": "TemporaryCredit",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "people": {
+      "label": "Employees",
+      "aliases": [
+        "headcount",
+        "employee count",
+        "people count",
+        "how many employees",
+        "how many people"
+      ],
+      "grain": "authorized group-month",
+      "exposure": "public",
+      "verify": [],
+      "operation": "distinctStaff",
+      "dependsOn": [],
+      "unit": "count",
+      "zeroDenominator": "unavailable",
+      "denominatorScope": "same group-month"
+    },
+    "lines": {
+      "label": "Accounts",
+      "aliases": [
+        "account count",
+        "line count",
+        "how many accounts",
+        "how many lines"
+      ],
+      "grain": "authorized group-month",
+      "exposure": "public",
+      "verify": [],
+      "operation": "distinctAccounts",
+      "dependsOn": [],
+      "unit": "count",
+      "zeroDenominator": "unavailable",
+      "denominatorScope": "same group-month"
+    },
+    "net": {
+      "label": "Before tax",
+      "aliases": [
+        "before tax",
+        "pre tax",
+        "excluding tax",
+        "net charges"
+      ],
+      "grain": "authorized group-month",
+      "exposure": "public",
+      "verify": [],
+      "operation": "subtract",
+      "dependsOn": [
+        "bill",
+        "tax"
+      ],
+      "unit": "CNY",
+      "zeroDenominator": "unavailable",
+      "denominatorScope": "same group-month"
+    },
+    "per": {
+      "label": "Cost per employee",
+      "aliases": [
+        "per employee",
+        "per person",
+        "per head",
+        "average employee bill",
+        "average spend per user"
+      ],
+      "grain": "authorized group-month",
+      "exposure": "public",
+      "verify": [],
+      "operation": "divide",
+      "dependsOn": [
+        "bill",
+        "people"
+      ],
+      "unit": "CNY/person",
+      "zeroDenominator": "unavailable",
+      "denominatorScope": "same group-month"
+    },
+    "avg": {
+      "label": "Cost per account",
+      "aliases": [
+        "per account",
+        "per line",
+        "average bill per account",
+        "average per line"
+      ],
+      "grain": "authorized group-month",
+      "exposure": "public",
+      "verify": [],
+      "operation": "divide",
+      "dependsOn": [
+        "bill",
+        "lines"
+      ],
+      "unit": "CNY/account",
+      "zeroDenominator": "unavailable",
+      "denominatorScope": "same group-month"
+    },
+    "mbper": {
+      "label": "Usage per employee",
+      "aliases": [
+        "usage per employee",
+        "data per employee",
+        "usage per person",
+        "average usage"
+      ],
+      "grain": "authorized group-month",
+      "exposure": "public",
+      "verify": [],
+      "operation": "divide",
+      "dependsOn": [
+        "usage",
+        "people"
+      ],
+      "unit": "MB/person",
+      "zeroDenominator": "unavailable",
+      "denominatorScope": "same group-month"
+    },
+    "gbcost": {
+      "label": "Cost per GB",
+      "aliases": [
+        "per gb",
+        "cost per gigabyte",
+        "per gigabyte"
+      ],
+      "grain": "authorized group-month",
+      "exposure": "public",
+      "verify": [],
+      "operation": "perGiB",
+      "dependsOn": [
+        "bill",
+        "usage"
+      ],
+      "unit": "CNY/GB",
+      "zeroDenominator": "unavailable",
+      "denominatorScope": "same group-month"
+    },
+    "netpaid": {
+      "label": "Net paid",
+      "aliases": [
+        "net paid",
+        "net payments",
+        "paid net of refunds",
+        "payments after refunds",
+        "paid after refunds",
+        "pay after refunds"
+      ],
+      "grain": "authorized group-month",
+      "exposure": "public",
+      "verify": [],
+      "operation": "subtract",
+      "dependsOn": [
+        "paid",
+        "refund"
+      ],
+      "unit": "CNY",
+      "zeroDenominator": "unavailable",
+      "denominatorScope": "same group-month"
+    },
+    "taxpct": {
+      "label": "Tax share",
+      "aliases": [
+        "tax share",
+        "tax percentage",
+        "share of tax"
+      ],
+      "grain": "authorized group-month",
+      "exposure": "public",
+      "verify": [],
+      "operation": "percent",
+      "dependsOn": [
+        "tax",
+        "bill"
+      ],
+      "unit": "%",
+      "zeroDenominator": "unavailable",
+      "denominatorScope": "same group-month"
+    },
+    "outpct": {
+      "label": "Overage share",
+      "aliases": [
+        "overage share",
+        "overage percentage"
+      ],
+      "grain": "authorized group-month",
+      "exposure": "public",
+      "verify": [],
+      "operation": "percent",
+      "dependsOn": [
+        "out",
+        "bill"
+      ],
+      "unit": "%",
+      "zeroDenominator": "unavailable",
+      "denominatorScope": "same group-month"
+    },
+    "usepct": {
+      "label": "Allowance utilization",
+      "aliases": [
+        "allowance utilization",
+        "quota utilization",
+        "percentage of allowance"
+      ],
+      "grain": "authorized group-month",
+      "exposure": "public",
+      "verify": [],
+      "operation": "percent",
+      "dependsOn": [
+        "used",
+        "quota"
+      ],
+      "unit": "%",
+      "zeroDenominator": "unavailable",
+      "denominatorScope": "same group-month"
+    },
+    "pct": {
+      "label": "Share of company bill",
+      "aliases": [
+        "company share",
+        "share of company spend",
+        "share of the company bill",
+        "share of the total bill"
+      ],
+      "grain": "authorized group-month",
+      "exposure": "public",
+      "verify": [],
+      "operation": "companyPercent",
+      "dependsOn": [
+        "bill"
+      ],
+      "unit": "%",
+      "zeroDenominator": "unavailable",
+      "denominatorScope": "same tenant-month"
+    },
+    "detail": {
+      "label": "detail",
+      "aliases": [],
+      "grain": "account-month",
+      "exposure": "verification only",
+      "verify": [],
+      "source": "InvoiceLine",
+      "operation": "g",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "summary": {
+      "label": "summary",
+      "aliases": [],
+      "grain": "account-month",
+      "exposure": "verification only",
+      "verify": [],
+      "source": "StatementSummary",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "taxsum": {
+      "label": "taxsum",
+      "aliases": [],
+      "grain": "account-month",
+      "exposure": "verification only",
+      "verify": [],
+      "source": "BillTaxSummary",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "taxfield": {
+      "label": "taxfield",
+      "aliases": [],
+      "grain": "account-month",
+      "exposure": "verification only",
+      "verify": [],
+      "source": "InvoiceLine",
+      "operation": "t",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "taxlines": {
+      "label": "taxlines",
+      "aliases": [],
+      "grain": "account-month",
+      "exposure": "verification only",
+      "verify": [],
+      "source": "TaxLine",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "paydetail": {
+      "label": "paydetail",
+      "aliases": [],
+      "grain": "account-month",
+      "exposure": "verification only",
+      "verify": [],
+      "source": "PaymentDetail",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "refundrow": {
+      "label": "refundrow",
+      "aliases": [],
+      "grain": "account-month",
+      "exposure": "verification only",
+      "verify": [],
+      "source": "RefundDetail",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "zero"
+    },
+    "receivable": {
+      "label": "receivable",
+      "aliases": [],
+      "grain": "account-month",
+      "exposure": "verification only",
+      "verify": [],
+      "source": "ReceivableItem",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "bucket": {
+      "label": "bucket",
+      "aliases": [],
+      "grain": "account-month",
+      "exposure": "verification only",
+      "verify": [],
+      "source": "BalanceBucket",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "review"
+    },
+    "debit": {
+      "label": "debit",
+      "aliases": [],
+      "grain": "account-month",
+      "exposure": "verification only",
+      "verify": [],
+      "source": "ResourceDeduction",
+      "operation": "u",
+      "category": "*",
+      "state": "OK",
+      "unit": "MB",
+      "absence": "review"
+    },
+    "disctotal": {
+      "label": "disctotal",
+      "aliases": [],
+      "grain": "account-month",
+      "exposure": "verification only",
+      "verify": [],
+      "source": "BillDiscountSummary",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "zero"
+    },
+    "adjustrow": {
+      "label": "adjustrow",
+      "aliases": [],
+      "grain": "account-month",
+      "exposure": "verification only",
+      "verify": [],
+      "source": "AdjustmentDetail",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "zero"
+    },
+    "writerow": {
+      "label": "writerow",
+      "aliases": [],
+      "grain": "account-month",
+      "exposure": "verification only",
+      "verify": [],
+      "source": "WriteOffDetail",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "zero"
+    },
+    "transferrow": {
+      "label": "transferrow",
+      "aliases": [],
+      "grain": "account-month",
+      "exposure": "verification only",
+      "verify": [],
+      "source": "TransferDetail",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "zero"
+    },
+    "disputeline": {
+      "label": "disputeline",
+      "aliases": [],
+      "grain": "account-month",
+      "exposure": "verification only",
+      "verify": [],
+      "source": "DisputeLineItem",
+      "operation": "a",
+      "category": "*",
+      "state": "OK",
+      "unit": "CNY",
+      "absence": "zero"
+    }
+  }
+}

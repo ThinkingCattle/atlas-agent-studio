@@ -1,0 +1,240 @@
+{
+  "tenant": "DEMO",
+  "asOf": "2026-12-05T12:00:00+08:00",
+  "snapshot": "S01",
+  "currency": "CNY",
+  "tax": "含税",
+  "history": {
+    "2026-09": {
+      "集团": [
+        "A",
+        "B"
+      ],
+      "东区": [
+        "A"
+      ],
+      "西区": [
+        "B"
+      ]
+    },
+    "2026-10": {
+      "集团": [
+        "A",
+        "B"
+      ],
+      "东区": [
+        "A"
+      ],
+      "西区": [
+        "B"
+      ]
+    },
+    "2026-11": {
+      "集团": [
+        "A",
+        "B"
+      ],
+      "东区": [
+        "A"
+      ],
+      "西区": [
+        "B"
+      ]
+    }
+  },
+  "records": [
+    {
+      "tenant": "DEMO",
+      "period": "2026-09",
+      "account": "A",
+      "id": "INV-202609-A",
+      "version": 1,
+      "final": true,
+      "current": true,
+      "currency": "CNY",
+      "tax": "含税",
+      "total": "110.00",
+      "lines": [
+        {
+          "id": "INV-202609-A-0",
+          "kind": "月租",
+          "amount": "100.00"
+        },
+        {
+          "id": "INV-202609-A-1",
+          "kind": "用量费",
+          "amount": "10.00"
+        },
+        {
+          "id": "INV-202609-A-2",
+          "kind": "冲正",
+          "amount": "0.00"
+        },
+        {
+          "id": "INV-202609-A-3",
+          "kind": "待归类",
+          "amount": "0.00"
+        }
+      ]
+    },
+    {
+      "tenant": "DEMO",
+      "period": "2026-10",
+      "account": "A",
+      "id": "INV-202610-A",
+      "version": 1,
+      "final": true,
+      "current": true,
+      "currency": "CNY",
+      "tax": "含税",
+      "total": "110.00",
+      "lines": [
+        {
+          "id": "INV-202610-A-0",
+          "kind": "月租",
+          "amount": "100.00"
+        },
+        {
+          "id": "INV-202610-A-1",
+          "kind": "用量费",
+          "amount": "10.00"
+        },
+        {
+          "id": "INV-202610-A-2",
+          "kind": "冲正",
+          "amount": "0.00"
+        },
+        {
+          "id": "INV-202610-A-3",
+          "kind": "待归类",
+          "amount": "0.00"
+        }
+      ]
+    },
+    {
+      "tenant": "DEMO",
+      "period": "2026-10",
+      "account": "B",
+      "id": "INV-202610-B",
+      "version": 1,
+      "final": true,
+      "current": true,
+      "currency": "CNY",
+      "tax": "含税",
+      "total": "80.00",
+      "lines": [
+        {
+          "id": "INV-202610-B-0",
+          "kind": "月租",
+          "amount": "80.00"
+        },
+        {
+          "id": "INV-202610-B-1",
+          "kind": "用量费",
+          "amount": "0.00"
+        },
+        {
+          "id": "INV-202610-B-2",
+          "kind": "冲正",
+          "amount": "0.00"
+        },
+        {
+          "id": "INV-202610-B-3",
+          "kind": "待归类",
+          "amount": "0.00"
+        }
+      ]
+    },
+    {
+      "tenant": "DEMO",
+      "period": "2026-11",
+      "account": "A",
+      "id": "INV-202611-A",
+      "version": 1,
+      "final": true,
+      "current": true,
+      "currency": "CNY",
+      "tax": "含税",
+      "total": "135.77",
+      "lines": [
+        {
+          "id": "INV-202611-A-0",
+          "kind": "月租",
+          "amount": "120.00"
+        },
+        {
+          "id": "INV-202611-A-1",
+          "kind": "用量费",
+          "amount": "15.00"
+        },
+        {
+          "id": "INV-202611-A-2",
+          "kind": "冲正",
+          "amount": "-1.23"
+        },
+        {
+          "id": "INV-202611-A-3",
+          "kind": "待归类",
+          "amount": "2.00"
+        }
+      ]
+    },
+    {
+      "tenant": "DEMO",
+      "period": "2026-11",
+      "account": "B",
+      "id": "INV-202611-B",
+      "version": 1,
+      "final": true,
+      "current": true,
+      "currency": "CNY",
+      "tax": "含税",
+      "total": "80.00",
+      "lines": [
+        {
+          "id": "INV-202611-B-0",
+          "kind": "月租",
+          "amount": "80.00"
+        },
+        {
+          "id": "INV-202611-B-1",
+          "kind": "用量费",
+          "amount": "0.00"
+        },
+        {
+          "id": "INV-202611-B-2",
+          "kind": "冲正",
+          "amount": "0.00"
+        },
+        {
+          "id": "INV-202611-B-3",
+          "kind": "待归类",
+          "amount": "0.00"
+        }
+      ]
+    }
+  ],
+  "grant": {
+    "tenant": "DEMO",
+    "role": "finance",
+    "version": 7,
+    "orgs": [
+      "集团",
+      "东区",
+      "西区"
+    ],
+    "accounts": [
+      "A",
+      "B"
+    ],
+    "periods": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "validFrom": "2020-01-01T00:00:00Z",
+    "expires": "2099-01-01T00:00:00Z",
+    "active": true
+  },
+  "lab": null
+}

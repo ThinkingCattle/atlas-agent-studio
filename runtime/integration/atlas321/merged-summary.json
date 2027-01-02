@@ -1,0 +1,601 @@
+{
+  "generatedAt": "2027-01-02T00:59:21.991Z",
+  "atlasNextResults": {
+    "releaseDir": "D:\\GitSpace\\Atlas\\design-package-3.2.1\\Hybrid-Billing\\next\\release",
+    "label": "rerun",
+    "gradesMtime": "2027-01-02T00:58:41.575Z",
+    "totalInteractions": 469,
+    "pass": 461,
+    "fail": 8,
+    "passRate": 98.29,
+    "direct": {
+      "total": 393,
+      "pass": 385,
+      "passRate": 97.96
+    },
+    "guard": {
+      "total": 76,
+      "pass": 76,
+      "passRate": 100
+    },
+    "bySet": {
+      "session": {
+        "label": "补传会话 S01（原企业 24）",
+        "n": 24,
+        "pass": 24,
+        "fail": 0,
+        "direct": 24,
+        "passedDirect": 24,
+        "guard": 0,
+        "passedGuard": 0,
+        "failures": []
+      },
+      "old": {
+        "label": "客户原问 240",
+        "n": 240,
+        "pass": 232,
+        "fail": 8,
+        "direct": 220,
+        "passedDirect": 212,
+        "guard": 20,
+        "passedGuard": 20,
+        "failures": [
+          "U042 .rows[0].values[0].bill",
+          "U045 .rows[0].values[0].bill",
+          "U051 .rows[0].values[0].usage",
+          "U052 .rows[0].values[0].usage",
+          "U054 .rows[0].values[0].bill",
+          "U086 .rows[0].values[0].bill",
+          "U093 .rows[0].values[0].bill",
+          "U168 .order"
+        ]
+      },
+      "follow": {
+        "label": "第二轮续答 15",
+        "n": 15,
+        "pass": 15,
+        "fail": 0,
+        "direct": 15,
+        "passedDirect": 15,
+        "guard": 0,
+        "passedGuard": 0,
+        "failures": []
+      },
+      "transfer": {
+        "label": "无编号迁移 64",
+        "n": 64,
+        "pass": 64,
+        "fail": 0,
+        "direct": 48,
+        "passedDirect": 48,
+        "guard": 16,
+        "passedGuard": 16,
+        "failures": []
+      },
+      "dept": {
+        "label": "部门与请求 12",
+        "n": 12,
+        "pass": 12,
+        "fail": 0,
+        "direct": 4,
+        "passedDirect": 4,
+        "guard": 8,
+        "passedGuard": 8,
+        "failures": []
+      },
+      "challenge": {
+        "label": "压力题 42",
+        "n": 42,
+        "pass": 42,
+        "fail": 0,
+        "direct": 30,
+        "passedDirect": 30,
+        "guard": 12,
+        "passedGuard": 12,
+        "failures": []
+      },
+      "acceptance": {
+        "label": "追加题 32",
+        "n": 32,
+        "pass": 32,
+        "fail": 0,
+        "direct": 22,
+        "passedDirect": 22,
+        "guard": 10,
+        "passedGuard": 10,
+        "failures": []
+      },
+      "fresh": {
+        "label": "冻结后新增 40",
+        "n": 40,
+        "pass": 40,
+        "fail": 0,
+        "direct": 30,
+        "passedDirect": 30,
+        "guard": 10,
+        "passedGuard": 10,
+        "failures": []
+      }
+    },
+    "bySlice": {
+      "session / 标准业务问法": {
+        "n": 18,
+        "pass": 18,
+        "fail": 0,
+        "failures": []
+      },
+      "session / 常见口语变体": {
+        "n": 6,
+        "pass": 6,
+        "fail": 0,
+        "failures": []
+      },
+      "old / 月底看账": {
+        "n": 20,
+        "pass": 20,
+        "fail": 0,
+        "failures": []
+      },
+      "old / 费用为什么变了": {
+        "n": 20,
+        "pass": 20,
+        "fail": 0,
+        "failures": []
+      },
+      "old / 谁在用、谁花得多": {
+        "n": 20,
+        "pass": 15,
+        "fail": 5,
+        "failures": [
+          "U042 .rows[0].values[0].bill",
+          "U045 .rows[0].values[0].bill",
+          "U051 .rows[0].values[0].usage",
+          "U052 .rows[0].values[0].usage",
+          "U054 .rows[0].values[0].bill"
+        ]
+      },
+      "old / 预算与分摊": {
+        "n": 20,
+        "pass": 20,
+        "fail": 0,
+        "failures": []
+      },
+      "old / 转岗、部门和设备": {
+        "n": 20,
+        "pass": 18,
+        "fail": 2,
+        "failures": [
+          "U086 .rows[0].values[0].bill",
+          "U093 .rows[0].values[0].bill"
+        ]
+      },
+      "old / 开票、优惠与费用复核": {
+        "n": 20,
+        "pass": 20,
+        "fail": 0,
+        "failures": []
+      },
+      "old / 缴款、退款与到账": {
+        "n": 20,
+        "pass": 20,
+        "fail": 0,
+        "failures": []
+      },
+      "old / 尾款、争议与催缴": {
+        "n": 20,
+        "pass": 20,
+        "fail": 0,
+        "failures": []
+      },
+      "old / 流量包和节费机会": {
+        "n": 20,
+        "pass": 19,
+        "fail": 1,
+        "failures": [
+          "U168 .order"
+        ]
+      },
+      "old / 套餐、合约与项目交付": {
+        "n": 20,
+        "pass": 20,
+        "fail": 0,
+        "failures": []
+      },
+      "old / 余额、授信和资金安排": {
+        "n": 20,
+        "pass": 20,
+        "fail": 0,
+        "failures": []
+      },
+      "old / 说不完整时怎么接": {
+        "n": 20,
+        "pass": 20,
+        "fail": 0,
+        "failures": []
+      },
+      "follow / 第二轮": {
+        "n": 15,
+        "pass": 15,
+        "fail": 0,
+        "failures": []
+      },
+      "transfer / 日常问账": {
+        "n": 37,
+        "pass": 37,
+        "fail": 0,
+        "failures": []
+      },
+      "transfer / 排行": {
+        "n": 11,
+        "pass": 11,
+        "fail": 0,
+        "failures": []
+      },
+      "transfer / 边界": {
+        "n": 16,
+        "pass": 16,
+        "fail": 0,
+        "failures": []
+      },
+      "dept / 日常问账": {
+        "n": 4,
+        "pass": 4,
+        "fail": 0,
+        "failures": []
+      },
+      "dept / 边界": {
+        "n": 8,
+        "pass": 8,
+        "fail": 0,
+        "failures": []
+      },
+      "challenge / 日常问账": {
+        "n": 22,
+        "pass": 22,
+        "fail": 0,
+        "failures": []
+      },
+      "challenge / 排行": {
+        "n": 8,
+        "pass": 8,
+        "fail": 0,
+        "failures": []
+      },
+      "challenge / 边界": {
+        "n": 12,
+        "pass": 12,
+        "fail": 0,
+        "failures": []
+      },
+      "acceptance / 日常问账": {
+        "n": 17,
+        "pass": 17,
+        "fail": 0,
+        "failures": []
+      },
+      "acceptance / 排行": {
+        "n": 5,
+        "pass": 5,
+        "fail": 0,
+        "failures": []
+      },
+      "acceptance / 边界": {
+        "n": 10,
+        "pass": 10,
+        "fail": 0,
+        "failures": []
+      },
+      "fresh / 日常问账": {
+        "n": 24,
+        "pass": 24,
+        "fail": 0,
+        "failures": []
+      },
+      "fresh / 排行": {
+        "n": 6,
+        "pass": 6,
+        "fail": 0,
+        "failures": []
+      },
+      "fresh / 边界": {
+        "n": 10,
+        "pass": 10,
+        "fail": 0,
+        "failures": []
+      }
+    },
+    "failures": [
+      {
+        "id": "U042",
+        "set": "old",
+        "slice": "谁在用、谁花得多",
+        "message": "11月比10月，谁的流量多用得最多？前十个就好",
+        "expected": "COMPLETE",
+        "actual": "COMPLETE",
+        "miss": ".rows[0].values[0].bill",
+        "issue": "VALUE"
+      },
+      {
+        "id": "U045",
+        "set": "old",
+        "slice": "谁在用、谁花得多",
+        "message": "上月NOC按流量从多到少排一下，用两张卡的合到一行",
+        "expected": "COMPLETE",
+        "actual": "COMPLETE",
+        "miss": ".rows[0].values[0].bill",
+        "issue": "VALUE"
+      },
+      {
+        "id": "U051",
+        "set": "old",
+        "slice": "谁在用、谁花得多",
+        "message": "上个月花到两百块和两百以上的，全列给我，我找部门核对",
+        "expected": "COMPLETE",
+        "actual": "COMPLETE",
+        "miss": ".rows[0].values[0].usage",
+        "issue": "VALUE"
+      },
+      {
+        "id": "U052",
+        "set": "old",
+        "slice": "谁在用、谁花得多",
+        "message": "上月有好几张卡的人里，谁话费排前五？",
+        "expected": "COMPLETE",
+        "actual": "COMPLETE",
+        "miss": ".rows[0].values[0].usage",
+        "issue": "VALUE"
+      },
+      {
+        "id": "U054",
+        "set": "old",
+        "slice": "谁在用、谁花得多",
+        "message": "11月用量最少的五个人给我，没用的先别算",
+        "expected": "COMPLETE",
+        "actual": "COMPLETE",
+        "miss": ".rows[0].values[0].bill",
+        "issue": "VALUE"
+      },
+      {
+        "id": "U086",
+        "set": "old",
+        "slice": "转岗、部门和设备",
+        "message": "研二的群里上月谁用得多？跨组协作的人也要算上",
+        "expected": "COMPLETE",
+        "actual": "COMPLETE",
+        "miss": ".rows[0].values[0].bill",
+        "issue": "VALUE"
+      },
+      {
+        "id": "U093",
+        "set": "old",
+        "slice": "转岗、部门和设备",
+        "message": "只看自带手机走公司报账的，上个月流量前五给我",
+        "expected": "COMPLETE",
+        "actual": "COMPLETE",
+        "miss": ".rows[0].values[0].bill",
+        "issue": "VALUE"
+      },
+      {
+        "id": "U168",
+        "set": "old",
+        "slice": "流量包和节费机会",
+        "message": "11月一兆都没用但有赠送流量的员工帮我找出来，还剩多少？",
+        "expected": "COMPLETE",
+        "actual": "COMPLETE",
+        "miss": ".order",
+        "issue": "GROUP"
+      }
+    ],
+    "firstRunFresh": {
+      "total": 40,
+      "pass": 37,
+      "passRate": 92.5,
+      "failedIds": [
+        "X020",
+        "X027",
+        "X039"
+      ],
+      "source": "next/history/r3/fresh-graded.jsonl",
+      "note": "修复前冻结首测；当前复验组为回归，不等于首测未知样本准确率"
+    }
+  },
+  "vendorSnapshot": {
+    "totalInteractions": 469,
+    "pass": 461,
+    "passRate": 98.29,
+    "changedVsVendor": []
+  },
+  "overlap": {
+    "legacyEnterpriseCases": 24,
+    "matchedByCodeAndText": 24,
+    "enterpriseOverlap": [
+      {
+        "code": "EN-BILL-001",
+        "legacyQuery": "帮我查一下集团2026年11月的账单",
+        "atlasNextQuery": "帮我查一下集团2026年11月的账单",
+        "textEqual": true
+      },
+      {
+        "code": "EN-BILL-002",
+        "legacyQuery": "集团2026-10已出账单",
+        "atlasNextQuery": "集团2026-10已出账单",
+        "textEqual": true
+      },
+      {
+        "code": "EN-BILL-003",
+        "legacyQuery": "集团2026年09月费用明细",
+        "atlasNextQuery": "集团2026年09月费用明细",
+        "textEqual": true
+      },
+      {
+        "code": "EN-BILL-004",
+        "legacyQuery": "东区2026年11月的账单",
+        "atlasNextQuery": "东区2026年11月的账单",
+        "textEqual": true
+      },
+      {
+        "code": "EN-BILL-005",
+        "legacyQuery": "请问东区2026年10月的账单",
+        "atlasNextQuery": "请问东区2026年10月的账单",
+        "textEqual": true
+      },
+      {
+        "code": "EN-BILL-006",
+        "legacyQuery": "帮我查一下东区2026年9月的账单",
+        "atlasNextQuery": "帮我查一下东区2026年9月的账单",
+        "textEqual": true
+      },
+      {
+        "code": "EN-BILL-007",
+        "legacyQuery": "查一下西区2026年11月的费用明细",
+        "atlasNextQuery": "查一下西区2026年11月的费用明细",
+        "textEqual": true
+      },
+      {
+        "code": "EN-BILL-008",
+        "legacyQuery": "帮我查一下西区2026-10的账单",
+        "atlasNextQuery": "帮我查一下西区2026-10的账单",
+        "textEqual": true
+      },
+      {
+        "code": "EN-BILL-009",
+        "legacyQuery": "查一下西区2026年9月的账单",
+        "atlasNextQuery": "查一下西区2026年9月的账单",
+        "textEqual": true
+      },
+      {
+        "code": "EN-COMPARE-001",
+        "legacyQuery": "集团2026-10与2026-11对账",
+        "atlasNextQuery": "集团2026-10与2026-11对账",
+        "textEqual": true
+      },
+      {
+        "code": "EN-COMPARE-002",
+        "legacyQuery": "集团2026-09到2026-10费用变化",
+        "atlasNextQuery": "集团2026-09到2026-10费用变化",
+        "textEqual": true
+      },
+      {
+        "code": "EN-COMPARE-003",
+        "legacyQuery": "集团2026-09与2026-11账单差额",
+        "atlasNextQuery": "集团2026-09与2026-11账单差额",
+        "textEqual": true
+      },
+      {
+        "code": "EN-COMPARE-004",
+        "legacyQuery": "东区2026年10月和2026年11月的账单差额",
+        "atlasNextQuery": "东区2026年10月和2026年11月的账单差额",
+        "textEqual": true
+      },
+      {
+        "code": "EN-COMPARE-005",
+        "legacyQuery": "东区2026年9月与2026年10月对账",
+        "atlasNextQuery": "东区2026年9月与2026年10月对账",
+        "textEqual": true
+      },
+      {
+        "code": "EN-COMPARE-006",
+        "legacyQuery": "东区2026-09与2026-11费用变化",
+        "atlasNextQuery": "东区2026-09与2026-11费用变化",
+        "textEqual": true
+      },
+      {
+        "code": "EN-COMPARE-007",
+        "legacyQuery": "西区2026-10到2026-11费用变化",
+        "atlasNextQuery": "西区2026-10到2026-11费用变化",
+        "textEqual": true
+      },
+      {
+        "code": "EN-COMPARE-008",
+        "legacyQuery": "西区2026-09和2026-10账单差额",
+        "atlasNextQuery": "西区2026-09和2026-10账单差额",
+        "textEqual": true
+      },
+      {
+        "code": "EN-COMPARE-009",
+        "legacyQuery": "西区2026年9月到2026年11月对账",
+        "atlasNextQuery": "西区2026年9月到2026年11月对账",
+        "textEqual": true
+      },
+      {
+        "code": "EN-WORD-001",
+        "legacyQuery": "请查询西区2026-11账单",
+        "atlasNextQuery": "请查询西区2026-11账单",
+        "textEqual": true
+      },
+      {
+        "code": "EN-WORD-002",
+        "legacyQuery": "帮我对比一下集团2026年10月和11月的账单",
+        "atlasNextQuery": "帮我对比一下集团2026年10月和11月的账单",
+        "textEqual": true
+      },
+      {
+        "code": "EN-WORD-003",
+        "legacyQuery": "集团2026年11月账单是多少？",
+        "atlasNextQuery": "集团2026年11月账单是多少？",
+        "textEqual": true
+      },
+      {
+        "code": "EN-WORD-004",
+        "legacyQuery": "东区2026-11比2026-10贵了多少",
+        "atlasNextQuery": "东区2026-11比2026-10贵了多少",
+        "textEqual": true
+      },
+      {
+        "code": "EN-WORD-005",
+        "legacyQuery": "查询2026年11月集团账单",
+        "atlasNextQuery": "查询2026年11月集团账单",
+        "textEqual": true
+      },
+      {
+        "code": "EN-WORD-006",
+        "legacyQuery": "麻烦查一下集团2026年11月的账单",
+        "atlasNextQuery": "麻烦查一下集团2026年11月的账单",
+        "textEqual": true
+      }
+    ],
+    "legacyEnterprisePass": 18,
+    "atlasNextSessionPass": 24,
+    "policy": "企业 24 条以 AtlasNext 3.2.1 session 结果为准；旧 AtlasEnterprise 18/24 仅作历史对照，不重复计入"
+  },
+  "optimizer178": {
+    "count": 178,
+    "vendorCount": 178,
+    "overlapWithAtlasNext": 178,
+    "additiveCases": 0,
+    "slices": {
+      "transfer": 64,
+      "challenge": 42,
+      "acceptance": 32,
+      "fresh": 40
+    }
+  },
+  "legacyTelecom": {
+    "total": 76,
+    "pass": 74,
+    "fail": [
+      "CYPHER-BIZ-015 FAIL",
+      "CYPHER-REAL-006 FAIL"
+    ],
+    "passRate": 97.37,
+    "source": "runtime/integration/eval-batch-usage-state.json",
+    "note": "8006 NL→Cypher 真实 DeepSeek 链路的既有结果；未在本次 3.2.1 本地仿真中重跑"
+  },
+  "merged": {
+    "uniqueInteractions": 545,
+    "atlasNext": 469,
+    "legacyTelecom": 76,
+    "duplicateLegacyEnterpriseRemoved": 24,
+    "optimizerSubsetNotAdditive": 178,
+    "combinedPass": 535,
+    "combinedPassRate": 98.17,
+    "note": "合计数混用 AtlasNext 3.2.1 本地仿真与既有真实模型结果；仅供清单级计数，不能当作同口径统一准确率"
+  },
+  "caveats": [
+    "3.2.1 的 8 组包含重复意图、15 条续答与 12 条协议/权限测试；包方与本次报告均不建议把它们当成一个生产准确率。",
+    "新的 240/15/64/12/42/32 是开发/回归题；唯一冻结首测为 fresh 40 条，首测 37/40（92.5%），修复后 40/40。",
+    "本次 Windows 运行需要为 LadybugDB 补充 OpenSSL 3 DLL 的 PATH；包内默认未带这两个 DLL。",
+    "旧企业 24 条与新 session 24 条文本完全相同；已去重，新结果替代旧 18/24。",
+    "电信 76 条使用另一个 Agent/运行时，3.2.1 资产包不包含该能力，单独列示。"
+  ]
+}

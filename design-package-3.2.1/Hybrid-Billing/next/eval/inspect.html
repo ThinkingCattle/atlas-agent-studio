@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas 企业问账 · 回放与核验</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f6;color:#1e3437;font:15px/1.55 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}header{background:#102f35;color:#f3fbf9;padding:19px max(4vw,18px) 24px}header b{font:700 15px ui-monospace,monospace;letter-spacing:1px;color:#8ad5c4}header p{margin:2px 0;color:#bed3d1}h1{font-size:26px;margin:9px 0 2px}main{max-width:1650px;margin:auto;padding:20px 4vw}h2{font-size:21px;line-height:1.55;margin:13px 0}h3{font-size:14px;margin:18px 0 8px}button,input,select{font:inherit;cursor:pointer;border-radius:7px;color:inherit;background:white;border:1px solid #d6dfdd;padding:9px 12px}input{flex:1;min-width:170px}#nav{display:grid;grid-template-columns:repeat(8,1fr);gap:9px}#nav button{text-align:left;line-height:1.8;font-size:13px}#nav b{display:block;font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums}button:hover{background:#f0f8f6}#nav button.active,.active{color:white;background:#006758;border-color:#006758}small,.sub{color:#627371;font-size:13px}.active small{color:#d7f3ef}#controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:15px 0}#grid{display:grid;grid-template-columns:minmax(260px,32fr) minmax(0,68fr);gap:16px;align-items:start}#list,article{background:white;border:1px solid #d4dedc;border-radius:10px;max-height:calc(100vh - 306px);min-height:456px;overflow:auto}#list button{display:block;border-radius:0;border:0;border-bottom:1px solid #ebeeee;text-align:left;padding:14px 16px;width:100%;font-size:14px}#list small{display:block;margin-bottom:4px}#list .active{background:#e2f0ec;color:#12493f;box-shadow:inset 4px 0 #00846b}#list .active small{color:#216f62}article{padding:20px 24px;overflow-wrap:anywhere}pre{padding:12px;background:#f4f6f6;white-space:pre-wrap;overflow-wrap:anywhere;color:#183a40;font-size:13px}summary{color:#116858;cursor:pointer}details{border-top:1px solid #e5eae9;padding:10px 0}label{display:inline-block;padding:3px 10px;border-radius:5px;background:#e1f3ed;color:#00644e;font-size:13px}.bad{color:#9b401e;background:#fdf0e9}.answer{background:#f0f6f4;padding:14px 16px;border-radius:8px;line-height:1.85}table{border-collapse:collapse;white-space:nowrap;font-size:13px;text-align:left;width:100%}td,th{border-bottom:1px solid #e3e8e6;padding:7px 10px}th{color:#45615f;background:#f1f5f4}.tab{overflow:auto;margin:13px 0;max-height:300px}footer{font-size:13px;color:#647370;margin:13px 0}.tip{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#intro{margin:12px 0 9px;color:#345654}#counter{font-size:13px;white-space:nowrap}@media(max-width:980px){#nav{grid-template-columns:repeat(4,1fr)}#grid{display:block}#list{min-height:0;height:180px}article{max-height:none;margin-top:12px;padding:16px}header p{font-size:13px}h1{font-size:23px}main{padding:14px}#controls{gap:6px}#nav button{font-size:12px;padding:8px}#nav b{font-size:16px}}@media(max-width:525px){#nav{grid-template-columns:repeat(3,1fr)}}
+</style>
+<header><b>ATLAS / 3.2 &nbsp;·&nbsp; STUDIO</b><h1>企业问账回放与核验</h1><p>本地合成账本 · 原问进入 Studio 和 QuickJS · 各组采用不同判据，分开读数</p></header>
+<main><div id="nav"></div><div id="intro"></div>
+<div id="controls"><input placeholder="查找原问、用例编号、回复或失败字段" id="search" type="search" aria-label="搜索"><select id="filter" aria-label="过滤"><option value="all">全部结果</option><option value="bad">未通过</option><option value="diff">首测未通过</option><option value="read">有读取凭据</option><option value="no">未取数</option></select><span id="counter"></span></div>
+<div id="grid"><div id="list"></div><article id="detail"></article></div>
+<footer>本页仅包含仿真数据，可离线查阅。字段比对保留额外输出，数组按顺序和数量核验。通过率不代表真实客户准确率。</footer>
+</main>
+<script>
+const data=/*PAYLOAD*/
+const titles={fresh:'冻结后复验',session:'附件原问',old:'旧集首轮',follow:'澄清续答',transfer:'新问法',dept:'授权子树',challenge:'压力回归',acceptance:'追加验收'}
+const tips={fresh:'冻结后首次 37 / 40。下方显示修复后复验，可选「首测未通过」查阅差异。',session:'原记录 18 道标准题通过，6 道变体均失败。这里重建 S01 账本，部分缺账也须按规则返回。',old:'旧版 16 次直答，只有 1 次满足旧字段要求。此组可见并用于改造，保留冗余列和排序争议。',follow:'先收到澄清，再凭一次性续答标识发第二句。每次续答都重新确定主体和账期。',transfer:'开发期间可见的无业务编号问法，使用另一套台账算法核验关键事实。',dept:'技术中心授权。HTTP 400、403、409 是特意验证的无效请求，按预期拦截计通过。',challenge:'调整前 37 / 42。首测有中文日期越界和比较误触发，点击「首测未通过」看修复前后。',acceptance:'追加的 32 题首次通过 31 题。F016 原先泄露不必要的人员明细，随后加入合计与明细的区分。'}
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),json=x=>'<pre>'+esc(JSON.stringify(x,null,2))+'</pre>',panel=(title,x)=>x?'<details><summary>'+esc(title)+'</summary>'+json(x)+'</details>':''
+const hist=new Set(['H007','H020','H025','H026','H036','F016','X020','X027','X039'])
+let section='fresh',selected='X039'
+function show(x){
+if(!x){$('detail').innerHTML='该条件下没有用例。';return}
+selected=x.id
+for(const b of $('list').children)b.classList.toggle('active',b.dataset.id===x.id)
+const o=x.out||{},audit=x.proof||{},plan=audit.plan
+const headers=o.metrics||[],rows=o.rows||[]
+let grid=''
+if(rows.length&&headers.length){
+const tr=(v,k)=>'<tr>'+v.map(y=>'<'+k+'>'+esc(y)+'</'+k+'>').join('')+'</tr>'
+grid='<div class="tab"><table>'+tr(['名称','期间',...headers.map(k=>data.metrics[k]||k)],'th')+rows.map(r=>r.values.map((v,i)=>tr([r.name,o.periods[i],...headers.map(k=>v[k])],'td')).join('')+(Object.keys(r.delta).length?tr([r.name,'差额',...headers.map(k=>r.delta[k])],'td'):'')).join('')+'</table></div>'
+}
+$('detail').innerHTML='<div class="tip"><label class="'+(x.pass?'':'bad')+'">'+esc(x.id)+' · '+(x.pass?'通过':'未通过')+'</label><span class="sub">'+esc(x.slice)+' ｜ '+esc(x.ms)+' ms</span></div><h2>'+esc(x.message)+'</h2><div class="tip"><label>预期 '+esc(x.expected)+'</label><label>返回 '+esc(x.actual)+'</label><label>'+esc(o.mode||o.code||'—')+'</label><label>'+(x.evidence?'取数与摘要已核对':'无取数凭据')+'</label></div>'+(x.miss?'<p class="bad">首个差异 '+esc(x.miss)+'</p>':'')+'<h3>本次回执</h3><div class="answer">'+esc(o.message||o.code)+'</div>'+grid+(x.old?'<h3>调整前</h3><p>'+esc(x.old.status)+'　'+esc(x.old.message)+'</p>':x.set==='session'?'<p>附件历史判分　'+(x.before?'通过':'未通过')+'</p>':'')+panel('核验要求',x.gold)+panel('实际执行计划',plan)+panel('查询语句、命中记录与摘要',audit.turn?audit:null)+panel('完整响应',o)+'<small>追踪编号　'+esc(x.traceId||'网关拦截')+'</small>'
+$('detail').scrollTop=0
+}
+function draw(){
+const t=$('search').value.trim().toLowerCase(),f=$('filter').value
+$('intro').textContent=tips[section]
+const res=data.cards.filter(x=>x.set===section&&(f==='all'||f==='diff'&&(hist.has(x.id)||x.before===false)||f==='bad'&&!x.pass||f==='read'&&x.evidence||f==='no'&&!x.evidence)&&[x.id,x.message,x.miss,x.out?.message,x.code].join(' ').toLowerCase().includes(t))
+$('counter').textContent=res.length+' 条'
+$('list').innerHTML=''
+for(const x of res){const b=document.createElement('button');b.dataset.id=x.id;b.innerHTML='<small>'+esc(x.id)+' · '+esc(x.actual)+'　'+(x.pass?'通过':'未通过')+'</small>'+esc(x.message);b.onclick=()=>show(x);$('list').append(b)}
+show(res.find(x=>x.id===selected)||res[0])
+$('list').scrollTop=0;const b=$('list').querySelector('.active');if(b)$('list').scrollTop=b.offsetTop-$('list').firstChild.offsetTop
+}
+for(const [id,title] of Object.entries(titles)){
+const s=data.summary[id],b=document.createElement('button');b.classList.toggle('active',section===id);b.innerHTML=title+'<b>'+s.pass+' / '+s.n+'</b><small>核验通过</small>';b.onclick=()=>{section=id;selected='';$('search').value='';$('filter').value='all';for(const e of $('nav').children)e.classList.toggle('active',b===e);draw()};$('nav').append(b)
+}
+$('filter').onchange=draw;$('search').oninput=draw;draw()
+</script></html>

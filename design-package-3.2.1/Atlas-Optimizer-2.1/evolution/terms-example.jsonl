@@ -1,0 +1,4 @@
+{"key":"disc","span":"打的折","family":"discount-question","split":"regression","positive":true}
+{"key":"tax","span":"交税","family":"tax-question","split":"regression","positive":true}
+{"key":"bill","span":"入账","family":"payments","split":"regression","positive":true}
+{"key":"bill","span":"入账","family":"credit","split":"check","positive":false}

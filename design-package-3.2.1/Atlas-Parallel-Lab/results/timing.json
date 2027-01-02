@@ -1,0 +1,362 @@
+[
+  {
+    "parallel": {
+      "ms": 21.33372,
+      "top": [
+        "refund",
+        "wait",
+        "write",
+        "latefee",
+        "adjust",
+        "paid",
+        "transfer",
+        "open"
+      ],
+      "degraded": []
+    },
+    "serial": {
+      "ms": 19.11474,
+      "top": [
+        "refund",
+        "wait",
+        "write",
+        "latefee",
+        "adjust",
+        "paid",
+        "transfer",
+        "open"
+      ],
+      "degraded": []
+    }
+  },
+  {
+    "serial": {
+      "ms": 26.6758,
+      "top": [
+        "out",
+        "bonus",
+        "stageamt",
+        "outpct",
+        "pro",
+        "wait",
+        "open",
+        "latefee"
+      ],
+      "degraded": []
+    },
+    "parallel": {
+      "ms": 29.00331,
+      "top": [
+        "out",
+        "bonus",
+        "stageamt",
+        "outpct",
+        "pro",
+        "wait",
+        "open",
+        "latefee"
+      ],
+      "degraded": []
+    }
+  },
+  {
+    "parallel": {
+      "ms": 30.58478,
+      "top": [
+        "bill",
+        "taxpct",
+        "tax",
+        "open",
+        "outpct",
+        "gbcost",
+        "quota",
+        "dun"
+      ],
+      "degraded": []
+    },
+    "serial": {
+      "ms": 28.6978,
+      "top": [
+        "bill",
+        "taxpct",
+        "tax",
+        "open",
+        "outpct",
+        "gbcost",
+        "quota",
+        "dun"
+      ],
+      "degraded": []
+    }
+  },
+  {
+    "serial": {
+      "ms": 25.22648,
+      "top": [
+        "paid",
+        "net",
+        "bonus",
+        "refund",
+        "outpct",
+        "tax",
+        "taxpct",
+        "wait"
+      ],
+      "degraded": []
+    },
+    "parallel": {
+      "ms": 35.37512,
+      "top": [
+        "paid",
+        "net",
+        "bonus",
+        "refund",
+        "outpct",
+        "tax",
+        "taxpct",
+        "wait"
+      ],
+      "degraded": []
+    }
+  },
+  {
+    "parallel": {
+      "ms": 31.36073,
+      "top": [
+        "refund",
+        "outpct",
+        "open",
+        "bonus",
+        "paid",
+        "wait",
+        "netpaid",
+        "tax"
+      ],
+      "degraded": []
+    },
+    "serial": {
+      "ms": 21.80941,
+      "top": [
+        "refund",
+        "outpct",
+        "open",
+        "bonus",
+        "paid",
+        "wait",
+        "netpaid",
+        "tax"
+      ],
+      "degraded": []
+    }
+  },
+  {
+    "serial": {
+      "ms": 19.68262,
+      "top": [
+        "open",
+        "free",
+        "refund",
+        "outpct",
+        "paid",
+        "netpaid",
+        "stageamt",
+        "balance"
+      ],
+      "degraded": []
+    },
+    "parallel": {
+      "ms": 30.53777,
+      "top": [
+        "open",
+        "free",
+        "refund",
+        "outpct",
+        "paid",
+        "netpaid",
+        "stageamt",
+        "balance"
+      ],
+      "degraded": []
+    }
+  },
+  {
+    "parallel": {
+      "ms": 21.84142,
+      "top": [
+        "lines",
+        "pro",
+        "outpct",
+        "stages",
+        "base",
+        "usage",
+        "free",
+        "late"
+      ],
+      "degraded": []
+    },
+    "serial": {
+      "ms": 25.80993,
+      "top": [
+        "lines",
+        "pro",
+        "outpct",
+        "stages",
+        "base",
+        "usage",
+        "free",
+        "late"
+      ],
+      "degraded": []
+    }
+  },
+  {
+    "serial": {
+      "ms": 29.78204,
+      "top": [
+        "quota",
+        "usage",
+        "free",
+        "used",
+        "mbper",
+        "latefee",
+        "late",
+        "open"
+      ],
+      "degraded": []
+    },
+    "parallel": {
+      "ms": 19.90041,
+      "top": [
+        "quota",
+        "usage",
+        "free",
+        "used",
+        "mbper",
+        "latefee",
+        "late",
+        "open"
+      ],
+      "degraded": []
+    }
+  },
+  {
+    "parallel": {
+      "ms": 62.23433,
+      "top": [
+        "lines",
+        "avg",
+        "pct",
+        "bill",
+        "outpct",
+        "open",
+        "taxpct",
+        "per"
+      ],
+      "degraded": []
+    },
+    "serial": {
+      "ms": 42.12363,
+      "top": [
+        "lines",
+        "avg",
+        "pct",
+        "bill",
+        "outpct",
+        "open",
+        "taxpct",
+        "per"
+      ],
+      "degraded": []
+    }
+  },
+  {
+    "serial": {
+      "ms": 35.78734,
+      "top": [
+        "paid",
+        "netpaid",
+        "refund",
+        "pays",
+        "transfer",
+        "open",
+        "outpct",
+        "failed"
+      ],
+      "degraded": []
+    },
+    "parallel": {
+      "ms": 42.35664,
+      "top": [
+        "paid",
+        "netpaid",
+        "refund",
+        "pays",
+        "transfer",
+        "open",
+        "outpct",
+        "failed"
+      ],
+      "degraded": []
+    }
+  },
+  {
+    "parallel": {
+      "ms": 38.67192,
+      "top": [
+        "pct",
+        "bill",
+        "disc",
+        "out",
+        "stageamt",
+        "wait",
+        "base",
+        "transfer"
+      ],
+      "degraded": []
+    },
+    "serial": {
+      "ms": 30.98121,
+      "top": [
+        "pct",
+        "bill",
+        "disc",
+        "out",
+        "stageamt",
+        "wait",
+        "base",
+        "transfer"
+      ],
+      "degraded": []
+    }
+  },
+  {
+    "serial": {
+      "ms": 22.78132,
+      "top": [
+        "usage",
+        "late",
+        "pro",
+        "main",
+        "gbcost",
+        "outpct",
+        "disputed",
+        "bonus"
+      ],
+      "degraded": []
+    },
+    "parallel": {
+      "ms": 25.05675,
+      "top": [
+        "usage",
+        "late",
+        "pro",
+        "main",
+        "gbcost",
+        "outpct",
+        "disputed",
+        "bonus"
+      ],
+      "degraded": []
+    }
+  }
+]

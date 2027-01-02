@@ -1,0 +1,24 @@
+{"id": "EN-BILL-001", "section": "标准业务问法", "message": "帮我查一下集团2026年11月的账单", "org": "集团", "periods": ["2026-11"], "historic": true}
+{"id": "EN-BILL-002", "section": "标准业务问法", "message": "集团2026-10已出账单", "org": "集团", "periods": ["2026-10"], "historic": true}
+{"id": "EN-BILL-003", "section": "标准业务问法", "message": "集团2026年09月费用明细", "org": "集团", "periods": ["2026-09"], "historic": true}
+{"id": "EN-BILL-004", "section": "标准业务问法", "message": "东区2026年11月的账单", "org": "东区", "periods": ["2026-11"], "historic": true}
+{"id": "EN-BILL-005", "section": "标准业务问法", "message": "请问东区2026年10月的账单", "org": "东区", "periods": ["2026-10"], "historic": true}
+{"id": "EN-BILL-006", "section": "标准业务问法", "message": "帮我查一下东区2026年9月的账单", "org": "东区", "periods": ["2026-09"], "historic": true}
+{"id": "EN-BILL-007", "section": "标准业务问法", "message": "查一下西区2026年11月的费用明细", "org": "西区", "periods": ["2026-11"], "historic": true}
+{"id": "EN-BILL-008", "section": "标准业务问法", "message": "帮我查一下西区2026-10的账单", "org": "西区", "periods": ["2026-10"], "historic": true}
+{"id": "EN-BILL-009", "section": "标准业务问法", "message": "查一下西区2026年9月的账单", "org": "西区", "periods": ["2026-09"], "historic": true}
+{"id": "EN-COMPARE-001", "section": "标准业务问法", "message": "集团2026-10与2026-11对账", "org": "集团", "periods": ["2026-11", "2026-10"], "historic": true}
+{"id": "EN-COMPARE-002", "section": "标准业务问法", "message": "集团2026-09到2026-10费用变化", "org": "集团", "periods": ["2026-10", "2026-09"], "historic": true}
+{"id": "EN-COMPARE-003", "section": "标准业务问法", "message": "集团2026-09与2026-11账单差额", "org": "集团", "periods": ["2026-11", "2026-09"], "historic": true}
+{"id": "EN-COMPARE-004", "section": "标准业务问法", "message": "东区2026年10月和2026年11月的账单差额", "org": "东区", "periods": ["2026-11", "2026-10"], "historic": true}
+{"id": "EN-COMPARE-005", "section": "标准业务问法", "message": "东区2026年9月与2026年10月对账", "org": "东区", "periods": ["2026-10", "2026-09"], "historic": true}
+{"id": "EN-COMPARE-006", "section": "标准业务问法", "message": "东区2026-09与2026-11费用变化", "org": "东区", "periods": ["2026-11", "2026-09"], "historic": true}
+{"id": "EN-COMPARE-007", "section": "标准业务问法", "message": "西区2026-10到2026-11费用变化", "org": "西区", "periods": ["2026-11", "2026-10"], "historic": true}
+{"id": "EN-COMPARE-008", "section": "标准业务问法", "message": "西区2026-09和2026-10账单差额", "org": "西区", "periods": ["2026-10", "2026-09"], "historic": true}
+{"id": "EN-COMPARE-009", "section": "标准业务问法", "message": "西区2026年9月到2026年11月对账", "org": "西区", "periods": ["2026-11", "2026-09"], "historic": true}
+{"id": "EN-WORD-001", "section": "常见口语变体", "message": "请查询西区2026-11账单", "org": "西区", "periods": ["2026-11"], "historic": false}
+{"id": "EN-WORD-002", "section": "常见口语变体", "message": "帮我对比一下集团2026年10月和11月的账单", "org": "集团", "periods": ["2026-11", "2026-10"], "historic": false}
+{"id": "EN-WORD-003", "section": "常见口语变体", "message": "集团2026年11月账单是多少？", "org": "集团", "periods": ["2026-11"], "historic": false}
+{"id": "EN-WORD-004", "section": "常见口语变体", "message": "东区2026-11比2026-10贵了多少", "org": "东区", "periods": ["2026-11", "2026-10"], "historic": false}
+{"id": "EN-WORD-005", "section": "常见口语变体", "message": "查询2026年11月集团账单", "org": "集团", "periods": ["2026-11"], "historic": false}
+{"id": "EN-WORD-006", "section": "常见口语变体", "message": "麻烦查一下集团2026年11月的账单", "org": "集团", "periods": ["2026-11"], "historic": false}

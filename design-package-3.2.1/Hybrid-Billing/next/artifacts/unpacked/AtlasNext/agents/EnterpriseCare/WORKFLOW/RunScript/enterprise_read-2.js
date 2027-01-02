@@ -1,0 +1,1 @@
+if(index===0 && (!input.periods.length||input.periods.length>3))throw Error('无效账期');if(index===1 && ['GRAPH','COLUMN_SQL','MIXED_SQL','STATEMENT_SQL'].indexOf(input.mode)<0)throw Error('非法存储计划');if(index===2 && ['ACCOUNT','GROUP','OPV'].indexOf(input.tree)<0)throw Error('组织口径异常');return input;

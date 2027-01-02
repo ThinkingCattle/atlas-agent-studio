@@ -1,0 +1,918 @@
+{
+  "id": "cc599b10-c766-4acc-8279-b55cf2765ff5",
+  "key": "Atlas43Lab/EnterpriseCare43",
+  "start": 1798785375180,
+  "trace": [
+    {
+      "type": "hook",
+      "name": "beforeRun",
+      "at": 82
+    },
+    {
+      "type": "opencode",
+      "name": "EnterpriseCare43",
+      "at": 1377
+    },
+    {
+      "type": "tool",
+      "name": "atlas_query",
+      "at": 1997
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool",
+      "at": 1997
+    },
+    {
+      "type": "workflow",
+      "name": "directBill",
+      "at": 2001
+    },
+    {
+      "type": "node",
+      "name": "tool",
+      "at": 2001
+    },
+    {
+      "type": "tool",
+      "name": "acceptQuery",
+      "at": 2001
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool",
+      "at": 2001
+    },
+    {
+      "type": "hook",
+      "name": "afterTool",
+      "at": 2013
+    },
+    {
+      "type": "node",
+      "name": "branch",
+      "at": 2018
+    },
+    {
+      "type": "node",
+      "name": "workflow",
+      "at": 2026
+    },
+    {
+      "type": "workflow",
+      "name": "executeBill",
+      "at": 2026
+    },
+    {
+      "type": "node",
+      "name": "tool",
+      "at": 2026
+    },
+    {
+      "type": "tool",
+      "name": "precheck",
+      "at": 2026
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool",
+      "at": 2026
+    },
+    {
+      "type": "hook",
+      "name": "afterTool",
+      "at": 2040
+    },
+    {
+      "type": "node",
+      "name": "branch",
+      "at": 2044
+    },
+    {
+      "type": "node",
+      "name": "tool",
+      "at": 2049
+    },
+    {
+      "type": "tool",
+      "name": "readPeriod",
+      "at": 2049
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool",
+      "at": 2049
+    },
+    {
+      "type": "hook",
+      "name": "afterTool",
+      "at": 2057
+    },
+    {
+      "type": "node",
+      "name": "branch",
+      "at": 2060
+    },
+    {
+      "type": "node",
+      "name": "script",
+      "at": 2065
+    },
+    {
+      "type": "node",
+      "name": "tool",
+      "at": 2069
+    },
+    {
+      "type": "tool",
+      "name": "verifyBill",
+      "at": 2069
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool",
+      "at": 2069
+    },
+    {
+      "type": "hook",
+      "name": "afterTool",
+      "at": 2077
+    },
+    {
+      "type": "hook",
+      "name": "afterTool",
+      "at": 2080
+    },
+    {
+      "type": "opencode",
+      "name": "EnterpriseCare43",
+      "at": 2103
+    },
+    {
+      "type": "hook",
+      "name": "afterRun",
+      "at": 2651
+    }
+  ],
+  "message": "集团2026-11账单",
+  "output": "集团2026-11账单（合成演示账本）：含税金额 CNY 215.77，账期 2026-11，统计时点 2026-12-05。",
+  "duration": 2654,
+  "tool_calls": [
+    {
+      "index": 1,
+      "kind": "hook",
+      "name": "beforeRun",
+      "tool": "hook",
+      "summary": "hook:beforeRun",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 82
+    },
+    {
+      "index": 2,
+      "kind": "opencode",
+      "name": "EnterpriseCare43",
+      "tool": "opencode",
+      "summary": "opencode:EnterpriseCare43",
+      "phase": "规划",
+      "status": "SUCCESS",
+      "latency_ms": 1295
+    },
+    {
+      "index": 3,
+      "kind": "tool",
+      "name": "atlas_query",
+      "tool": "atlas_query",
+      "summary": "tool:atlas_query",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 620
+    },
+    {
+      "index": 4,
+      "kind": "hook",
+      "name": "beforeTool",
+      "tool": "hook",
+      "summary": "hook:beforeTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 5,
+      "kind": "workflow",
+      "name": "directBill",
+      "tool": "workflow",
+      "summary": "workflow:directBill",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 4
+    },
+    {
+      "index": 6,
+      "kind": "node",
+      "name": "tool",
+      "tool": "node",
+      "summary": "node:tool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 7,
+      "kind": "tool",
+      "name": "acceptQuery",
+      "tool": "acceptQuery",
+      "summary": "tool:acceptQuery",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 8,
+      "kind": "hook",
+      "name": "beforeTool",
+      "tool": "hook",
+      "summary": "hook:beforeTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 9,
+      "kind": "hook",
+      "name": "afterTool",
+      "tool": "hook",
+      "summary": "hook:afterTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 12
+    },
+    {
+      "index": 10,
+      "kind": "node",
+      "name": "branch",
+      "tool": "node",
+      "summary": "node:branch",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 5
+    },
+    {
+      "index": 11,
+      "kind": "node",
+      "name": "workflow",
+      "tool": "node",
+      "summary": "node:workflow",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 8
+    },
+    {
+      "index": 12,
+      "kind": "workflow",
+      "name": "executeBill",
+      "tool": "workflow",
+      "summary": "workflow:executeBill",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 13,
+      "kind": "node",
+      "name": "tool",
+      "tool": "node",
+      "summary": "node:tool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 14,
+      "kind": "tool",
+      "name": "precheck",
+      "tool": "precheck",
+      "summary": "tool:precheck",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 15,
+      "kind": "hook",
+      "name": "beforeTool",
+      "tool": "hook",
+      "summary": "hook:beforeTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 16,
+      "kind": "hook",
+      "name": "afterTool",
+      "tool": "hook",
+      "summary": "hook:afterTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 14
+    },
+    {
+      "index": 17,
+      "kind": "node",
+      "name": "branch",
+      "tool": "node",
+      "summary": "node:branch",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 4
+    },
+    {
+      "index": 18,
+      "kind": "node",
+      "name": "tool",
+      "tool": "node",
+      "summary": "node:tool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 5
+    },
+    {
+      "index": 19,
+      "kind": "tool",
+      "name": "readPeriod",
+      "tool": "readPeriod",
+      "summary": "tool:readPeriod",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 20,
+      "kind": "hook",
+      "name": "beforeTool",
+      "tool": "hook",
+      "summary": "hook:beforeTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 21,
+      "kind": "hook",
+      "name": "afterTool",
+      "tool": "hook",
+      "summary": "hook:afterTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 8
+    },
+    {
+      "index": 22,
+      "kind": "node",
+      "name": "branch",
+      "tool": "node",
+      "summary": "node:branch",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 3
+    },
+    {
+      "index": 23,
+      "kind": "node",
+      "name": "script",
+      "tool": "node",
+      "summary": "node:script",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 5
+    },
+    {
+      "index": 24,
+      "kind": "node",
+      "name": "tool",
+      "tool": "node",
+      "summary": "node:tool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 4
+    },
+    {
+      "index": 25,
+      "kind": "tool",
+      "name": "verifyBill",
+      "tool": "verifyBill",
+      "summary": "tool:verifyBill",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 26,
+      "kind": "hook",
+      "name": "beforeTool",
+      "tool": "hook",
+      "summary": "hook:beforeTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 27,
+      "kind": "hook",
+      "name": "afterTool",
+      "tool": "hook",
+      "summary": "hook:afterTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 8
+    },
+    {
+      "index": 28,
+      "kind": "hook",
+      "name": "afterTool",
+      "tool": "hook",
+      "summary": "hook:afterTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 3
+    },
+    {
+      "index": 29,
+      "kind": "opencode",
+      "name": "EnterpriseCare43",
+      "tool": "opencode",
+      "summary": "opencode:EnterpriseCare43",
+      "phase": "规划",
+      "status": "SUCCESS",
+      "latency_ms": 23
+    },
+    {
+      "index": 30,
+      "kind": "hook",
+      "name": "afterRun",
+      "tool": "hook",
+      "summary": "hook:afterRun",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 548
+    }
+  ],
+  "raw_db_data": {
+    "trace": [
+      {
+        "type": "hook",
+        "name": "beforeRun",
+        "at": 82
+      },
+      {
+        "type": "opencode",
+        "name": "EnterpriseCare43",
+        "at": 1377
+      },
+      {
+        "type": "tool",
+        "name": "atlas_query",
+        "at": 1997
+      },
+      {
+        "type": "hook",
+        "name": "beforeTool",
+        "at": 1997
+      },
+      {
+        "type": "workflow",
+        "name": "directBill",
+        "at": 2001
+      },
+      {
+        "type": "node",
+        "name": "tool",
+        "at": 2001
+      },
+      {
+        "type": "tool",
+        "name": "acceptQuery",
+        "at": 2001
+      },
+      {
+        "type": "hook",
+        "name": "beforeTool",
+        "at": 2001
+      },
+      {
+        "type": "hook",
+        "name": "afterTool",
+        "at": 2013
+      },
+      {
+        "type": "node",
+        "name": "branch",
+        "at": 2018
+      },
+      {
+        "type": "node",
+        "name": "workflow",
+        "at": 2026
+      },
+      {
+        "type": "workflow",
+        "name": "executeBill",
+        "at": 2026
+      },
+      {
+        "type": "node",
+        "name": "tool",
+        "at": 2026
+      },
+      {
+        "type": "tool",
+        "name": "precheck",
+        "at": 2026
+      },
+      {
+        "type": "hook",
+        "name": "beforeTool",
+        "at": 2026
+      },
+      {
+        "type": "hook",
+        "name": "afterTool",
+        "at": 2040
+      },
+      {
+        "type": "node",
+        "name": "branch",
+        "at": 2044
+      },
+      {
+        "type": "node",
+        "name": "tool",
+        "at": 2049
+      },
+      {
+        "type": "tool",
+        "name": "readPeriod",
+        "at": 2049
+      },
+      {
+        "type": "hook",
+        "name": "beforeTool",
+        "at": 2049
+      },
+      {
+        "type": "hook",
+        "name": "afterTool",
+        "at": 2057
+      },
+      {
+        "type": "node",
+        "name": "branch",
+        "at": 2060
+      },
+      {
+        "type": "node",
+        "name": "script",
+        "at": 2065
+      },
+      {
+        "type": "node",
+        "name": "tool",
+        "at": 2069
+      },
+      {
+        "type": "tool",
+        "name": "verifyBill",
+        "at": 2069
+      },
+      {
+        "type": "hook",
+        "name": "beforeTool",
+        "at": 2069
+      },
+      {
+        "type": "hook",
+        "name": "afterTool",
+        "at": 2077
+      },
+      {
+        "type": "hook",
+        "name": "afterTool",
+        "at": 2080
+      },
+      {
+        "type": "opencode",
+        "name": "EnterpriseCare43",
+        "at": 2103
+      },
+      {
+        "type": "hook",
+        "name": "afterRun",
+        "at": 2651
+      }
+    ],
+    "tool_calls": [
+      {
+        "index": 1,
+        "kind": "hook",
+        "name": "beforeRun",
+        "tool": "hook",
+        "summary": "hook:beforeRun",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 82
+      },
+      {
+        "index": 2,
+        "kind": "opencode",
+        "name": "EnterpriseCare43",
+        "tool": "opencode",
+        "summary": "opencode:EnterpriseCare43",
+        "phase": "规划",
+        "status": "SUCCESS",
+        "latency_ms": 1295
+      },
+      {
+        "index": 3,
+        "kind": "tool",
+        "name": "atlas_query",
+        "tool": "atlas_query",
+        "summary": "tool:atlas_query",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 620
+      },
+      {
+        "index": 4,
+        "kind": "hook",
+        "name": "beforeTool",
+        "tool": "hook",
+        "summary": "hook:beforeTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 5,
+        "kind": "workflow",
+        "name": "directBill",
+        "tool": "workflow",
+        "summary": "workflow:directBill",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 4
+      },
+      {
+        "index": 6,
+        "kind": "node",
+        "name": "tool",
+        "tool": "node",
+        "summary": "node:tool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 7,
+        "kind": "tool",
+        "name": "acceptQuery",
+        "tool": "acceptQuery",
+        "summary": "tool:acceptQuery",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 8,
+        "kind": "hook",
+        "name": "beforeTool",
+        "tool": "hook",
+        "summary": "hook:beforeTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 9,
+        "kind": "hook",
+        "name": "afterTool",
+        "tool": "hook",
+        "summary": "hook:afterTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 12
+      },
+      {
+        "index": 10,
+        "kind": "node",
+        "name": "branch",
+        "tool": "node",
+        "summary": "node:branch",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 5
+      },
+      {
+        "index": 11,
+        "kind": "node",
+        "name": "workflow",
+        "tool": "node",
+        "summary": "node:workflow",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 8
+      },
+      {
+        "index": 12,
+        "kind": "workflow",
+        "name": "executeBill",
+        "tool": "workflow",
+        "summary": "workflow:executeBill",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 13,
+        "kind": "node",
+        "name": "tool",
+        "tool": "node",
+        "summary": "node:tool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 14,
+        "kind": "tool",
+        "name": "precheck",
+        "tool": "precheck",
+        "summary": "tool:precheck",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 15,
+        "kind": "hook",
+        "name": "beforeTool",
+        "tool": "hook",
+        "summary": "hook:beforeTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 16,
+        "kind": "hook",
+        "name": "afterTool",
+        "tool": "hook",
+        "summary": "hook:afterTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 14
+      },
+      {
+        "index": 17,
+        "kind": "node",
+        "name": "branch",
+        "tool": "node",
+        "summary": "node:branch",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 4
+      },
+      {
+        "index": 18,
+        "kind": "node",
+        "name": "tool",
+        "tool": "node",
+        "summary": "node:tool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 5
+      },
+      {
+        "index": 19,
+        "kind": "tool",
+        "name": "readPeriod",
+        "tool": "readPeriod",
+        "summary": "tool:readPeriod",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 20,
+        "kind": "hook",
+        "name": "beforeTool",
+        "tool": "hook",
+        "summary": "hook:beforeTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 21,
+        "kind": "hook",
+        "name": "afterTool",
+        "tool": "hook",
+        "summary": "hook:afterTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 8
+      },
+      {
+        "index": 22,
+        "kind": "node",
+        "name": "branch",
+        "tool": "node",
+        "summary": "node:branch",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 3
+      },
+      {
+        "index": 23,
+        "kind": "node",
+        "name": "script",
+        "tool": "node",
+        "summary": "node:script",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 5
+      },
+      {
+        "index": 24,
+        "kind": "node",
+        "name": "tool",
+        "tool": "node",
+        "summary": "node:tool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 4
+      },
+      {
+        "index": 25,
+        "kind": "tool",
+        "name": "verifyBill",
+        "tool": "verifyBill",
+        "summary": "tool:verifyBill",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 26,
+        "kind": "hook",
+        "name": "beforeTool",
+        "tool": "hook",
+        "summary": "hook:beforeTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 27,
+        "kind": "hook",
+        "name": "afterTool",
+        "tool": "hook",
+        "summary": "hook:afterTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 8
+      },
+      {
+        "index": 28,
+        "kind": "hook",
+        "name": "afterTool",
+        "tool": "hook",
+        "summary": "hook:afterTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 3
+      },
+      {
+        "index": 29,
+        "kind": "opencode",
+        "name": "EnterpriseCare43",
+        "tool": "opencode",
+        "summary": "opencode:EnterpriseCare43",
+        "phase": "规划",
+        "status": "SUCCESS",
+        "latency_ms": 23
+      },
+      {
+        "index": 30,
+        "kind": "hook",
+        "name": "afterRun",
+        "tool": "hook",
+        "summary": "hook:afterRun",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 548
+      }
+    ]
+  }
+}

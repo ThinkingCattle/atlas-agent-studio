@@ -1,0 +1,108 @@
+{
+  "schema": "atlas.experience.v1",
+  "domain": "general",
+  "environment": "synthetic",
+  "created": "2026-12-30T02:42:20.710Z",
+  "cards": [
+    {
+      "task": "delta",
+      "issue": "AMOUNT",
+      "method": "route",
+      "pairs": 1,
+      "families": 1,
+      "fresh": 1,
+      "eligible": 0,
+      "fixes": 0,
+      "unfixed": 0,
+      "stable": 1,
+      "batches": 0,
+      "checks": 0,
+      "losses": 0,
+      "critical": 0,
+      "reopened": 0,
+      "validUntil": 1806374435484,
+      "expired": false,
+      "ms": {
+        "n": 1,
+        "meanDelta": -1597.17,
+        "pct": -38.9,
+        "increased": false
+      },
+      "tokens": {
+        "n": 1,
+        "meanDelta": 0,
+        "pct": null,
+        "increased": false
+      },
+      "costAlert": false,
+      "verdict": "WEAK"
+    },
+    {
+      "task": "guard",
+      "issue": "GUARD",
+      "method": "route",
+      "pairs": 4,
+      "families": 4,
+      "fresh": 4,
+      "eligible": 0,
+      "fixes": 0,
+      "unfixed": 0,
+      "stable": 4,
+      "batches": 0,
+      "checks": 0,
+      "losses": 0,
+      "critical": 0,
+      "reopened": 0,
+      "validUntil": 1806374435484,
+      "expired": false,
+      "ms": {
+        "n": 4,
+        "meanDelta": -350.56,
+        "pct": -33.6,
+        "increased": false
+      },
+      "tokens": {
+        "n": 4,
+        "meanDelta": 0,
+        "pct": null,
+        "increased": false
+      },
+      "costAlert": false,
+      "verdict": "WEAK"
+    },
+    {
+      "task": "read",
+      "issue": "AMOUNT",
+      "method": "route",
+      "pairs": 4,
+      "families": 4,
+      "fresh": 4,
+      "eligible": 1,
+      "fixes": 1,
+      "unfixed": 0,
+      "stable": 3,
+      "batches": 1,
+      "checks": 1,
+      "losses": 0,
+      "critical": 0,
+      "reopened": 0,
+      "validUntil": 1806374435484,
+      "expired": false,
+      "ms": {
+        "n": 4,
+        "meanDelta": -318.08,
+        "pct": -13.7,
+        "increased": false
+      },
+      "tokens": {
+        "n": 4,
+        "meanDelta": 0,
+        "pct": null,
+        "increased": false
+      },
+      "costAlert": false,
+      "verdict": "WEAK"
+    }
+  ],
+  "checksum": "b15424186ca3347674a6d74d42f19158c138bf521d75bcd5f8b2b32c736fa832"
+}

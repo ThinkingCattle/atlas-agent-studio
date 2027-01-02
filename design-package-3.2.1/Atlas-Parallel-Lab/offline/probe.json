@@ -1,0 +1,98 @@
+[
+  {
+    "id": "probe-001",
+    "question": "Compare COPE bandwidth in October and November."
+  },
+  {
+    "id": "probe-002",
+    "question": "By how much did BYOD bandwidth increase this month?"
+  },
+  {
+    "id": "probe-003",
+    "question": "How much did reimbursements change from October to November?"
+  },
+  {
+    "id": "probe-004",
+    "question": "Compare remittance on COPE in October and November."
+  },
+  {
+    "id": "probe-005",
+    "question": "What was our original bundle capacity in October and November?"
+  },
+  {
+    "id": "probe-006",
+    "question": "Show the change in wallet principal this month."
+  },
+  {
+    "id": "probe-007",
+    "question": "Compare the promotional funds in October and November."
+  },
+  {
+    "id": "probe-008",
+    "question": "Show the levies for October and November."
+  },
+  {
+    "id": "probe-009",
+    "question": "Compare extras for November and October."
+  },
+  {
+    "id": "probe-010",
+    "question": "What is the difference in what was still payable in November versus October?"
+  },
+  {
+    "id": "probe-011",
+    "question": "List the top three departments by payments after refunds last month."
+  },
+  {
+    "id": "probe-012",
+    "question": "Which two teams had the highest cost per GB in November? Include the figures."
+  },
+  {
+    "id": "probe-013",
+    "question": "Rank the top two teams by payments but report only refunds for November."
+  },
+  {
+    "id": "probe-014",
+    "question": "Top 3 departments by usage this month, give me their bills only."
+  },
+  {
+    "id": "probe-015",
+    "question": "Discounts, overages and tax for November, please."
+  },
+  {
+    "id": "probe-016",
+    "question": "Give me usage and the data allowance for last month."
+  },
+  {
+    "id": "probe-017",
+    "question": "Split November's balance into cash balance and bonus balance."
+  },
+  {
+    "id": "probe-018",
+    "question": "How much in fixed charges and VAT on BYOD this month?"
+  },
+  {
+    "id": "probe-019",
+    "question": "What were Finance's credit limit and temporary credit in November?"
+  },
+  {
+    "id": "probe-020",
+    "question": "List the top two departments by increase in overages for November."
+  },
+  {
+    "id": "probe-021",
+    "question": "Top three departments by unresolved disputes in November, with numbers."
+  },
+  {
+    "id": "probe-022",
+    "question": "Which team saw the biggest jump in traffic last month?"
+  },
+  {
+    "id": "probe-023",
+    "question": "I need Marketing's October and November costs side by side."
+  },
+  {
+    "id": "probe-024",
+    "question": "Show the top three teams by tax percentage in November."
+  }
+]

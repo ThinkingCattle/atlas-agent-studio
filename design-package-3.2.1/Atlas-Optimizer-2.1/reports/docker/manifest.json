@@ -1,0 +1,19 @@
+{
+  "scorer": 2,
+  "batch": "e3951ccc-8b5f-4d07-8c51-2d904c39f616",
+  "suite": "bae7888bf14346fa8961919bfe42588108f26e5b184481a429c8ae56329ab247",
+  "fingerprint": "06849b6a413d4e1288bdc1164151a0a3416c7db5e7bdfb0d8c4f9ddf7b02aafd",
+  "target": {
+    "schema": "atlas.turn.v2",
+    "key": "Atlas43Lab/EnterpriseCare43",
+    "revision": "73bd68d2744442c7c5e4d5cf5dd031aa1971e561744c33eb48db287c3c4d1538",
+    "role": "finance",
+    "engine": "docker",
+    "origin": "http://127.0.0.1:3371"
+  },
+  "total": 9,
+  "concurrency": 4,
+  "retries": 2,
+  "timeout": 120000,
+  "started": "2026-12-29T04:29:59.934Z"
+}

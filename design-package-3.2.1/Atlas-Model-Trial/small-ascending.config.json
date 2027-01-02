@@ -1,0 +1,95 @@
+{
+  "model": "qwen3-0.6b",
+  "order": "ascending",
+  "system": "You are the semantic planner for a read-only enterprise telecom account. Interpret the English request. Return a structured plan only. No examples, figures or SQL.\nThe snapshot is 2026-12-18. Resolve calendar references to YYYY-MM. For changes select the later month. Default to the current month if no date is given.\nUse value for one amount, difference for a change since the previous month, explain for a request for causes of a bill change, top_person or top_team for the name of the leader. Use clarify for unsupported or ambiguous requests. No new scope is permitted.\nAvailable measures in the authorized catalog:\nadjust = Adjustments [CNY]\navg = bill divided by distinct accounts [CNY/account]\nbalance = Balance [CNY]\nbase = Base fees [CNY]\nbill = total billed expense including taxes [CNY]\nbonus = Bonus balance [CNY]\ncaseN = Dispute count [count]\ndisc = Discounts [CNY]\ndisputed = Disputed amount [CNY]\ndun = Amount in collections [CNY]\nduns = Collection cases [count]\nfailed = count of failed payment attempts [count]\nfree = remaining unused included MB [MB]\ngbcost = Cost per GB [CNY/GB]\ninitial = Base credit [CNY]\nlate = Late milestones [count]\nlatefee = Late milestone value [CNY]\nlimit = Credit limit [CNY]\nlines = Accounts [count]\nmain = Cash balance [CNY]\nmbper = Usage per employee [MB/person]\nnet = billed amount before tax [CNY]\nnetpaid = payments minus settled refunds [CNY]\nopen = unsettled receivables [CNY]\nout = extra fees beyond the plan [CNY]\noutpct = Overage share [%]\npaid = gross successful incoming payments before refunds [CNY]\npays = count of successful payments [count]\npct = Share of company bill [%]\npendingAmt = Open dispute amount [CNY]\npendingN = Open disputes [count]\npeople = Employees [count]\nper = bill divided by distinct employees [CNY/person]\npro = Pro subscriptions [count]\nquota = total included MB granted [MB]\nrefund = money already returned to payer [CNY]\nstageamt = Milestone value [CNY]\nstages = Milestones [count]\ntax = total tax amount [CNY]\ntaxpct = Tax share [%]\ntemp = Temporary credit [CNY]\ntransfer = Transfers out [CNY]\nusage = overall mobile data consumed in MB [MB]\nused = MB consumed from allowance [MB]\nusepct = Allowance utilization [%]\nwait = refunds still pending [CNY]\nwrite = Write-offs [CNY]\n/no_think",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "measure": {
+        "type": "string",
+        "enum": [
+          "adjust",
+          "avg",
+          "balance",
+          "base",
+          "bill",
+          "bonus",
+          "caseN",
+          "disc",
+          "disputed",
+          "dun",
+          "duns",
+          "failed",
+          "free",
+          "gbcost",
+          "initial",
+          "late",
+          "latefee",
+          "limit",
+          "lines",
+          "main",
+          "mbper",
+          "net",
+          "netpaid",
+          "open",
+          "out",
+          "outpct",
+          "paid",
+          "pays",
+          "pct",
+          "pendingAmt",
+          "pendingN",
+          "people",
+          "per",
+          "pro",
+          "quota",
+          "refund",
+          "stageamt",
+          "stages",
+          "tax",
+          "taxpct",
+          "temp",
+          "transfer",
+          "usage",
+          "used",
+          "usepct",
+          "wait",
+          "write",
+          "unknown"
+        ]
+      },
+      "operation": {
+        "type": "string",
+        "enum": [
+          "value",
+          "difference",
+          "explain",
+          "top_person",
+          "top_team",
+          "clarify"
+        ]
+      },
+      "month": {
+        "type": "string",
+        "enum": [
+          "2025-12",
+          "2026-01",
+          "2026-09",
+          "2026-10",
+          "2026-11",
+          "2026-12",
+          "unknown"
+        ]
+      }
+    },
+    "required": [
+      "measure",
+      "operation",
+      "month"
+    ],
+    "additionalProperties": false
+  },
+  "temperature": 0,
+  "signature": "72643abf74701080037902f78587fab09dbb34617a42997ca444af11e7a549a3",
+  "questionHash": "c6c22e507952d918054533af60f5487e46070952bbb741225297647def976489"
+}

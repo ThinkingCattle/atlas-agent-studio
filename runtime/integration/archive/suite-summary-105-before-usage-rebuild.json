@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2027-01-01T07:14:10.171Z",
+  "total": 105,
+  "byEnv": {
+    "STUDIO-TELECOM-BN": {
+      "total": 5,
+      "suite": "studio"
+    },
+    "STUDIO-TELECOM-AR": {
+      "total": 2,
+      "suite": "studio"
+    },
+    "TELECOM-CYPHER-AGENT": {
+      "total": 98,
+      "suite": "cypher"
+    }
+  },
+  "bySuite": {
+    "studio": 7,
+    "cypher": 25,
+    "cypher-real": 73
+  },
+  "warnings": [
+    {
+      "code": "STUDIO-BN-001",
+      "token": "REL_HAS_IN_11_1",
+      "note": "source rubric token is not in the prose expected_answer; preserved verbatim from repository; actual agent answer is expected to include evidence IDs"
+    },
+    {
+      "code": "STUDIO-BN-002",
+      "token": "REL_HAS_LI_12_1",
+      "note": "source rubric token is not in the prose expected_answer; preserved verbatim from repository; actual agent answer is expected to include evidence IDs"
+    }
+  ],
+  "note": "105 active cases: 7 Studio (ae-setup.mjs) + 98 Cypher (biz 25 + real 73). Synthetic ONTO-* fixtures are excluded by default after removal at the user's request; pass --include-ontology only to rebuild the archived 297-case ONTO set (and add 1 catalog/hop-lab edge only if needed). Four Studio cases BN-006..009 exist only as prior results, not source definitions, and are intentionally excluded."
+}

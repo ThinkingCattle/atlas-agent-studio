@@ -1,0 +1,29 @@
+(node:20304) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+turn 合同校验未通过 NO_RECEIPT
+EN-COMPARE-008 { status: 'ERROR', code: 'HTTP502' }
+session 24 read 23 evidence 23
+(node:16928) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+transfer 50
+transfer 64 read 48 evidence 48
+(node:13256) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+D09 { status: 'ERROR', code: 'HTTP403' }
+D10 { status: 'ERROR', code: 'HTTP403' }
+D11 { status: 'ERROR', code: 'HTTP400' }
+D12 { status: 'ERROR', code: 'HTTP409' }
+dept 12 read 4 evidence 4
+(node:18388) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+challenge 42 read 30 evidence 30
+(node:6812) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+turn 合同校验未通过 ORIGINAL_OR_GOALS
+F015 { status: 'ERROR', code: 'HTTP502' }
+acceptance 32 read 21 evidence 21
+(node:30788) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+turn 合同校验未通过 ORIGINAL_OR_GOALS
+X017 { status: 'ERROR', code: 'HTTP502' }
+fresh 40 read 29 evidence 29

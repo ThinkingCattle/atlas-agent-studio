@@ -1,0 +1,1838 @@
+[
+  {
+    "q": "查询去年采购金额超过100万元，已审批但尚未付款，且供应商所属地区为上海或北京的采购订单，返回订单编号、供应商名称和采购金额，按金额降序排列",
+    "pool": {
+      "entities": [
+        "Contract",
+        "PurchaseOrder",
+        "Supplier",
+        "Region",
+        "Payment"
+      ],
+      "attributes": [
+        "Contract.amount",
+        "PurchaseOrder.id",
+        "PurchaseOrder.orderNo",
+        "PurchaseOrder.createdDay",
+        "PurchaseOrder.amountFen",
+        "PurchaseOrder.approvalStatus",
+        "PurchaseOrder.paymentStatus",
+        "Supplier.name",
+        "Supplier.regionCode",
+        "Region.code"
+      ],
+      "edges": [
+        "PurchaseOrder>BELONGS_TO>Supplier:1",
+        "Supplier>LOCATED_IN>Region:1",
+        "Supplier>BELONGS_TO>PurchaseOrder:1"
+      ],
+      "values": [
+        "PurchaseOrder.approvalStatus=APPROVED",
+        "PurchaseOrder.paymentStatus=UNPAID",
+        "Supplier.regionCode=SH",
+        "Supplier.regionCode=BJ",
+        "Region.code=SH",
+        "Region.code=BJ"
+      ]
+    },
+    "reads": 1,
+    "request": {
+      "status": "LOOKUP",
+      "scope": "[\"demo\",\"U1\",\"D1\",\"R\",\"t\",1,\"po.v1\",\"s\",\"Asia/Shanghai\",\"2026-12-24\",1798077600000]",
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GT",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "DESC",
+          "orderId ASC"
+        ]
+      }
+    },
+    "job": {
+      "status": "READ",
+      "route": "L2",
+      "version": "order.region.v1",
+      "scope": "[\"demo\",\"U1\",\"D1\",\"R\",\"t\",1,\"po.v1\",\"s\",\"Asia/Shanghai\",\"2026-12-24\",1798077600000]",
+      "snapshot": "S",
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GT",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "DESC",
+          "orderId ASC"
+        ]
+      },
+      "checks": [
+        {
+          "id": "REGION_NODE",
+          "missing": [],
+          "usable": true
+        },
+        {
+          "id": "REGION_FIELD",
+          "missing": [],
+          "usable": true
+        }
+      ],
+      "graph": {
+        "entities": [
+          "PurchaseOrder",
+          "Supplier"
+        ],
+        "attributes": [
+          "PurchaseOrder.id",
+          "PurchaseOrder.orderNo",
+          "PurchaseOrder.createdDay",
+          "PurchaseOrder.amountFen",
+          "PurchaseOrder.approvalStatus",
+          "PurchaseOrder.paymentStatus",
+          "Supplier.name",
+          "Supplier.regionCode"
+        ],
+        "edges": [
+          "PurchaseOrder>BELONGS_TO>Supplier:1"
+        ],
+        "values": [
+          "PurchaseOrder.approvalStatus=APPROVED",
+          "PurchaseOrder.paymentStatus=UNPAID",
+          "Supplier.regionCode=BJ",
+          "Supplier.regionCode=SH"
+        ]
+      },
+      "path": "REGION_FIELD",
+      "cap": "po.area.field.v1",
+      "statement": {
+        "text": "MATCH (o:PurchaseOrder)-[:BELONGS_TO]->(s:Supplier) WHERE o.tenantId = $tenant AND o.departmentId = $dept AND s.tenantId = $tenant AND o.createdDay >= $from AND o.createdDay < $to AND o.amountFen > $minFen AND o.approvalStatus = $approval AND o.paymentStatus = $payment AND s.regionCode IN $areas RETURN o.id AS orderId, o.orderNo AS orderNo, s.name AS supplierName, o.amountFen AS amountFen ORDER BY amountFen DESC, orderId ASC LIMIT $cap",
+        "params": {
+          "tenant": "demo",
+          "dept": "D1",
+          "from": "2025-01-01",
+          "to": "2026-01-01",
+          "minFen": 100000000,
+          "approval": "APPROVED",
+          "payment": "UNPAID",
+          "areas": [
+            "BJ",
+            "SH"
+          ],
+          "cap": 101
+        }
+      }
+    },
+    "answer": {
+      "status": "COMPLETE",
+      "route": "L2",
+      "scope": "本部门",
+      "grain": "orderId",
+      "count": 2,
+      "period": {
+        "start": "2025-01-01",
+        "endExclusive": "2026-01-01"
+      },
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "id": "REGION_NODE",
+        "missing": [],
+        "usable": true
+      },
+      {
+        "id": "REGION_FIELD",
+        "missing": [],
+        "usable": true
+      }
+    ],
+    "accepted": [
+      "REGION_FIELD",
+      "REGION_NODE"
+    ],
+    "gold": {
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GT",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "DESC",
+          "orderId ASC"
+        ]
+      },
+      "common": {
+        "entities": [
+          "PurchaseOrder",
+          "Supplier"
+        ],
+        "attributes": [
+          "PurchaseOrder.id",
+          "PurchaseOrder.orderNo",
+          "PurchaseOrder.createdDay",
+          "PurchaseOrder.amountFen",
+          "PurchaseOrder.approvalStatus",
+          "PurchaseOrder.paymentStatus",
+          "Supplier.name"
+        ],
+        "edges": [
+          "PurchaseOrder>BELONGS_TO>Supplier:1"
+        ],
+        "values": [
+          "PurchaseOrder.approvalStatus=APPROVED",
+          "PurchaseOrder.paymentStatus=UNPAID"
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "REGION_FIELD",
+          "entities": [],
+          "attributes": [
+            "Supplier.regionCode"
+          ],
+          "edges": [],
+          "values": [
+            "Supplier.regionCode=SH",
+            "Supplier.regionCode=BJ"
+          ]
+        },
+        {
+          "id": "REGION_NODE",
+          "entities": [
+            "Region"
+          ],
+          "attributes": [
+            "Region.code"
+          ],
+          "edges": [
+            "Supplier>LOCATED_IN>Region:1"
+          ],
+          "values": [
+            "Region.code=SH",
+            "Region.code=BJ"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    }
+  },
+  {
+    "q": "查询去年采购金额超过100万元，已审批但尚未付款，且供应商所属地区为上海或北京的采购订单，返回订单编号、供应商名称和采购金额，按金额降序排列",
+    "pool": {
+      "entities": [
+        "Contract",
+        "PurchaseOrder",
+        "Supplier",
+        "Region",
+        "Payment"
+      ],
+      "attributes": [
+        "Contract.amount",
+        "PurchaseOrder.id",
+        "PurchaseOrder.orderNo",
+        "PurchaseOrder.createdDay",
+        "PurchaseOrder.amountFen",
+        "PurchaseOrder.approvalStatus",
+        "PurchaseOrder.paymentStatus",
+        "Supplier.name",
+        "Supplier.regionCode",
+        "Region.code"
+      ],
+      "edges": [
+        "PurchaseOrder>BELONGS_TO>Supplier:1",
+        "Supplier>LOCATED_IN>Region:1",
+        "Supplier>BELONGS_TO>PurchaseOrder:1"
+      ],
+      "values": [
+        "PurchaseOrder.approvalStatus=APPROVED",
+        "PurchaseOrder.paymentStatus=UNPAID",
+        "Supplier.regionCode=SH",
+        "Supplier.regionCode=BJ",
+        "Region.code=SH",
+        "Region.code=BJ"
+      ]
+    },
+    "reads": 1,
+    "request": {
+      "status": "LOOKUP",
+      "scope": "[\"demo\",\"U1\",\"D1\",\"R\",\"t\",1,\"po.v1\",\"s\",\"Asia/Shanghai\",\"2026-12-24\",1798077600000]",
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GT",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "DESC",
+          "orderId ASC"
+        ]
+      }
+    },
+    "job": {
+      "status": "READ",
+      "route": "L2",
+      "version": "order.region.v1",
+      "scope": "[\"demo\",\"U1\",\"D1\",\"R\",\"t\",1,\"po.v1\",\"s\",\"Asia/Shanghai\",\"2026-12-24\",1798077600000]",
+      "snapshot": "S",
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GT",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "DESC",
+          "orderId ASC"
+        ]
+      },
+      "checks": [
+        {
+          "id": "REGION_NODE",
+          "missing": [],
+          "usable": true
+        },
+        {
+          "id": "REGION_FIELD",
+          "missing": [],
+          "usable": false
+        }
+      ],
+      "graph": {
+        "entities": [
+          "PurchaseOrder",
+          "Supplier",
+          "Region"
+        ],
+        "attributes": [
+          "PurchaseOrder.id",
+          "PurchaseOrder.orderNo",
+          "PurchaseOrder.createdDay",
+          "PurchaseOrder.amountFen",
+          "PurchaseOrder.approvalStatus",
+          "PurchaseOrder.paymentStatus",
+          "Supplier.name",
+          "Region.code"
+        ],
+        "edges": [
+          "PurchaseOrder>BELONGS_TO>Supplier:1",
+          "Supplier>LOCATED_IN>Region:1"
+        ],
+        "values": [
+          "PurchaseOrder.approvalStatus=APPROVED",
+          "PurchaseOrder.paymentStatus=UNPAID",
+          "Region.code=BJ",
+          "Region.code=SH"
+        ]
+      },
+      "path": "REGION_NODE",
+      "cap": "po.area.node.v1",
+      "statement": {
+        "text": "MATCH (o:PurchaseOrder)-[:BELONGS_TO]->(s:Supplier)-[:LOCATED_IN]->(r:Region) WHERE o.tenantId = $tenant AND o.departmentId = $dept AND s.tenantId = $tenant AND r.tenantId = $tenant AND o.createdDay >= $from AND o.createdDay < $to AND o.amountFen > $minFen AND o.approvalStatus = $approval AND o.paymentStatus = $payment AND r.code IN $areas RETURN o.id AS orderId, o.orderNo AS orderNo, s.name AS supplierName, o.amountFen AS amountFen ORDER BY amountFen DESC, orderId ASC LIMIT $cap",
+        "params": {
+          "tenant": "demo",
+          "dept": "D1",
+          "from": "2025-01-01",
+          "to": "2026-01-01",
+          "minFen": 100000000,
+          "approval": "APPROVED",
+          "payment": "UNPAID",
+          "areas": [
+            "BJ",
+            "SH"
+          ],
+          "cap": 101
+        }
+      }
+    },
+    "answer": {
+      "status": "COMPLETE",
+      "route": "L2",
+      "scope": "本部门",
+      "grain": "orderId",
+      "count": 2,
+      "period": {
+        "start": "2025-01-01",
+        "endExclusive": "2026-01-01"
+      },
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "id": "REGION_NODE",
+        "missing": [],
+        "usable": true
+      },
+      {
+        "id": "REGION_FIELD",
+        "missing": [],
+        "usable": false
+      }
+    ],
+    "accepted": [
+      "REGION_NODE"
+    ],
+    "gold": {
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GT",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "DESC",
+          "orderId ASC"
+        ]
+      },
+      "common": {
+        "entities": [
+          "PurchaseOrder",
+          "Supplier"
+        ],
+        "attributes": [
+          "PurchaseOrder.id",
+          "PurchaseOrder.orderNo",
+          "PurchaseOrder.createdDay",
+          "PurchaseOrder.amountFen",
+          "PurchaseOrder.approvalStatus",
+          "PurchaseOrder.paymentStatus",
+          "Supplier.name"
+        ],
+        "edges": [
+          "PurchaseOrder>BELONGS_TO>Supplier:1"
+        ],
+        "values": [
+          "PurchaseOrder.approvalStatus=APPROVED",
+          "PurchaseOrder.paymentStatus=UNPAID"
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "REGION_FIELD",
+          "entities": [],
+          "attributes": [
+            "Supplier.regionCode"
+          ],
+          "edges": [],
+          "values": [
+            "Supplier.regionCode=SH",
+            "Supplier.regionCode=BJ"
+          ]
+        },
+        {
+          "id": "REGION_NODE",
+          "entities": [
+            "Region"
+          ],
+          "attributes": [
+            "Region.code"
+          ],
+          "edges": [
+            "Supplier>LOCATED_IN>Region:1"
+          ],
+          "values": [
+            "Region.code=SH",
+            "Region.code=BJ"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    }
+  },
+  {
+    "q": "查询去年采购金额超过100万元，已审批但尚未付款，且供应商所属地区为上海或北京的采购订单，返回订单编号、供应商名称和采购金额，按金额降序排列",
+    "pool": {
+      "entities": [
+        "Contract",
+        "PurchaseOrder",
+        "Supplier",
+        "Region",
+        "Payment"
+      ],
+      "attributes": [
+        "Contract.amount",
+        "PurchaseOrder.id",
+        "PurchaseOrder.orderNo",
+        "PurchaseOrder.createdDay",
+        "PurchaseOrder.amountFen",
+        "PurchaseOrder.approvalStatus",
+        "PurchaseOrder.paymentStatus",
+        "Supplier.name",
+        "Supplier.regionCode",
+        "Region.code"
+      ],
+      "edges": [
+        "PurchaseOrder>BELONGS_TO>Supplier:1",
+        "Supplier>BELONGS_TO>PurchaseOrder:1"
+      ],
+      "values": [
+        "PurchaseOrder.approvalStatus=APPROVED",
+        "PurchaseOrder.paymentStatus=UNPAID",
+        "Supplier.regionCode=SH",
+        "Supplier.regionCode=BJ",
+        "Region.code=SH",
+        "Region.code=BJ"
+      ]
+    },
+    "reads": 1,
+    "request": {
+      "status": "LOOKUP",
+      "scope": "[\"demo\",\"U1\",\"D1\",\"R\",\"t\",1,\"po.v1\",\"s\",\"Asia/Shanghai\",\"2026-12-24\",1798077600000]",
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GT",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "DESC",
+          "orderId ASC"
+        ]
+      }
+    },
+    "job": {
+      "status": "READ",
+      "route": "L2",
+      "version": "order.region.v1",
+      "scope": "[\"demo\",\"U1\",\"D1\",\"R\",\"t\",1,\"po.v1\",\"s\",\"Asia/Shanghai\",\"2026-12-24\",1798077600000]",
+      "snapshot": "S",
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GT",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "DESC",
+          "orderId ASC"
+        ]
+      },
+      "checks": [
+        {
+          "id": "REGION_NODE",
+          "missing": [
+            "edges:Supplier>LOCATED_IN>Region:1"
+          ],
+          "usable": true
+        },
+        {
+          "id": "REGION_FIELD",
+          "missing": [],
+          "usable": true
+        }
+      ],
+      "graph": {
+        "entities": [
+          "PurchaseOrder",
+          "Supplier"
+        ],
+        "attributes": [
+          "PurchaseOrder.id",
+          "PurchaseOrder.orderNo",
+          "PurchaseOrder.createdDay",
+          "PurchaseOrder.amountFen",
+          "PurchaseOrder.approvalStatus",
+          "PurchaseOrder.paymentStatus",
+          "Supplier.name",
+          "Supplier.regionCode"
+        ],
+        "edges": [
+          "PurchaseOrder>BELONGS_TO>Supplier:1"
+        ],
+        "values": [
+          "PurchaseOrder.approvalStatus=APPROVED",
+          "PurchaseOrder.paymentStatus=UNPAID",
+          "Supplier.regionCode=BJ",
+          "Supplier.regionCode=SH"
+        ]
+      },
+      "path": "REGION_FIELD",
+      "cap": "po.area.field.v1",
+      "statement": {
+        "text": "MATCH (o:PurchaseOrder)-[:BELONGS_TO]->(s:Supplier) WHERE o.tenantId = $tenant AND o.departmentId = $dept AND s.tenantId = $tenant AND o.createdDay >= $from AND o.createdDay < $to AND o.amountFen > $minFen AND o.approvalStatus = $approval AND o.paymentStatus = $payment AND s.regionCode IN $areas RETURN o.id AS orderId, o.orderNo AS orderNo, s.name AS supplierName, o.amountFen AS amountFen ORDER BY amountFen DESC, orderId ASC LIMIT $cap",
+        "params": {
+          "tenant": "demo",
+          "dept": "D1",
+          "from": "2025-01-01",
+          "to": "2026-01-01",
+          "minFen": 100000000,
+          "approval": "APPROVED",
+          "payment": "UNPAID",
+          "areas": [
+            "BJ",
+            "SH"
+          ],
+          "cap": 101
+        }
+      }
+    },
+    "answer": {
+      "status": "COMPLETE",
+      "route": "L2",
+      "scope": "本部门",
+      "grain": "orderId",
+      "count": 2,
+      "period": {
+        "start": "2025-01-01",
+        "endExclusive": "2026-01-01"
+      },
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "id": "REGION_NODE",
+        "missing": [
+          "edges:Supplier>LOCATED_IN>Region:1"
+        ],
+        "usable": true
+      },
+      {
+        "id": "REGION_FIELD",
+        "missing": [],
+        "usable": true
+      }
+    ],
+    "accepted": [
+      "REGION_FIELD",
+      "REGION_NODE"
+    ],
+    "gold": {
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GT",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "DESC",
+          "orderId ASC"
+        ]
+      },
+      "common": {
+        "entities": [
+          "PurchaseOrder",
+          "Supplier"
+        ],
+        "attributes": [
+          "PurchaseOrder.id",
+          "PurchaseOrder.orderNo",
+          "PurchaseOrder.createdDay",
+          "PurchaseOrder.amountFen",
+          "PurchaseOrder.approvalStatus",
+          "PurchaseOrder.paymentStatus",
+          "Supplier.name"
+        ],
+        "edges": [
+          "PurchaseOrder>BELONGS_TO>Supplier:1"
+        ],
+        "values": [
+          "PurchaseOrder.approvalStatus=APPROVED",
+          "PurchaseOrder.paymentStatus=UNPAID"
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "REGION_FIELD",
+          "entities": [],
+          "attributes": [
+            "Supplier.regionCode"
+          ],
+          "edges": [],
+          "values": [
+            "Supplier.regionCode=SH",
+            "Supplier.regionCode=BJ"
+          ]
+        },
+        {
+          "id": "REGION_NODE",
+          "entities": [
+            "Region"
+          ],
+          "attributes": [
+            "Region.code"
+          ],
+          "edges": [
+            "Supplier>LOCATED_IN>Region:1"
+          ],
+          "values": [
+            "Region.code=SH",
+            "Region.code=BJ"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    }
+  },
+  {
+    "q": "查询去年采购金额超过100万元，已审批但尚未付款，且供应商所属地区为上海或北京的采购订单，返回订单编号、供应商名称和采购金额，按金额降序排列",
+    "pool": {
+      "entities": [
+        "Contract",
+        "PurchaseOrder",
+        "Supplier",
+        "Region",
+        "Payment"
+      ],
+      "attributes": [
+        "Contract.amount",
+        "PurchaseOrder.id",
+        "PurchaseOrder.orderNo",
+        "PurchaseOrder.createdDay",
+        "PurchaseOrder.amountFen",
+        "PurchaseOrder.approvalStatus",
+        "PurchaseOrder.paymentStatus",
+        "Supplier.name",
+        "Supplier.regionCode",
+        "Region.code"
+      ],
+      "edges": [
+        "PurchaseOrder>BELONGS_TO>Supplier:1",
+        "Supplier>LOCATED_IN>Region:1",
+        "Supplier>BELONGS_TO>PurchaseOrder:1"
+      ],
+      "values": [
+        "PurchaseOrder.approvalStatus=APPROVED",
+        "PurchaseOrder.paymentStatus=UNPAID",
+        "Supplier.regionCode=BJ",
+        "Region.code=SH",
+        "Region.code=BJ"
+      ]
+    },
+    "reads": 1,
+    "request": {
+      "status": "LOOKUP",
+      "scope": "[\"demo\",\"U1\",\"D1\",\"R\",\"t\",1,\"po.v1\",\"s\",\"Asia/Shanghai\",\"2026-12-24\",1798077600000]",
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GT",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "DESC",
+          "orderId ASC"
+        ]
+      }
+    },
+    "job": {
+      "status": "READ",
+      "route": "L2",
+      "version": "order.region.v1",
+      "scope": "[\"demo\",\"U1\",\"D1\",\"R\",\"t\",1,\"po.v1\",\"s\",\"Asia/Shanghai\",\"2026-12-24\",1798077600000]",
+      "snapshot": "S",
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GT",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "DESC",
+          "orderId ASC"
+        ]
+      },
+      "checks": [
+        {
+          "id": "REGION_NODE",
+          "missing": [],
+          "usable": true
+        },
+        {
+          "id": "REGION_FIELD",
+          "missing": [
+            "values:Supplier.regionCode=SH"
+          ],
+          "usable": true
+        }
+      ],
+      "graph": {
+        "entities": [
+          "PurchaseOrder",
+          "Supplier",
+          "Region"
+        ],
+        "attributes": [
+          "PurchaseOrder.id",
+          "PurchaseOrder.orderNo",
+          "PurchaseOrder.createdDay",
+          "PurchaseOrder.amountFen",
+          "PurchaseOrder.approvalStatus",
+          "PurchaseOrder.paymentStatus",
+          "Supplier.name",
+          "Region.code"
+        ],
+        "edges": [
+          "PurchaseOrder>BELONGS_TO>Supplier:1",
+          "Supplier>LOCATED_IN>Region:1"
+        ],
+        "values": [
+          "PurchaseOrder.approvalStatus=APPROVED",
+          "PurchaseOrder.paymentStatus=UNPAID",
+          "Region.code=BJ",
+          "Region.code=SH"
+        ]
+      },
+      "path": "REGION_NODE",
+      "cap": "po.area.node.v1",
+      "statement": {
+        "text": "MATCH (o:PurchaseOrder)-[:BELONGS_TO]->(s:Supplier)-[:LOCATED_IN]->(r:Region) WHERE o.tenantId = $tenant AND o.departmentId = $dept AND s.tenantId = $tenant AND r.tenantId = $tenant AND o.createdDay >= $from AND o.createdDay < $to AND o.amountFen > $minFen AND o.approvalStatus = $approval AND o.paymentStatus = $payment AND r.code IN $areas RETURN o.id AS orderId, o.orderNo AS orderNo, s.name AS supplierName, o.amountFen AS amountFen ORDER BY amountFen DESC, orderId ASC LIMIT $cap",
+        "params": {
+          "tenant": "demo",
+          "dept": "D1",
+          "from": "2025-01-01",
+          "to": "2026-01-01",
+          "minFen": 100000000,
+          "approval": "APPROVED",
+          "payment": "UNPAID",
+          "areas": [
+            "BJ",
+            "SH"
+          ],
+          "cap": 101
+        }
+      }
+    },
+    "answer": {
+      "status": "COMPLETE",
+      "route": "L2",
+      "scope": "本部门",
+      "grain": "orderId",
+      "count": 2,
+      "period": {
+        "start": "2025-01-01",
+        "endExclusive": "2026-01-01"
+      },
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "id": "REGION_NODE",
+        "missing": [],
+        "usable": true
+      },
+      {
+        "id": "REGION_FIELD",
+        "missing": [
+          "values:Supplier.regionCode=SH"
+        ],
+        "usable": true
+      }
+    ],
+    "accepted": [
+      "REGION_FIELD",
+      "REGION_NODE"
+    ],
+    "gold": {
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GT",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "DESC",
+          "orderId ASC"
+        ]
+      },
+      "common": {
+        "entities": [
+          "PurchaseOrder",
+          "Supplier"
+        ],
+        "attributes": [
+          "PurchaseOrder.id",
+          "PurchaseOrder.orderNo",
+          "PurchaseOrder.createdDay",
+          "PurchaseOrder.amountFen",
+          "PurchaseOrder.approvalStatus",
+          "PurchaseOrder.paymentStatus",
+          "Supplier.name"
+        ],
+        "edges": [
+          "PurchaseOrder>BELONGS_TO>Supplier:1"
+        ],
+        "values": [
+          "PurchaseOrder.approvalStatus=APPROVED",
+          "PurchaseOrder.paymentStatus=UNPAID"
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "REGION_FIELD",
+          "entities": [],
+          "attributes": [
+            "Supplier.regionCode"
+          ],
+          "edges": [],
+          "values": [
+            "Supplier.regionCode=SH",
+            "Supplier.regionCode=BJ"
+          ]
+        },
+        {
+          "id": "REGION_NODE",
+          "entities": [
+            "Region"
+          ],
+          "attributes": [
+            "Region.code"
+          ],
+          "edges": [
+            "Supplier>LOCATED_IN>Region:1"
+          ],
+          "values": [
+            "Region.code=SH",
+            "Region.code=BJ"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    }
+  },
+  {
+    "q": "查询去年采购金额超过100万元，已审批但尚未付款，且供应商所属地区为上海或北京的采购订单，返回订单编号、供应商名称和采购金额，按金额降序排列",
+    "pool": {
+      "entities": [
+        "Contract",
+        "PurchaseOrder",
+        "Supplier",
+        "Region",
+        "Payment"
+      ],
+      "attributes": [
+        "Contract.amount",
+        "PurchaseOrder.id",
+        "PurchaseOrder.orderNo",
+        "PurchaseOrder.createdDay",
+        "PurchaseOrder.amountFen",
+        "PurchaseOrder.approvalStatus",
+        "PurchaseOrder.paymentStatus",
+        "Supplier.name",
+        "Supplier.regionCode",
+        "Region.code"
+      ],
+      "edges": [
+        "PurchaseOrder>BELONGS_TO>Supplier:1",
+        "Supplier>LOCATED_IN>Region:1",
+        "Supplier>BELONGS_TO>PurchaseOrder:1"
+      ],
+      "values": [
+        "PurchaseOrder.approvalStatus=APPROVED",
+        "PurchaseOrder.paymentStatus=UNPAID",
+        "Supplier.regionCode=SH",
+        "Supplier.regionCode=BJ",
+        "Region.code=SH",
+        "Region.code=BJ"
+      ]
+    },
+    "reads": 1,
+    "request": {
+      "status": "LOOKUP",
+      "scope": "[\"demo\",\"U1\",\"D1\",\"R\",\"t\",1,\"po.v1\",\"s\",\"Asia/Shanghai\",\"2026-12-24\",1798077600000]",
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GT",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "DESC",
+          "orderId ASC"
+        ]
+      }
+    },
+    "job": {
+      "status": "READ",
+      "route": "L2",
+      "version": "order.region.v1",
+      "scope": "[\"demo\",\"U1\",\"D1\",\"R\",\"t\",1,\"po.v1\",\"s\",\"Asia/Shanghai\",\"2026-12-24\",1798077600000]",
+      "snapshot": "S",
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GT",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "DESC",
+          "orderId ASC"
+        ]
+      },
+      "checks": [
+        {
+          "id": "REGION_NODE",
+          "missing": [],
+          "usable": false
+        },
+        {
+          "id": "REGION_FIELD",
+          "missing": [],
+          "usable": true
+        }
+      ],
+      "graph": {
+        "entities": [
+          "PurchaseOrder",
+          "Supplier"
+        ],
+        "attributes": [
+          "PurchaseOrder.id",
+          "PurchaseOrder.orderNo",
+          "PurchaseOrder.createdDay",
+          "PurchaseOrder.amountFen",
+          "PurchaseOrder.approvalStatus",
+          "PurchaseOrder.paymentStatus",
+          "Supplier.name",
+          "Supplier.regionCode"
+        ],
+        "edges": [
+          "PurchaseOrder>BELONGS_TO>Supplier:1"
+        ],
+        "values": [
+          "PurchaseOrder.approvalStatus=APPROVED",
+          "PurchaseOrder.paymentStatus=UNPAID",
+          "Supplier.regionCode=BJ",
+          "Supplier.regionCode=SH"
+        ]
+      },
+      "path": "REGION_FIELD",
+      "cap": "po.area.field.v1",
+      "statement": {
+        "text": "MATCH (o:PurchaseOrder)-[:BELONGS_TO]->(s:Supplier) WHERE o.tenantId = $tenant AND o.departmentId = $dept AND s.tenantId = $tenant AND o.createdDay >= $from AND o.createdDay < $to AND o.amountFen > $minFen AND o.approvalStatus = $approval AND o.paymentStatus = $payment AND s.regionCode IN $areas RETURN o.id AS orderId, o.orderNo AS orderNo, s.name AS supplierName, o.amountFen AS amountFen ORDER BY amountFen DESC, orderId ASC LIMIT $cap",
+        "params": {
+          "tenant": "demo",
+          "dept": "D1",
+          "from": "2025-01-01",
+          "to": "2026-01-01",
+          "minFen": 100000000,
+          "approval": "APPROVED",
+          "payment": "UNPAID",
+          "areas": [
+            "BJ",
+            "SH"
+          ],
+          "cap": 101
+        }
+      }
+    },
+    "answer": {
+      "status": "COMPLETE",
+      "route": "L2",
+      "scope": "本部门",
+      "grain": "orderId",
+      "count": 2,
+      "period": {
+        "start": "2025-01-01",
+        "endExclusive": "2026-01-01"
+      },
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "id": "REGION_NODE",
+        "missing": [],
+        "usable": false
+      },
+      {
+        "id": "REGION_FIELD",
+        "missing": [],
+        "usable": true
+      }
+    ],
+    "accepted": [
+      "REGION_FIELD"
+    ],
+    "gold": {
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GT",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "DESC",
+          "orderId ASC"
+        ]
+      },
+      "common": {
+        "entities": [
+          "PurchaseOrder",
+          "Supplier"
+        ],
+        "attributes": [
+          "PurchaseOrder.id",
+          "PurchaseOrder.orderNo",
+          "PurchaseOrder.createdDay",
+          "PurchaseOrder.amountFen",
+          "PurchaseOrder.approvalStatus",
+          "PurchaseOrder.paymentStatus",
+          "Supplier.name"
+        ],
+        "edges": [
+          "PurchaseOrder>BELONGS_TO>Supplier:1"
+        ],
+        "values": [
+          "PurchaseOrder.approvalStatus=APPROVED",
+          "PurchaseOrder.paymentStatus=UNPAID"
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "REGION_FIELD",
+          "entities": [],
+          "attributes": [
+            "Supplier.regionCode"
+          ],
+          "edges": [],
+          "values": [
+            "Supplier.regionCode=SH",
+            "Supplier.regionCode=BJ"
+          ]
+        },
+        {
+          "id": "REGION_NODE",
+          "entities": [
+            "Region"
+          ],
+          "attributes": [
+            "Region.code"
+          ],
+          "edges": [
+            "Supplier>LOCATED_IN>Region:1"
+          ],
+          "values": [
+            "Region.code=SH",
+            "Region.code=BJ"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    }
+  },
+  {
+    "q": "查询去年采购金额不低于100万元，已审批但尚未付款，且供应商所属地区为上海或北京的采购订单，返回订单编号、供应商名称和采购金额，按金额升序排列",
+    "pool": {
+      "entities": [
+        "Contract",
+        "PurchaseOrder",
+        "Supplier",
+        "Region",
+        "Payment"
+      ],
+      "attributes": [
+        "Contract.amount",
+        "PurchaseOrder.id",
+        "PurchaseOrder.orderNo",
+        "PurchaseOrder.createdDay",
+        "PurchaseOrder.amountFen",
+        "PurchaseOrder.approvalStatus",
+        "PurchaseOrder.paymentStatus",
+        "Supplier.name",
+        "Supplier.regionCode",
+        "Region.code"
+      ],
+      "edges": [
+        "PurchaseOrder>BELONGS_TO>Supplier:1",
+        "Supplier>LOCATED_IN>Region:1",
+        "Supplier>BELONGS_TO>PurchaseOrder:1"
+      ],
+      "values": [
+        "PurchaseOrder.approvalStatus=APPROVED",
+        "PurchaseOrder.paymentStatus=UNPAID",
+        "Supplier.regionCode=SH",
+        "Supplier.regionCode=BJ",
+        "Region.code=SH",
+        "Region.code=BJ"
+      ]
+    },
+    "reads": 1,
+    "request": {
+      "status": "LOOKUP",
+      "scope": "[\"demo\",\"U1\",\"D1\",\"R\",\"t\",1,\"po.v1\",\"s\",\"Asia/Shanghai\",\"2026-12-24\",1798077600000]",
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GE",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "ASC",
+          "orderId ASC"
+        ]
+      }
+    },
+    "job": {
+      "status": "READ",
+      "route": "L2",
+      "version": "order.region.v1",
+      "scope": "[\"demo\",\"U1\",\"D1\",\"R\",\"t\",1,\"po.v1\",\"s\",\"Asia/Shanghai\",\"2026-12-24\",1798077600000]",
+      "snapshot": "S",
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GE",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "ASC",
+          "orderId ASC"
+        ]
+      },
+      "checks": [
+        {
+          "id": "REGION_NODE",
+          "missing": [],
+          "usable": true
+        },
+        {
+          "id": "REGION_FIELD",
+          "missing": [],
+          "usable": true
+        }
+      ],
+      "graph": {
+        "entities": [
+          "PurchaseOrder",
+          "Supplier"
+        ],
+        "attributes": [
+          "PurchaseOrder.id",
+          "PurchaseOrder.orderNo",
+          "PurchaseOrder.createdDay",
+          "PurchaseOrder.amountFen",
+          "PurchaseOrder.approvalStatus",
+          "PurchaseOrder.paymentStatus",
+          "Supplier.name",
+          "Supplier.regionCode"
+        ],
+        "edges": [
+          "PurchaseOrder>BELONGS_TO>Supplier:1"
+        ],
+        "values": [
+          "PurchaseOrder.approvalStatus=APPROVED",
+          "PurchaseOrder.paymentStatus=UNPAID",
+          "Supplier.regionCode=BJ",
+          "Supplier.regionCode=SH"
+        ]
+      },
+      "path": "REGION_FIELD",
+      "cap": "po.area.field.v1",
+      "statement": {
+        "text": "MATCH (o:PurchaseOrder)-[:BELONGS_TO]->(s:Supplier) WHERE o.tenantId = $tenant AND o.departmentId = $dept AND s.tenantId = $tenant AND o.createdDay >= $from AND o.createdDay < $to AND o.amountFen >= $minFen AND o.approvalStatus = $approval AND o.paymentStatus = $payment AND s.regionCode IN $areas RETURN o.id AS orderId, o.orderNo AS orderNo, s.name AS supplierName, o.amountFen AS amountFen ORDER BY amountFen ASC, orderId ASC LIMIT $cap",
+        "params": {
+          "tenant": "demo",
+          "dept": "D1",
+          "from": "2025-01-01",
+          "to": "2026-01-01",
+          "minFen": 100000000,
+          "approval": "APPROVED",
+          "payment": "UNPAID",
+          "areas": [
+            "BJ",
+            "SH"
+          ],
+          "cap": 101
+        }
+      }
+    },
+    "answer": {
+      "status": "COMPLETE",
+      "route": "L2",
+      "scope": "本部门",
+      "grain": "orderId",
+      "count": 3,
+      "period": {
+        "start": "2025-01-01",
+        "endExclusive": "2026-01-01"
+      },
+      "rows": [
+        {
+          "orderNo": "PO-C",
+          "supplierName": "甲",
+          "amountCny": "1000000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        },
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "id": "REGION_NODE",
+        "missing": [],
+        "usable": true
+      },
+      {
+        "id": "REGION_FIELD",
+        "missing": [],
+        "usable": true
+      }
+    ],
+    "accepted": [
+      "REGION_FIELD",
+      "REGION_NODE"
+    ],
+    "gold": {
+      "ir": {
+        "root": "PurchaseOrder",
+        "grain": "orderId",
+        "scope": "department",
+        "logic": "AND",
+        "createdDay": {
+          "start": "2025-01-01",
+          "endExclusive": "2026-01-01"
+        },
+        "amount": {
+          "op": "GE",
+          "fen": 100000000
+        },
+        "approval": "APPROVED",
+        "payment": "UNPAID",
+        "role": "orderSupplier",
+        "areaIn": [
+          "BJ",
+          "SH"
+        ],
+        "select": [
+          "orderNo",
+          "supplierName",
+          "amountFen"
+        ],
+        "order": [
+          "amountFen",
+          "ASC",
+          "orderId ASC"
+        ]
+      },
+      "common": {
+        "entities": [
+          "PurchaseOrder",
+          "Supplier"
+        ],
+        "attributes": [
+          "PurchaseOrder.id",
+          "PurchaseOrder.orderNo",
+          "PurchaseOrder.createdDay",
+          "PurchaseOrder.amountFen",
+          "PurchaseOrder.approvalStatus",
+          "PurchaseOrder.paymentStatus",
+          "Supplier.name"
+        ],
+        "edges": [
+          "PurchaseOrder>BELONGS_TO>Supplier:1"
+        ],
+        "values": [
+          "PurchaseOrder.approvalStatus=APPROVED",
+          "PurchaseOrder.paymentStatus=UNPAID"
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "REGION_FIELD",
+          "entities": [],
+          "attributes": [
+            "Supplier.regionCode"
+          ],
+          "edges": [],
+          "values": [
+            "Supplier.regionCode=SH",
+            "Supplier.regionCode=BJ"
+          ]
+        },
+        {
+          "id": "REGION_NODE",
+          "entities": [
+            "Region"
+          ],
+          "attributes": [
+            "Region.code"
+          ],
+          "edges": [
+            "Supplier>LOCATED_IN>Region:1"
+          ],
+          "values": [
+            "Region.code=SH",
+            "Region.code=BJ"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "orderNo": "PO-C",
+          "supplierName": "甲",
+          "amountCny": "1000000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        },
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        }
+      ]
+    }
+  }
+]

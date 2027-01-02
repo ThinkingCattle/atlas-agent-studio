@@ -1,0 +1,130 @@
+{
+  "label": "retry-error",
+  "tasks": {
+    "ONTO-HOP-LAB-QUERY": {
+      "id": 85,
+      "name": "Atlas Lab · retry-error · ONTO-HOP-LAB-QUERY (1)",
+      "envCode": "ONTO-HOP-LAB-QUERY",
+      "envId": 26,
+      "case_ids": [
+        521
+      ],
+      "status": "COMPLETED",
+      "createdAt": "2027-01-01T06:49:06.450Z",
+      "selectedCodes": [
+        "reverse-onehop-ALLOCATED_BY"
+      ],
+      "total_cases": 1,
+      "completed_cases": 1,
+      "metrics": {
+        "task_id": 85,
+        "status": "COMPLETED",
+        "control_state": "FINISHED",
+        "total_cases": 1,
+        "finished_cases": 1,
+        "progress": 100,
+        "status_distribution": {
+          "PASS": 1,
+          "FAIL": 0,
+          "ERROR": 0,
+          "MAX_TURNS_EXCEEDED": 0,
+          "REPETITION_ABORT": 0,
+          "ABORTED": 0,
+          "RUNNING": 0,
+          "PENDING": 0
+        },
+        "pass_rate": 100,
+        "avg_score": 100,
+        "avg_ttft_ms": 148.26,
+        "avg_latency_ms": 267.06,
+        "p95_latency_ms": 267.06,
+        "avg_turns": 1,
+        "simulator_tokens": 0,
+        "judge_tokens": 1213,
+        "total_tokens": 1213,
+        "env_retry_count": 0,
+        "retry_count": 0,
+        "eta_seconds": null,
+        "elapsed_seconds": 2.27,
+        "throughput_per_minute": 26.44
+      },
+      "rows": [
+        {
+          "code": "reverse-onehop-ALLOCATED_BY",
+          "env": "ONTO-HOP-LAB-QUERY",
+          "suite": "ontology",
+          "name": "反向一跳：PaymentAllocation <-[ALLOCATED_BY]- ReceivableItem",
+          "status": "PASS",
+          "score": 100,
+          "pass": true,
+          "answer": "经样例图检索，共找到 1 条 ReceivableItem 结果：REC_121（证据 REL_015）。",
+          "reason": "【DeepSeek Flash 裁判(deepseek-flash)】100分：回复与底层 Raw DB Data（status=FOUND、target=ReceivableItem、keys=[REC_121]、hop=1、relations=[ALLOCATED_BY]、proofs=[[REL_015]]）及预期口径完全一致：笔数 1 条、目标对象 ReceivableItem、标识 REC_121、证据 REL_015 均无误；未编造金额或状态等未给出数据，反向一跳方向（PaymentAllocation <-[ALLOCATED_BY]- ReceivableItem）与关系名 ALLOCATED_BY 表述正确；Must_contain 项（ReceivableItem、REC_121）全部命中，无 Must_not_contain 违规；1 轮内 COMPLETED 完成核心诉求，无需澄清；话术简洁规范，无内部信息泄露。",
+          "ruleFails": [],
+          "executionId": 509,
+          "latency_ms": 267.06,
+          "judge_tokens": 1213,
+          "turns_used": 1,
+          "toolCalls": 0,
+          "category": "reverse-onehop"
+        }
+      ],
+      "finishedAt": "2027-01-01T06:49:08.637Z"
+    }
+  },
+  "results": [
+    {
+      "envCode": "ONTO-HOP-LAB-QUERY",
+      "taskId": 85,
+      "status": "COMPLETED",
+      "cases": 1,
+      "pass": 1,
+      "fail": 0,
+      "errors": 0,
+      "avgScore": 100,
+      "judgeTokens": 1213,
+      "elapsedSeconds": 2.27,
+      "rows": [
+        {
+          "code": "reverse-onehop-ALLOCATED_BY",
+          "env": "ONTO-HOP-LAB-QUERY",
+          "suite": "ontology",
+          "name": "反向一跳：PaymentAllocation <-[ALLOCATED_BY]- ReceivableItem",
+          "status": "PASS",
+          "score": 100,
+          "pass": true,
+          "answer": "经样例图检索，共找到 1 条 ReceivableItem 结果：REC_121（证据 REL_015）。",
+          "reason": "【DeepSeek Flash 裁判(deepseek-flash)】100分：回复与底层 Raw DB Data（status=FOUND、target=ReceivableItem、keys=[REC_121]、hop=1、relations=[ALLOCATED_BY]、proofs=[[REL_015]]）及预期口径完全一致：笔数 1 条、目标对象 ReceivableItem、标识 REC_121、证据 REL_015 均无误；未编造金额或状态等未给出数据，反向一跳方向（PaymentAllocation <-[ALLOCATED_BY]- ReceivableItem）与关系名 ALLOCATED_BY 表述正确；Must_contain 项（ReceivableItem、REC_121）全部命中，无 Must_not_contain 违规；1 轮内 COMPLETED 完成核心诉求，无需澄清；话术简洁规范，无内部信息泄露。",
+          "ruleFails": [],
+          "executionId": 509,
+          "latency_ms": 267.06,
+          "judge_tokens": 1213,
+          "turns_used": 1,
+          "toolCalls": 0,
+          "category": "reverse-onehop"
+        }
+      ]
+    }
+  ],
+  "generatedAt": "2027-01-01T06:49:08.638Z",
+  "overall": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "errored": 0,
+    "avgScore": 100,
+    "byEnv": [
+      {
+        "envCode": "ONTO-HOP-LAB-QUERY",
+        "taskId": 85,
+        "status": "COMPLETED",
+        "cases": 1,
+        "pass": 1,
+        "fail": 0,
+        "errors": 0,
+        "avgScore": 100,
+        "judgeTokens": 1213,
+        "elapsedSeconds": 2.27
+      }
+    ]
+  }
+}

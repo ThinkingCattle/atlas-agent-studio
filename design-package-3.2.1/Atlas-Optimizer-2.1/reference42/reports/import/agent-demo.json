@@ -1,0 +1,54 @@
+{
+  "source": "recorded proposal, no LLM",
+  "loaded": [
+    "plan",
+    "payables"
+  ],
+  "proposal": {
+    "query": "还有多少钱没付，同时未结清结算单有几笔",
+    "mode": "separate",
+    "goals": [
+      {
+        "quote": "还有多少钱没付",
+        "cap": "open.total"
+      },
+      {
+        "quote": "未结清结算单有几笔",
+        "cap": "open.count"
+      }
+    ]
+  },
+  "reads": [
+    "approved.v1",
+    "netPayments.v1"
+  ],
+  "result": {
+    "status": "COMPLETE",
+    "mode": "separate",
+    "items": [
+      {
+        "cap": "open.total",
+        "answer": {
+          "status": "COMPLETE",
+          "scope": "本部门",
+          "asOf": 1798077600000,
+          "metric": "openBalance",
+          "route": "L3",
+          "currency": "CNY",
+          "amount": "1600.00"
+        }
+      },
+      {
+        "cap": "open.count",
+        "answer": {
+          "status": "COMPLETE",
+          "scope": "本部门",
+          "asOf": 1798077600000,
+          "metric": "openCount",
+          "route": "L3",
+          "count": 2
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "target": "AtlasParallel/EnterpriseRecall",
+  "revision": "a43c979b27e84cc0a6fc711c9d3b8392511284959d1ca8c6c1d0e440e0b27957",
+  "question": "What did November set us back altogether?",
+  "output": {
+    "status": "REVIEW",
+    "code": "GROUNDING_REVIEW",
+    "message": "The requested measure needs verification."
+  },
+  "trace": {
+    "lanes": [
+      "aliases",
+      "bm25",
+      "vector",
+      "ontology",
+      "history"
+    ],
+    "shortlist": [
+      "refund",
+      "wait",
+      "write",
+      "latefee",
+      "adjust",
+      "paid",
+      "transfer",
+      "open"
+    ],
+    "rank": {
+      "bucket": 2,
+      "margin": 0.41747,
+      "n": 20,
+      "correct": 20,
+      "smoothed": 0.9545454545454546,
+      "lowSupport": true,
+      "recommendation": "CHECK"
+    },
+    "plan": {
+      "measure": "write",
+      "operation": "value",
+      "month": "2026-11"
+    },
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 251,
+      "total_tokens": 281
+    },
+    "returnedModel": "qwen3-4b-instruct-2507",
+    "modelMs": 26267,
+    "requestDigest": "23349cb797dff16c7e2d6357a98ea9f75b9878c255ca4a631c9c17f04a4cfa82"
+  },
+  "studioMs": 26544,
+  "events": [
+    {
+      "type": "turn",
+      "name": "open"
+    },
+    {
+      "type": "resolve",
+      "name": "GROUNDING_REVIEW"
+    },
+    {
+      "type": "terminal",
+      "name": "REVIEW"
+    },
+    {
+      "type": "turn",
+      "name": "REVIEW"
+    }
+  ]
+}

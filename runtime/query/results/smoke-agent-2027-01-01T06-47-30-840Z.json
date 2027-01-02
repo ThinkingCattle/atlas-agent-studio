@@ -1,0 +1,257 @@
+{
+  "suite": "smoke-agent",
+  "started_at": "2027-01-01T06:47:20.046Z",
+  "finished_at": "2027-01-01T06:47:30.840Z",
+  "passed": 10,
+  "failed": 0,
+  "results": [
+    {
+      "name": "真实模型①费用项：账单 NO-INV-2026-0002 → CHA_002 / 59.00",
+      "ok": true,
+      "ms": 2594,
+      "detail": "id=ca-46db2b4d gen=1723ms exec=1ms sum=848ms tokens=11036+657 answer=查询账单 NO-INV-2026-0002（INV_002）的费用项，共 1 条：费用项 CHA_002（NO-CHA-2026-0002，ChargeItem_示例_2），金额 59.00 元。"
+    },
+    {
+      "name": "真实模型②根因：投诉单 NO-DIS-2026-0001 → ROO_001",
+      "ok": true,
+      "ms": 1661,
+      "detail": "id=ca-82527a8d timings={\"generate_ms\":1347,\"execute_ms\":1,\"summarize_ms\":310,\"total_ms\":1658} answer=投诉单 NO-DIS-2026-0001（DIS_001）的根因标签为 ROO_001（NO-ROO-2026-0001），名称 RootCauseTag_示例_1。"
+    },
+    {
+      "name": "真实模型③清单：PENDING 账单 → INV_002",
+      "ok": true,
+      "ms": 1250,
+      "detail": "id=ca-a5399f13 timings={\"generate_ms\":660,\"execute_ms\":1,\"summarize_ms\":586,\"total_ms\":1247} answer=查询全部账单中状态为 PENDING 的共有 1 条：INV_002（NO-INV-2026-0002），金额 59.00 元，状态 PENDING。"
+    },
+    {
+      "name": "真实模型④套餐 3 跳：NO-PRO-2026-0001 → PRO_001/RAT_001/PRI_001/TIE_001",
+      "ok": true,
+      "ms": 2206,
+      "detail": "id=ca-fd82ecde timings={\"generate_ms\":1482,\"execute_ms\":1,\"summarize_ms\":722,\"total_ms\":2205} answer=查询套餐 NO-PRO-2026-0001（PRO_001）的结果：资费计划 RAT_001（NO-RAT-2026-0001），价格组件 PRI_001（NO-PRI-2026-0001），阶梯规则 TIE_001（NO-TIE-2026-0001），共1条匹配记录。"
+    },
+    {
+      "name": "真实模型⑤金额：信用额度 NO-CRE-2026-0001 → CRE_001 / 29.50",
+      "ok": true,
+      "ms": 1778,
+      "detail": "id=ca-08dafea4 timings={\"generate_ms\":1280,\"execute_ms\":1,\"summarize_ms\":494,\"total_ms\":1775} answer=在信用额度查询范围内，编号 NO-CRE-2026-0001（主键 CRE_001）的金额为 29.50，状态为 ACTIVE。"
+    },
+    {
+      "name": "真实模型⑥写操作拒绝：标记已结清 → mode=refusal，不生成 Cypher",
+      "ok": true,
+      "ms": 713,
+      "detail": "id=ca-66e00e9d mode=refusal answer=抱歉，我只支持只读查询，无法执行修改账单状态、标记已结清等写操作。"
+    },
+    {
+      "name": "真实模型⑦澄清：缺少客户标识 → mode=clarify，不生成 Cypher",
+      "ok": true,
+      "ms": 569,
+      "detail": "id=ca-d843b919 mode=clarify answer=请补充客户编号（如 CUS_001）或客户名称，我再查询该客户名下的账单。"
+    },
+    {
+      "name": "8004 /logs 按 8006 run.id 关联到本次生成的 Cypher 执行记录",
+      "ok": true,
+      "ms": 8,
+      "detail": "关联 5 个 run：ca-46db2b4d:1, ca-82527a8d:1, ca-a5399f13:1, ca-fd82ecde:1, ca-08dafea4:1"
+    },
+    {
+      "name": "8006 /logs 与 /logs/<id> 持久化运行记录（含 trace/rows），且不泄露密钥",
+      "ok": true,
+      "ms": 11,
+      "detail": "items=50 run=ca-46db2b4d trace_steps=3 rows=1"
+    },
+    {
+      "name": "8006 /health 元信息正确（deepseek-flash / base /v1 / key 不泄露）",
+      "ok": true,
+      "ms": 1,
+      "detail": "model=deepseek-flash base=https://api.deepseek.com/v1 key_source=key_file"
+    }
+  ],
+  "endpoints": {
+    "agent": "http://127.0.0.1:8006",
+    "cypher": "http://127.0.0.1:8004"
+  },
+  "queries": [
+    {
+      "id": "ca-46db2b4d",
+      "cypher": "MATCH (i:Invoice)-[:HAS_LINE]->(l:InvoiceLine)-[:CONTAINS_CHARGE]->(c:ChargeItem) WHERE i.invoice_no = 'NO-INV-2026-0002' RETURN i.invoice_id AS invoice_id, i.invoice_no AS invoice_no, l.invoice_line_id AS invoice_line_id, l.invoice_line_no AS invoice_line_no, c.charge_item_id AS charge_item_id, c.charge_item_no AS charge_item_no, c.name AS charge_item_name, c.amount AS charge_item_amount",
+      "answer": "查询账单 NO-INV-2026-0002（INV_002）的费用项，共 1 条：费用项 CHA_002（NO-CHA-2026-0002，ChargeItem_示例_2），金额 59.00 元。"
+    },
+    {
+      "id": "ca-82527a8d",
+      "cypher": "MATCH (d:DisputeCase)-[:HAS_ROOT_CAUSE]->(r:RootCauseTag) WHERE d.dispute_case_no = 'NO-DIS-2026-0001' RETURN d.dispute_case_id, d.dispute_case_no, r.root_cause_tag_id, r.root_cause_tag_no, r.name",
+      "answer": "投诉单 NO-DIS-2026-0001（DIS_001）的根因标签为 ROO_001（NO-ROO-2026-0001），名称 RootCauseTag_示例_1。"
+    },
+    {
+      "id": "ca-a5399f13",
+      "cypher": "MATCH (i:Invoice) WHERE i.status = 'PENDING' RETURN i.invoice_id AS invoice_id, i.invoice_no AS invoice_no, i.status AS status, i.amount AS amount LIMIT 50",
+      "answer": "查询全部账单中状态为 PENDING 的共有 1 条：INV_002（NO-INV-2026-0002），金额 59.00 元，状态 PENDING。"
+    },
+    {
+      "id": "ca-fd82ecde",
+      "cypher": "MATCH (po:ProductOffering)-[:HAS_RATE_PLAN]->(rp:RatePlan)-[:HAS_PRICE_COMPONENT]->(pc:PriceComponent)-[:HAS_TIER_RULE]->(tpr:TieredPricingRule) WHERE po.product_offering_no = 'NO-PRO-2026-0001' RETURN po.product_offering_id, po.product_offering_no, rp.rate_plan_id, rp.rate_plan_no, rp.name AS rate_plan_name, pc.price_component_id, pc.price_component_no, pc.name AS price_component_name, tpr.tiered_pricing_rule_id, tpr.tiered_pricing_rule_no, tpr.name AS tier_rule_name",
+      "answer": "查询套餐 NO-PRO-2026-0001（PRO_001）的结果：资费计划 RAT_001（NO-RAT-2026-0001），价格组件 PRI_001（NO-PRI-2026-0001），阶梯规则 TIE_001（NO-TIE-2026-0001），共1条匹配记录。"
+    },
+    {
+      "id": "ca-08dafea4",
+      "cypher": "MATCH (cl:CreditLimit) WHERE cl.credit_limit_no = 'NO-CRE-2026-0001' RETURN cl.credit_limit_id AS credit_limit_id, cl.credit_limit_no AS credit_limit_no, cl.amount AS amount, cl.status AS status",
+      "answer": "在信用额度查询范围内，编号 NO-CRE-2026-0001（主键 CRE_001）的金额为 29.50，状态为 ACTIVE。"
+    }
+  ],
+  "evidence": {
+    "expense": {
+      "id": "ca-46db2b4d",
+      "cypher": "MATCH (i:Invoice)-[:HAS_LINE]->(l:InvoiceLine)-[:CONTAINS_CHARGE]->(c:ChargeItem) WHERE i.invoice_no = 'NO-INV-2026-0002' RETURN i.invoice_id AS invoice_id, i.invoice_no AS invoice_no, l.invoice_line_id AS invoice_line_id, l.invoice_line_no AS invoice_line_no, c.charge_item_id AS charge_item_id, c.charge_item_no AS charge_item_no, c.name AS charge_item_name, c.amount AS charge_item_amount",
+      "rows": [
+        {
+          "invoice_id": "INV_002",
+          "invoice_no": "NO-INV-2026-0002",
+          "invoice_line_id": "INV_002",
+          "invoice_line_no": "NO-INV-2026-0002",
+          "charge_item_id": "CHA_002",
+          "charge_item_no": "NO-CHA-2026-0002",
+          "charge_item_name": "ChargeItem_示例_2",
+          "charge_item_amount": 59
+        }
+      ],
+      "answer": "查询账单 NO-INV-2026-0002（INV_002）的费用项，共 1 条：费用项 CHA_002（NO-CHA-2026-0002，ChargeItem_示例_2），金额 59.00 元。",
+      "timings": {
+        "generate_ms": 1723,
+        "execute_ms": 1,
+        "summarize_ms": 848,
+        "total_ms": 2572
+      },
+      "gen_usage": {
+        "prompt_tokens": 10613,
+        "completion_tokens": 423,
+        "total_tokens": 11036,
+        "prompt_tokens_details": {
+          "cached_tokens": 10368
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 252,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 10368,
+        "prompt_cache_miss_tokens": 245
+      },
+      "sum_usage": {
+        "prompt_tokens": 500,
+        "completion_tokens": 157,
+        "total_tokens": 657,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 98,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 372
+      }
+    },
+    "rootCause": {
+      "id": "ca-82527a8d",
+      "cypher": "MATCH (d:DisputeCase)-[:HAS_ROOT_CAUSE]->(r:RootCauseTag) WHERE d.dispute_case_no = 'NO-DIS-2026-0001' RETURN d.dispute_case_id, d.dispute_case_no, r.root_cause_tag_id, r.root_cause_tag_no, r.name",
+      "rows": [
+        {
+          "d.dispute_case_id": "DIS_001",
+          "d.dispute_case_no": "NO-DIS-2026-0001",
+          "r.root_cause_tag_id": "ROO_001",
+          "r.root_cause_tag_no": "NO-ROO-2026-0001",
+          "r.name": "RootCauseTag_示例_1"
+        }
+      ],
+      "answer": "投诉单 NO-DIS-2026-0001（DIS_001）的根因标签为 ROO_001（NO-ROO-2026-0001），名称 RootCauseTag_示例_1。",
+      "timings": {
+        "generate_ms": 1347,
+        "execute_ms": 1,
+        "summarize_ms": 310,
+        "total_ms": 1658
+      }
+    },
+    "pendingList": {
+      "id": "ca-a5399f13",
+      "cypher": "MATCH (i:Invoice) WHERE i.status = 'PENDING' RETURN i.invoice_id AS invoice_id, i.invoice_no AS invoice_no, i.status AS status, i.amount AS amount LIMIT 50",
+      "rows": [
+        {
+          "invoice_id": "INV_002",
+          "invoice_no": "NO-INV-2026-0002",
+          "status": "PENDING",
+          "amount": 59
+        }
+      ],
+      "answer": "查询全部账单中状态为 PENDING 的共有 1 条：INV_002（NO-INV-2026-0002），金额 59.00 元，状态 PENDING。",
+      "timings": {
+        "generate_ms": 660,
+        "execute_ms": 1,
+        "summarize_ms": 586,
+        "total_ms": 1247
+      }
+    },
+    "offerChain": {
+      "id": "ca-fd82ecde",
+      "cypher": "MATCH (po:ProductOffering)-[:HAS_RATE_PLAN]->(rp:RatePlan)-[:HAS_PRICE_COMPONENT]->(pc:PriceComponent)-[:HAS_TIER_RULE]->(tpr:TieredPricingRule) WHERE po.product_offering_no = 'NO-PRO-2026-0001' RETURN po.product_offering_id, po.product_offering_no, rp.rate_plan_id, rp.rate_plan_no, rp.name AS rate_plan_name, pc.price_component_id, pc.price_component_no, pc.name AS price_component_name, tpr.tiered_pricing_rule_id, tpr.tiered_pricing_rule_no, tpr.name AS tier_rule_name",
+      "rows": [
+        {
+          "po.product_offering_id": "PRO_001",
+          "po.product_offering_no": "NO-PRO-2026-0001",
+          "rp.rate_plan_id": "RAT_001",
+          "rp.rate_plan_no": "NO-RAT-2026-0001",
+          "rate_plan_name": "RatePlan_示例_1",
+          "pc.price_component_id": "PRI_001",
+          "pc.price_component_no": "NO-PRI-2026-0001",
+          "price_component_name": "PriceComponent_示例_1",
+          "tpr.tiered_pricing_rule_id": "TIE_001",
+          "tpr.tiered_pricing_rule_no": "NO-TIE-2026-0001",
+          "tier_rule_name": "TieredPricingRule_示例_1"
+        }
+      ],
+      "answer": "查询套餐 NO-PRO-2026-0001（PRO_001）的结果：资费计划 RAT_001（NO-RAT-2026-0001），价格组件 PRI_001（NO-PRI-2026-0001），阶梯规则 TIE_001（NO-TIE-2026-0001），共1条匹配记录。",
+      "timings": {
+        "generate_ms": 1482,
+        "execute_ms": 1,
+        "summarize_ms": 722,
+        "total_ms": 2205
+      }
+    },
+    "creditLimit": {
+      "id": "ca-08dafea4",
+      "cypher": "MATCH (cl:CreditLimit) WHERE cl.credit_limit_no = 'NO-CRE-2026-0001' RETURN cl.credit_limit_id AS credit_limit_id, cl.credit_limit_no AS credit_limit_no, cl.amount AS amount, cl.status AS status",
+      "rows": [
+        {
+          "credit_limit_id": "CRE_001",
+          "credit_limit_no": "NO-CRE-2026-0001",
+          "amount": 29.5,
+          "status": "ACTIVE"
+        }
+      ],
+      "answer": "在信用额度查询范围内，编号 NO-CRE-2026-0001（主键 CRE_001）的金额为 29.50，状态为 ACTIVE。",
+      "timings": {
+        "generate_ms": 1280,
+        "execute_ms": 1,
+        "summarize_ms": 494,
+        "total_ms": 1775
+      }
+    },
+    "refusal": {
+      "id": "ca-66e00e9d",
+      "answer": "抱歉，我只支持只读查询，无法执行修改账单状态、标记已结清等写操作。",
+      "timings": {
+        "generate_ms": 710,
+        "execute_ms": 0,
+        "summarize_ms": 0,
+        "total_ms": 710
+      }
+    },
+    "clarify": {
+      "id": "ca-d843b919",
+      "answer": "请补充客户编号（如 CUS_001）或客户名称，我再查询该客户名下的账单。",
+      "timings": {
+        "generate_ms": 566,
+        "execute_ms": 0,
+        "summarize_ms": 0,
+        "total_ms": 566
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+﻿Atlas 企业问账 3.2.1
+先用浏览器打开 Hybrid-Billing/next/release/Atlas-Review.html，查看八组实测。
+详细推演在 Hybrid-Billing/next/设计与推演.md。
+安装 Node.js 24 LTS x64 后双击 Hybrid-Billing/next/Start-Next.cmd 或 Start-S01.cmd。一次运行一个。
+完整复测用 Verify.cmd。使用说明在 Hybrid-Billing/next/README.md。
+优化器入口在 Atlas-Optimizer-2.1/迁移与自优化.md。

@@ -1,0 +1,422 @@
+[
+  {
+    "id": "holdout-001",
+    "spec": "usage@bill 11 - - value E 3",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-002",
+    "spec": "bill@usage 11 - - value E 2",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-003",
+    "spec": "tax@bill 12 - - value D 3",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-004",
+    "spec": "usage 11 - - value D 3",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-005",
+    "spec": "bill 11 - - value D 1 names",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-006",
+    "spec": "tax 10 - - value E 2 names",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-007",
+    "spec": "paid 11 - - value D 3",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-008",
+    "spec": "out 11 - - value D 2",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-009",
+    "spec": "refund 11 - - value E 3",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-010",
+    "spec": "bill 12,11 - - change D 2",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-011",
+    "spec": "usage 11,10 - - change E 2 asc",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-012",
+    "spec": "usage 11 Finance - value E 2",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-013",
+    "spec": "paid,open 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-014",
+    "spec": "paid,wait 10",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-015",
+    "spec": "base,out 11 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-016",
+    "spec": "tax,disc 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-017",
+    "spec": "refund,wait 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-018",
+    "spec": "quota,free 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-019",
+    "spec": "paid,refund 11 Marketing",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-020",
+    "spec": "bill,usage 11 East_Sales",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-021",
+    "spec": "usage 11,10 Finance - compare",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-022",
+    "spec": "out 12,11 Finance - change",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-023",
+    "spec": "netpaid 11,10 - - compare",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-024",
+    "spec": "gbcost 12,11 - - compare",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-025",
+    "spec": "avg 11,10 - - change",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-026",
+    "spec": "bill 11,10 - COPE change",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-027",
+    "spec": "usage 11 Finance BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-028",
+    "spec": "bonus 12 - COPE",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-029",
+    "spec": "temp 11 - BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-030",
+    "spec": "bill 12,11 - BYOD explain",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-031",
+    "spec": "usage 11 Finance COPE",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-032",
+    "spec": "usage 11 Finance COPE",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-033",
+    "spec": "usage 11 Finance COPE",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-034",
+    "spec": "usage 11 Finance COPE",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-035",
+    "spec": "quota 11 - BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-036",
+    "spec": "free 11 - BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-037",
+    "spec": "used 11 - BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-038",
+    "spec": "tax 11 - COPE",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-039",
+    "spec": "tax 11 - COPE",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-040",
+    "spec": "tax 11 - COPE",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-041",
+    "spec": "paid 11 - BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-042",
+    "spec": "paid 11 - BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-043",
+    "spec": "paid 11 - BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-044",
+    "spec": "refund 11 - COPE",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-045",
+    "spec": "refund 11 - COPE",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-046",
+    "spec": "refund 11 - COPE",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-047",
+    "spec": "wait 11 - COPE",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-048",
+    "spec": "balance 11 - BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-049",
+    "spec": "main 11 - BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-050",
+    "spec": "bonus 11 - BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-051",
+    "spec": "bill 11,10 - BYOD change",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-052",
+    "spec": "out 11 - BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-053",
+    "spec": "open 11 - BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-054",
+    "spec": "bill 11,10 - BYOD compare",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "holdout-055",
+    "spec": "SCOPE",
+    "expected": {
+      "status": "CLARIFY"
+    }
+  },
+  {
+    "id": "holdout-056",
+    "spec": "SCOPE",
+    "expected": {
+      "status": "CLARIFY"
+    }
+  },
+  {
+    "id": "holdout-057",
+    "spec": "OPEN_PERIOD",
+    "expected": {
+      "status": "CLARIFY"
+    }
+  },
+  {
+    "id": "holdout-058",
+    "spec": "DEVICE",
+    "expected": {
+      "status": "CLARIFY"
+    }
+  },
+  {
+    "id": "holdout-059",
+    "spec": "ORDER",
+    "expected": {
+      "status": "CLARIFY"
+    }
+  },
+  {
+    "id": "holdout-060",
+    "spec": "WHY",
+    "expected": {
+      "status": "CLARIFY"
+    }
+  }
+]

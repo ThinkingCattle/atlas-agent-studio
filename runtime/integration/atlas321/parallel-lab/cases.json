@@ -1,0 +1,300 @@
+{
+  "generatedAt": "2027-01-02T09:07:08.797Z",
+  "project": {
+    "id": 7,
+    "code": "atlas-studio-qa"
+  },
+  "judge": {
+    "id": 10,
+    "code": "DEEPSEEK-FLASH-JUDGE",
+    "model": "deepseek-flash"
+  },
+  "environment": {
+    "id": 33,
+    "code": "ATLAS_b88f776a0a885e3c",
+    "target": "AtlasParallel/EnterpriseRecall",
+    "revision": "7073cbf6d17cce72a3a4ef97632c0924531f0843afcfab66540758dfc77d4280",
+    "engine": "quickjs",
+    "role": "finance"
+  },
+  "cases": [
+    {
+      "id": 596,
+      "code": "PARALLEL-DS-01",
+      "envId": 33,
+      "action": "existing",
+      "expected_plan": {
+        "measure": "bill",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_answer": "Company · 2026-11 | Bill 7688.88 CNY",
+      "expected_rules": {
+        "must_contain": [
+          "7688.88"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ],
+        "amounts": [],
+        "counts": [],
+        "dates": []
+      }
+    },
+    {
+      "id": 597,
+      "code": "PARALLEL-DS-02",
+      "envId": 33,
+      "action": "existing",
+      "expected_plan": {
+        "measure": "out",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_answer": "Company · 2026-11 | Overage 3682.02 CNY",
+      "expected_rules": {
+        "must_contain": [
+          "3682.02"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ],
+        "amounts": [],
+        "counts": [],
+        "dates": []
+      }
+    },
+    {
+      "id": 598,
+      "code": "PARALLEL-DS-03",
+      "envId": 33,
+      "action": "existing",
+      "expected_plan": {
+        "measure": "tax",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_answer": "Company · 2026-11 | Tax 435.36 CNY",
+      "expected_rules": {
+        "must_contain": [
+          "435.36"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ],
+        "amounts": [],
+        "counts": [],
+        "dates": []
+      }
+    },
+    {
+      "id": 599,
+      "code": "PARALLEL-DS-04",
+      "envId": 33,
+      "action": "existing",
+      "expected_plan": {
+        "measure": "paid",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_answer": "Company · 2026-11 | Payments 6021.09 CNY",
+      "expected_rules": {
+        "must_contain": [
+          "6021.09"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ],
+        "amounts": [],
+        "counts": [],
+        "dates": []
+      }
+    },
+    {
+      "id": 600,
+      "code": "PARALLEL-DS-05",
+      "envId": 33,
+      "action": "existing",
+      "expected_plan": {
+        "measure": "refund",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_answer": "Company · 2026-11 | Refunds received 141.03 CNY",
+      "expected_rules": {
+        "must_contain": [
+          "141.03"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ],
+        "amounts": [],
+        "counts": [],
+        "dates": []
+      }
+    },
+    {
+      "id": 601,
+      "code": "PARALLEL-DS-06",
+      "envId": 33,
+      "action": "existing",
+      "expected_plan": {
+        "measure": "open",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_answer": "Company · 2026-11 | Outstanding 1808.82 CNY",
+      "expected_rules": {
+        "must_contain": [
+          "1808.82"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ],
+        "amounts": [],
+        "counts": [],
+        "dates": []
+      }
+    },
+    {
+      "id": 602,
+      "code": "PARALLEL-DS-07",
+      "envId": 33,
+      "action": "existing",
+      "expected_plan": {
+        "measure": "usage",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_answer": "Company · 2026-11 | Usage 1507670 MB",
+      "expected_rules": {
+        "must_contain": [
+          "1507670"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ],
+        "amounts": [],
+        "counts": [],
+        "dates": []
+      }
+    },
+    {
+      "id": 603,
+      "code": "PARALLEL-DS-08",
+      "envId": 33,
+      "action": "existing",
+      "expected_plan": {
+        "measure": "free",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_answer": "Company · 2026-11 | Allowance remaining 64091 MB",
+      "expected_rules": {
+        "must_contain": [
+          "64091"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ],
+        "amounts": [],
+        "counts": [],
+        "dates": []
+      }
+    },
+    {
+      "id": 604,
+      "code": "PARALLEL-DS-09",
+      "envId": 33,
+      "action": "existing",
+      "expected_plan": {
+        "measure": "avg",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_answer": "Company · 2026-11 | Cost per account 137.30 CNY/account",
+      "expected_rules": {
+        "must_contain": [
+          "137.30"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ],
+        "amounts": [],
+        "counts": [],
+        "dates": []
+      }
+    },
+    {
+      "id": 605,
+      "code": "PARALLEL-DS-10",
+      "envId": 33,
+      "action": "existing",
+      "expected_plan": {
+        "measure": "netpaid",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_answer": "Company · 2026-11 | Net paid 5880.06 CNY",
+      "expected_rules": {
+        "must_contain": [
+          "5880.06"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ],
+        "amounts": [],
+        "counts": [],
+        "dates": []
+      }
+    },
+    {
+      "id": 606,
+      "code": "PARALLEL-DS-11",
+      "envId": 33,
+      "action": "existing",
+      "expected_plan": {
+        "measure": "bill",
+        "operation": "explain",
+        "month": "2026-12"
+      },
+      "expected_answer": "Company · 2026-12 MTD through 18 vs 2026-11 | Bill change +501.51 CNY, Overage +473.12 CNY, Tax +28.39 CNY",
+      "expected_rules": {
+        "must_contain": [
+          "501.51",
+          "473.12",
+          "28.39"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ],
+        "amounts": [],
+        "counts": [],
+        "dates": []
+      }
+    },
+    {
+      "id": 607,
+      "code": "PARALLEL-DS-12",
+      "envId": 33,
+      "action": "existing",
+      "expected_plan": {
+        "measure": "usage",
+        "operation": "top_person",
+        "month": "2026-11"
+      },
+      "expected_answer": "Company · 2026-11 | Du Hong",
+      "expected_rules": {
+        "must_contain": [
+          "Du Hong"
+        ],
+        "must_not_contain": [
+          "CLARIFY"
+        ],
+        "amounts": [],
+        "counts": [],
+        "dates": []
+      }
+    }
+  ]
+}

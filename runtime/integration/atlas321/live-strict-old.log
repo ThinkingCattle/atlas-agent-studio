@@ -1,0 +1,19 @@
+(node:4624) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+turn 合同校验未通过 NO_RECEIPT
+U041 { status: 'ERROR', code: 'HTTP502' }
+turn 合同校验未通过 ORIGINAL_OR_GOALS
+U048 { status: 'ERROR', code: 'HTTP502' }
+old 50
+old 100
+turn 合同校验未通过 NO_RECEIPT
+U118 { status: 'ERROR', code: 'HTTP502' }
+turn 合同校验未通过 ORIGINAL_OR_GOALS
+U142 { status: 'ERROR', code: 'HTTP502' }
+old 150
+old 200
+turn 合同校验未通过 ORIGINAL_OR_GOALS
+U205 { status: 'ERROR', code: 'HTTP502' }
+turn 合同校验未通过 ORIGINAL_OR_GOALS
+U211 { status: 'ERROR', code: 'HTTP502' }
+old 255 read 229 evidence 229

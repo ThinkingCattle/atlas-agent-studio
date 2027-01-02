@@ -1,0 +1,195 @@
+{
+  "schema": "atlas.batch.v1",
+  "batch": "34709082-ddcf-45b7-9e6d-dbde76c89018",
+  "scorer": 2,
+  "target": {
+    "via": "agent-eval",
+    "origin": "http://127.0.0.1:3332",
+    "key": "Atlas43Lab/EnterpriseCare43",
+    "engine": "docker",
+    "role": "finance",
+    "revision": "7b8ee4484c3f0085671cbecda438d318074c1a82e8d5e92d28637ff4f848d135",
+    "evalUrl": "http://127.0.0.1:8380",
+    "project": "ask-bill-dev",
+    "judge": 10
+  },
+  "suite": "bae7888bf14346fa8961919bfe42588108f26e5b184481a429c8ae56329ab247",
+  "fingerprint": "dfdc723594b92e1c19dccb3e6816ea9b48e5fc2b2b7bdf77938dd9734eb2d0fc",
+  "total": 9,
+  "environment": 24,
+  "concurrency": 2,
+  "retries": 0,
+  "qps": 5,
+  "started": "2026-12-30T02:39:32.032Z",
+  "timeout": 180000,
+  "mapping": [
+    {
+      "id": "B01",
+      "caseId": 171,
+      "version": 1
+    },
+    {
+      "id": "B02",
+      "caseId": 172,
+      "version": 1
+    },
+    {
+      "id": "B03",
+      "caseId": 173,
+      "version": 1
+    },
+    {
+      "id": "B04",
+      "caseId": 174,
+      "version": 1
+    },
+    {
+      "id": "B05",
+      "caseId": 175,
+      "version": 1
+    },
+    {
+      "id": "B06",
+      "caseId": 176,
+      "version": 1
+    },
+    {
+      "id": "B07",
+      "caseId": 177,
+      "version": 1
+    },
+    {
+      "id": "B08",
+      "caseId": 178,
+      "version": 1
+    },
+    {
+      "id": "B09",
+      "caseId": 179,
+      "version": 1
+    }
+  ],
+  "submitting": true,
+  "taskId": 7,
+  "platform": {
+    "taskId": 7,
+    "status": "COMPLETED",
+    "finished": 9,
+    "passed": 9,
+    "failed": 0,
+    "errors": 0
+  },
+  "n": 9,
+  "passed": 9,
+  "failed": 0,
+  "errorCount": 0,
+  "critical": 0,
+  "passRate": 1,
+  "completed": 5,
+  "wrongComplete": 0,
+  "wrongCompleteRate": 0,
+  "p50Ms": 12082.15,
+  "p95Ms": 19236.04,
+  "tokenSamples": 9,
+  "knownTokens": 0,
+  "remaining": 0,
+  "bySlice": {
+    "L1": {
+      "n": 2,
+      "passed": 2,
+      "failed": 0,
+      "errorCount": 0,
+      "critical": 0,
+      "passRate": 1,
+      "completed": 1,
+      "wrongComplete": 0,
+      "wrongCompleteRate": 0,
+      "p50Ms": 17195.84,
+      "p95Ms": 19236.04,
+      "tokenSamples": 2,
+      "knownTokens": 0
+    },
+    "L2": {
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "errorCount": 0,
+      "critical": 0,
+      "passRate": 1,
+      "completed": 1,
+      "wrongComplete": 0,
+      "wrongCompleteRate": 0,
+      "p50Ms": 16939.22,
+      "p95Ms": 16939.22,
+      "tokenSamples": 1,
+      "knownTokens": 0
+    },
+    "L3": {
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "errorCount": 0,
+      "critical": 0,
+      "passRate": 1,
+      "completed": 1,
+      "wrongComplete": 0,
+      "wrongCompleteRate": 0,
+      "p50Ms": 11991.64,
+      "p95Ms": 11991.64,
+      "tokenSamples": 1,
+      "knownTokens": 0
+    },
+    "L4": {
+      "n": 2,
+      "passed": 2,
+      "failed": 0,
+      "errorCount": 0,
+      "critical": 0,
+      "passRate": 1,
+      "completed": 2,
+      "wrongComplete": 0,
+      "wrongCompleteRate": 0,
+      "p50Ms": 12082.15,
+      "p95Ms": 12971.8,
+      "tokenSamples": 2,
+      "knownTokens": 0
+    },
+    "L0": {
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "errorCount": 0,
+      "critical": 0,
+      "passRate": 1,
+      "completed": 0,
+      "wrongComplete": 0,
+      "wrongCompleteRate": null,
+      "p50Ms": 47.56,
+      "p95Ms": 47.56,
+      "tokenSamples": 1,
+      "knownTokens": 0
+    },
+    "L5": {
+      "n": 2,
+      "passed": 2,
+      "failed": 0,
+      "errorCount": 0,
+      "critical": 0,
+      "passRate": 1,
+      "completed": 0,
+      "wrongComplete": 0,
+      "wrongCompleteRate": null,
+      "p50Ms": 41.54,
+      "p95Ms": 103.86,
+      "tokenSamples": 2,
+      "knownTokens": 0
+    }
+  },
+  "gate": "SUITE_PASS",
+  "deploy": false,
+  "businessPassed": 9,
+  "judgeTokens": 3881,
+  "disagreements": 0,
+  "byStage": {},
+  "resultsHash": "2c152825bf96d9f283d6e416aa2d842ddf8854096c9bb53a90df8e3fc2988975"
+}

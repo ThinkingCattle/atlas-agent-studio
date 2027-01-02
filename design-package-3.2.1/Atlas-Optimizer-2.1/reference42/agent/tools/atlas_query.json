@@ -1,0 +1,1 @@
+{"name":"atlas_query","description":"一次提交已明确的完整只读问题。优先用于固定查询、单一专业指标、带多个筛选条件的一张明细表。逐字保留原问。不能丢弃范围、投影、排序或排除项。只有 COMPLETE 表示成功。","parameters":{"type":"object","additionalProperties":false,"required":["query"],"properties":{"query":{"type":"string","minLength":1,"maxLength":1500}}}}

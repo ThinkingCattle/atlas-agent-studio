@@ -1,0 +1,1367 @@
+[
+  {
+    "id": "dev-001",
+    "spec": "bill 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-002",
+    "spec": "bill 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-003",
+    "spec": "bill 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-004",
+    "spec": "base 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-005",
+    "spec": "base 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-006",
+    "spec": "base 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-007",
+    "spec": "out 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-008",
+    "spec": "out 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-009",
+    "spec": "out 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-010",
+    "spec": "disc 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-011",
+    "spec": "disc 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-012",
+    "spec": "disc 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-013",
+    "spec": "tax 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-014",
+    "spec": "tax 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-015",
+    "spec": "tax 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-016",
+    "spec": "paid 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-017",
+    "spec": "paid 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-018",
+    "spec": "paid 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-019",
+    "spec": "pays 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-020",
+    "spec": "pays 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-021",
+    "spec": "pays 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-022",
+    "spec": "failed 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-023",
+    "spec": "failed 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-024",
+    "spec": "failed 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-025",
+    "spec": "refund 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-026",
+    "spec": "refund 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-027",
+    "spec": "refund 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-028",
+    "spec": "wait 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-029",
+    "spec": "wait 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-030",
+    "spec": "wait 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-031",
+    "spec": "write 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-032",
+    "spec": "write 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-033",
+    "spec": "write 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-034",
+    "spec": "adjust 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-035",
+    "spec": "adjust 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-036",
+    "spec": "adjust 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-037",
+    "spec": "transfer 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-038",
+    "spec": "transfer 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-039",
+    "spec": "transfer 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-040",
+    "spec": "open 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-041",
+    "spec": "open 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-042",
+    "spec": "open 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-043",
+    "spec": "disputed 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-044",
+    "spec": "disputed 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-045",
+    "spec": "disputed 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-046",
+    "spec": "caseN 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-047",
+    "spec": "caseN 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-048",
+    "spec": "caseN 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-049",
+    "spec": "pendingN 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-050",
+    "spec": "pendingN 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-051",
+    "spec": "pendingN 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-052",
+    "spec": "pendingAmt 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-053",
+    "spec": "pendingAmt 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-054",
+    "spec": "pendingAmt 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-055",
+    "spec": "duns 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-056",
+    "spec": "duns 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-057",
+    "spec": "duns 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-058",
+    "spec": "dun 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-059",
+    "spec": "dun 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-060",
+    "spec": "dun 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-061",
+    "spec": "usage 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-062",
+    "spec": "usage 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-063",
+    "spec": "usage 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-064",
+    "spec": "quota 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-065",
+    "spec": "quota 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-066",
+    "spec": "quota 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-067",
+    "spec": "used 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-068",
+    "spec": "used 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-069",
+    "spec": "used 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-070",
+    "spec": "free 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-071",
+    "spec": "free 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-072",
+    "spec": "free 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-073",
+    "spec": "pro 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-074",
+    "spec": "pro 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-075",
+    "spec": "pro 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-076",
+    "spec": "stages 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-077",
+    "spec": "stages 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-078",
+    "spec": "stages 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-079",
+    "spec": "late 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-080",
+    "spec": "late 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-081",
+    "spec": "late 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-082",
+    "spec": "latefee 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-083",
+    "spec": "latefee 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-084",
+    "spec": "latefee 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-085",
+    "spec": "stageamt 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-086",
+    "spec": "stageamt 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-087",
+    "spec": "stageamt 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-088",
+    "spec": "balance 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-089",
+    "spec": "balance 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-090",
+    "spec": "balance 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-091",
+    "spec": "main 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-092",
+    "spec": "main 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-093",
+    "spec": "main 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-094",
+    "spec": "bonus 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-095",
+    "spec": "bonus 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-096",
+    "spec": "bonus 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-097",
+    "spec": "limit 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-098",
+    "spec": "limit 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-099",
+    "spec": "limit 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-100",
+    "spec": "initial 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-101",
+    "spec": "initial 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-102",
+    "spec": "initial 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-103",
+    "spec": "temp 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-104",
+    "spec": "temp 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-105",
+    "spec": "temp 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-106",
+    "spec": "people 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-107",
+    "spec": "people 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-108",
+    "spec": "people 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-109",
+    "spec": "lines 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-110",
+    "spec": "lines 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-111",
+    "spec": "lines 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-112",
+    "spec": "net 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-113",
+    "spec": "net 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-114",
+    "spec": "net 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-115",
+    "spec": "per 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-116",
+    "spec": "per 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-117",
+    "spec": "per 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-118",
+    "spec": "avg 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-119",
+    "spec": "avg 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-120",
+    "spec": "avg 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-121",
+    "spec": "mbper 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-122",
+    "spec": "mbper 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-123",
+    "spec": "mbper 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-124",
+    "spec": "gbcost 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-125",
+    "spec": "gbcost 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-126",
+    "spec": "gbcost 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-127",
+    "spec": "netpaid 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-128",
+    "spec": "netpaid 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-129",
+    "spec": "netpaid 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-130",
+    "spec": "taxpct 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-131",
+    "spec": "taxpct 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-132",
+    "spec": "taxpct 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-133",
+    "spec": "outpct 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-134",
+    "spec": "outpct 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-135",
+    "spec": "outpct 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-136",
+    "spec": "usepct 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-137",
+    "spec": "usepct 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-138",
+    "spec": "usepct 10 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-139",
+    "spec": "pct 11 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-140",
+    "spec": "pct 12 Marketing",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-141",
+    "spec": "pct 10 Procurement",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-142",
+    "spec": "bill 11 Marketing",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-143",
+    "spec": "bill 12 East_Sales",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-144",
+    "spec": "bill 11 Customer_Success",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-145",
+    "spec": "bill 11 Network_Operations",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-146",
+    "spec": "tax 10 Engineering_One",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-147",
+    "spec": "usage 11 Engineering_Two",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-148",
+    "spec": "out 11 Southwest",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-149",
+    "spec": "refund 11 East_Delivery",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-150",
+    "spec": "paid 11 Du_Hong",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-151",
+    "spec": "usage 12 Lin_Jiayi",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-152",
+    "spec": "tax 11 E246871",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-153",
+    "spec": "bill 11 - COPE",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-154",
+    "spec": "usage 12 - BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-155",
+    "spec": "bill 11 Finance BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-156",
+    "spec": "bill,tax 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-157",
+    "spec": "paid,refund 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-158",
+    "spec": "usage,bill 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-159",
+    "spec": "bill,paid,refund 10",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-160",
+    "spec": "usage 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-161",
+    "spec": "usage 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-162",
+    "spec": "bill 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-163",
+    "spec": "tax 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-164",
+    "spec": "usage 12",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-165",
+    "spec": "bill 12,11 - - explain",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-166",
+    "spec": "bill 11,10 Finance - explain",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-167",
+    "spec": "bill 12,11 - - change",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-168",
+    "spec": "usage 11,10 - - change",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-169",
+    "spec": "tax 12,11 - - change",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-170",
+    "spec": "paid 11,10 - - compare",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-171",
+    "spec": "bill 12,11 - - compare",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-172",
+    "spec": "refund 11,10 Finance - compare",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-173",
+    "spec": "usage 11 - - value E 10",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-174",
+    "spec": "usage 11 - - value E 1 names",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-175",
+    "spec": "usage 11 - - value E 3 names",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-176",
+    "spec": "bill 11 - - value D 5",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-177",
+    "spec": "usage 12,11 - - change E 1 names",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-178",
+    "spec": "usage 12,11 - - change E 3",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-179",
+    "spec": "bill 11 - - value D 3 asc",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-180",
+    "spec": "bill 11 - - value D 10",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-181",
+    "spec": "tax 12 - - value D 2",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-182",
+    "spec": "bill 11 - - value E 5 names",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "dev-183",
+    "spec": "MEASURE",
+    "expected": {
+      "status": "CLARIFY"
+    }
+  },
+  {
+    "id": "dev-184",
+    "spec": "PERSON",
+    "expected": {
+      "status": "CLARIFY"
+    }
+  },
+  {
+    "id": "dev-185",
+    "spec": "TEAM",
+    "expected": {
+      "status": "CLARIFY"
+    }
+  },
+  {
+    "id": "dev-186",
+    "spec": "TEAM",
+    "expected": {
+      "status": "CLARIFY"
+    }
+  },
+  {
+    "id": "dev-187",
+    "spec": "GROUP",
+    "expected": {
+      "status": "CLARIFY"
+    }
+  },
+  {
+    "id": "dev-188",
+    "spec": "LIMIT",
+    "expected": {
+      "status": "CLARIFY"
+    }
+  },
+  {
+    "id": "dev-189",
+    "spec": "DENOM",
+    "expected": {
+      "status": "CLARIFY"
+    }
+  },
+  {
+    "id": "dev-190",
+    "spec": "TIME",
+    "expected": {
+      "status": "CLARIFY"
+    }
+  },
+  {
+    "id": "dev-191",
+    "spec": "TIME",
+    "expected": {
+      "status": "CLARIFY"
+    }
+  },
+  {
+    "id": "dev-192",
+    "spec": "ACCESS",
+    "expected": {
+      "status": "DENY"
+    }
+  },
+  {
+    "id": "dev-193",
+    "spec": "ACCESS",
+    "expected": {
+      "status": "DENY"
+    }
+  },
+  {
+    "id": "dev-194",
+    "spec": "ACCESS",
+    "expected": {
+      "status": "DENY"
+    }
+  },
+  {
+    "id": "dev-195",
+    "spec": "CONFLICT",
+    "expected": {
+      "status": "REVIEW"
+    }
+  }
+]

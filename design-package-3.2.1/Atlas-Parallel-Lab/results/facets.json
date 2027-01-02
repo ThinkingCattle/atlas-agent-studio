@@ -1,0 +1,961 @@
+[
+  {
+    "group": "dev",
+    "id": "dev-154",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "How much traffic is there on this month?",
+    "original": [
+      "usage",
+      "base",
+      "pro",
+      "quota",
+      "mbper",
+      "free",
+      "lines",
+      "balance"
+    ],
+    "trial": [
+      "usage",
+      "caseN",
+      "stages",
+      "lines",
+      "base",
+      "people",
+      "quota",
+      "pro"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "dev",
+    "id": "dev-155",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "Only the bill for Finance last month.",
+    "original": [
+      "main",
+      "bonus",
+      "bill",
+      "free",
+      "net",
+      "balance",
+      "out",
+      "pct"
+    ],
+    "trial": [
+      "main",
+      "bonus",
+      "pct",
+      "bill",
+      "avg",
+      "net",
+      "free",
+      "open"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-026",
+    "devices": [
+      "COPE"
+    ],
+    "topic": "What was the November change in charges on devices?",
+    "original": [
+      "out",
+      "stageamt",
+      "disputed",
+      "base",
+      "wait",
+      "bill",
+      "open",
+      "bonus"
+    ],
+    "trial": [
+      "out",
+      "stageamt",
+      "disputed",
+      "net",
+      "disc",
+      "wait",
+      "bill",
+      "base"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-027",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "How much data did Finance consume on last month?",
+    "original": [
+      "usage",
+      "quota",
+      "mbper",
+      "gbcost",
+      "used",
+      "free",
+      "outpct",
+      "lines"
+    ],
+    "trial": [
+      "usage",
+      "quota",
+      "mbper",
+      "gbcost",
+      "used",
+      "free",
+      "outpct",
+      "lines"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-029",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "What temporary credit did lines have last month?",
+    "original": [
+      "temp",
+      "limit",
+      "initial",
+      "base",
+      "out",
+      "balance",
+      "open",
+      "wait"
+    ],
+    "trial": [
+      "temp",
+      "limit",
+      "initial",
+      "base",
+      "pro",
+      "out",
+      "open",
+      "refund"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-030",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "Why did this month's bill rise?",
+    "original": [
+      "bill",
+      "pct",
+      "per",
+      "avg",
+      "outpct",
+      "out",
+      "base",
+      "pro"
+    ],
+    "trial": [
+      "pct",
+      "bill",
+      "per",
+      "avg",
+      "outpct",
+      "taxpct",
+      "pro",
+      "base"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-031",
+    "devices": [
+      "COPE"
+    ],
+    "topic": "How much bandwidth did Finance devices consume last month?",
+    "original": [
+      "usage",
+      "gbcost",
+      "base",
+      "outpct",
+      "quota",
+      "balance",
+      "used",
+      "pro"
+    ],
+    "trial": [
+      "usage",
+      "gbcost",
+      "outpct",
+      "base",
+      "quota",
+      "balance",
+      "lines",
+      "mbper"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-034",
+    "devices": [
+      "COPE"
+    ],
+    "topic": "How much did devices in Finance consume while browsing last month?",
+    "original": [
+      "gbcost",
+      "usage",
+      "base",
+      "balance",
+      "used",
+      "outpct",
+      "lines",
+      "free"
+    ],
+    "trial": [
+      "usage",
+      "gbcost",
+      "lines",
+      "used",
+      "quota",
+      "outpct",
+      "free",
+      "mbper"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-035",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "What was the size of the bundle last month?",
+    "original": [
+      "out",
+      "quota",
+      "gbcost",
+      "free",
+      "balance",
+      "pro",
+      "usage",
+      "lines"
+    ],
+    "trial": [
+      "out",
+      "quota",
+      "free",
+      "gbcost",
+      "stages",
+      "balance",
+      "pro",
+      "lines"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-036",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "How much of the bundle was left in November?",
+    "original": [
+      "free",
+      "out",
+      "balance",
+      "gbcost",
+      "quota",
+      "outpct",
+      "transfer",
+      "open"
+    ],
+    "trial": [
+      "free",
+      "out",
+      "refund",
+      "outpct",
+      "open",
+      "tax",
+      "paid",
+      "quota"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-037",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "How much of our bundle did we consume last month?",
+    "original": [
+      "out",
+      "free",
+      "gbcost",
+      "balance",
+      "quota",
+      "usage",
+      "outpct",
+      "used"
+    ],
+    "trial": [
+      "out",
+      "free",
+      "outpct",
+      "quota",
+      "used",
+      "gbcost",
+      "balance",
+      "lines"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-038",
+    "devices": [
+      "COPE"
+    ],
+    "topic": "How much went to the taxman for devices in November?",
+    "original": [
+      "outpct",
+      "refund",
+      "open",
+      "tax",
+      "taxpct",
+      "net",
+      "bonus",
+      "gbcost"
+    ],
+    "trial": [
+      "refund",
+      "outpct",
+      "tax",
+      "taxpct",
+      "net",
+      "gbcost",
+      "disc",
+      "open"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-040",
+    "devices": [
+      "COPE"
+    ],
+    "topic": "What did the government take on lines last month?",
+    "original": [
+      "base",
+      "lines",
+      "out",
+      "pro",
+      "wait",
+      "transfer",
+      "tax",
+      "open"
+    ],
+    "trial": [
+      "base",
+      "lines",
+      "tax",
+      "pro",
+      "out",
+      "transfer",
+      "wait",
+      "disputed"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-041",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "How much money came in on last month?",
+    "original": [
+      "balance",
+      "bonus",
+      "gbcost",
+      "outpct",
+      "base",
+      "free",
+      "lines",
+      "quota"
+    ],
+    "trial": [
+      "refund",
+      "bonus",
+      "balance",
+      "outpct",
+      "lines",
+      "paid",
+      "open",
+      "tax"
+    ],
+    "before": false,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-042",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "How much was remitted on lines in November?",
+    "original": [
+      "base",
+      "lines",
+      "pro",
+      "outpct",
+      "open",
+      "wait",
+      "free",
+      "gbcost"
+    ],
+    "trial": [
+      "base",
+      "lines",
+      "avg",
+      "open",
+      "outpct",
+      "refund",
+      "paid",
+      "pro"
+    ],
+    "before": false,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-043",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "What was the total remittance for last month?",
+    "original": [
+      "quota",
+      "usage",
+      "gbcost",
+      "balance",
+      "transfer",
+      "bill",
+      "free",
+      "limit"
+    ],
+    "trial": [
+      "quota",
+      "transfer",
+      "paid",
+      "refund",
+      "bill",
+      "free",
+      "limit",
+      "balance"
+    ],
+    "before": false,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-044",
+    "devices": [
+      "COPE"
+    ],
+    "topic": "How much money was sent back for devices last month?",
+    "original": [
+      "refund",
+      "bonus",
+      "wait",
+      "base",
+      "open",
+      "balance",
+      "paid",
+      "outpct"
+    ],
+    "trial": [
+      "refund",
+      "bonus",
+      "paid",
+      "wait",
+      "balance",
+      "open",
+      "transfer",
+      "base"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-045",
+    "devices": [
+      "COPE"
+    ],
+    "topic": "What came back as a reimbursement for in November?",
+    "original": [
+      "refund",
+      "wait",
+      "open",
+      "paid",
+      "netpaid",
+      "out",
+      "bonus",
+      "balance"
+    ],
+    "trial": [
+      "refund",
+      "paid",
+      "wait",
+      "netpaid",
+      "open",
+      "out",
+      "net",
+      "tax"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-046",
+    "devices": [
+      "COPE"
+    ],
+    "topic": "How much was credited back to our lines in November?",
+    "original": [
+      "refund",
+      "outpct",
+      "pro",
+      "base",
+      "lines",
+      "open",
+      "bonus",
+      "paid"
+    ],
+    "trial": [
+      "refund",
+      "outpct",
+      "lines",
+      "pro",
+      "open",
+      "base",
+      "paid",
+      "transfer"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-047",
+    "devices": [
+      "COPE"
+    ],
+    "topic": "How much money was still on its way back on last month?",
+    "original": [
+      "refund",
+      "open",
+      "wait",
+      "free",
+      "bonus",
+      "balance",
+      "paid",
+      "base"
+    ],
+    "trial": [
+      "refund",
+      "open",
+      "wait",
+      "free",
+      "bonus",
+      "paid",
+      "balance",
+      "stageamt"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-048",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "How much was in our wallet for last month?",
+    "original": [
+      "balance",
+      "gbcost",
+      "outpct",
+      "bonus",
+      "quota",
+      "free",
+      "base",
+      "stageamt"
+    ],
+    "trial": [
+      "balance",
+      "outpct",
+      "dun",
+      "gbcost",
+      "refund",
+      "paid",
+      "bonus",
+      "taxpct"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-049",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "What was the principal in the wallet in November?",
+    "original": [
+      "balance",
+      "main",
+      "refund",
+      "bonus",
+      "stageamt",
+      "wait",
+      "initial",
+      "transfer"
+    ],
+    "trial": [
+      "balance",
+      "main",
+      "refund",
+      "bonus",
+      "paid",
+      "initial",
+      "transfer",
+      "pct"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-050",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "promotional funds in November, please.",
+    "original": [
+      "bonus",
+      "balance",
+      "main",
+      "base",
+      "disc",
+      "net",
+      "outpct",
+      "transfer"
+    ],
+    "trial": [
+      "bonus",
+      "balance",
+      "disc",
+      "net",
+      "refund",
+      "wait",
+      "base",
+      "transfer"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-051",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "What was the change in outlay in November?",
+    "original": [
+      "wait",
+      "free",
+      "balance",
+      "latefee",
+      "transfer",
+      "adjust",
+      "write",
+      "stageamt"
+    ],
+    "trial": [
+      "transfer",
+      "wait",
+      "stages",
+      "latefee",
+      "bonus",
+      "free",
+      "lines",
+      "balance"
+    ],
+    "before": false,
+    "after": false
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-052",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "How much did we incur in extras on last month?",
+    "original": [
+      "out",
+      "free",
+      "balance",
+      "quota",
+      "gbcost",
+      "stageamt",
+      "outpct",
+      "bonus"
+    ],
+    "trial": [
+      "out",
+      "stageamt",
+      "bonus",
+      "tax",
+      "free",
+      "stages",
+      "lines",
+      "dun"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-053",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "How much of our tab was still payable on in November?",
+    "original": [
+      "free",
+      "open",
+      "wait",
+      "balance",
+      "gbcost",
+      "refund",
+      "netpaid",
+      "outpct"
+    ],
+    "trial": [
+      "open",
+      "free",
+      "wait",
+      "tax",
+      "refund",
+      "paid",
+      "netpaid",
+      "taxpct"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-054",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "Show the outlay for October and November side by side.",
+    "original": [
+      "balance",
+      "latefee",
+      "free",
+      "stages",
+      "bonus",
+      "stageamt",
+      "transfer",
+      "lines"
+    ],
+    "trial": [
+      "stages",
+      "bonus",
+      "latefee",
+      "lines",
+      "balance",
+      "stageamt",
+      "pct",
+      "transfer"
+    ],
+    "before": false,
+    "after": false
+  },
+  {
+    "group": "holdout",
+    "id": "holdout-058",
+    "devices": [
+      "COPE",
+      "BYOD"
+    ],
+    "topic": "What's the combined usage on and ? I need separate totals.",
+    "original": [
+      "usage",
+      "gbcost",
+      "balance",
+      "used",
+      "quota",
+      "mbper",
+      "free",
+      "lines"
+    ],
+    "trial": [
+      "usage",
+      "gbcost",
+      "balance",
+      "mbper",
+      "quota",
+      "lines",
+      "free",
+      "outpct"
+    ]
+  },
+  {
+    "group": "probe",
+    "id": "probe-001",
+    "devices": [
+      "COPE"
+    ],
+    "topic": "Compare bandwidth in October and November.",
+    "original": [
+      "usage",
+      "base",
+      "gbcost",
+      "outpct",
+      "pro",
+      "mbper",
+      "quota",
+      "free"
+    ],
+    "trial": [
+      "usage",
+      "base",
+      "gbcost",
+      "mbper",
+      "outpct",
+      "lines",
+      "pro",
+      "quota"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "probe",
+    "id": "probe-002",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "By how much did bandwidth increase this month?",
+    "original": [
+      "usage",
+      "pro",
+      "base",
+      "outpct",
+      "quota",
+      "gbcost",
+      "free",
+      "mbper"
+    ],
+    "trial": [
+      "usage",
+      "pro",
+      "base",
+      "quota",
+      "outpct",
+      "stages",
+      "gbcost",
+      "lines"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "probe",
+    "id": "probe-004",
+    "devices": [
+      "COPE"
+    ],
+    "topic": "Compare remittance on in October and November.",
+    "original": [
+      "transfer",
+      "balance",
+      "pct",
+      "base",
+      "bonus",
+      "outpct",
+      "paid",
+      "refund"
+    ],
+    "trial": [
+      "transfer",
+      "lines",
+      "paid",
+      "balance",
+      "pct",
+      "refund",
+      "outpct",
+      "taxpct"
+    ],
+    "before": true,
+    "after": true
+  },
+  {
+    "group": "probe",
+    "id": "probe-018",
+    "devices": [
+      "BYOD"
+    ],
+    "topic": "How much in fixed charges and VAT on this month?",
+    "original": [
+      "base",
+      "tax",
+      "net",
+      "stageamt",
+      "out",
+      "outpct",
+      "bill",
+      "gbcost"
+    ],
+    "trial": [
+      "tax",
+      "base",
+      "net",
+      "bill",
+      "stageamt",
+      "out",
+      "taxpct",
+      "open"
+    ],
+    "before": true,
+    "after": true
+  }
+]

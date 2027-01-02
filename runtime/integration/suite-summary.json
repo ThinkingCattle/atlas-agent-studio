@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2027-01-01T07:24:35.642Z",
+  "total": 100,
+  "byEnv": {
+    "STUDIO-ENTERPRISE-BILLING": {
+      "total": 24,
+      "suite": "enterprise"
+    },
+    "TELECOM-CYPHER-AGENT": {
+      "total": 76,
+      "suite": "cypher"
+    }
+  },
+  "bySuite": {
+    "enterprise": 24,
+    "cypher": 76
+  },
+  "byGroup": {
+    "enterprise / 标准业务问法": 18,
+    "enterprise / 常见口语变体": 6,
+    "cypher / 投诉与争议溯源": 5,
+    "cypher / 欠费与催收链路": 5,
+    "cypher / 超套与资费核查": 5,
+    "cypher / 账单明细与金额对账": 5,
+    "cypher / 余额/信用/合同": 5,
+    "cypher / 业务编号": 10,
+    "cypher / 清单筛选": 13,
+    "cypher / 金额核对": 8,
+    "cypher / 复杂多跳": 12,
+    "cypher / 口语表达": 8
+  },
+  "warnings": [],
+  "note": "100 active real-usage cases: 24 natural monthly-billing questions for AtlasEnterprise/EnterpriseCare (18 standard + 6 common wording variants) and 76 ordinary telecom business questions for 8006. Retired/archived: Studio TelecomAtlas tool probes (7), Cypher clarity/safety/not-found probes (22), and synthetic ONTO fixtures (297) (use --include-ontology to rebuild the archived ONTO set)."
+}

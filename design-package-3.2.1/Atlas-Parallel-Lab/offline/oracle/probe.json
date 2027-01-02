@@ -1,0 +1,170 @@
+[
+  {
+    "id": "probe-001",
+    "spec": "usage 11,10 - COPE compare",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-002",
+    "spec": "usage 12,11 - BYOD change",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-003",
+    "spec": "refund 11,10 - - change",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-004",
+    "spec": "paid 11,10 - COPE compare",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-005",
+    "spec": "quota 11,10 - - compare",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-006",
+    "spec": "main 12,11 - - change",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-007",
+    "spec": "bonus 11,10 - - compare",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-008",
+    "spec": "tax 11,10 - - compare",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-009",
+    "spec": "out 11,10 - - compare",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-010",
+    "spec": "open 11,10 - - change",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-011",
+    "spec": "netpaid 11 - - value D 3",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-012",
+    "spec": "gbcost 11 - - value D 2",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-013",
+    "spec": "refund@paid 11 - - value D 2",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-014",
+    "spec": "bill@usage 12 - - value D 3",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-015",
+    "spec": "disc,out,tax 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-016",
+    "spec": "usage,quota 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-017",
+    "spec": "main,bonus 11",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-018",
+    "spec": "base,tax 12 - BYOD",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-019",
+    "spec": "limit,temp 11 Finance",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-020",
+    "spec": "out 11,10 - - change D 2",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-021",
+    "spec": "pendingN 11 - - value D 3",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-022",
+    "spec": "usage 11,10 - - change D 1 names",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-023",
+    "spec": "bill 11,10 Marketing - compare",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "id": "probe-024",
+    "spec": "taxpct 11 - - value D 3",
+    "expected": {
+      "status": "COMPLETE"
+    }
+  }
+]

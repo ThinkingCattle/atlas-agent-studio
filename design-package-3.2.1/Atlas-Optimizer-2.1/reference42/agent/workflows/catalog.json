@@ -1,0 +1,1 @@
+{"kind":"integration-guide","entry":"atlas_catalog","behavior":"Read-only, per-scope projection of approved capability cards. No business rows or job tickets.","returns":["id","title","grain","unit","exclude","skill"],"success":"CATALOG","limit":1}

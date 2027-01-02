@@ -1,0 +1,2 @@
+cypher-agent-service http://127.0.0.1:8006 model=deepseek-flash executor=http://127.0.0.1:8004/execute logs=D:\GitSpace\Atlas\atlas-agent-studio\atlas-platform\services\cypher-agent-service\logs\runs.jsonl
+schema 34207 chars

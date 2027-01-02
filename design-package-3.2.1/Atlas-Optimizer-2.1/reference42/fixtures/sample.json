@@ -1,0 +1,743 @@
+{
+  "tenant": "demo",
+  "schema": "po.v1",
+  "asOf": "2026-12-24",
+  "history": [
+    {
+      "trace": "h0",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "采购单",
+      "kind": "entity",
+      "id": "PO",
+      "scene": "采购",
+      "parent": "",
+      "rejected": [
+        "PR"
+      ]
+    },
+    {
+      "trace": "h1",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "采购单",
+      "kind": "entity",
+      "id": "PO",
+      "scene": "采购",
+      "parent": "",
+      "rejected": [
+        "PR"
+      ]
+    },
+    {
+      "trace": "h2",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "采购单",
+      "kind": "entity",
+      "id": "PO",
+      "scene": "采购",
+      "parent": "",
+      "rejected": [
+        "PR"
+      ]
+    },
+    {
+      "trace": "h3",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "采购单",
+      "kind": "entity",
+      "id": "PO",
+      "scene": "采购",
+      "parent": "",
+      "rejected": [
+        "PR"
+      ]
+    },
+    {
+      "trace": "h4",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "采购单",
+      "kind": "entity",
+      "id": "PR",
+      "scene": "申请",
+      "parent": "",
+      "rejected": [
+        "PO"
+      ]
+    },
+    {
+      "trace": "h5",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "采购单",
+      "kind": "entity",
+      "id": "PR",
+      "scene": "申请",
+      "parent": "",
+      "rejected": [
+        "PO"
+      ]
+    },
+    {
+      "trace": "h6",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "采购单",
+      "kind": "entity",
+      "id": "PR",
+      "scene": "申请",
+      "parent": "",
+      "rejected": [
+        "PO"
+      ]
+    },
+    {
+      "trace": "h7",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "采购单",
+      "kind": "entity",
+      "id": "PR",
+      "scene": "申请",
+      "parent": "",
+      "rejected": [
+        "PO"
+      ]
+    },
+    {
+      "trace": "h8",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "采购单",
+      "kind": "entity",
+      "id": "PR",
+      "scene": "申请",
+      "parent": "",
+      "rejected": [
+        "PO"
+      ]
+    },
+    {
+      "trace": "h9",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "采购单",
+      "kind": "entity",
+      "id": "PR",
+      "scene": "申请",
+      "parent": "",
+      "rejected": [
+        "PO"
+      ]
+    },
+    {
+      "trace": "h10",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "采购单",
+      "kind": "entity",
+      "id": "PR",
+      "scene": "申请",
+      "parent": "",
+      "rejected": [
+        "PO"
+      ]
+    },
+    {
+      "trace": "h11",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "总额",
+      "kind": "attr",
+      "id": "PO.amount",
+      "scene": "采购",
+      "parent": "PO",
+      "rejected": [
+        "PO.paid"
+      ]
+    },
+    {
+      "trace": "h12",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "总额",
+      "kind": "attr",
+      "id": "PO.amount",
+      "scene": "采购",
+      "parent": "PO",
+      "rejected": [
+        "PO.paid"
+      ]
+    },
+    {
+      "trace": "h13",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "总额",
+      "kind": "attr",
+      "id": "PO.amount",
+      "scene": "采购",
+      "parent": "PO",
+      "rejected": [
+        "PO.paid"
+      ]
+    },
+    {
+      "trace": "h14",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "总额",
+      "kind": "attr",
+      "id": "PO.amount",
+      "scene": "采购",
+      "parent": "PO",
+      "rejected": [
+        "PO.paid"
+      ]
+    },
+    {
+      "trace": "h15",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "总额",
+      "kind": "attr",
+      "id": "PO.amount",
+      "scene": "采购",
+      "parent": "PO",
+      "rejected": [
+        "PO.paid"
+      ]
+    },
+    {
+      "trace": "h16",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "总额",
+      "kind": "attr",
+      "id": "PO.paid",
+      "scene": "付款",
+      "parent": "PO",
+      "rejected": [
+        "PO.amount"
+      ]
+    },
+    {
+      "trace": "h17",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "总额",
+      "kind": "attr",
+      "id": "PO.paid",
+      "scene": "付款",
+      "parent": "PO",
+      "rejected": [
+        "PO.amount"
+      ]
+    },
+    {
+      "trace": "h18",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "总额",
+      "kind": "attr",
+      "id": "PO.paid",
+      "scene": "付款",
+      "parent": "PO",
+      "rejected": [
+        "PO.amount"
+      ]
+    },
+    {
+      "trace": "h19",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "总额",
+      "kind": "attr",
+      "id": "PO.paid",
+      "scene": "付款",
+      "parent": "PO",
+      "rejected": [
+        "PO.amount"
+      ]
+    },
+    {
+      "trace": "h20",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "总额",
+      "kind": "attr",
+      "id": "PO.paid",
+      "scene": "付款",
+      "parent": "PO",
+      "rejected": [
+        "PO.amount"
+      ]
+    },
+    {
+      "trace": "h21",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "总额",
+      "kind": "attr",
+      "id": "PO.paid",
+      "scene": "付款",
+      "parent": "PO",
+      "rejected": [
+        "PO.amount"
+      ]
+    },
+    {
+      "trace": "h22",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "总额",
+      "kind": "attr",
+      "id": "PO.paid",
+      "scene": "付款",
+      "parent": "PO",
+      "rejected": [
+        "PO.amount"
+      ]
+    },
+    {
+      "trace": "h23",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "总额",
+      "kind": "attr",
+      "id": "PO.paid",
+      "scene": "付款",
+      "parent": "PO",
+      "rejected": [
+        "PO.amount"
+      ]
+    },
+    {
+      "trace": "h24",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "单子",
+      "kind": "entity",
+      "id": "PO",
+      "scene": "采购",
+      "parent": "",
+      "rejected": []
+    },
+    {
+      "trace": "h25",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "单子",
+      "kind": "entity",
+      "id": "PO",
+      "scene": "采购",
+      "parent": "",
+      "rejected": []
+    },
+    {
+      "trace": "h26",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "时间",
+      "kind": "attr",
+      "id": "PO.created",
+      "scene": "采购",
+      "parent": "PO",
+      "rejected": [
+        "PO.paidAt"
+      ]
+    },
+    {
+      "trace": "h27",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "时间",
+      "kind": "attr",
+      "id": "PO.created",
+      "scene": "采购",
+      "parent": "PO",
+      "rejected": [
+        "PO.paidAt"
+      ]
+    },
+    {
+      "trace": "h28",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "时间",
+      "kind": "attr",
+      "id": "PO.created",
+      "scene": "采购",
+      "parent": "PO",
+      "rejected": [
+        "PO.paidAt"
+      ]
+    },
+    {
+      "trace": "h29",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "时间",
+      "kind": "attr",
+      "id": "PO.created",
+      "scene": "采购",
+      "parent": "PO",
+      "rejected": [
+        "PO.paidAt"
+      ]
+    },
+    {
+      "trace": "h30",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "时间",
+      "kind": "attr",
+      "id": "PO.paidAt",
+      "scene": "采购",
+      "parent": "PO",
+      "rejected": [
+        "PO.created"
+      ]
+    },
+    {
+      "trace": "h31",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "时间",
+      "kind": "attr",
+      "id": "PO.paidAt",
+      "scene": "采购",
+      "parent": "PO",
+      "rejected": [
+        "PO.created"
+      ]
+    },
+    {
+      "trace": "h32",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "时间",
+      "kind": "attr",
+      "id": "PO.paidAt",
+      "scene": "采购",
+      "parent": "PO",
+      "rejected": [
+        "PO.created"
+      ]
+    },
+    {
+      "trace": "h33",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "时间",
+      "kind": "attr",
+      "id": "PO.paidAt",
+      "scene": "采购",
+      "parent": "PO",
+      "rejected": [
+        "PO.created"
+      ]
+    },
+    {
+      "trace": "h34",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "订单",
+      "kind": "entity",
+      "id": "PO",
+      "scene": "采购",
+      "parent": "",
+      "rejected": []
+    },
+    {
+      "trace": "h35",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "订单",
+      "kind": "entity",
+      "id": "PO",
+      "scene": "采购",
+      "parent": "",
+      "rejected": []
+    },
+    {
+      "trace": "h36",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "订单",
+      "kind": "entity",
+      "id": "PO",
+      "scene": "采购",
+      "parent": "",
+      "rejected": []
+    },
+    {
+      "trace": "h37",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "订单",
+      "kind": "entity",
+      "id": "PR",
+      "scene": "采购",
+      "parent": "",
+      "rejected": []
+    },
+    {
+      "trace": "h38",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "订单",
+      "kind": "entity",
+      "id": "PR",
+      "scene": "采购",
+      "parent": "",
+      "rejected": []
+    },
+    {
+      "trace": "h39",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "订单",
+      "kind": "entity",
+      "id": "PR",
+      "scene": "采购",
+      "parent": "",
+      "rejected": []
+    },
+    {
+      "trace": "h0",
+      "split": "train",
+      "confirmed": true,
+      "day": "2026-12-01",
+      "term": "采购单",
+      "kind": "entity",
+      "id": "PO",
+      "scene": "采购",
+      "parent": "",
+      "rejected": [
+        "PR"
+      ]
+    },
+    {
+      "trace": "unreviewed",
+      "split": "train",
+      "confirmed": false,
+      "day": "2026-12-01",
+      "term": "采购单",
+      "kind": "entity",
+      "id": "PO",
+      "scene": "采购",
+      "parent": "",
+      "rejected": [
+        "PR"
+      ]
+    },
+    {
+      "trace": "expired",
+      "split": "train",
+      "confirmed": true,
+      "day": "2024-01-01",
+      "term": "采购单",
+      "kind": "entity",
+      "id": "PO",
+      "scene": "采购",
+      "parent": "",
+      "rejected": [
+        "PR"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "trace": "t0",
+      "term": "采购单",
+      "kind": "entity",
+      "scene": "采购",
+      "parent": "",
+      "allowed": [
+        "PO",
+        "PR"
+      ],
+      "gold": "PO",
+      "base": [
+        "PR"
+      ]
+    },
+    {
+      "trace": "t1",
+      "term": "采购单",
+      "kind": "entity",
+      "scene": "申请",
+      "parent": "",
+      "allowed": [
+        "PO",
+        "PR"
+      ],
+      "gold": "PR",
+      "base": []
+    },
+    {
+      "trace": "t2",
+      "term": "总额",
+      "kind": "attr",
+      "scene": "采购",
+      "parent": "PO",
+      "allowed": [
+        "PO.amount",
+        "PO.paid"
+      ],
+      "gold": "PO.amount",
+      "base": [
+        "PO.paid"
+      ]
+    },
+    {
+      "trace": "t3",
+      "term": "总额",
+      "kind": "attr",
+      "scene": "付款",
+      "parent": "PO",
+      "allowed": [
+        "PO.amount",
+        "PO.paid"
+      ],
+      "gold": "PO.paid",
+      "base": []
+    },
+    {
+      "trace": "t4",
+      "term": "单子",
+      "kind": "entity",
+      "scene": "采购",
+      "parent": "",
+      "allowed": [
+        "PO",
+        "PR"
+      ],
+      "gold": "PO",
+      "base": []
+    },
+    {
+      "trace": "t5",
+      "term": "时间",
+      "kind": "attr",
+      "scene": "采购",
+      "parent": "PO",
+      "allowed": [
+        "PO.created",
+        "PO.paidAt"
+      ],
+      "gold": "PO.paidAt",
+      "base": []
+    },
+    {
+      "trace": "t6",
+      "term": "订单",
+      "kind": "entity",
+      "scene": "采购",
+      "parent": "",
+      "allowed": [
+        "PO",
+        "PR"
+      ],
+      "gold": "PR",
+      "base": []
+    },
+    {
+      "trace": "t7",
+      "term": "交付日",
+      "kind": "attr",
+      "scene": "采购",
+      "parent": "PO",
+      "allowed": [
+        "PO.delivery"
+      ],
+      "gold": "PO.delivery",
+      "base": [
+        "PO.delivery"
+      ]
+    }
+  ],
+  "previous": {
+    "tenant": "demo",
+    "schema": "po.v1",
+    "asOf": "2026-12-24",
+    "entries": {
+      "[\"entity\",\"采购单\"]": [
+        {
+          "id": "PR",
+          "pos": 7,
+          "neg": 4,
+          "scopes": {
+            "[\"采购\",\"\"]": {
+              "pos": 0,
+              "neg": 4
+            },
+            "[\"申请\",\"\"]": {
+              "pos": 7,
+              "neg": 0
+            }
+          }
+        },
+        {
+          "id": "PO",
+          "pos": 4,
+          "neg": 7,
+          "scopes": {
+            "[\"采购\",\"\"]": {
+              "pos": 4,
+              "neg": 0
+            },
+            "[\"申请\",\"\"]": {
+              "pos": 0,
+              "neg": 7
+            }
+          }
+        }
+      ]
+    }
+  }
+}

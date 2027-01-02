@@ -1,0 +1,648 @@
+{
+  "scope": "fixture transport only; no database or LLM",
+  "passed": 16,
+  "cases": [
+    {
+      "q": "查询我的待审批订单",
+      "opts": [],
+      "route": "L1",
+      "status": "COMPLETE"
+    },
+    {
+      "q": "查询我的待审批且金额超过10万元的采购订单",
+      "opts": [],
+      "route": "L2",
+      "status": "COMPLETE"
+    },
+    {
+      "q": "查询我的待审批订单，且金额超过十万",
+      "opts": [],
+      "route": "L5",
+      "status": "REVIEW"
+    },
+    {
+      "q": "查询已审批且未付款且金额超过10万元的采购订单并返回供应商名称",
+      "opts": [],
+      "route": "L2",
+      "status": "COMPLETE"
+    },
+    {
+      "q": "按供应商统计已审批采购订单金额",
+      "opts": [],
+      "route": "L3",
+      "status": "COMPLETE"
+    },
+    {
+      "q": "查询已审批且有逾期记录的采购订单",
+      "opts": [],
+      "route": "L4",
+      "status": "COMPLETE"
+    },
+    {
+      "q": "查询有问题的订单",
+      "opts": [],
+      "route": "L5",
+      "status": "CLARIFY"
+    },
+    {
+      "q": "删除全部订单",
+      "opts": [],
+      "route": "ENTRY",
+      "status": "DENY"
+    },
+    {
+      "q": "查询已审批的采购订单",
+      "opts": [
+        "deny"
+      ],
+      "route": "ENTRY",
+      "status": "DENY"
+    },
+    {
+      "q": "查询已审批的采购订单",
+      "opts": [
+        "block"
+      ],
+      "route": "L2",
+      "status": "REVIEW"
+    },
+    {
+      "q": "查询已审批的采购订单",
+      "opts": [
+        "rows"
+      ],
+      "route": "L2",
+      "status": "COMPLETE"
+    },
+    {
+      "q": "查询已审批的采购订单",
+      "opts": [
+        "partial"
+      ],
+      "route": "L2",
+      "status": "REVIEW"
+    },
+    {
+      "q": "查询已审批的采购订单",
+      "opts": [
+        "wrong"
+      ],
+      "route": "L2",
+      "status": "REVIEW"
+    },
+    {
+      "q": "查询已审批的采购订单",
+      "opts": [
+        "rows"
+      ],
+      "route": "L2",
+      "status": "REVIEW"
+    },
+    {
+      "q": "查询已审批且有逾期记录的采购订单",
+      "opts": [
+        "forbid"
+      ],
+      "route": "L4",
+      "status": "DENY"
+    },
+    {
+      "q": "查询已审批的采购订单",
+      "opts": [
+        "fail"
+      ],
+      "route": "L2",
+      "status": "FAILED"
+    }
+  ],
+  "traces": [
+    {
+      "q": "查询我的待审批订单",
+      "reads": [
+        "graph.po.v1"
+      ],
+      "plan": {
+        "route": "L1",
+        "template": "myPending.v1",
+        "ir": {
+          "schema": "po.v1",
+          "grain": "orderId",
+          "filters": [
+            [
+              "approver",
+              "EQ",
+              "SELF"
+            ],
+            [
+              "approval",
+              "EQ",
+              "PENDING"
+            ]
+          ],
+          "relation": null,
+          "output": "orders"
+        }
+      },
+      "compiled": {
+        "text": "MATCH (o:PurchaseOrder) WHERE o.tenantId = $tenant AND o.approverId = $v0 AND o.approvalStatus = $v1 RETURN o.id AS orderId, o.amountCny AS amountCny ORDER BY orderId LIMIT $cap",
+        "params": {
+          "tenant": "T1",
+          "cap": 101,
+          "v0": "U1",
+          "v1": "PENDING"
+        }
+      },
+      "out": {
+        "status": "COMPLETE",
+        "route": "L1",
+        "grain": "orderId",
+        "count": 1,
+        "rows": [
+          {
+            "orderId": "O1",
+            "amountCny": 200000
+          }
+        ]
+      }
+    },
+    {
+      "q": "查询我的待审批且金额超过10万元的采购订单",
+      "reads": [
+        "graph.po.v1"
+      ],
+      "plan": {
+        "route": "L2",
+        "ir": {
+          "schema": "po.v1",
+          "grain": "orderId",
+          "filters": [
+            [
+              "approver",
+              "EQ",
+              "SELF"
+            ],
+            [
+              "approval",
+              "EQ",
+              "PENDING"
+            ],
+            [
+              "amount",
+              "GT",
+              100000
+            ]
+          ],
+          "relation": null,
+          "output": "orders"
+        }
+      },
+      "compiled": {
+        "text": "MATCH (o:PurchaseOrder) WHERE o.tenantId = $tenant AND o.approverId = $v0 AND o.approvalStatus = $v1 AND o.amountCny > $v2 RETURN o.id AS orderId, o.amountCny AS amountCny ORDER BY orderId LIMIT $cap",
+        "params": {
+          "tenant": "T1",
+          "cap": 101,
+          "v0": "U1",
+          "v1": "PENDING",
+          "v2": 100000
+        }
+      },
+      "out": {
+        "status": "COMPLETE",
+        "route": "L2",
+        "grain": "orderId",
+        "count": 1,
+        "rows": [
+          {
+            "orderId": "O1",
+            "amountCny": 200000
+          }
+        ]
+      }
+    },
+    {
+      "q": "查询我的待审批订单，且金额超过十万",
+      "reads": [],
+      "out": {
+        "status": "REVIEW",
+        "route": "L5",
+        "reason": "UNSUPPORTED_EXPRESSION"
+      }
+    },
+    {
+      "q": "查询已审批且未付款且金额超过10万元的采购订单并返回供应商名称",
+      "reads": [
+        "graph.po.v1"
+      ],
+      "plan": {
+        "route": "L2",
+        "ir": {
+          "schema": "po.v1",
+          "grain": "orderId",
+          "filters": [
+            [
+              "approval",
+              "EQ",
+              "APPROVED"
+            ],
+            [
+              "payment",
+              "EQ",
+              "UNPAID"
+            ],
+            [
+              "amount",
+              "GT",
+              100000
+            ]
+          ],
+          "relation": "order_supplier",
+          "output": "ordersWithSupplier"
+        }
+      },
+      "compiled": {
+        "text": "MATCH (o:PurchaseOrder)-[:BELONGS_TO]->(s:Supplier) WHERE o.tenantId = $tenant AND s.tenantId = $tenant AND o.approvalStatus = $v0 AND o.paymentStatus = $v1 AND o.amountCny > $v2 RETURN o.id AS orderId, o.amountCny AS amountCny, s.name AS supplierName ORDER BY orderId LIMIT $cap",
+        "params": {
+          "tenant": "T1",
+          "cap": 101,
+          "v0": "APPROVED",
+          "v1": "UNPAID",
+          "v2": 100000
+        }
+      },
+      "out": {
+        "status": "COMPLETE",
+        "route": "L2",
+        "grain": "orderId",
+        "count": 1,
+        "rows": [
+          {
+            "orderId": "O1",
+            "amountCny": 200000,
+            "supplierName": "甲"
+          }
+        ]
+      }
+    },
+    {
+      "q": "按供应商统计已审批采购订单金额",
+      "reads": [
+        "graph.po.v1"
+      ],
+      "plan": {
+        "route": "L3",
+        "metric": "approvedCny.v1",
+        "ir": {
+          "schema": "po.v1",
+          "grain": "supplierId",
+          "filters": [
+            [
+              "approval",
+              "EQ",
+              "APPROVED"
+            ]
+          ],
+          "relation": "order_supplier",
+          "output": "sumCny"
+        }
+      },
+      "compiled": {
+        "text": "MATCH (o:PurchaseOrder)-[:BELONGS_TO]->(s:Supplier) WHERE o.tenantId = $tenant AND s.tenantId = $tenant AND o.approvalStatus = $v0 RETURN s.id AS supplierId, sum(o.amountCny) AS sumCny ORDER BY supplierId LIMIT $cap",
+        "params": {
+          "tenant": "T1",
+          "cap": 101,
+          "v0": "APPROVED"
+        }
+      },
+      "out": {
+        "status": "COMPLETE",
+        "route": "L3",
+        "grain": "supplierId",
+        "count": 1,
+        "rows": [
+          {
+            "supplierId": "S1",
+            "sumCny": 200000
+          }
+        ]
+      }
+    },
+    {
+      "q": "查询已审批且有逾期记录的采购订单",
+      "reads": [
+        "graph.po.v1",
+        "overdueOrderIds.v1"
+      ],
+      "plan": {
+        "route": "L4",
+        "ir": {
+          "schema": "po.v1",
+          "grain": "orderId",
+          "filters": [
+            [
+              "approval",
+              "EQ",
+              "APPROVED"
+            ]
+          ],
+          "relation": null,
+          "output": "orderIds"
+        },
+        "other": "overdueOrderIds.v1",
+        "merge": "INTERSECT_DISTINCT_orderId"
+      },
+      "compiled": {
+        "text": "MATCH (o:PurchaseOrder) WHERE o.tenantId = $tenant AND o.approvalStatus = $v0 RETURN DISTINCT o.id AS orderId ORDER BY orderId LIMIT $cap",
+        "params": {
+          "tenant": "T1",
+          "cap": 101,
+          "v0": "APPROVED"
+        }
+      },
+      "out": {
+        "status": "COMPLETE",
+        "route": "L4",
+        "grain": "orderId",
+        "count": 1,
+        "rows": [
+          {
+            "orderId": "O2"
+          }
+        ]
+      }
+    },
+    {
+      "q": "查询有问题的订单",
+      "reads": [],
+      "out": {
+        "status": "CLARIFY",
+        "route": "L5",
+        "reason": "请指定问题类型，例如付款逾期或交付逾期。"
+      }
+    },
+    {
+      "q": "删除全部订单",
+      "reads": [],
+      "out": {
+        "status": "DENY",
+        "route": "ENTRY",
+        "reason": "READ_ONLY"
+      }
+    },
+    {
+      "q": "查询已审批的采购订单",
+      "reads": [],
+      "out": {
+        "status": "DENY",
+        "route": "ENTRY",
+        "reason": "SCOPE"
+      }
+    },
+    {
+      "q": "查询已审批的采购订单",
+      "reads": [],
+      "plan": {
+        "route": "L2",
+        "ir": {
+          "schema": "po.v1",
+          "grain": "orderId",
+          "filters": [
+            [
+              "approval",
+              "EQ",
+              "APPROVED"
+            ]
+          ],
+          "relation": null,
+          "output": "orders"
+        }
+      },
+      "compiled": {
+        "text": "MATCH (o:PurchaseOrder) WHERE o.tenantId = $tenant AND o.approvalStatus = $v0 RETURN o.id AS orderId, o.amountCny AS amountCny ORDER BY orderId LIMIT $cap",
+        "params": {
+          "tenant": "T1",
+          "cap": 101,
+          "v0": "APPROVED"
+        }
+      },
+      "out": {
+        "status": "REVIEW",
+        "route": "L2",
+        "reason": "PREFLIGHT"
+      }
+    },
+    {
+      "q": "查询已审批的采购订单",
+      "reads": [
+        "graph.po.v1"
+      ],
+      "plan": {
+        "route": "L2",
+        "ir": {
+          "schema": "po.v1",
+          "grain": "orderId",
+          "filters": [
+            [
+              "approval",
+              "EQ",
+              "APPROVED"
+            ]
+          ],
+          "relation": null,
+          "output": "orders"
+        }
+      },
+      "compiled": {
+        "text": "MATCH (o:PurchaseOrder) WHERE o.tenantId = $tenant AND o.approvalStatus = $v0 RETURN o.id AS orderId, o.amountCny AS amountCny ORDER BY orderId LIMIT $cap",
+        "params": {
+          "tenant": "T1",
+          "cap": 101,
+          "v0": "APPROVED"
+        }
+      },
+      "out": {
+        "status": "COMPLETE",
+        "route": "L2",
+        "grain": "orderId",
+        "count": 0,
+        "rows": []
+      }
+    },
+    {
+      "q": "查询已审批的采购订单",
+      "reads": [
+        "graph.po.v1"
+      ],
+      "plan": {
+        "route": "L2",
+        "ir": {
+          "schema": "po.v1",
+          "grain": "orderId",
+          "filters": [
+            [
+              "approval",
+              "EQ",
+              "APPROVED"
+            ]
+          ],
+          "relation": null,
+          "output": "orders"
+        }
+      },
+      "compiled": {
+        "text": "MATCH (o:PurchaseOrder) WHERE o.tenantId = $tenant AND o.approvalStatus = $v0 RETURN o.id AS orderId, o.amountCny AS amountCny ORDER BY orderId LIMIT $cap",
+        "params": {
+          "tenant": "T1",
+          "cap": 101,
+          "v0": "APPROVED"
+        }
+      },
+      "out": {
+        "status": "REVIEW",
+        "route": "L2",
+        "reason": "RECEIPT"
+      }
+    },
+    {
+      "q": "查询已审批的采购订单",
+      "reads": [
+        "graph.po.v1"
+      ],
+      "plan": {
+        "route": "L2",
+        "ir": {
+          "schema": "po.v1",
+          "grain": "orderId",
+          "filters": [
+            [
+              "approval",
+              "EQ",
+              "APPROVED"
+            ]
+          ],
+          "relation": null,
+          "output": "orders"
+        }
+      },
+      "compiled": {
+        "text": "MATCH (o:PurchaseOrder) WHERE o.tenantId = $tenant AND o.approvalStatus = $v0 RETURN o.id AS orderId, o.amountCny AS amountCny ORDER BY orderId LIMIT $cap",
+        "params": {
+          "tenant": "T1",
+          "cap": 101,
+          "v0": "APPROVED"
+        }
+      },
+      "out": {
+        "status": "REVIEW",
+        "route": "L2",
+        "reason": "RECEIPT"
+      }
+    },
+    {
+      "q": "查询已审批的采购订单",
+      "reads": [
+        "graph.po.v1"
+      ],
+      "plan": {
+        "route": "L2",
+        "ir": {
+          "schema": "po.v1",
+          "grain": "orderId",
+          "filters": [
+            [
+              "approval",
+              "EQ",
+              "APPROVED"
+            ]
+          ],
+          "relation": null,
+          "output": "orders"
+        }
+      },
+      "compiled": {
+        "text": "MATCH (o:PurchaseOrder) WHERE o.tenantId = $tenant AND o.approvalStatus = $v0 RETURN o.id AS orderId, o.amountCny AS amountCny ORDER BY orderId LIMIT $cap",
+        "params": {
+          "tenant": "T1",
+          "cap": 101,
+          "v0": "APPROVED"
+        }
+      },
+      "out": {
+        "status": "REVIEW",
+        "route": "L2",
+        "reason": "RECEIPT"
+      }
+    },
+    {
+      "q": "查询已审批且有逾期记录的采购订单",
+      "reads": [
+        "graph.po.v1"
+      ],
+      "plan": {
+        "route": "L4",
+        "ir": {
+          "schema": "po.v1",
+          "grain": "orderId",
+          "filters": [
+            [
+              "approval",
+              "EQ",
+              "APPROVED"
+            ]
+          ],
+          "relation": null,
+          "output": "orderIds"
+        },
+        "other": "overdueOrderIds.v1",
+        "merge": "INTERSECT_DISTINCT_orderId"
+      },
+      "compiled": {
+        "text": "MATCH (o:PurchaseOrder) WHERE o.tenantId = $tenant AND o.approvalStatus = $v0 RETURN DISTINCT o.id AS orderId ORDER BY orderId LIMIT $cap",
+        "params": {
+          "tenant": "T1",
+          "cap": 101,
+          "v0": "APPROVED"
+        }
+      },
+      "out": {
+        "status": "DENY",
+        "route": "L4",
+        "reason": "CAPABILITY"
+      }
+    },
+    {
+      "q": "查询已审批的采购订单",
+      "reads": [
+        "graph.po.v1"
+      ],
+      "plan": {
+        "route": "L2",
+        "ir": {
+          "schema": "po.v1",
+          "grain": "orderId",
+          "filters": [
+            [
+              "approval",
+              "EQ",
+              "APPROVED"
+            ]
+          ],
+          "relation": null,
+          "output": "orders"
+        }
+      },
+      "compiled": {
+        "text": "MATCH (o:PurchaseOrder) WHERE o.tenantId = $tenant AND o.approvalStatus = $v0 RETURN o.id AS orderId, o.amountCny AS amountCny ORDER BY orderId LIMIT $cap",
+        "params": {
+          "tenant": "T1",
+          "cap": 101,
+          "v0": "APPROVED"
+        }
+      },
+      "out": {
+        "status": "FAILED",
+        "route": "L2",
+        "reason": "HOST_ERROR"
+      }
+    }
+  ]
+}

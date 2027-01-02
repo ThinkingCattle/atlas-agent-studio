@@ -1,0 +1,42 @@
+[
+  {
+    "scope": "demo.dept",
+    "schema": "po.v1",
+    "phrase": "还有多少应付款没结清",
+    "targets": [
+      {
+        "target": [
+          "应付管理",
+          "openBalance",
+          "settlementId"
+        ],
+        "support": 3
+      }
+    ],
+    "action": "REVIEW_ALIAS"
+  },
+  {
+    "scope": "demo.dept",
+    "schema": "po.v1",
+    "phrase": "没付的还有多少",
+    "targets": [
+      {
+        "target": [
+          "应付管理",
+          "openCount",
+          "settlementId"
+        ],
+        "support": 1
+      },
+      {
+        "target": [
+          "应付管理",
+          "openBalance",
+          "settlementId"
+        ],
+        "support": 1
+      }
+    ],
+    "action": "CHECK_CONFLICT"
+  }
+]

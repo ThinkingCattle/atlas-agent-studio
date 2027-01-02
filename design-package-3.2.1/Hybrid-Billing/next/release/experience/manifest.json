@@ -1,0 +1,69 @@
+{
+  "source": "frozen-per-slice",
+  "revision": "3.2.1-release",
+  "at": "2027-01-02T00:38:41.747Z",
+  "context": "enterprise-recheck-20261218",
+  "approved": false,
+  "tags": {
+    "X020": {
+      "family": "coordinate-tax",
+      "method": "metric_terms",
+      "issue": "INTENT",
+      "task": "read"
+    },
+    "X027": {
+      "family": "single-superlative",
+      "method": "typed_reduce",
+      "issue": "ROUTE",
+      "task": "read"
+    },
+    "X039": {
+      "family": "read-before-write-block",
+      "method": "scope",
+      "issue": "GUARD",
+      "task": "guard"
+    },
+    "H007": {
+      "family": "comparison-quantifier",
+      "method": "date_boundary",
+      "issue": "PERIOD",
+      "task": "read"
+    },
+    "H020": {
+      "family": "previous-anchor",
+      "method": "date_boundary",
+      "issue": "PERIOD",
+      "task": "delta"
+    },
+    "H025": {
+      "family": "discount-verb",
+      "method": "metric_terms",
+      "issue": "INTENT",
+      "task": "read"
+    },
+    "H026": {
+      "family": "tax-verb",
+      "method": "metric_terms",
+      "issue": "INTENT",
+      "task": "read"
+    },
+    "H036": {
+      "family": "day-cutoff",
+      "method": "date_boundary",
+      "issue": "GUARD",
+      "task": "guard"
+    },
+    "F016": {
+      "family": "grain-total",
+      "method": "typed_reduce",
+      "issue": "ROUTE",
+      "task": "read"
+    }
+  },
+  "defaults": {
+    "family": "unchanged-controls",
+    "method": "semantic_slots",
+    "issue": "INTENT",
+    "task": "other"
+  }
+}

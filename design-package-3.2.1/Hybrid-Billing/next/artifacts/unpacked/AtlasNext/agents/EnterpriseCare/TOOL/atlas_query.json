@@ -1,0 +1,6 @@
+{
+  "name": "atlas_query",
+  "description": "提交完整原问，取回同范围签收的账务结果。",
+  "kind": "workflow",
+  "ref": "enterprise_read"
+}

@@ -1,0 +1,19 @@
+{
+  "scorer": 2,
+  "batch": "282f2e32-5409-479d-b898-cff616203b10",
+  "suite": "bae7888bf14346fa8961919bfe42588108f26e5b184481a429c8ae56329ab247",
+  "fingerprint": "2622b00b6c4f943a8bea8a3123528ac6cc7fa345d162c8f3cd8603255c36c591",
+  "target": {
+    "schema": "atlas.turn.v2",
+    "key": "Atlas43Lab/EnterpriseCare43",
+    "revision": "9c126a4ab1264a3527245bd6b395a1711973bfc35c00210c1a67dbda0d84d9ca",
+    "role": "finance",
+    "engine": "quickjs",
+    "origin": "http://127.0.0.1:45753"
+  },
+  "total": 9,
+  "concurrency": 4,
+  "retries": 2,
+  "timeout": 90000,
+  "started": "2026-12-29T04:33:44.327Z"
+}

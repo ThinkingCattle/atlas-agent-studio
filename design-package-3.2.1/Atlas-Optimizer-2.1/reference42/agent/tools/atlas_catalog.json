@@ -1,0 +1,1 @@
+{"name":"atlas_catalog","description":"仅当已有短目录不足时，查询当前任务可用于 atlas_plan 的能力卡和边界。只返回定义，不查业务数据。query 必须是本轮完整原问。","parameters":{"type":"object","additionalProperties":false,"required":["query"],"properties":{"query":{"type":"string","minLength":1,"maxLength":1500}}}}

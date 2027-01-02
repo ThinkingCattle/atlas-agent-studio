@@ -1,0 +1,19 @@
+{
+  "name": "atlas-hybrid-billing",
+  "private": true,
+  "version": "3.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node next/build.mjs",
+    "start": "node next/launch.mjs",
+    "test": "node --test next/eval/contracts.test.mjs",
+    "verify": "node next/eval/replay.mjs && node next/eval/judge.mjs && node next/eval/archive.mjs && node next/eval/report.mjs"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "1.4.4-r.1",
+    "@ladybugdb/core": "0.24.1"
+  }
+}

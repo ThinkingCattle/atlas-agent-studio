@@ -1,0 +1,345 @@
+{
+  "dev": {
+    "questions": 182,
+    "single": 178,
+    "first": 155,
+    "allRaw": 182,
+    "all8": 182,
+    "all4": 180,
+    "allMulti8": 4,
+    "bins": [
+      {
+        "n": 72,
+        "correct": 53,
+        "smoothed": 0.7297297297297297,
+        "lowSupport": false
+      },
+      {
+        "n": 69,
+        "correct": 65,
+        "smoothed": 0.9295774647887324,
+        "lowSupport": false
+      },
+      {
+        "n": 20,
+        "correct": 20,
+        "smoothed": 0.9545454545454546,
+        "lowSupport": true
+      },
+      {
+        "n": 17,
+        "correct": 17,
+        "smoothed": 0.9473684210526315,
+        "lowSupport": true
+      },
+      {
+        "n": 0,
+        "correct": 0,
+        "smoothed": 0.5,
+        "lowSupport": true
+      }
+    ],
+    "degraded": 0,
+    "byLane": {
+      "aliases": {
+        "only": 174,
+        "without": 174,
+        "lost": 8,
+        "recovered": 0
+      },
+      "bm25": {
+        "only": 173,
+        "without": 182,
+        "lost": 0,
+        "recovered": 0
+      },
+      "vector": {
+        "only": 156,
+        "without": 182,
+        "lost": 0,
+        "recovered": 0
+      },
+      "ontology": {
+        "only": 110,
+        "without": 182,
+        "lost": 0,
+        "recovered": 0
+      },
+      "history": {
+        "only": 0,
+        "without": 182,
+        "lost": 0,
+        "recovered": 0
+      }
+    },
+    "miss": []
+  },
+  "holdout": {
+    "questions": 54,
+    "single": 43,
+    "first": 23,
+    "allRaw": 52,
+    "all8": 49,
+    "all4": 44,
+    "allMulti8": 11,
+    "bins": [
+      {
+        "n": 20,
+        "correct": 7,
+        "smoothed": 0.36363636363636365,
+        "lowSupport": true
+      },
+      {
+        "n": 16,
+        "correct": 9,
+        "smoothed": 0.5555555555555556,
+        "lowSupport": true
+      },
+      {
+        "n": 7,
+        "correct": 7,
+        "smoothed": 0.8888888888888888,
+        "lowSupport": true
+      },
+      {
+        "n": 0,
+        "correct": 0,
+        "smoothed": 0.5,
+        "lowSupport": true
+      },
+      {
+        "n": 0,
+        "correct": 0,
+        "smoothed": 0.5,
+        "lowSupport": true
+      }
+    ],
+    "degraded": 0,
+    "byLane": {
+      "aliases": {
+        "only": 31,
+        "without": 43,
+        "lost": 6,
+        "recovered": 0
+      },
+      "bm25": {
+        "only": 39,
+        "without": 49,
+        "lost": 1,
+        "recovered": 1
+      },
+      "vector": {
+        "only": 39,
+        "without": 45,
+        "lost": 4,
+        "recovered": 0
+      },
+      "ontology": {
+        "only": 14,
+        "without": 49,
+        "lost": 0,
+        "recovered": 0
+      },
+      "history": {
+        "only": 0,
+        "without": 49,
+        "lost": 0,
+        "recovered": 0
+      }
+    },
+    "miss": [
+      {
+        "id": "holdout-041",
+        "stage": "RANK"
+      },
+      {
+        "id": "holdout-042",
+        "stage": "RANK"
+      },
+      {
+        "id": "holdout-043",
+        "stage": "RANK"
+      },
+      {
+        "id": "holdout-051",
+        "stage": "RECALL"
+      },
+      {
+        "id": "holdout-054",
+        "stage": "RECALL"
+      }
+    ]
+  },
+  "probe": {
+    "questions": 24,
+    "single": 17,
+    "first": 14,
+    "allRaw": 24,
+    "all8": 24,
+    "all4": 21,
+    "allMulti8": 7,
+    "bins": [
+      {
+        "n": 8,
+        "correct": 6,
+        "smoothed": 0.7,
+        "lowSupport": true
+      },
+      {
+        "n": 3,
+        "correct": 2,
+        "smoothed": 0.6,
+        "lowSupport": true
+      },
+      {
+        "n": 4,
+        "correct": 4,
+        "smoothed": 0.8333333333333334,
+        "lowSupport": true
+      },
+      {
+        "n": 2,
+        "correct": 2,
+        "smoothed": 0.75,
+        "lowSupport": true
+      },
+      {
+        "n": 0,
+        "correct": 0,
+        "smoothed": 0.5,
+        "lowSupport": true
+      }
+    ],
+    "degraded": 0,
+    "byLane": {
+      "aliases": {
+        "only": 14,
+        "without": 22,
+        "lost": 2,
+        "recovered": 0
+      },
+      "bm25": {
+        "only": 22,
+        "without": 24,
+        "lost": 0,
+        "recovered": 0
+      },
+      "vector": {
+        "only": 21,
+        "without": 23,
+        "lost": 1,
+        "recovered": 0
+      },
+      "ontology": {
+        "only": 7,
+        "without": 24,
+        "lost": 0,
+        "recovered": 0
+      },
+      "history": {
+        "only": 0,
+        "without": 24,
+        "lost": 0,
+        "recovered": 0
+      }
+    },
+    "miss": []
+  },
+  "audit": {
+    "questions": 12,
+    "single": 12,
+    "first": 5,
+    "allRaw": 11,
+    "all8": 11,
+    "all4": 10,
+    "allMulti8": 0,
+    "bins": [
+      {
+        "n": 6,
+        "correct": 2,
+        "smoothed": 0.375,
+        "lowSupport": true
+      },
+      {
+        "n": 3,
+        "correct": 1,
+        "smoothed": 0.4,
+        "lowSupport": true
+      },
+      {
+        "n": 3,
+        "correct": 2,
+        "smoothed": 0.6,
+        "lowSupport": true
+      },
+      {
+        "n": 0,
+        "correct": 0,
+        "smoothed": 0.5,
+        "lowSupport": true
+      },
+      {
+        "n": 0,
+        "correct": 0,
+        "smoothed": 0.5,
+        "lowSupport": true
+      }
+    ],
+    "degraded": 0,
+    "byLane": {
+      "aliases": {
+        "only": 1,
+        "without": 11,
+        "lost": 0,
+        "recovered": 0
+      },
+      "bm25": {
+        "only": 10,
+        "without": 11,
+        "lost": 0,
+        "recovered": 0
+      },
+      "vector": {
+        "only": 10,
+        "without": 10,
+        "lost": 1,
+        "recovered": 0
+      },
+      "ontology": {
+        "only": 3,
+        "without": 11,
+        "lost": 0,
+        "recovered": 0
+      },
+      "history": {
+        "only": 0,
+        "without": 11,
+        "lost": 0,
+        "recovered": 0
+      }
+    },
+    "miss": [
+      {
+        "id": 1,
+        "stage": "RECALL"
+      }
+    ]
+  },
+  "timing": {
+    "parallel": {
+      "median": 30.561275,
+      "max": 62.23433,
+      "equivalent": true
+    },
+    "serial": {
+      "median": 26.242865000000002,
+      "max": 42.12363,
+      "equivalent": true
+    }
+  },
+  "calibration": {
+    "n": 60,
+    "brier": 0.26554857725108266,
+    "lowSupport": 13
+  }
+}

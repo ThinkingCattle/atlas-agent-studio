@@ -1,0 +1,43 @@
+{
+  "probedAt": "2027-01-01T13:23:02.516Z",
+  "target": {
+    "project": "AtlasEnterprise",
+    "agent": "EnterpriseCare"
+  },
+  "declaredBindings": [],
+  "useTools": [
+    "enterpriseCare"
+  ],
+  "allowedToolChain": "enterpriseCare -> enterpriseRoute -> resolveScope",
+  "attempts": [
+    {
+      "params": {
+        "custId": "CUS_001"
+      },
+      "status": 400,
+      "body": {
+        "error": "未声明的外部参数 custId"
+      }
+    },
+    {
+      "params": {
+        "department": "西区"
+      },
+      "status": 400,
+      "body": {
+        "error": "未声明的外部参数 department"
+      }
+    }
+  ],
+  "envRunner": {
+    "bodyTemplateHasEmptyParams": true,
+    "note": "Current 100-case run passes no custId/department in params."
+  },
+  "interpretation": {
+    "platformSupportsParams": true,
+    "currentAssetDeclaresBindings": false,
+    "custIdAcceptedByCurrentAsset": false,
+    "currentAssetUsesCallerIdentity": false,
+    "currentLedgerHasFlatOrgsOnly": true
+  }
+}

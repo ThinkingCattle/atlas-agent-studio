@@ -1,0 +1,108 @@
+{
+  "at": "2027-01-01T06:33:54.015Z",
+  "base": "http://127.0.0.1:3000",
+  "model": {
+    "name": "deepseek-v41-flash-1214",
+    "baseUrl": "https://api.deepseek.com/v1",
+    "chat": "deepseek-flash",
+    "hasKey": true
+  },
+  "activated": [
+    "TelecomAtlas",
+    "AtlasEnterprise",
+    "Atlas43Lab",
+    "AtlasEnterprise-Candidate"
+  ],
+  "models": [
+    {
+      "name": "demo",
+      "chat": "离线工具演示",
+      "embedding": "hash-512",
+      "baseUrl": "",
+      "hasKey": false
+    },
+    {
+      "name": "deepseek-v41-flash-1214",
+      "baseUrl": "https://api.deepseek.com/v1",
+      "chat": "deepseek-flash",
+      "embedding": "",
+      "hasKey": true
+    }
+  ],
+  "projects": [
+    {
+      "name": "TelecomAtlas",
+      "agents": [
+        {
+          "name": "BillingNavigator",
+          "model": "deepseek-v41-flash-1214",
+          "sandbox": {
+            "min": 0,
+            "max": 2
+          }
+        },
+        {
+          "name": "OntologyDesk",
+          "model": "deepseek-v41-flash-1214",
+          "sandbox": {
+            "min": 0,
+            "max": 1
+          }
+        },
+        {
+          "name": "AmountReview",
+          "model": "deepseek-v41-flash-1214",
+          "sandbox": {
+            "min": 0,
+            "max": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "AtlasEnterprise",
+      "agents": [
+        {
+          "name": "EnterpriseCare",
+          "model": "deepseek-v41-flash-1214",
+          "sandbox": {
+            "min": 0,
+            "max": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "Atlas43Lab",
+      "agents": [
+        {
+          "name": "EnterpriseCare43",
+          "model": "deepseek-v41-flash-1214",
+          "sandbox": {
+            "min": 0,
+            "max": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "AtlasEnterprise-Candidate",
+      "agents": [
+        {
+          "name": "EnterpriseCare",
+          "model": "deepseek-v41-flash-1214",
+          "sandbox": {
+            "min": 0,
+            "max": 2
+          }
+        }
+      ]
+    }
+  ],
+  "libraries": [
+    {
+      "name": "TelecomOntology",
+      "model": "demo"
+    }
+  ]
+}

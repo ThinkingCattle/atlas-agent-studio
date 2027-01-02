@@ -1,0 +1,15 @@
+{
+  "target": "AtlasParallel/EnterpriseRecall",
+  "url": "http://127.0.0.1:3440/billing",
+  "tenant": "90501372",
+  "subject": "finance-team",
+  "role": "finance",
+  "snapshot": "20261218-r2",
+  "policy": "ca4864c6a1d6e0dc06b6ef06acc7802b431bfe0f4b063c682e8444a269e0ab11",
+  "allow": [
+    "GRAPH",
+    "COLUMN_SQL",
+    "MIXED_SQL"
+  ],
+  "resolve": true
+}

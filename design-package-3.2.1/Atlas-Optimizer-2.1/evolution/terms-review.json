@@ -1,0 +1,30 @@
+{
+  "schema": "atlas.language-trial.v1",
+  "deploy": false,
+  "proposals": [
+    {
+      "key": "disc",
+      "phrase": "打的折",
+      "votes": 1,
+      "checks": 0,
+      "state": "WEAK",
+      "id": "7860d6bb7a3bdb45393a9961a9768af1574af3ba6a512199a336f3ac1e49e848"
+    },
+    {
+      "key": "tax",
+      "phrase": "交税",
+      "votes": 1,
+      "checks": 0,
+      "state": "WEAK",
+      "id": "5f0bdf2da2747a2eeb398194a01dc179b22a1150d82009f41e4980bf68a0a392"
+    },
+    {
+      "key": "bill",
+      "phrase": "入账",
+      "votes": 1,
+      "checks": 0,
+      "state": "CONFLICT",
+      "id": "ebf7f7b104ffe3f277d4707579a20bd0b3f0f6365ff015b6cc4697682fb5c204"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "target": "AtlasParallel/EnterpriseRecall",
+  "revision": "a2cdd23dbbc719450f209b710226125b8b538ef447d9b9cd5a6b901fa4e033b0",
+  "question": "Where did the jump in this month's spend come from?",
+  "output": {
+    "status": "COMPLETE",
+    "message": "Company · 2026-12 MTD through 18 vs 2026-11 | Bill change +501.51 CNY, Overage +473.12 CNY, Tax +28.39 CNY"
+  },
+  "trace": {
+    "lanes": [
+      "aliases",
+      "bm25",
+      "vector",
+      "ontology",
+      "history"
+    ],
+    "shortlist": [
+      "pct",
+      "bill",
+      "disc",
+      "out",
+      "stageamt",
+      "wait",
+      "base",
+      "transfer"
+    ],
+    "rank": {
+      "bucket": 0,
+      "margin": 0.03302,
+      "n": 72,
+      "correct": 53,
+      "smoothed": 0.7297297297297297,
+      "lowSupport": false,
+      "recommendation": "CHECK"
+    },
+    "plan": {
+      "measure": "bill",
+      "operation": "explain",
+      "month": "2026-12"
+    },
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 265,
+      "total_tokens": 295
+    },
+    "returnedModel": "qwen3-4b-instruct-2507",
+    "modelMs": 25239,
+    "requestDigest": "0e2cbb87a7bcd6e6f7d8a97c3ad501a350b31ef38c72a2532d90ef5e366f0c0c",
+    "execution": {
+      "snapshot": "5808d4922277f29e7269fe329d899954950a934f79e696f74d201aed2bb7b787",
+      "reads": 1,
+      "receipts": [
+        {
+          "ordinal": 0,
+          "route": "GRAPH",
+          "query": "e81a17288262ead220851b80d9043a8a7c9200c7478270a84f0a99eda7e85d86",
+          "periods": [
+            "2026-12",
+            "2026-11"
+          ],
+          "measure": "bill",
+          "rows": 1908,
+          "reused": false,
+          "proof": "26a5d8ce4e59fa2f0a1fffc28be8ee92a69c7cd9e54bdad251829bfa08c1c4eb",
+          "recovered": 4,
+          "sampleOnly": [
+            "StatementSummary",
+            "BillDiscountSummary",
+            "TaxBill",
+            "BillTaxSummary"
+          ]
+        }
+      ]
+    }
+  },
+  "studioMs": 27427,
+  "events": [
+    {
+      "type": "turn",
+      "name": "open"
+    },
+    {
+      "type": "resolve",
+      "name": "GRAPH"
+    },
+    {
+      "type": "capability",
+      "name": "GRAPH"
+    },
+    {
+      "type": "skill",
+      "name": "scope"
+    },
+    {
+      "type": "skill",
+      "name": "graph"
+    },
+    {
+      "type": "queue",
+      "name": "enter"
+    },
+    {
+      "type": "sandbox",
+      "name": "quickjs"
+    },
+    {
+      "type": "hook",
+      "name": "beforeRun"
+    },
+    {
+      "type": "tool",
+      "name": "atlas_query"
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool"
+    },
+    {
+      "type": "workflow",
+      "name": "enterprise_read"
+    },
+    {
+      "type": "node",
+      "name": "script"
+    },
+    {
+      "type": "nodeId",
+      "name": "request"
+    },
+    {
+      "type": "node",
+      "name": "tool"
+    },
+    {
+      "type": "nodeId",
+      "name": "accepted"
+    },
+    {
+      "type": "tool",
+      "name": "verify_request"
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool"
+    },
+    {
+      "type": "hook",
+      "name": "afterTool"
+    },
+    {
+      "type": "node",
+      "name": "workflow"
+    },
+    {
+      "type": "nodeId",
+      "name": "receipt"
+    },
+    {
+      "type": "workflow",
+      "name": "read_facts"
+    },
+    {
+      "type": "node",
+      "name": "checkpoint"
+    },
+    {
+      "type": "checkpoint",
+      "name": "authorize"
+    },
+    {
+      "type": "node",
+      "name": "business"
+    },
+    {
+      "type": "nodeId",
+      "name": "facts"
+    },
+    {
+      "type": "read",
+      "name": "GRAPH"
+    },
+    {
+      "type": "receipt",
+      "name": "GRAPH"
+    },
+    {
+      "type": "node",
+      "name": "assert"
+    },
+    {
+      "type": "node",
+      "name": "branch"
+    },
+    {
+      "type": "nodeId",
+      "name": "gate"
+    },
+    {
+      "type": "node",
+      "name": "loop"
+    },
+    {
+      "type": "nodeId",
+      "name": "checked"
+    },
+    {
+      "type": "node",
+      "name": "script"
+    },
+    {
+      "type": "nodeId",
+      "name": "guard"
+    },
+    {
+      "type": "node",
+      "name": "script"
+    },
+    {
+      "type": "nodeId",
+      "name": "guard"
+    },
+    {
+      "type": "hook",
+      "name": "afterTool"
+    },
+    {
+      "type": "terminal",
+      "name": "COMPLETE"
+    },
+    {
+      "type": "hook",
+      "name": "afterRun"
+    },
+    {
+      "type": "turn",
+      "name": "COMPLETE"
+    }
+  ]
+}

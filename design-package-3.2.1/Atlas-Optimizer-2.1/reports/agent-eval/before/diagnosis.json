@@ -1,0 +1,19 @@
+{
+  "deploy": false,
+  "issues": [
+    {
+      "id": "B02",
+      "slice": "L2",
+      "critical": false,
+      "traceId": "aea807b9-13c5-4983-aaf7-08d824a470c9",
+      "executionId": 72,
+      "stage": "路由与工具",
+      "inspect": "检查原问、能力卡、工具白名单与实际调用顺序。",
+      "differences": [
+        "output.status",
+        "output.rows",
+        "route"
+      ]
+    }
+  ]
+}

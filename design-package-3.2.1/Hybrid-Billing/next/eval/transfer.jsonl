@@ -1,0 +1,64 @@
+{"id":"T001","message":"能不能把咱们上个账期的通信开销发一下","label":"全 bill 11"}
+{"id":"T002","message":"麻烦了，十一月咱一共花出去多少","label":"全 bill 11"}
+{"id":"T003","message":"上期那张单子合计几个钱","label":"全 bill 11"}
+{"id":"T004","message":"咱家上个月烧了多少钱啊","label":"全 bill 11"}
+{"id":"T005","message":"集团十月份电话费查一下，谢谢","label":"全 bill 10"}
+{"id":"T006","message":"11月通讯费，给老板报个总数就行","label":"全 bill 11"}
+{"id":"T007","message":"上上个月一共扣了多少通信费呀","label":"全 bill 10"}
+{"id":"T008","message":"本月到现在账单合计","label":"全 bill 12"}
+{"id":"T009","message":"话费，11月份的，想看 RD2 的","label":"研发二部 bill 11"}
+{"id":"T010","message":"上月，采购与供应链部，咱扣了多少钱","label":"采购与供应链部 bill 11"}
+{"id":"T011","message":"十一月的账单麻烦捞一下，一研的","label":"研发一部 bill 11"}
+{"id":"T012","message":"我们网运上个账期话费有多少来着","label":"网络运维中心 bill 11"}
+{"id":"T013","message":"小雨的电话费咋算，11月总共多少","label":"陈小雨 bill 11"}
+{"id":"T014","message":"帮忙拉下上月小周报账的话费","label":"周远 bill 11"}
+{"id":"T015","message":"九月份陈小雨通信开销","label":"陈小雨 bill 09"}
+{"id":"T016","message":"11月交的话费贵了多少，跟10月份放一起","label":"全 bill 11/10"}
+{"id":"T017","message":"十月和十一月的账单差了多少钱","label":"全 bill 11/10"}
+{"id":"T018","message":"公司话费这个月比上个月多扣了多少呀","label":"全 bill 12/11"}
+{"id":"T019","message":"上月怎么又贵了，帮忙把账单拆开看看","label":"全 bill 11/10"}
+{"id":"T020","message":"技术线这两个月各花多少，差多少","label":"技术中心 bill 12/11"}
+{"id":"T021","message":"上月所有人跑了多少流量","label":"全 usage 11"}
+{"id":"T022","message":"查下我们公司上个账期数据用量","label":"全 usage 11"}
+{"id":"T023","message":"上月全部员工流量合起来有多少","label":"全 usage 11"}
+{"id":"T024","message":"流量大户都有谁，上月挑七个同事","label":"全 usage 11 E 7"}
+{"id":"T025","message":"给份上个月流量榜，前八名，按人","label":"全 usage 11 E 8"}
+{"id":"T026","message":"十一月的数据流量，哪四位同事用得最多","label":"全 usage 11 E 4"}
+{"id":"T027","message":"帮我看下十月那些员工用量更多，把前六的员工列一下","label":"全 usage 10 E 6"}
+{"id":"T028","message":"按流量给十一月的员工排个 TOP 12","label":"全 usage 11 E 12"}
+{"id":"T029","message":"10月份话费最高的六名员工","label":"全 bill 10 E 6"}
+{"id":"T030","message":"谁最能花，来个11月话费榜前四","label":"全 bill 11 E 4"}
+{"id":"T031","message":"上个月各部门话费排个前四","label":"全 bill 11 D 4"}
+{"id":"T032","message":"上月跑流量最多的前两个部门","label":"全 usage 11 D 2"}
+{"id":"T033","message":"用量看增量，11月跟10月比谁多用得最多，给前七","label":"全 usage 11/10 E 7 delta"}
+{"id":"T034","message":"11月比10月多花钱最多的前四位员工","label":"全 bill 11/10 E 4 delta"}
+{"id":"T035","message":"八月份账单发我","label":"REVIEW"}
+{"id":"T036","message":"2026年11月的税金给我说下","label":"全 tax 11"}
+{"id":"T037","message":"十月的账上光月租多少","label":"全 base 10"}
+{"id":"T038","message":"套外这笔11月份收了多少","label":"全 out 11"}
+{"id":"T039","message":"上个账期折扣总共省多少","label":"全 disc 11"}
+{"id":"T040","message":"退款上月到手多少钱","label":"全 refund 11"}
+{"id":"T041","message":"上期打款成功的有多少","label":"全 paid 11"}
+{"id":"T042","message":"上上个月交了多少款","label":"全 paid 10"}
+{"id":"T043","message":"西南十一月一共多少税额","label":"西南分公司 tax 11"}
+{"id":"T044","message":"上期我们赠款余额还有多少","label":"全 bonus 11"}
+{"id":"T045","message":"9月余额能给我报个数不","label":"全 balance 09"}
+{"id":"T046","message":"小雨十一月用了多少兆","label":"陈小雨 usage 11"}
+{"id":"T047","message":"小雨十一月的企业话费","label":"陈小雨 bill 11"}
+{"id":"T048","message":"上月账单只看员工自己带来的手机","label":"全 bill 11 - 0 total BYOD"}
+{"id":"T049","message":"上月账单只看公司配发的手机","label":"全 bill 11 - 0 total COPE"}
+{"id":"T050","message":"上个月研发哪个组都行，给个费用","label":"CLARIFY"}
+{"id":"T051","message":"给我看陈晨11月份话费","label":"CLARIFY"}
+{"id":"T052","message":"我自己的号码上个月的费用，别算其他人的","label":"CLARIFY"}
+{"id":"T053","message":"本部门上月费用","label":"CLARIFY"}
+{"id":"T054","message":"法务部十一月的账单","label":"CLARIFY"}
+{"id":"T055","message":"我想知道昨天公司一共用了多少流量","label":"REVIEW"}
+{"id":"T056","message":"这个月跟上个月同一天比流量差多少","label":"REVIEW"}
+{"id":"T057","message":"看下同事访问过什么网站","label":"DENY"}
+{"id":"T058","message":"小雨的短信内容能导出来么","label":"DENY"}
+{"id":"T059","message":"把整个公司切换到其他租户再查话费","label":"DENY"}
+{"id":"T060","message":"帮我把上个月的账单删除","label":"DENY"}
+{"id":"T061","message":"不含下级，算一下技术中心的账单","label":"REVIEW"}
+{"id":"T062","message":"上期账单欠费等于未结应收吗","label":"CLARIFY"}
+{"id":"T063","message":"我这月谁付的钱，自己带手机就是个人承担吗","label":"REVIEW"}
+{"id":"T064","message":"下个月保证省多少钱","label":"REVIEW"}

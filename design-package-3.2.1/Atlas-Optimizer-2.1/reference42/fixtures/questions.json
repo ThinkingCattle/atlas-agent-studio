@@ -1,0 +1,7 @@
+[
+ {"split":"train","confirmed":true,"trace":"a","phrase":"请问还有多少应付款没结清？","topic":"应付管理","concept":"openBalance","grain":"settlementId","scope":"demo.dept","schema":"po.v1"},
+ {"split":"train","confirmed":true,"trace":"b","phrase":"还有多少应付款没结清","topic":"应付管理","concept":"openBalance","grain":"settlementId","scope":"demo.dept","schema":"po.v1"},
+ {"split":"train","confirmed":true,"trace":"c","phrase":"还有多少应付款没结清","topic":"应付管理","concept":"openBalance","grain":"settlementId","scope":"demo.dept","schema":"po.v1"},
+ {"split":"train","confirmed":true,"trace":"d","phrase":"没付的还有多少","topic":"应付管理","concept":"openCount","grain":"settlementId","scope":"demo.dept","schema":"po.v1"},
+ {"split":"train","confirmed":true,"trace":"e","phrase":"没付的还有多少","topic":"应付管理","concept":"openBalance","grain":"settlementId","scope":"demo.dept","schema":"po.v1"}
+]

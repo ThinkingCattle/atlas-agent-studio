@@ -1,0 +1,113 @@
+{
+  "passed": 29,
+  "results": [
+    "Shanghai year transition",
+    "separate zone",
+    "reject spoof",
+    "leap day",
+    "Monday",
+    "quarter",
+    "calendar",
+    "missing calendar",
+    "decimal",
+    "unit",
+    "precision",
+    "overflow",
+    "ratio",
+    "negative growth",
+    "half up",
+    "zero",
+    "end to end",
+    "GE",
+    "one period",
+    "zero prior",
+    "scope",
+    "residual",
+    "stale receipt",
+    "different snapshots",
+    "external disagreement",
+    "no partial read on denial",
+    "duplicate id",
+    "timeout",
+    "legacy L5"
+  ],
+  "example": {
+    "q": "统计我们部门上个月已审批且未付款且总额超过10万元的采购单总额及同比增长率",
+    "plan": {
+      "status": "READ",
+      "route": "L1",
+      "scope": "[\"demo\",\"u\",\"D1\",\"t\",1,\"R1\",\"s1\",\"po.v1\",\"Asia/Shanghai\",\"2027-01-01\",1798733400000,\"approved-cny.v1\"]",
+      "jobs": [
+        {
+          "id": "R1.0",
+          "cap": "dept.po.sum.v1",
+          "scope": "[\"demo\",\"u\",\"D1\",\"t\",1,\"R1\",\"s1\",\"po.v1\",\"Asia/Shanghai\",\"2027-01-01\",1798733400000,\"approved-cny.v1\"]",
+          "range": {
+            "start": "2026-12-01",
+            "endExclusive": "2027-01-01"
+          },
+          "text": "MATCH (o:PurchaseOrder) WHERE o.tenantId = $tenant AND o.departmentId = $dept AND o.createdDay >= $from AND o.createdDay < $until AND o.approvalStatus = $approval AND o.paymentStatus = $payment AND o.amountFen > $minimum RETURN o.id AS orderId, o.amountFen AS fen ORDER BY orderId LIMIT $limit",
+          "params": {
+            "tenant": "demo",
+            "dept": "D1",
+            "from": "2026-12-01",
+            "until": "2027-01-01",
+            "approval": "APPROVED",
+            "payment": "UNPAID",
+            "minimum": 10000000,
+            "limit": 101
+          }
+        },
+        {
+          "id": "R1.1",
+          "cap": "dept.po.sum.v1",
+          "scope": "[\"demo\",\"u\",\"D1\",\"t\",1,\"R1\",\"s1\",\"po.v1\",\"Asia/Shanghai\",\"2027-01-01\",1798733400000,\"approved-cny.v1\"]",
+          "range": {
+            "start": "2025-12-01",
+            "endExclusive": "2026-01-01"
+          },
+          "text": "MATCH (o:PurchaseOrder) WHERE o.tenantId = $tenant AND o.departmentId = $dept AND o.createdDay >= $from AND o.createdDay < $until AND o.approvalStatus = $approval AND o.paymentStatus = $payment AND o.amountFen > $minimum RETURN o.id AS orderId, o.amountFen AS fen ORDER BY orderId LIMIT $limit",
+          "params": {
+            "tenant": "demo",
+            "dept": "D1",
+            "from": "2025-12-01",
+            "until": "2026-01-01",
+            "approval": "APPROVED",
+            "payment": "UNPAID",
+            "minimum": 10000000,
+            "limit": 101
+          }
+        }
+      ],
+      "formula": "GROWTH_RATE",
+      "evidence": [
+        {
+          "term": "采购单",
+          "suggestion": "PO"
+        },
+        {
+          "term": "总额",
+          "suggestion": "PO.amount"
+        }
+      ]
+    },
+    "ok": {
+      "status": "COMPLETE",
+      "route": "L1",
+      "metric": "approved-cny.v1",
+      "timezone": "Asia/Shanghai",
+      "period": {
+        "start": "2026-12-01",
+        "endExclusive": "2027-01-01"
+      },
+      "amount": "250000.00",
+      "currency": "CNY",
+      "priorPeriod": {
+        "start": "2025-12-01",
+        "endExclusive": "2026-01-01"
+      },
+      "priorAmount": "200000.00",
+      "growthPercent": "25.00"
+    }
+  }
+}

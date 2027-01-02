@@ -1,0 +1,323 @@
+{
+  "shard": {
+    "tenant": "demo",
+    "schema": "po.v1",
+    "asOf": "2026-12-24",
+    "entries": {
+      "[\"entity\",\"采购单\"]": [
+        {
+          "id": "PR",
+          "pos": 7,
+          "neg": 4,
+          "scopes": {
+            "[\"采购\",\"\"]": {
+              "pos": 0,
+              "neg": 4
+            },
+            "[\"申请\",\"\"]": {
+              "pos": 7,
+              "neg": 0
+            }
+          }
+        },
+        {
+          "id": "PO",
+          "pos": 4,
+          "neg": 7,
+          "scopes": {
+            "[\"采购\",\"\"]": {
+              "pos": 4,
+              "neg": 0
+            },
+            "[\"申请\",\"\"]": {
+              "pos": 0,
+              "neg": 7
+            }
+          }
+        }
+      ],
+      "[\"attr\",\"总额\"]": [
+        {
+          "id": "PO.paid",
+          "pos": 8,
+          "neg": 5,
+          "scopes": {
+            "[\"采购\",\"PO\"]": {
+              "pos": 0,
+              "neg": 5
+            },
+            "[\"付款\",\"PO\"]": {
+              "pos": 8,
+              "neg": 0
+            }
+          }
+        },
+        {
+          "id": "PO.amount",
+          "pos": 5,
+          "neg": 8,
+          "scopes": {
+            "[\"采购\",\"PO\"]": {
+              "pos": 5,
+              "neg": 0
+            },
+            "[\"付款\",\"PO\"]": {
+              "pos": 0,
+              "neg": 8
+            }
+          }
+        }
+      ],
+      "[\"entity\",\"单子\"]": [
+        {
+          "id": "PO",
+          "pos": 2,
+          "neg": 0,
+          "scopes": {
+            "[\"采购\",\"\"]": {
+              "pos": 2,
+              "neg": 0
+            }
+          }
+        }
+      ],
+      "[\"attr\",\"时间\"]": [
+        {
+          "id": "PO.created",
+          "pos": 4,
+          "neg": 4,
+          "scopes": {
+            "[\"采购\",\"PO\"]": {
+              "pos": 4,
+              "neg": 4
+            }
+          }
+        },
+        {
+          "id": "PO.paidAt",
+          "pos": 4,
+          "neg": 4,
+          "scopes": {
+            "[\"采购\",\"PO\"]": {
+              "pos": 4,
+              "neg": 4
+            }
+          }
+        }
+      ],
+      "[\"entity\",\"订单\"]": [
+        {
+          "id": "PO",
+          "pos": 3,
+          "neg": 0,
+          "scopes": {
+            "[\"采购\",\"\"]": {
+              "pos": 3,
+              "neg": 0
+            }
+          }
+        },
+        {
+          "id": "PR",
+          "pos": 3,
+          "neg": 0,
+          "scopes": {
+            "[\"采购\",\"\"]": {
+              "pos": 3,
+              "neg": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "rejects": {
+    "duplicate": 1,
+    "unconfirmed": 1,
+    "outsideWindow": 1
+  },
+  "actions": [
+    {
+      "key": [
+        "entity",
+        "采购单"
+      ],
+      "id": "PO",
+      "context": [
+        "采购",
+        ""
+      ],
+      "pos": 4,
+      "neg": 0,
+      "action": "REVIEW_FOR_BOOST"
+    },
+    {
+      "key": [
+        "entity",
+        "采购单"
+      ],
+      "id": "PO",
+      "context": [
+        "申请",
+        ""
+      ],
+      "pos": 0,
+      "neg": 7,
+      "action": "CHECK_CONFLICT"
+    },
+    {
+      "key": [
+        "entity",
+        "采购单"
+      ],
+      "id": "PR",
+      "context": [
+        "采购",
+        ""
+      ],
+      "pos": 0,
+      "neg": 4,
+      "action": "CHECK_CONFLICT"
+    },
+    {
+      "key": [
+        "entity",
+        "采购单"
+      ],
+      "id": "PR",
+      "context": [
+        "申请",
+        ""
+      ],
+      "pos": 7,
+      "neg": 0,
+      "action": "REVIEW_FOR_BOOST"
+    },
+    {
+      "key": [
+        "attr",
+        "总额"
+      ],
+      "id": "PO.amount",
+      "context": [
+        "采购",
+        "PO"
+      ],
+      "pos": 5,
+      "neg": 0,
+      "action": "REVIEW_FOR_BOOST"
+    },
+    {
+      "key": [
+        "attr",
+        "总额"
+      ],
+      "id": "PO.amount",
+      "context": [
+        "付款",
+        "PO"
+      ],
+      "pos": 0,
+      "neg": 8,
+      "action": "CHECK_CONFLICT"
+    },
+    {
+      "key": [
+        "attr",
+        "总额"
+      ],
+      "id": "PO.paid",
+      "context": [
+        "采购",
+        "PO"
+      ],
+      "pos": 0,
+      "neg": 5,
+      "action": "CHECK_CONFLICT"
+    },
+    {
+      "key": [
+        "attr",
+        "总额"
+      ],
+      "id": "PO.paid",
+      "context": [
+        "付款",
+        "PO"
+      ],
+      "pos": 8,
+      "neg": 0,
+      "action": "REVIEW_FOR_BOOST"
+    },
+    {
+      "key": [
+        "entity",
+        "单子"
+      ],
+      "id": "PO",
+      "context": [
+        "采购",
+        ""
+      ],
+      "pos": 2,
+      "neg": 0,
+      "action": "RECALL_ONLY"
+    },
+    {
+      "key": [
+        "attr",
+        "时间"
+      ],
+      "id": "PO.created",
+      "context": [
+        "采购",
+        "PO"
+      ],
+      "pos": 4,
+      "neg": 4,
+      "action": "CHECK_CONFLICT"
+    },
+    {
+      "key": [
+        "attr",
+        "时间"
+      ],
+      "id": "PO.paidAt",
+      "context": [
+        "采购",
+        "PO"
+      ],
+      "pos": 4,
+      "neg": 4,
+      "action": "CHECK_CONFLICT"
+    },
+    {
+      "key": [
+        "entity",
+        "订单"
+      ],
+      "id": "PO",
+      "context": [
+        "采购",
+        ""
+      ],
+      "pos": 3,
+      "neg": 0,
+      "action": "REVIEW_FOR_BOOST"
+    },
+    {
+      "key": [
+        "entity",
+        "订单"
+      ],
+      "id": "PR",
+      "context": [
+        "采购",
+        ""
+      ],
+      "pos": 3,
+      "neg": 0,
+      "action": "REVIEW_FOR_BOOST"
+    }
+  ]
+}

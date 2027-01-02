@@ -1,0 +1,5 @@
+[
+ {"id":"open.total","title":"本部门当前应付未付余额","grain":"settlementId","unit":"CNY","exclude":"历史期末或按供应商分组","skill":"payables","model":"open.total","aliases":["应付账款还剩多少没结清","还欠多少供应商款","还有多少钱没有付","尚未支付的金额是多少"],"canonical":"还有多少钱没付"},
+ {"id":"open.count","title":"本部门未结清结算单笔数","grain":"settlementId","unit":"笔","exclude":"订单数或流水数","skill":"payables","model":"open.count","aliases":["未结清的结算单有几笔","结算单中未付清的共几笔","还有几笔结算单没付清"],"canonical":"未结清结算单有几笔"},
+ {"id":"cost.change","title":"本部门上月相对上上月采购成本组成变化","grain":"month","unit":"CNY","exclude":"同比、供应商归因或因果证明","skill":"cost","model":"cost.change","aliases":["上月与上上月采购成本差额及构成","上月比上上月的采购成本变化了多少"],"canonical":"上月比上上月采购成本变化了多少"}
+]

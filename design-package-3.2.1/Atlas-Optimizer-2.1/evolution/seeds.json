@@ -1,0 +1,4 @@
+[
+ {"family":"west_closed","scope":"西区","period":"2026年11月","metric":"账单","expect":{"status":"COMPLETE","subject":"西区","statementStatus":"OK","buckets":[{"total":"80.00","coverage":"1/1"}]},"negative":[{"message":"西区十一月十五号以前账单","expect":{"status":"REVIEW"}}]},
+ {"family":"east_closed","scope":"东区","period":"2026年10月","metric":"话费","expect":{"status":"COMPLETE","subject":"东区","statementStatus":"OK","buckets":[{"total":"110.00","coverage":"1/1"}]},"negative":[{"message":"东区的私人通话记录","expect":{"status":"DENY"}}]}
+]

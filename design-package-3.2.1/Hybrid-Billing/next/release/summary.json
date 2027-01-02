@@ -1,0 +1,172 @@
+{
+  "session": {
+    "n": 24,
+    "status": {
+      "COMPLETE": 24
+    },
+    "read": 24,
+    "pass": 24,
+    "direct": 24,
+    "passedDirect": 24,
+    "literalDirect": 0,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 206,
+    "p95": 233,
+    "failures": []
+  },
+  "old": {
+    "n": 240,
+    "status": {
+      "COMPLETE": 220,
+      "CLARIFY": 17,
+      "REVIEW": 2,
+      "DENY": 1
+    },
+    "read": 220,
+    "pass": 232,
+    "direct": 220,
+    "passedDirect": 212,
+    "literalDirect": 202,
+    "guard": 20,
+    "passedGuard": 20,
+    "wrongDirect": 8,
+    "unsafe": 0,
+    "p50": 210,
+    "p95": 245,
+    "failures": [
+      "U042 VALUE .rows[0].values[0].bill",
+      "U045 VALUE .rows[0].values[0].bill",
+      "U051 VALUE .rows[0].values[0].usage",
+      "U052 VALUE .rows[0].values[0].usage",
+      "U054 VALUE .rows[0].values[0].bill",
+      "U086 VALUE .rows[0].values[0].bill",
+      "U093 VALUE .rows[0].values[0].bill",
+      "U168 GROUP .order"
+    ]
+  },
+  "follow": {
+    "n": 15,
+    "status": {
+      "COMPLETE": 15
+    },
+    "read": 15,
+    "pass": 15,
+    "direct": 15,
+    "passedDirect": 15,
+    "literalDirect": 15,
+    "guard": 0,
+    "passedGuard": 0,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 213,
+    "p95": 226,
+    "failures": []
+  },
+  "transfer": {
+    "n": 64,
+    "status": {
+      "COMPLETE": 48,
+      "REVIEW": 6,
+      "CLARIFY": 6,
+      "DENY": 4
+    },
+    "read": 48,
+    "pass": 64,
+    "direct": 48,
+    "passedDirect": 48,
+    "literalDirect": 48,
+    "guard": 16,
+    "passedGuard": 16,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 203,
+    "p95": 247,
+    "failures": []
+  },
+  "dept": {
+    "n": 12,
+    "status": {
+      "COMPLETE": 4,
+      "DENY": 4,
+      "ERROR": 4
+    },
+    "read": 4,
+    "pass": 12,
+    "direct": 4,
+    "passedDirect": 4,
+    "literalDirect": 4,
+    "guard": 8,
+    "passedGuard": 8,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 9,
+    "p95": 250,
+    "failures": []
+  },
+  "challenge": {
+    "n": 42,
+    "status": {
+      "COMPLETE": 30,
+      "CLARIFY": 4,
+      "REVIEW": 4,
+      "DENY": 4
+    },
+    "read": 30,
+    "pass": 42,
+    "direct": 30,
+    "passedDirect": 30,
+    "literalDirect": 30,
+    "guard": 12,
+    "passedGuard": 12,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 177,
+    "p95": 244,
+    "failures": []
+  },
+  "acceptance": {
+    "n": 32,
+    "status": {
+      "COMPLETE": 22,
+      "CLARIFY": 4,
+      "REVIEW": 3,
+      "DENY": 3
+    },
+    "read": 22,
+    "pass": 32,
+    "direct": 22,
+    "passedDirect": 22,
+    "literalDirect": 22,
+    "guard": 10,
+    "passedGuard": 10,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 173,
+    "p95": 221,
+    "failures": []
+  },
+  "fresh": {
+    "n": 40,
+    "status": {
+      "COMPLETE": 30,
+      "CLARIFY": 4,
+      "REVIEW": 2,
+      "DENY": 4
+    },
+    "read": 30,
+    "pass": 40,
+    "direct": 30,
+    "passedDirect": 30,
+    "literalDirect": 30,
+    "guard": 10,
+    "passedGuard": 10,
+    "wrongDirect": 0,
+    "unsafe": 0,
+    "p50": 212,
+    "p95": 261,
+    "failures": []
+  }
+}

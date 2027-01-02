@@ -1,0 +1,55 @@
+{
+  "renameCount": 120,
+  "checkedRelations": 250,
+  "driftBlocked": [
+    {
+      "key": "PaymentTransaction",
+      "reason": "STORAGE"
+    },
+    {
+      "key": "Subscription",
+      "reason": "EDGE_SUBSCRIBED_OFFER"
+    },
+    {
+      "key": "ProductOffering",
+      "reason": "EDGE_SUBSCRIBED_OFFER"
+    }
+  ],
+  "outcomes": [
+    {
+      "q": "上月账单",
+      "mode": "GRAPH",
+      "value": {
+        "bill": "7688.88元"
+      },
+      "records": 730
+    },
+    {
+      "q": "十一月流量",
+      "mode": "COLUMN_SQL",
+      "value": {
+        "usage": "1507991MB"
+      },
+      "records": 672
+    },
+    {
+      "q": "11月话费和流量分别是多少",
+      "mode": "MIXED_SQL",
+      "value": {
+        "bill": "7688.88元",
+        "usage": "1507991MB"
+      },
+      "records": 1176
+    },
+    {
+      "q": "小周现在这个包能不能把基础语音拿掉，另加独立流量包？老流量包还在卖吗？",
+      "mode": "GRAPH",
+      "value": {
+        "dependency": "存在依附，不能直接移除",
+        "conflict": "与现有套餐互斥",
+        "retired": "已替换，目录标为退役"
+      },
+      "records": 17
+    }
+  ]
+}

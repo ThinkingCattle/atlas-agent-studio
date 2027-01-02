@@ -1,0 +1,18 @@
+{
+  "deploy": false,
+  "issues": [
+    {
+      "id": "B02",
+      "slice": "L2",
+      "critical": false,
+      "traceId": "faf50922-0330-400f-88dd-c0cb9a1874f7",
+      "stage": "路由与工具",
+      "inspect": "检查原问、能力卡、工具白名单与实际调用顺序。",
+      "differences": [
+        "output.status",
+        "output.rows",
+        "route"
+      ]
+    }
+  ]
+}

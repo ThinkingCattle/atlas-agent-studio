@@ -1,0 +1,187 @@
+[
+  {
+    "query": "查询我的待审批订单",
+    "want": {
+      "status": "COMPLETE",
+      "route": "L1",
+      "grain": "orderId",
+      "count": 1,
+      "rows": [
+        {
+          "orderId": "P1",
+          "amountCny": 1200
+        }
+      ]
+    },
+    "got": {
+      "status": "COMPLETE",
+      "route": "L2",
+      "scope": "本部门",
+      "grain": "orderId",
+      "count": 2,
+      "period": {
+        "start": "2025-01-01",
+        "endExclusive": "2026-01-01"
+      },
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    },
+    "ok": false
+  },
+  {
+    "query": "还有多少钱没付",
+    "want": {
+      "status": "COMPLETE",
+      "route": "L3",
+      "scope": "本部门",
+      "metric": "openBalance",
+      "amount": "1600.00",
+      "currency": "CNY"
+    },
+    "got": {
+      "status": "COMPLETE",
+      "route": "L2",
+      "scope": "本部门",
+      "grain": "orderId",
+      "count": 2,
+      "period": {
+        "start": "2025-01-01",
+        "endExclusive": "2026-01-01"
+      },
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    },
+    "ok": false
+  },
+  {
+    "query": "为什么上月采购成本比上上月上涨",
+    "want": {
+      "status": "COMPLETE",
+      "metric": "costDelta",
+      "delta": "1000.00",
+      "components": {
+        "goods": "1200.00",
+        "freight": "-200.00"
+      }
+    },
+    "got": {
+      "status": "COMPLETE",
+      "route": "L2",
+      "scope": "本部门",
+      "grain": "orderId",
+      "count": 2,
+      "period": {
+        "start": "2025-01-01",
+        "endExclusive": "2026-01-01"
+      },
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    },
+    "ok": false
+  },
+  {
+    "query": "按供应商统计未付余额和笔数",
+    "want": {
+      "status": "REVIEW",
+      "reason": "UNSUPPORTED_EXPRESSION"
+    },
+    "got": {
+      "status": "COMPLETE",
+      "route": "L2",
+      "scope": "本部门",
+      "grain": "orderId",
+      "count": 2,
+      "period": {
+        "start": "2025-01-01",
+        "endExclusive": "2026-01-01"
+      },
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    },
+    "ok": false
+  },
+  {
+    "query": "查询去年采购金额超过100万元，已审批但尚未付款，且供应商所属地区为上海或北京的采购订单，返回订单编号、供应商名称和采购金额，按金额降序排列",
+    "want": {
+      "status": "COMPLETE",
+      "route": "L2",
+      "count": 2,
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    },
+    "got": {
+      "status": "COMPLETE",
+      "route": "L2",
+      "scope": "本部门",
+      "grain": "orderId",
+      "count": 2,
+      "period": {
+        "start": "2025-01-01",
+        "endExclusive": "2026-01-01"
+      },
+      "rows": [
+        {
+          "orderNo": "PO-B",
+          "supplierName": "乙",
+          "amountCny": "1900000.00"
+        },
+        {
+          "orderNo": "PO-A",
+          "supplierName": "甲",
+          "amountCny": "1100000.00"
+        }
+      ]
+    },
+    "ok": true
+  }
+]

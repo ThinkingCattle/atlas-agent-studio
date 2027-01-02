@@ -1,0 +1,138 @@
+{
+  "absolute": {
+    "bins": [
+      {
+        "n": 168,
+        "correct": 145,
+        "smoothed": 0.8588235294117647,
+        "lowSupport": false
+      },
+      {
+        "n": 10,
+        "correct": 10,
+        "smoothed": 0.9166666666666666,
+        "lowSupport": true
+      },
+      {
+        "n": 0,
+        "correct": 0,
+        "smoothed": 0.5,
+        "lowSupport": true
+      },
+      {
+        "n": 0,
+        "correct": 0,
+        "smoothed": 0.5,
+        "lowSupport": true
+      },
+      {
+        "n": 0,
+        "correct": 0,
+        "smoothed": 0.5,
+        "lowSupport": true
+      }
+    ],
+    "evalN": 60,
+    "brier": 0.2950288350634373
+  },
+  "relative": {
+    "bins": [
+      {
+        "n": 72,
+        "correct": 53,
+        "smoothed": 0.7297297297297297,
+        "lowSupport": false
+      },
+      {
+        "n": 69,
+        "correct": 65,
+        "smoothed": 0.9295774647887324,
+        "lowSupport": false
+      },
+      {
+        "n": 20,
+        "correct": 20,
+        "smoothed": 0.9545454545454546,
+        "lowSupport": true
+      },
+      {
+        "n": 17,
+        "correct": 17,
+        "smoothed": 0.9473684210526315,
+        "lowSupport": true
+      },
+      {
+        "n": 0,
+        "correct": 0,
+        "smoothed": 0.5,
+        "lowSupport": true
+      }
+    ],
+    "evalN": 60,
+    "brier": 0.26554857725108266
+  },
+  "guarded": [
+    {
+      "id": 1,
+      "decision": "GROUNDING_REVIEW",
+      "observed": false
+    },
+    {
+      "id": 2,
+      "decision": "ELIGIBLE",
+      "observed": true
+    },
+    {
+      "id": 3,
+      "decision": "ELIGIBLE",
+      "observed": true
+    },
+    {
+      "id": 4,
+      "decision": "ELIGIBLE",
+      "observed": true
+    },
+    {
+      "id": 5,
+      "decision": "ELIGIBLE",
+      "observed": true
+    },
+    {
+      "id": 6,
+      "decision": "ELIGIBLE",
+      "observed": true
+    },
+    {
+      "id": 7,
+      "decision": "ELIGIBLE",
+      "observed": true
+    },
+    {
+      "id": 8,
+      "decision": "ELIGIBLE",
+      "observed": true
+    },
+    {
+      "id": 9,
+      "decision": "ELIGIBLE",
+      "observed": true
+    },
+    {
+      "id": 10,
+      "decision": "ELIGIBLE",
+      "observed": true
+    },
+    {
+      "id": 11,
+      "decision": "ELIGIBLE",
+      "observed": true
+    },
+    {
+      "id": 12,
+      "decision": "ELIGIBLE",
+      "observed": true
+    }
+  ],
+  "postHoc": true,
+  "independentValidation": false
+}

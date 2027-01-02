@@ -1,0 +1,64 @@
+{
+  "schema": "atlas.canvas.v1",
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "start",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "steps.0",
+      "kind": "checkpoint",
+      "x": 292,
+      "y": 0
+    },
+    {
+      "id": "steps.1",
+      "kind": "business",
+      "x": 584,
+      "y": 0,
+      "result": "facts"
+    },
+    {
+      "id": "steps.2",
+      "kind": "assert",
+      "x": 876,
+      "y": 0,
+      "input": "$facts"
+    },
+    {
+      "id": "end",
+      "kind": "end",
+      "x": 1168,
+      "y": 0,
+      "input": "$facts"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "sourceHandle": "out",
+      "target": "steps.0",
+      "targetHandle": "in"
+    },
+    {
+      "source": "steps.0",
+      "sourceHandle": "out",
+      "target": "steps.1",
+      "targetHandle": "in"
+    },
+    {
+      "source": "steps.1",
+      "sourceHandle": "out",
+      "target": "steps.2",
+      "targetHandle": "in"
+    },
+    {
+      "source": "steps.2",
+      "sourceHandle": "out",
+      "target": "end",
+      "targetHandle": "in"
+    }
+  ]
+}

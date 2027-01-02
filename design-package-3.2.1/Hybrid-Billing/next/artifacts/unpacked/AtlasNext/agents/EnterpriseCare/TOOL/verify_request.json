@@ -1,0 +1,6 @@
+{
+  "name": "verify_request",
+  "description": "校验输入完整性，不在脚本内执行数据库访问。",
+  "kind": "script",
+  "script": "RunScript/verify_request.js"
+}

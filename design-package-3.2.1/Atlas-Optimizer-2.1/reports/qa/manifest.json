@@ -1,0 +1,19 @@
+{
+  "scorer": 2,
+  "batch": "0b5fee3a-b4d6-44cb-a5e6-50c32bf6a7b9",
+  "suite": "452a79b3b026b26f962b0fc48c207390a3fa03b3367d049fab20b43461aaebad",
+  "fingerprint": "c3254e2fd4ff02fce3714a154da897616d649378a8e1dfd64231dad1a9b3d0f4",
+  "target": {
+    "schema": "atlas.turn.v2",
+    "key": "Atlas/Atlas-Agent",
+    "revision": "4607453259655b66a727d3afddc30637cf16a804c45eab55e045719b15efe1b0",
+    "role": "finance",
+    "engine": "docker",
+    "origin": "http://127.0.0.1:3371"
+  },
+  "total": 2,
+  "concurrency": 4,
+  "retries": 2,
+  "timeout": 120000,
+  "started": "2026-12-29T04:30:37.406Z"
+}

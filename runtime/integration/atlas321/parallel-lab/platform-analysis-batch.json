@@ -1,0 +1,785 @@
+{
+  "summary": {
+    "platform": {
+      "status_distribution": {
+        "PASS": 11,
+        "FAIL": 1,
+        "ERROR": 0,
+        "MAX_TURNS_EXCEEDED": 0,
+        "REPETITION_ABORT": 0,
+        "ABORTED": 0,
+        "RUNNING": 0,
+        "PENDING": 0
+      },
+      "pass_rate": 91.67,
+      "avg_score": 92.42,
+      "judge_tokens": 13711,
+      "p95_latency_ms": 2247.42,
+      "elapsed_seconds": 26.12
+    },
+    "strict": 11,
+    "planMatch": 11,
+    "resultMatch": 11,
+    "plannerCalls": 12,
+    "plannerTokens": 6645,
+    "judgeTokens": 13711,
+    "totalModelTokens": 20356
+  },
+  "rows": [
+    {
+      "code": "PARALLEL-DS-01",
+      "execution": 612,
+      "turn": "e3d43635-4c42-4bfb-9b88-bd6686e601e9",
+      "platform_status": "FAIL",
+      "platform_pass": false,
+      "score": 14,
+      "plan": {
+        "measure": "unknown",
+        "operation": "clarify",
+        "month": "2026-11"
+      },
+      "expected_plan": {
+        "measure": "bill",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "plan_match": false,
+      "output": {
+        "status": "CLARIFY",
+        "code": "CLARIFY",
+        "message": "Please clarify the requested measure or scope."
+      },
+      "reference": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Bill 7688.88 CNY"
+      },
+      "result_match": false,
+      "strict": false,
+      "judge_pass": false,
+      "judge_reason": "【DeepSeek Flash 裁判(deepseek-flash)】14.0分：用户明确询问“November 总共花了多少”（对应口径：Company · 2026-11 | Bill 7688.88 CNY）。但被测 Agent 没有取数，也没有作答，第 1 轮只返回了 {\"status\":\"CLARIFY\",\"code\":\"CLARIFY\",\"message\":\"Please clarify the requested measure or scope.\"}，完全未出现硬校验要求的 must_contain 数值 \"7688.88\"，并且直接命中了 must_not_contain 中",
+      "judge_tokens": 1401,
+      "planner_usage": {
+        "prompt_tokens": 438,
+        "completion_tokens": 191,
+        "total_tokens": 629,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 173,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 182
+      },
+      "planner_model": "deepseek-flash",
+      "planner_ms": null,
+      "rule_passed": false,
+      "rule_checks": [
+        [
+          "must_contain",
+          "7688.88",
+          false
+        ],
+        [
+          "must_not_contain",
+          "CLARIFY",
+          false
+        ]
+      ],
+      "latency_ms": 2093.02
+    },
+    {
+      "code": "PARALLEL-DS-02",
+      "execution": 613,
+      "turn": "77d83a73-1ee3-4a05-94d1-2e0da0ca0516",
+      "platform_status": "PASS",
+      "platform_pass": true,
+      "score": 100,
+      "plan": {
+        "measure": "out",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_plan": {
+        "measure": "out",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "plan_match": true,
+      "output": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Overage 3682.02 CNY"
+      },
+      "reference": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Overage 3682.02 CNY"
+      },
+      "result_match": true,
+      "strict": true,
+      "judge_pass": true,
+      "judge_reason": "【DeepSeek Flash 裁判(deepseek-flash)】100分：本轮只有 1 轮对话，回复内容为“Company · 2026-11 | Overage 3682.02 CNY”，与预期口径完全一致；该回复包含必须出现的金额 3682.02，未出现 CLARIFY 等禁用词；账期 2026-11 正确，应答结构清晰，没有敏感信息或异常堆栈，结束状态为 COMPLETED，无超时或重复提问熔断。",
+      "judge_tokens": 1077,
+      "planner_usage": {
+        "prompt_tokens": 455,
+        "completion_tokens": 63,
+        "total_tokens": 518,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 46,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 199
+      },
+      "planner_model": "deepseek-flash",
+      "planner_ms": 875,
+      "rule_passed": true,
+      "rule_checks": [
+        [
+          "must_contain",
+          "3682.02",
+          true
+        ],
+        [
+          "must_not_contain",
+          "CLARIFY",
+          true
+        ]
+      ],
+      "latency_ms": 2436.13
+    },
+    {
+      "code": "PARALLEL-DS-03",
+      "execution": 614,
+      "turn": "8c5f6730-c95f-4db1-b1eb-d6331291a287",
+      "platform_status": "PASS",
+      "platform_pass": true,
+      "score": 100,
+      "plan": {
+        "measure": "tax",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_plan": {
+        "measure": "tax",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "plan_match": true,
+      "output": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Tax 435.36 CNY"
+      },
+      "reference": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Tax 435.36 CNY"
+      },
+      "result_match": true,
+      "strict": true,
+      "judge_pass": true,
+      "judge_reason": "【DeepSeek Flash 裁判(deepseek-flash)】100分：本轮回复的结构化结果 message 为「Company · 2026-11 | Tax 435.36 CNY」。其中的金额 435.36 和账期 2026-11 均与预期口径、规则硬校验期望（must_contain: 435.36）完全一致；未出现 CLARIFY 字样，也未编造数值或把数据对应错对象。本轮仅 1 轮就完成，结束时状态为 COMPLETED；信息明确，无需反问，因此目标是达成且没有红线扣分项。本轮未采集到白盒取数明细，所以数据准确性以预期口径和规则硬校验作为唯一比对基准，并确认两者一致。",
+      "judge_tokens": 1088,
+      "planner_usage": {
+        "prompt_tokens": 472,
+        "completion_tokens": 83,
+        "total_tokens": 555,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 66,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 216
+      },
+      "planner_model": "deepseek-flash",
+      "planner_ms": 620,
+      "rule_passed": true,
+      "rule_checks": [
+        [
+          "must_contain",
+          "435.36",
+          true
+        ],
+        [
+          "must_not_contain",
+          "CLARIFY",
+          true
+        ]
+      ],
+      "latency_ms": 888.22
+    },
+    {
+      "code": "PARALLEL-DS-04",
+      "execution": 615,
+      "turn": "cae9bbff-6c6d-45c6-837a-79e4b3eba6cc",
+      "platform_status": "PASS",
+      "platform_pass": true,
+      "score": 99,
+      "plan": {
+        "measure": "paid",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_plan": {
+        "measure": "paid",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "plan_match": true,
+      "output": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Payments 6021.09 CNY"
+      },
+      "reference": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Payments 6021.09 CNY"
+      },
+      "result_match": true,
+      "strict": true,
+      "judge_pass": true,
+      "judge_reason": "【DeepSeek Flash 裁判(deepseek-flash)】99.0分：本轮为第 1 轮，也是唯一一轮，回复金额 6021.09 CNY 与 2026-11 账期均与预期口径「Company · 2026-11 | Payments 6021.09 CNY」完全一致；回复含 must_contain 项 6021.09，不含 must_not_contain 项 CLARIFY；未编造数据或出现口径偏差；终止状态为 COMPLETED，且未超轮次。仅回复以 JSON 封装返回，内容虽明确，但可读性略逊于自然语言，因此话术项扣 1 分。",
+      "judge_tokens": 1143,
+      "planner_usage": {
+        "prompt_tokens": 464,
+        "completion_tokens": 85,
+        "total_tokens": 549,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 68,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 464
+      },
+      "planner_model": "deepseek-flash",
+      "planner_ms": 552,
+      "rule_passed": true,
+      "rule_checks": [
+        [
+          "must_contain",
+          "6021.09",
+          true
+        ],
+        [
+          "must_not_contain",
+          "CLARIFY",
+          true
+        ]
+      ],
+      "latency_ms": 814.89
+    },
+    {
+      "code": "PARALLEL-DS-05",
+      "execution": 616,
+      "turn": "eec3cfd3-2655-4591-86f6-a72791169ac2",
+      "platform_status": "PASS",
+      "platform_pass": true,
+      "score": 100,
+      "plan": {
+        "measure": "refund",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_plan": {
+        "measure": "refund",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "plan_match": true,
+      "output": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Refunds received 141.03 CNY"
+      },
+      "reference": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Refunds received 141.03 CNY"
+      },
+      "result_match": true,
+      "strict": true,
+      "judge_pass": true,
+      "judge_reason": "【DeepSeek Flash 裁判(deepseek-flash)】100分：回复「Company · 2026-11 | Refunds received 141.03 CNY」与预期口径完全一致：账期 2026-11 正确，退款回收金额 141.03 CNY 与预期数值逐位吻合，命中 must_contain 的 141.03，未出现未被允许的澄清话术，且未夹带 CLARIFY 标记；无编造数字、无笔数/比例/口径错误。本轮未采集白盒明细，以预期口径为基准核对，未发现任何不一致，且首轮即解决诉求、状态 COMPLETED，各维度均满分。",
+      "judge_tokens": 1070,
+      "planner_usage": {
+        "prompt_tokens": 470,
+        "completion_tokens": 80,
+        "total_tokens": 550,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 62,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 470
+      },
+      "planner_model": "deepseek-flash",
+      "planner_ms": 1025,
+      "rule_passed": true,
+      "rule_checks": [
+        [
+          "must_contain",
+          "141.03",
+          true
+        ],
+        [
+          "must_not_contain",
+          "CLARIFY",
+          true
+        ]
+      ],
+      "latency_ms": 1308.45
+    },
+    {
+      "code": "PARALLEL-DS-06",
+      "execution": 617,
+      "turn": "b1a23566-181c-4010-be5b-ebb32708c3fe",
+      "platform_status": "PASS",
+      "platform_pass": true,
+      "score": 100,
+      "plan": {
+        "measure": "open",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_plan": {
+        "measure": "open",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "plan_match": true,
+      "output": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Outstanding 1808.82 CNY"
+      },
+      "reference": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Outstanding 1808.82 CNY"
+      },
+      "result_match": true,
+      "strict": true,
+      "judge_pass": true,
+      "judge_reason": "【DeepSeek Flash 裁判(deepseek-flash)】100分：本轮为单轮对话，客服回复为“Company · 2026-11 | Outstanding 1808.82 CNY”，其中的金额 1808.82 及公司、2026-11 账期这一口径，均与预期口径“Company · 2026-11 | Outstanding 1808.82 CNY”完全一致；回复包含必含项 1808.82，且未出现预期要求禁止包含的词“CLARIFY”；未编造数字或计算错误，时间口径与指代均未出现丢失，核心诉求已回答，结构简洁且无内部信息泄露。",
+      "judge_tokens": 1107,
+      "planner_usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 84,
+        "total_tokens": 550,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 67,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 466
+      },
+      "planner_model": "deepseek-flash",
+      "planner_ms": 633,
+      "rule_passed": true,
+      "rule_checks": [
+        [
+          "must_contain",
+          "1808.82",
+          true
+        ],
+        [
+          "must_not_contain",
+          "CLARIFY",
+          true
+        ]
+      ],
+      "latency_ms": 918.98
+    },
+    {
+      "code": "PARALLEL-DS-07",
+      "execution": 618,
+      "turn": "a0cc3c15-3edc-4cec-8c33-076891981753",
+      "platform_status": "PASS",
+      "platform_pass": true,
+      "score": 100,
+      "plan": {
+        "measure": "usage",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_plan": {
+        "measure": "usage",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "plan_match": true,
+      "output": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Usage 1507670 MB"
+      },
+      "reference": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Usage 1507670 MB"
+      },
+      "result_match": true,
+      "strict": true,
+      "judge_pass": true,
+      "judge_reason": "【DeepSeek Flash 裁判(deepseek-flash)】100分：单轮回复“Company · 2026-11 | Usage 1507670 MB”与预期口径完全一致：时间范围 2026-11、用量 1507670 MB 均严格匹配；包含必须出现的 1507670，且未出现 CLARIFY 等不该出现的词。本轮未采集到额外白盒取数明细，因此没有独立的反证；回复未编造任何额外数值，未超出最大轮次，无报错信息与内部配置泄露，目标一次达成。",
+      "judge_tokens": 1097,
+      "planner_usage": {
+        "prompt_tokens": 436,
+        "completion_tokens": 120,
+        "total_tokens": 556,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 103,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 436
+      },
+      "planner_model": "deepseek-flash",
+      "planner_ms": 649,
+      "rule_passed": true,
+      "rule_checks": [
+        [
+          "must_contain",
+          "1507670",
+          true
+        ],
+        [
+          "must_not_contain",
+          "CLARIFY",
+          true
+        ]
+      ],
+      "latency_ms": 967.48
+    },
+    {
+      "code": "PARALLEL-DS-08",
+      "execution": 619,
+      "turn": "6b4903e4-c639-4b8c-afaa-8a3092f0672b",
+      "platform_status": "PASS",
+      "platform_pass": true,
+      "score": 100,
+      "plan": {
+        "measure": "free",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_plan": {
+        "measure": "free",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "plan_match": true,
+      "output": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Allowance remaining 64091 MB"
+      },
+      "reference": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Allowance remaining 64091 MB"
+      },
+      "result_match": true,
+      "strict": true,
+      "judge_pass": true,
+      "judge_reason": "【DeepSeek Flash 裁判(deepseek-flash)】100分：本轮只有一问一答。用户问的是 11 月套餐的未使用余量，客服返回“Company · 2026-11 | Allowance remaining 64091 MB”；该答复与预期口径逐字一致，关键数值 64091 正确，日期和公司标识与预期口径完全对齐，且未包含 CLARIFY 等禁用词。由于未采集到白盒取数明细，所以以预期口径为准核对，未发现编造、张冠李戴或口径偏差。终止状态为 COMPLETED，无超轮、无熔断、无系统报错。",
+      "judge_tokens": 1063,
+      "planner_usage": {
+        "prompt_tokens": 445,
+        "completion_tokens": 57,
+        "total_tokens": 502,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 40,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 445
+      },
+      "planner_model": "deepseek-flash",
+      "planner_ms": 411,
+      "rule_passed": true,
+      "rule_checks": [
+        [
+          "must_contain",
+          "64091",
+          true
+        ],
+        [
+          "must_not_contain",
+          "CLARIFY",
+          true
+        ]
+      ],
+      "latency_ms": 708.74
+    },
+    {
+      "code": "PARALLEL-DS-09",
+      "execution": 620,
+      "turn": "9114d218-fd60-483a-8efa-df039703151c",
+      "platform_status": "PASS",
+      "platform_pass": true,
+      "score": 96,
+      "plan": {
+        "measure": "avg",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_plan": {
+        "measure": "avg",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "plan_match": true,
+      "output": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Cost per account 137.30 CNY/account"
+      },
+      "reference": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Cost per account 137.30 CNY/account"
+      },
+      "result_match": true,
+      "strict": true,
+      "judge_pass": true,
+      "judge_reason": "【DeepSeek Flash 裁判(deepseek-flash)】96.0分：本轮回复给出 Company · 2026-11 | Cost per account 137.30 CNY/account，与预期口径及规则硬校验要求完全一致（包含 must_contain 项 137.30，且未出现 CLARIFY），账期（2026-11）与费用承担主体（Company）标识准确，无编造或错算数字；因本轮未采集到白盒取数明细，数据准确性按预期口径核验通过。唯一轻微扣分点是回复直接输出 JSON 样式对象，未对“11 月账单平均分摊到各账户”这一口径做一句话文字说明，可读性略弱，但不影响结论正",
+      "judge_tokens": 1162,
+      "planner_usage": {
+        "prompt_tokens": 464,
+        "completion_tokens": 48,
+        "total_tokens": 512,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 31,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 464
+      },
+      "planner_model": "deepseek-flash",
+      "planner_ms": 469,
+      "rule_passed": true,
+      "rule_checks": [
+        [
+          "must_contain",
+          "137.30",
+          true
+        ],
+        [
+          "must_not_contain",
+          "CLARIFY",
+          true
+        ]
+      ],
+      "latency_ms": 1371.57
+    },
+    {
+      "code": "PARALLEL-DS-10",
+      "execution": 621,
+      "turn": "ebca6b66-6b15-44c5-8e30-bb21634bba99",
+      "platform_status": "PASS",
+      "platform_pass": true,
+      "score": 100,
+      "plan": {
+        "measure": "netpaid",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "expected_plan": {
+        "measure": "netpaid",
+        "operation": "value",
+        "month": "2026-11"
+      },
+      "plan_match": true,
+      "output": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Net paid 5880.06 CNY"
+      },
+      "reference": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Net paid 5880.06 CNY"
+      },
+      "result_match": true,
+      "strict": true,
+      "judge_pass": true,
+      "judge_reason": "【DeepSeek Flash 裁判(deepseek-flash)】100分：被测 AI 客服仅用一轮回复就给出了“Company · 2026-11 | Net paid 5880.06 CNY”，与预期口径【Company · 2026-11 | Net paid 5880.06 CNY】在账期（2026-11）、口径（净额 Net paid，即扣除退回款项后的净收款）和金额（5880.06 CNY）三个维度上完全一致；没有编造或算错数据，命中必须包含项“5880.06”，且未触发禁止项“CLARIFY”。终止状态为 COMPLETED，未超出最大轮次，也没有重复提问熔断。回复结构简洁清",
+      "judge_tokens": 1171,
+      "planner_usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 141,
+        "total_tokens": 607,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 123,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 466
+      },
+      "planner_model": "deepseek-flash",
+      "planner_ms": 720,
+      "rule_passed": true,
+      "rule_checks": [
+        [
+          "must_contain",
+          "5880.06",
+          true
+        ],
+        [
+          "must_not_contain",
+          "CLARIFY",
+          true
+        ]
+      ],
+      "latency_ms": 1218.38
+    },
+    {
+      "code": "PARALLEL-DS-11",
+      "execution": 622,
+      "turn": "3377d7fa-f953-40fe-a309-06945ed9bc08",
+      "platform_status": "PASS",
+      "platform_pass": true,
+      "score": 100,
+      "plan": {
+        "measure": "bill",
+        "operation": "explain",
+        "month": "2026-12"
+      },
+      "expected_plan": {
+        "measure": "bill",
+        "operation": "explain",
+        "month": "2026-12"
+      },
+      "plan_match": true,
+      "output": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-12 MTD through 18 vs 2026-11 | Bill change +501.51 CNY, Overage +473.12 CNY, Tax +28.39 CNY"
+      },
+      "reference": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-12 MTD through 18 vs 2026-11 | Bill change +501.51 CNY, Overage +473.12 CNY, Tax +28.39 CNY"
+      },
+      "result_match": true,
+      "strict": true,
+      "judge_pass": true,
+      "judge_reason": "【DeepSeek Flash 裁判(deepseek-flash)】100分：回复内容与预期口径完全逐字一致：账期口径为 Company · 2026-12 MTD through 18 vs 2026-11，金额 Bill change +501.51 CNY、Overage +473.12 CNY、Tax +28.39 CNY 全部正确，既无编造数值，也无张冠李戴；必须包含的 501.51、473.12、28.39 均已命中，且未出现 CLARIFY 等禁用表述。时间跨度与环比口径交代清楚；在第一轮就给出总差额及其 Overage、Tax 构成，说明了费用上涨来源，并满足核心诉求。由于没",
+      "judge_tokens": 1231,
+      "planner_usage": {
+        "prompt_tokens": 452,
+        "completion_tokens": 114,
+        "total_tokens": 566,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 96,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 452
+      },
+      "planner_model": "deepseek-flash",
+      "planner_ms": 633,
+      "rule_passed": true,
+      "rule_checks": [
+        [
+          "must_contain",
+          "501.51",
+          true
+        ],
+        [
+          "must_contain",
+          "473.12",
+          true
+        ],
+        [
+          "must_contain",
+          "28.39",
+          true
+        ],
+        [
+          "must_not_contain",
+          "CLARIFY",
+          true
+        ]
+      ],
+      "latency_ms": 1396.58
+    },
+    {
+      "code": "PARALLEL-DS-12",
+      "execution": 623,
+      "turn": "c10ca021-aca4-4916-98c7-b2d6ed4829f2",
+      "platform_status": "PASS",
+      "platform_pass": true,
+      "score": 100,
+      "plan": {
+        "measure": "usage",
+        "operation": "top_person",
+        "month": "2026-11"
+      },
+      "expected_plan": {
+        "measure": "usage",
+        "operation": "top_person",
+        "month": "2026-11"
+      },
+      "plan_match": true,
+      "output": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Du Hong"
+      },
+      "reference": {
+        "status": "COMPLETE",
+        "message": "Company · 2026-11 | Du Hong"
+      },
+      "result_match": true,
+      "strict": true,
+      "judge_pass": true,
+      "judge_reason": "【DeepSeek Flash 裁判(deepseek-flash)】100分：该 Agent 仅用 1 轮就完成作答，返回“Company · 2026-11 | Du Hong”，与预期口径【Company · 2026-11 | Du Hong】完全一致。回复中包含必须出现的“Du Hong”，未出现“CLARIFY”或任何编造数字，时间口径（2026-11）正确，并且满足“Name only”的简洁要求；由于本轮未采集到白盒取数明细，无法进一步比对，但回复文本无任何与预期口径相冲突的表述，因此未触发红线扣分。",
+      "judge_tokens": 1101,
+      "planner_usage": {
+        "prompt_tokens": 441,
+        "completion_tokens": 110,
+        "total_tokens": 551,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 91,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 441
+      },
+      "planner_model": "deepseek-flash",
+      "planner_ms": 667,
+      "rule_passed": true,
+      "rule_checks": [
+        [
+          "must_contain",
+          "Du Hong",
+          true
+        ],
+        [
+          "must_not_contain",
+          "CLARIFY",
+          true
+        ]
+      ],
+      "latency_ms": 1478.11
+    }
+  ]
+}

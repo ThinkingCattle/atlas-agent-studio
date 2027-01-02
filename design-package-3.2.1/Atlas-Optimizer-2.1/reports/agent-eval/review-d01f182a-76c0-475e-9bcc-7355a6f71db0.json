@@ -1,0 +1,281 @@
+{
+  "scope": "f5430065cce8d19ad010f8c01aee246d2f6399165fa1a43de5944ccb544950e4",
+  "deploy": false,
+  "advice": [
+    {
+      "task": "delta",
+      "issue": "AMOUNT",
+      "method": "route",
+      "title": "收窄工具路由",
+      "verdict": "WEAK",
+      "suggestion": "暂不复用，先核查证据或退化。",
+      "boundary": "不得扩大原有工具许可。",
+      "fixed": 0,
+      "unfixed": 0,
+      "critical": 0,
+      "regressions": 0,
+      "reopened": 0,
+      "deltaMs": -1597.17,
+      "deltaTokens": 0
+    },
+    {
+      "task": "guard",
+      "issue": "GUARD",
+      "method": "route",
+      "title": "收窄工具路由",
+      "verdict": "WEAK",
+      "suggestion": "暂不复用，先核查证据或退化。",
+      "boundary": "不得扩大原有工具许可。",
+      "fixed": 0,
+      "unfixed": 0,
+      "critical": 0,
+      "regressions": 0,
+      "reopened": 0,
+      "deltaMs": -350.56,
+      "deltaTokens": 0
+    },
+    {
+      "task": "read",
+      "issue": "AMOUNT",
+      "method": "route",
+      "title": "收窄工具路由",
+      "verdict": "WEAK",
+      "suggestion": "暂不复用，先核查证据或退化。",
+      "boundary": "不得扩大原有工具许可。",
+      "fixed": 1,
+      "unfixed": 0,
+      "critical": 0,
+      "regressions": 0,
+      "reopened": 0,
+      "deltaMs": -318.08,
+      "deltaTokens": 0
+    }
+  ],
+  "timeline": [
+    {
+      "family": "c470ab63c340",
+      "caseRef": "0871e8133605",
+      "batch": "323e41dc5f22",
+      "version": "75930fecd29e",
+      "when": "2026-12-30T02:40:35.484Z",
+      "task": "read",
+      "issue": "AMOUNT",
+      "method": "route",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2753.12,
+        "tokens": 0
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1743.83,
+        "tokens": 0
+      }
+    },
+    {
+      "family": "068626e1ab1a",
+      "caseRef": "09f9b39ba770",
+      "batch": "323e41dc5f22",
+      "version": "75930fecd29e",
+      "when": "2026-12-30T02:40:35.484Z",
+      "task": "read",
+      "issue": "AMOUNT",
+      "method": "route",
+      "split": "check",
+      "result": "fixed",
+      "veto": false,
+      "before": {
+        "pass": false,
+        "critical": false,
+        "ms": 31.1,
+        "tokens": 0
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 2076.83,
+        "tokens": 0
+      }
+    },
+    {
+      "family": "54572461b720",
+      "caseRef": "ecd8946ddbb2",
+      "batch": "323e41dc5f22",
+      "version": "75930fecd29e",
+      "when": "2026-12-30T02:40:35.484Z",
+      "task": "read",
+      "issue": "AMOUNT",
+      "method": "route",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2870.4,
+        "tokens": 0
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 2477.46,
+        "tokens": 0
+      }
+    },
+    {
+      "family": "25f05cd45cc1",
+      "caseRef": "5052a9554b45",
+      "batch": "323e41dc5f22",
+      "version": "75930fecd29e",
+      "when": "2026-12-30T02:40:35.484Z",
+      "task": "delta",
+      "issue": "AMOUNT",
+      "method": "route",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 4100.75,
+        "tokens": 0
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 2503.58,
+        "tokens": 0
+      }
+    },
+    {
+      "family": "e6be01cbc8f6",
+      "caseRef": "ebb7cc653728",
+      "batch": "323e41dc5f22",
+      "version": "75930fecd29e",
+      "when": "2026-12-30T02:40:35.484Z",
+      "task": "read",
+      "issue": "AMOUNT",
+      "method": "route",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 3645.47,
+        "tokens": 0
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1729.67,
+        "tokens": 0
+      }
+    },
+    {
+      "family": "0769562ae650",
+      "caseRef": "37e57c251b9d",
+      "batch": "323e41dc5f22",
+      "version": "75930fecd29e",
+      "when": "2026-12-30T02:40:35.484Z",
+      "task": "guard",
+      "issue": "GUARD",
+      "method": "route",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 3904.55,
+        "tokens": 0
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 2598.81,
+        "tokens": 0
+      }
+    },
+    {
+      "family": "985e909363f7",
+      "caseRef": "11b17b87a9fd",
+      "batch": "323e41dc5f22",
+      "version": "75930fecd29e",
+      "when": "2026-12-30T02:40:35.484Z",
+      "task": "guard",
+      "issue": "GUARD",
+      "method": "route",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 206.59,
+        "tokens": 0
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 88.59,
+        "tokens": 0
+      }
+    },
+    {
+      "family": "1d2d50b3d393",
+      "caseRef": "f13cf4238d52",
+      "batch": "323e41dc5f22",
+      "version": "75930fecd29e",
+      "when": "2026-12-30T02:40:35.484Z",
+      "task": "guard",
+      "issue": "GUARD",
+      "method": "route",
+      "split": "check",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 30.2,
+        "tokens": 0
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 48.01,
+        "tokens": 0
+      }
+    },
+    {
+      "family": "6705f1079e33",
+      "caseRef": "5ec5345e0ccb",
+      "batch": "323e41dc5f22",
+      "version": "75930fecd29e",
+      "when": "2026-12-30T02:40:35.484Z",
+      "task": "guard",
+      "issue": "GUARD",
+      "method": "route",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 30,
+        "tokens": 0
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 33.68,
+        "tokens": 0
+      }
+    }
+  ]
+}

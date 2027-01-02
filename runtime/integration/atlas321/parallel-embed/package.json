@@ -1,0 +1,10 @@
+﻿{
+  "name": "atlas-parallel-embed",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Local BGE-small-en-v1.5 embedding service for the Atlas Parallel Lab validation.",
+  "dependencies": {
+    "@huggingface/transformers": "4.4.0"
+  }
+}

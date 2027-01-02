@@ -1,0 +1,131 @@
+{
+  "suite": "smoke-sql",
+  "started_at": "2027-01-01T06:39:16.037Z",
+  "finished_at": "2027-01-01T06:39:16.089Z",
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "name": "8007 /health 返回 sqlite / 167 表 / 360 节点 / 94 边",
+      "ok": true,
+      "ms": 20,
+      "detail": "tables=167 nodes=360 edges=94 tool_version=telecom-sql-v1.0"
+    },
+    {
+      "name": "8007 /meta 暴露 120 实体表 + 47 关系表、列清单与只读标记",
+      "ok": true,
+      "ms": 4,
+      "detail": "entity_tables=120 relation_tables=47 source=D:\\GitSpace\\Atlas\\atlas-agent-studio\\atlas-platform\\agent-assets\\ontology"
+    },
+    {
+      "name": "1 跳 JOIN（命名参数 :id）：CUS_001 → BIL_001",
+      "ok": true,
+      "ms": 3,
+      "detail": "[{\"customer_id\":\"CUS_001\",\"name\":\"Customer_示例_1\",\"billing_account_id\":\"BIL_001\",\"status\":\"ACTIVE\"}]"
+    },
+    {
+      "name": "3 表 JOIN（位置参数 ?）：INV_001 ← DIS_001 → ROO_001",
+      "ok": true,
+      "ms": 1,
+      "detail": "[{\"invoice_id\":\"INV_001\",\"dispute_case_id\":\"DIS_001\",\"root_cause_tag_id\":\"ROO_001\"}]"
+    },
+    {
+      "name": "4 跳 JOIN：CUS_001 → BIL_001 → INV_001 → REC_001 → DUN_001",
+      "ok": true,
+      "ms": 2,
+      "detail": "[{\"customer_id\":\"CUS_001\",\"billing_account_id\":\"BIL_001\",\"invoice_id\":\"INV_001\",\"receivable_item_id\":\"REC_001\",\"dunning_case_id\":\"DUN_001\"}]"
+    },
+    {
+      "name": "中文业务条件：name LIKE '%示例%' AND status='PENDING' → CUS_002",
+      "ok": true,
+      "ms": 2,
+      "detail": "[{\"customer_id\":\"CUS_002\",\"name\":\"Customer_示例_2\",\"status\":\"PENDING\",\"category\":\"ENTERPRISE\"}]"
+    },
+    {
+      "name": "聚合：GROUP BY status 统计账单数量与金额",
+      "ok": true,
+      "ms": 1,
+      "detail": "[{\"status\":\"ACTIVE\",\"n\":1,\"total\":29.5},{\"status\":\"PENDING\",\"n\":1,\"total\":59},{\"status\":\"SUSPENDED\",\"n\":1,\"total\":88.5}]"
+    },
+    {
+      "name": "CTE（WITH ... SELECT）：PENDING 账单 → INV_002 / 59",
+      "ok": true,
+      "ms": 1,
+      "detail": "[{\"invoice_id\":\"INV_002\",\"amount\":59}]"
+    },
+    {
+      "name": "参数绑定安全：注入样式参数值不改变 SQL 语义（返回 0 行）",
+      "ok": true,
+      "ms": 1,
+      "detail": "row_count=0（参数值被绑定而非拼接）"
+    },
+    {
+      "name": "数据保真：version_no 保留文本业务编号、amount 为 REAL、is_deleted 为 0/1",
+      "ok": true,
+      "ms": 1,
+      "detail": "[{\"customer_id\":\"CUS_001\",\"version_no\":\"NO-CUS-2026-0001\",\"version_type\":\"text\",\"amount\":29.5,\"amount_type\":\"real\",\"is_deleted\":0},{\"customer_id\":\"CUS_002\",\"version_no\":\"NO-CUS-2026-0002\",\"version_type\":\"text\",\"amount\":59,\"amount_type\":\"real\",\"is_deleted\":0},{\"customer_id\":\"CUS_003\",\"version_no\":\"NO-CUS-2026-0003\",\"version_type\":\"text\",\"amount\":88.5,\"amount_type\":\"real\",\"is_deleted\":0}]"
+    },
+    {
+      "name": "写操作拒绝：DELETE / UPDATE / DROP / INSERT → 403 QUERY_FORBIDDEN",
+      "ok": true,
+      "ms": 4,
+      "detail": "5 条写/DDL 均 403 QUERY_FORBIDDEN"
+    },
+    {
+      "name": "写操作拒绝：WITH ... DELETE / PRAGMA / ATTACH / 危险函数 → 403",
+      "ok": true,
+      "ms": 3,
+      "detail": "5 条绕过/危险语句均 403 QUERY_FORBIDDEN"
+    },
+    {
+      "name": "多语句注入：SELECT ...; DROP TABLE → 422 QUERY_SYNTAX（不执行第二条）",
+      "ok": true,
+      "ms": 2,
+      "detail": "HTTP 422 code=QUERY_SYNTAX；随后 SELECT COUNT(*)=3，表未被删除"
+    },
+    {
+      "name": "递归 CTE 被拒绝（防失控计算）→ 403 QUERY_FORBIDDEN",
+      "ok": true,
+      "ms": 0,
+      "detail": "HTTP 403 code=QUERY_FORBIDDEN"
+    },
+    {
+      "name": "非法语法 → 422 QUERY_SYNTAX",
+      "ok": true,
+      "ms": 2,
+      "detail": "HTTP 422 code=QUERY_SYNTAX"
+    },
+    {
+      "name": "缺少参数：命名参数与位置参数均 → 422 PARAM_MISSING",
+      "ok": true,
+      "ms": 1,
+      "detail": "named=缺少参数 :id（命名参数请通过 params 对象传入）; positional=缺少第 1 个位置参数（params 应为数组）"
+    },
+    {
+      "name": "max_rows 截断：max_rows=1 时 row_count=1 且 truncated=true",
+      "ok": true,
+      "ms": 1,
+      "detail": "row_count=1 truncated=true"
+    },
+    {
+      "name": "故障注入 params.__error=TIMEOUT → 504 TIMEOUT",
+      "ok": true,
+      "ms": 0,
+      "detail": "HTTP 504 code=TIMEOUT"
+    },
+    {
+      "name": "8007 /logs 记录本次 session 的成功/拒绝日志",
+      "ok": true,
+      "ms": 1,
+      "detail": "items=26 success=10 error=16 last_seq=27"
+    },
+    {
+      "name": "未知接口 → 404 NOT_FOUND；非对象 body → 422 INVALID_REQUEST",
+      "ok": true,
+      "ms": 1,
+      "detail": "404=NOT_FOUND; badBody=INVALID_REQUEST"
+    }
+  ],
+  "endpoint": "http://127.0.0.1:8007",
+  "session_id": "smoke-sql-1798785556037"
+}

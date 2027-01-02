@@ -1,0 +1,141 @@
+[
+  {
+    "id": 1,
+    "expected": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-11 | Bill 7688.88 CNY"
+    },
+    "legacy": {
+      "status": "CLARIFY",
+      "code": "MEASURE",
+      "message": "Which measure would you like to see?"
+    }
+  },
+  {
+    "id": 2,
+    "expected": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-11 | Overage 3682.02 CNY"
+    },
+    "legacy": {
+      "status": "CLARIFY",
+      "code": "SCOPE",
+      "message": "Please specify a department or a staff number in your company directory."
+    }
+  },
+  {
+    "id": 3,
+    "expected": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-11 | Tax 435.36 CNY"
+    },
+    "legacy": {
+      "status": "CLARIFY",
+      "code": "SCOPE",
+      "message": "Please specify a department or a staff number in your company directory."
+    }
+  },
+  {
+    "id": 4,
+    "expected": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-11 | Payments 6021.09 CNY"
+    },
+    "legacy": {
+      "status": "CLARIFY",
+      "code": "MEASURE",
+      "message": "Which measure would you like to see?"
+    }
+  },
+  {
+    "id": 5,
+    "expected": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-11 | Refunds received 141.03 CNY"
+    },
+    "legacy": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-11 | Refunds received 141.03 CNY"
+    }
+  },
+  {
+    "id": 6,
+    "expected": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-11 | Outstanding 1808.82 CNY"
+    },
+    "legacy": {
+      "status": "CLARIFY",
+      "code": "SCOPE",
+      "message": "Please specify a department or a staff number in your company directory."
+    }
+  },
+  {
+    "id": 7,
+    "expected": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-11 | Usage 1507670 MB"
+    },
+    "legacy": {
+      "status": "CLARIFY",
+      "code": "MEASURE",
+      "message": "Which measure would you like to see?"
+    }
+  },
+  {
+    "id": 8,
+    "expected": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-11 | Allowance remaining 64091 MB"
+    },
+    "legacy": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-11 | Allowance 333824 MB"
+    }
+  },
+  {
+    "id": 9,
+    "expected": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-11 | Cost per account 137.30 CNY/account"
+    },
+    "legacy": {
+      "status": "CLARIFY",
+      "code": "SCOPE",
+      "message": "Please specify a department or a staff number in your company directory."
+    }
+  },
+  {
+    "id": 10,
+    "expected": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-11 | Net paid 5880.06 CNY"
+    },
+    "legacy": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-11 | Payments 6021.09 CNY"
+    }
+  },
+  {
+    "id": 11,
+    "expected": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-12 MTD through 18 vs 2026-11 | Bill change +501.51 CNY, Overage +473.12 CNY, Tax +28.39 CNY"
+    },
+    "legacy": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-12 MTD through 18 vs 2026-11 | Bill change +501.51 CNY"
+    }
+  },
+  {
+    "id": 12,
+    "expected": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-11 | Du Hong"
+    },
+    "legacy": {
+      "status": "COMPLETE",
+      "message": "Company · 2026-11 | Du Hong"
+    }
+  }
+]

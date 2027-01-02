@@ -1,0 +1,17 @@
+{
+ "version":"4.2",
+ "always":["system.md","main.md"],
+ "tools":["atlas_query","atlas_catalog","atlas_plan"],
+ "skills":[
+  {"id":"conversation","when":"追问、省略、纠正、上下文继承"},
+  {"id":"plan","when":"多个结果、共同条件、依赖关系或能力选择"},
+  {"id":"payables","when":"应付余额、未结清笔数、未付款状态"},
+  {"id":"graph","when":"跨实体明细、角色、排序、地区、枚举歧义"},
+  {"id":"metrics","when":"时间、口径、同比、金额及分母"},
+  {"id":"cost","when":"成本变化、归因或前提可能不成立"},
+  {"id":"evidence","when":"结果缺项、冲突、超限或异常"},
+  {"id":"report","when":"多项结果、明细表、报告与结论边界"}
+ ],
+ "specialists":[{"id":"planner","when":"单轮无法判定多目标依赖，且平台启用独立提案角色"},{"id":"reviewer","when":"高风险解释、跨口径冲突或因果断言"}],
+ "budget":{"skillsPerTurn":2,"specialistsDefault":0,"catalogCalls":1,"businessCalls":1}
+}

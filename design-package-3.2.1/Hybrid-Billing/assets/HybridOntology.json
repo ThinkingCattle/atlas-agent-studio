@@ -1,0 +1,1486 @@
+{
+  "name": "HybridOntology",
+  "model": "demo",
+  "items": [
+    {
+      "question": "Customer 实体 Customer | Customer",
+      "answer": "{\"name\":\"Customer\",\"concept\":\"Customer\",\"domain\":\"Customer\",\"domainName\":\"客户域\",\"original\":true,\"sourceDomain\":\"D01\",\"key\":\"customer_id\",\"storage\":\"graph\",\"sqlView\":\"g_customer\"}"
+    },
+    {
+      "question": "Customer 实体 Subscriber | Subscriber",
+      "answer": "{\"name\":\"Subscriber\",\"concept\":\"Subscriber\",\"domain\":\"Customer\",\"domainName\":\"客户域\",\"original\":true,\"sourceDomain\":\"D06\",\"key\":\"subscriber_id\",\"storage\":\"graph\",\"sqlView\":\"g_subscriber\"}"
+    },
+    {
+      "question": "Customer 实体 Employee | Employee",
+      "answer": "{\"name\":\"Employee\",\"concept\":\"Employee\",\"domain\":\"Customer\",\"domainName\":\"客户域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_employee\"}"
+    },
+    {
+      "question": "Customer 实体 SubscriberIdentifier | SubscriberIdentifier",
+      "answer": "{\"name\":\"SubscriberIdentifier\",\"concept\":\"SubscriberIdentifier\",\"domain\":\"Customer\",\"domainName\":\"客户域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_subscriber_identifier\"}"
+    },
+    {
+      "question": "Customer 实体 SubscriberGroup | SubscriberGroup",
+      "answer": "{\"name\":\"SubscriberGroup\",\"concept\":\"SubscriberGroup\",\"domain\":\"Customer\",\"domainName\":\"客户域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_subscriber_group\"}"
+    },
+    {
+      "question": "Customer 实体 SubscriberGroupMembership | SubscriberGroupMembership",
+      "answer": "{\"name\":\"SubscriberGroupMembership\",\"concept\":\"SubscriberGroupMembership\",\"domain\":\"Customer\",\"domainName\":\"客户域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_subscriber_group_membership\"}"
+    },
+    {
+      "question": "Customer 实体 OrganizationPerspectiveView | OrganizationPerspectiveView",
+      "answer": "{\"name\":\"OrganizationPerspectiveView\",\"concept\":\"OrganizationPerspectiveView\",\"domain\":\"Customer\",\"domainName\":\"客户域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_organization_perspective_view\"}"
+    },
+    {
+      "question": "Customer 实体 DeviceEnrollment | DeviceEnrollment",
+      "answer": "{\"name\":\"DeviceEnrollment\",\"concept\":\"DeviceEnrollment\",\"domain\":\"Customer\",\"domainName\":\"客户域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_device_enrollment\"}"
+    },
+    {
+      "question": "Customer 实体 PropertyHistory | PropertyHistory",
+      "answer": "{\"name\":\"PropertyHistory\",\"concept\":\"PropertyHistory\",\"domain\":\"Customer\",\"domainName\":\"客户域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_property_history\"}"
+    },
+    {
+      "question": "Customer 实体 StatusHistory | StatusHistory",
+      "answer": "{\"name\":\"StatusHistory\",\"concept\":\"StatusHistory\",\"domain\":\"Customer\",\"domainName\":\"客户域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_status_history\"}"
+    },
+    {
+      "question": "Account 实体 Account | BillingAccount",
+      "answer": "{\"name\":\"BillingAccount\",\"concept\":\"Account\",\"domain\":\"Account\",\"domainName\":\"账户域\",\"original\":true,\"sourceDomain\":\"D02\",\"key\":\"billing_account_id\",\"storage\":\"graph\",\"sqlView\":\"g_billing_account\"}"
+    },
+    {
+      "question": "Account 实体 PayRelation | PayRelation",
+      "answer": "{\"name\":\"PayRelation\",\"concept\":\"PayRelation\",\"domain\":\"Account\",\"domainName\":\"账户域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_pay_relation\"}"
+    },
+    {
+      "question": "Account 实体 AccountStatusHistory | AccountStatusHistory",
+      "answer": "{\"name\":\"AccountStatusHistory\",\"concept\":\"AccountStatusHistory\",\"domain\":\"Account\",\"domainName\":\"账户域\",\"original\":true,\"sourceDomain\":\"D02\",\"key\":\"account_status_history_id\",\"storage\":\"graph\",\"sqlView\":\"g_account_status_history\"}"
+    },
+    {
+      "question": "Account 实体 AccountProperties | AccountProperties",
+      "answer": "{\"name\":\"AccountProperties\",\"concept\":\"AccountProperties\",\"domain\":\"Account\",\"domainName\":\"账户域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_account_properties\"}"
+    },
+    {
+      "question": "Account 实体 BillCycleChangeHistory | BillCycleChangeHistory",
+      "answer": "{\"name\":\"BillCycleChangeHistory\",\"concept\":\"BillCycleChangeHistory\",\"domain\":\"Account\",\"domainName\":\"账户域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_bill_cycle_change_history\"}"
+    },
+    {
+      "question": "Account 实体 PaymentMethod | PaymentMethod",
+      "answer": "{\"name\":\"PaymentMethod\",\"concept\":\"PaymentMethod\",\"domain\":\"Account\",\"domainName\":\"账户域\",\"original\":true,\"sourceDomain\":\"D02\",\"key\":\"payment_method_id\",\"storage\":\"graph\",\"sqlView\":\"g_payment_method\"}"
+    },
+    {
+      "question": "Account 实体 TaxProfile | TaxProfile",
+      "answer": "{\"name\":\"TaxProfile\",\"concept\":\"TaxProfile\",\"domain\":\"Account\",\"domainName\":\"账户域\",\"original\":true,\"sourceDomain\":\"D02\",\"key\":\"tax_profile_id\",\"storage\":\"graph\",\"sqlView\":\"g_tax_profile\"}"
+    },
+    {
+      "question": "Account 实体 BillingArrangement | BillingArrangement",
+      "answer": "{\"name\":\"BillingArrangement\",\"concept\":\"BillingArrangement\",\"domain\":\"Account\",\"domainName\":\"账户域\",\"original\":true,\"sourceDomain\":\"D02\",\"key\":\"billing_arrangement_id\",\"storage\":\"graph\",\"sqlView\":\"g_billing_arrangement\"}"
+    },
+    {
+      "question": "Account 实体 CoBillingRelation | CoBillingRelation",
+      "answer": "{\"name\":\"CoBillingRelation\",\"concept\":\"CoBillingRelation\",\"domain\":\"Account\",\"domainName\":\"账户域\",\"original\":true,\"sourceDomain\":\"D02\",\"key\":\"co_billing_relation_id\",\"storage\":\"graph\",\"sqlView\":\"g_co_billing_relation\"}"
+    },
+    {
+      "question": "Offering 实体 Offering | ProductOffering",
+      "answer": "{\"name\":\"ProductOffering\",\"concept\":\"Offering\",\"domain\":\"Offering\",\"domainName\":\"Offering\",\"original\":true,\"sourceDomain\":\"D05\",\"key\":\"product_offering_id\",\"storage\":\"graph\",\"sqlView\":\"g_product_offering\"}"
+    },
+    {
+      "question": "Offering 实体 OfferingVersion | OfferingVersion",
+      "answer": "{\"name\":\"OfferingVersion\",\"concept\":\"OfferingVersion\",\"domain\":\"Offering\",\"domainName\":\"Offering\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_offering_version\"}"
+    },
+    {
+      "question": "Offering 实体 OfferingPlan | OfferingPlan",
+      "answer": "{\"name\":\"OfferingPlan\",\"concept\":\"OfferingPlan\",\"domain\":\"Offering\",\"domainName\":\"Offering\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_offering_plan\"}"
+    },
+    {
+      "question": "Offering 实体 MonthlyPricePlan | MonthlyPricePlan",
+      "answer": "{\"name\":\"MonthlyPricePlan\",\"concept\":\"MonthlyPricePlan\",\"domain\":\"Offering\",\"domainName\":\"Offering\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_monthly_price_plan\"}"
+    },
+    {
+      "question": "Offering 实体 PricePlan | RatePlan",
+      "answer": "{\"name\":\"RatePlan\",\"concept\":\"PricePlan\",\"domain\":\"Offering\",\"domainName\":\"Offering\",\"original\":true,\"sourceDomain\":\"D05\",\"key\":\"rate_plan_id\",\"storage\":\"graph\",\"sqlView\":\"g_rate_plan\"}"
+    },
+    {
+      "question": "Offering 实体 PriceComponent | PriceComponent",
+      "answer": "{\"name\":\"PriceComponent\",\"concept\":\"PriceComponent\",\"domain\":\"Offering\",\"domainName\":\"Offering\",\"original\":true,\"sourceDomain\":\"D05\",\"key\":\"price_component_id\",\"storage\":\"graph\",\"sqlView\":\"g_price_component\"}"
+    },
+    {
+      "question": "Offering 实体 TieredPricingRule | TieredPricingRule",
+      "answer": "{\"name\":\"TieredPricingRule\",\"concept\":\"TieredPricingRule\",\"domain\":\"Offering\",\"domainName\":\"Offering\",\"original\":true,\"sourceDomain\":\"D05\",\"key\":\"tiered_pricing_rule_id\",\"storage\":\"graph\",\"sqlView\":\"g_tiered_pricing_rule\"}"
+    },
+    {
+      "question": "Offering 实体 EligibilityRule | EligibilityRule",
+      "answer": "{\"name\":\"EligibilityRule\",\"concept\":\"EligibilityRule\",\"domain\":\"Offering\",\"domainName\":\"Offering\",\"original\":true,\"sourceDomain\":\"D05\",\"key\":\"eligibility_rule_id\",\"storage\":\"graph\",\"sqlView\":\"g_eligibility_rule\"}"
+    },
+    {
+      "question": "Offering 实体 OfferingPropertyDefinition | OfferingPropertyDefinition",
+      "answer": "{\"name\":\"OfferingPropertyDefinition\",\"concept\":\"OfferingPropertyDefinition\",\"domain\":\"Offering\",\"domainName\":\"Offering\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_offering_property_definition\"}"
+    },
+    {
+      "question": "Offering 实体 OfferingPropertyValue | OfferingPropertyValue",
+      "answer": "{\"name\":\"OfferingPropertyValue\",\"concept\":\"OfferingPropertyValue\",\"domain\":\"Offering\",\"domainName\":\"Offering\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_offering_property_value\"}"
+    },
+    {
+      "question": "Offering 实体 UsagePricePlan | UsagePricePlan",
+      "answer": "{\"name\":\"UsagePricePlan\",\"concept\":\"UsagePricePlan\",\"domain\":\"Offering\",\"domainName\":\"Offering\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_usage_price_plan\"}"
+    },
+    {
+      "question": "Offering 实体 FeeDiscountPlan | FeeDiscountPlan",
+      "answer": "{\"name\":\"FeeDiscountPlan\",\"concept\":\"FeeDiscountPlan\",\"domain\":\"Offering\",\"domainName\":\"Offering\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_fee_discount_plan\"}"
+    },
+    {
+      "question": "Offering 实体 TariffDiscountPlan | TariffDiscountPlan",
+      "answer": "{\"name\":\"TariffDiscountPlan\",\"concept\":\"TariffDiscountPlan\",\"domain\":\"Offering\",\"domainName\":\"Offering\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_tariff_discount_plan\"}"
+    },
+    {
+      "question": "Offering 实体 GiftPricePlan | GiftPricePlan",
+      "answer": "{\"name\":\"GiftPricePlan\",\"concept\":\"GiftPricePlan\",\"domain\":\"Offering\",\"domainName\":\"Offering\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_gift_price_plan\"}"
+    },
+    {
+      "question": "Billing 实体 BillCycleDefinition | BillCycle",
+      "answer": "{\"name\":\"BillCycle\",\"concept\":\"BillCycleDefinition\",\"domain\":\"Billing\",\"domainName\":\"账单域\",\"original\":true,\"sourceDomain\":\"D03\",\"key\":\"bill_cycle_id\",\"storage\":\"graph\",\"sqlView\":\"g_bill_cycle\"}"
+    },
+    {
+      "question": "Billing 实体 BillRun | BillRun",
+      "answer": "{\"name\":\"BillRun\",\"concept\":\"BillRun\",\"domain\":\"Billing\",\"domainName\":\"账单域\",\"original\":true,\"sourceDomain\":\"D03\",\"key\":\"bill_run_id\",\"storage\":\"graph\",\"sqlView\":\"g_bill_run\"}"
+    },
+    {
+      "question": "Billing 实体 Bill | Invoice",
+      "answer": "{\"name\":\"Invoice\",\"concept\":\"Bill\",\"domain\":\"Billing\",\"domainName\":\"账单域\",\"original\":true,\"sourceDomain\":\"D03\",\"key\":\"invoice_id\",\"storage\":\"graph\",\"sqlView\":\"g_invoice\"}"
+    },
+    {
+      "question": "Billing 实体 BillFeeDetail | InvoiceLine",
+      "answer": "{\"name\":\"InvoiceLine\",\"concept\":\"BillFeeDetail\",\"domain\":\"Billing\",\"domainName\":\"账单域\",\"original\":true,\"sourceDomain\":\"D03\",\"key\":\"invoice_line_id\",\"storage\":\"graph\",\"sqlView\":\"g_invoice_line\"}"
+    },
+    {
+      "question": "Billing 实体 ChargeItem | ChargeItem",
+      "answer": "{\"name\":\"ChargeItem\",\"concept\":\"ChargeItem\",\"domain\":\"Billing\",\"domainName\":\"账单域\",\"original\":true,\"sourceDomain\":\"D03\",\"key\":\"charge_item_id\",\"storage\":\"graph\",\"sqlView\":\"g_charge_item\"}"
+    },
+    {
+      "question": "Billing 实体 BillFeeTaxDetail | TaxLine",
+      "answer": "{\"name\":\"TaxLine\",\"concept\":\"BillFeeTaxDetail\",\"domain\":\"Billing\",\"domainName\":\"账单域\",\"original\":true,\"sourceDomain\":\"D03\",\"key\":\"tax_line_id\",\"storage\":\"graph\",\"sqlView\":\"g_tax_line\"}"
+    },
+    {
+      "question": "Billing 实体 BillFeeDiscountDetail | DiscountAllocation",
+      "answer": "{\"name\":\"DiscountAllocation\",\"concept\":\"BillFeeDiscountDetail\",\"domain\":\"Billing\",\"domainName\":\"账单域\",\"original\":true,\"sourceDomain\":\"D03\",\"key\":\"discount_allocation_id\",\"storage\":\"graph\",\"sqlView\":\"g_discount_allocation\"}"
+    },
+    {
+      "question": "Billing 实体 StatementSummary | StatementSummary",
+      "answer": "{\"name\":\"StatementSummary\",\"concept\":\"StatementSummary\",\"domain\":\"Billing\",\"domainName\":\"账单域\",\"original\":true,\"sourceDomain\":\"D03\",\"key\":\"statement_summary_id\",\"storage\":\"graph\",\"sqlView\":\"g_statement_summary\"}"
+    },
+    {
+      "question": "Billing 实体 TaxBill | TaxBill",
+      "answer": "{\"name\":\"TaxBill\",\"concept\":\"TaxBill\",\"domain\":\"Billing\",\"domainName\":\"账单域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_tax_bill\"}"
+    },
+    {
+      "question": "Billing 实体 BillTaxSummary | BillTaxSummary",
+      "answer": "{\"name\":\"BillTaxSummary\",\"concept\":\"BillTaxSummary\",\"domain\":\"Billing\",\"domainName\":\"账单域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_bill_tax_summary\"}"
+    },
+    {
+      "question": "Billing 实体 BillDiscountSummary | BillDiscountSummary",
+      "answer": "{\"name\":\"BillDiscountSummary\",\"concept\":\"BillDiscountSummary\",\"domain\":\"Billing\",\"domainName\":\"账单域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_bill_discount_summary\"}"
+    },
+    {
+      "question": "Billing 实体 TaxInvoice | TaxInvoice",
+      "answer": "{\"name\":\"TaxInvoice\",\"concept\":\"TaxInvoice\",\"domain\":\"Billing\",\"domainName\":\"账单域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_tax_invoice\"}"
+    },
+    {
+      "question": "Billing 实体 InvoiceArrangement | InvoiceArrangement",
+      "answer": "{\"name\":\"InvoiceArrangement\",\"concept\":\"InvoiceArrangement\",\"domain\":\"Billing\",\"domainName\":\"账单域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_invoice_arrangement\"}"
+    },
+    {
+      "question": "Billing 实体 ProrationRule | ProrationRule",
+      "answer": "{\"name\":\"ProrationRule\",\"concept\":\"ProrationRule\",\"domain\":\"Billing\",\"domainName\":\"账单域\",\"original\":true,\"sourceDomain\":\"D03\",\"key\":\"proration_rule_id\",\"storage\":\"graph\",\"sqlView\":\"g_proration_rule\"}"
+    },
+    {
+      "question": "AccountReceivable 实体 ReceivableItem | ReceivableItem",
+      "answer": "{\"name\":\"ReceivableItem\",\"concept\":\"ReceivableItem\",\"domain\":\"AccountReceivable\",\"domainName\":\"应收域\",\"original\":true,\"sourceDomain\":\"D04\",\"key\":\"receivable_item_id\",\"storage\":\"graph\",\"sqlView\":\"g_receivable_item\"}"
+    },
+    {
+      "question": "AccountReceivable 实体 OpenItem | OpenItem",
+      "answer": "{\"name\":\"OpenItem\",\"concept\":\"OpenItem\",\"domain\":\"AccountReceivable\",\"domainName\":\"应收域\",\"original\":true,\"sourceDomain\":\"D04\",\"key\":\"open_item_id\",\"storage\":\"graph\",\"sqlView\":\"g_open_item\"}"
+    },
+    {
+      "question": "AccountReceivable 实体 Dispute | DisputeCase",
+      "answer": "{\"name\":\"DisputeCase\",\"concept\":\"Dispute\",\"domain\":\"AccountReceivable\",\"domainName\":\"应收域\",\"original\":true,\"sourceDomain\":\"D12\",\"key\":\"dispute_case_id\",\"storage\":\"graph\",\"sqlView\":\"g_dispute_case\"}"
+    },
+    {
+      "question": "AccountReceivable 实体 DisputeLineItem | DisputeLineItem",
+      "answer": "{\"name\":\"DisputeLineItem\",\"concept\":\"DisputeLineItem\",\"domain\":\"AccountReceivable\",\"domainName\":\"应收域\",\"original\":true,\"sourceDomain\":\"D12\",\"key\":\"dispute_line_item_id\",\"storage\":\"graph\",\"sqlView\":\"g_dispute_line_item\"}"
+    },
+    {
+      "question": "AccountReceivable 实体 ReceivableFeeDetail | ReceivableFeeDetail",
+      "answer": "{\"name\":\"ReceivableFeeDetail\",\"concept\":\"ReceivableFeeDetail\",\"domain\":\"AccountReceivable\",\"domainName\":\"应收域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_receivable_fee_detail\"}"
+    },
+    {
+      "question": "AccountReceivable 实体 WrittenOffArrearDetail | WrittenOffArrearDetail",
+      "answer": "{\"name\":\"WrittenOffArrearDetail\",\"concept\":\"WrittenOffArrearDetail\",\"domain\":\"AccountReceivable\",\"domainName\":\"应收域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_written_off_arrear_detail\"}"
+    },
+    {
+      "question": "AccountReceivable 实体 BusinessTransactionArrear | BusinessTransactionArrear",
+      "answer": "{\"name\":\"BusinessTransactionArrear\",\"concept\":\"BusinessTransactionArrear\",\"domain\":\"AccountReceivable\",\"domainName\":\"应收域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_business_transaction_arrear\"}"
+    },
+    {
+      "question": "AccountReceivable 实体 DebitAdjustmentArrear | DebitAdjustmentArrear",
+      "answer": "{\"name\":\"DebitAdjustmentArrear\",\"concept\":\"DebitAdjustmentArrear\",\"domain\":\"AccountReceivable\",\"domainName\":\"应收域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_debit_adjustment_arrear\"}"
+    },
+    {
+      "question": "AccountReceivable 实体 DepositApplicationArrear | DepositApplicationArrear",
+      "answer": "{\"name\":\"DepositApplicationArrear\",\"concept\":\"DepositApplicationArrear\",\"domain\":\"AccountReceivable\",\"domainName\":\"应收域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_deposit_application_arrear\"}"
+    },
+    {
+      "question": "AccountReceivable 实体 DisputeArrear | DisputeArrear",
+      "answer": "{\"name\":\"DisputeArrear\",\"concept\":\"DisputeArrear\",\"domain\":\"AccountReceivable\",\"domainName\":\"应收域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_dispute_arrear\"}"
+    },
+    {
+      "question": "AccountReceivable 实体 LateFeeArrear | LateFeeArrear",
+      "answer": "{\"name\":\"LateFeeArrear\",\"concept\":\"LateFeeArrear\",\"domain\":\"AccountReceivable\",\"domainName\":\"应收域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_late_fee_arrear\"}"
+    },
+    {
+      "question": "AccountReceivable 实体 AgingBucket | AgingBucket",
+      "answer": "{\"name\":\"AgingBucket\",\"concept\":\"AgingBucket\",\"domain\":\"AccountReceivable\",\"domainName\":\"应收域\",\"original\":true,\"sourceDomain\":\"D04\",\"key\":\"aging_bucket_id\",\"storage\":\"graph\",\"sqlView\":\"g_aging_bucket\"}"
+    },
+    {
+      "question": "Balance 实体 BalanceBucket | BalanceBucket",
+      "answer": "{\"name\":\"BalanceBucket\",\"concept\":\"BalanceBucket\",\"domain\":\"Balance\",\"domainName\":\"Balance\",\"original\":true,\"sourceDomain\":\"D08\",\"key\":\"balance_bucket_id\",\"storage\":\"graph\",\"sqlView\":\"g_balance_bucket\"}"
+    },
+    {
+      "question": "Balance 实体 BalanceSnapshot | BalanceSnapshot",
+      "answer": "{\"name\":\"BalanceSnapshot\",\"concept\":\"BalanceSnapshot\",\"domain\":\"Balance\",\"domainName\":\"Balance\",\"original\":true,\"sourceDomain\":\"D08\",\"key\":\"balance_snapshot_id\",\"storage\":\"graph\",\"sqlView\":\"g_balance_snapshot\"}"
+    },
+    {
+      "question": "Balance 实体 MainMoneyLedger | MainMoneyLedger",
+      "answer": "{\"name\":\"MainMoneyLedger\",\"concept\":\"MainMoneyLedger\",\"domain\":\"Balance\",\"domainName\":\"Balance\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_main_money_ledger\"}"
+    },
+    {
+      "question": "Balance 实体 BonusMoneyLedger | BonusMoneyLedger",
+      "answer": "{\"name\":\"BonusMoneyLedger\",\"concept\":\"BonusMoneyLedger\",\"domain\":\"Balance\",\"domainName\":\"Balance\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_bonus_money_ledger\"}"
+    },
+    {
+      "question": "Balance 实体 MainLedgerAdjustment | MainLedgerAdjustment",
+      "answer": "{\"name\":\"MainLedgerAdjustment\",\"concept\":\"MainLedgerAdjustment\",\"domain\":\"Balance\",\"domainName\":\"Balance\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_main_ledger_adjustment\"}"
+    },
+    {
+      "question": "Balance 实体 BonusLedgerAdjustment | BonusLedgerAdjustment",
+      "answer": "{\"name\":\"BonusLedgerAdjustment\",\"concept\":\"BonusLedgerAdjustment\",\"domain\":\"Balance\",\"domainName\":\"Balance\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_bonus_ledger_adjustment\"}"
+    },
+    {
+      "question": "Balance 实体 MainLedgerTransfer | MainLedgerTransfer",
+      "answer": "{\"name\":\"MainLedgerTransfer\",\"concept\":\"MainLedgerTransfer\",\"domain\":\"Balance\",\"domainName\":\"Balance\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_main_ledger_transfer\"}"
+    },
+    {
+      "question": "Balance 实体 BonusLedgerTransfer | BonusLedgerTransfer",
+      "answer": "{\"name\":\"BonusLedgerTransfer\",\"concept\":\"BonusLedgerTransfer\",\"domain\":\"Balance\",\"domainName\":\"Balance\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_bonus_ledger_transfer\"}"
+    },
+    {
+      "question": "Balance 实体 PaymentLimitAccumulator | PaymentLimitAccumulator",
+      "answer": "{\"name\":\"PaymentLimitAccumulator\",\"concept\":\"PaymentLimitAccumulator\",\"domain\":\"Balance\",\"domainName\":\"Balance\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_payment_limit_accumulator\"}"
+    },
+    {
+      "question": "Balance 实体 Loan | Loan",
+      "answer": "{\"name\":\"Loan\",\"concept\":\"Loan\",\"domain\":\"Balance\",\"domainName\":\"Balance\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_loan\"}"
+    },
+    {
+      "question": "Transaction 实体 WriteOff | WriteOffRecord",
+      "answer": "{\"name\":\"WriteOffRecord\",\"concept\":\"WriteOff\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":true,\"sourceDomain\":\"D04\",\"key\":\"write_off_record_id\",\"storage\":\"column\",\"sqlView\":\"c_write_off_record\"}"
+    },
+    {
+      "question": "Transaction 实体 Refund | RefundRecord",
+      "answer": "{\"name\":\"RefundRecord\",\"concept\":\"Refund\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":true,\"sourceDomain\":\"D04\",\"key\":\"refund_record_id\",\"storage\":\"column\",\"sqlView\":\"c_refund_record\"}"
+    },
+    {
+      "question": "Transaction 实体 FinancialTransaction | FinancialTransaction",
+      "answer": "{\"name\":\"FinancialTransaction\",\"concept\":\"FinancialTransaction\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":true,\"sourceDomain\":\"D07\",\"key\":\"financial_transaction_id\",\"storage\":\"column\",\"sqlView\":\"c_financial_transaction\"}"
+    },
+    {
+      "question": "Transaction 实体 Payment | PaymentTransaction",
+      "answer": "{\"name\":\"PaymentTransaction\",\"concept\":\"Payment\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":true,\"sourceDomain\":\"D07\",\"key\":\"payment_transaction_id\",\"storage\":\"column\",\"sqlView\":\"c_payment_transaction\"}"
+    },
+    {
+      "question": "Transaction 实体 Transfer | TransferRecord",
+      "answer": "{\"name\":\"TransferRecord\",\"concept\":\"Transfer\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":true,\"sourceDomain\":\"D08\",\"key\":\"transfer_record_id\",\"storage\":\"column\",\"sqlView\":\"c_transfer_record\"}"
+    },
+    {
+      "question": "Transaction 实体 RefundFulfillment | RefundFulfillment",
+      "answer": "{\"name\":\"RefundFulfillment\",\"concept\":\"RefundFulfillment\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":true,\"sourceDomain\":\"D12\",\"key\":\"refund_fulfillment_id\",\"storage\":\"column\",\"sqlView\":\"c_refund_fulfillment\"}"
+    },
+    {
+      "question": "Transaction 实体 PaymentDetail | PaymentDetail",
+      "answer": "{\"name\":\"PaymentDetail\",\"concept\":\"PaymentDetail\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":false,\"key\":\"id\",\"storage\":\"column\",\"sqlView\":\"c_payment_detail\"}"
+    },
+    {
+      "question": "Transaction 实体 RefundDetail | RefundDetail",
+      "answer": "{\"name\":\"RefundDetail\",\"concept\":\"RefundDetail\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":false,\"key\":\"id\",\"storage\":\"column\",\"sqlView\":\"c_refund_detail\"}"
+    },
+    {
+      "question": "Transaction 实体 Adjustment | Adjustment",
+      "answer": "{\"name\":\"Adjustment\",\"concept\":\"Adjustment\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":false,\"key\":\"id\",\"storage\":\"column\",\"sqlView\":\"c_adjustment\"}"
+    },
+    {
+      "question": "Transaction 实体 AdjustmentDetail | AdjustmentDetail",
+      "answer": "{\"name\":\"AdjustmentDetail\",\"concept\":\"AdjustmentDetail\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":false,\"key\":\"id\",\"storage\":\"column\",\"sqlView\":\"c_adjustment_detail\"}"
+    },
+    {
+      "question": "Transaction 实体 TransferDetail | TransferDetail",
+      "answer": "{\"name\":\"TransferDetail\",\"concept\":\"TransferDetail\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":false,\"key\":\"id\",\"storage\":\"column\",\"sqlView\":\"c_transfer_detail\"}"
+    },
+    {
+      "question": "Transaction 实体 WriteOffDetail | WriteOffDetail",
+      "answer": "{\"name\":\"WriteOffDetail\",\"concept\":\"WriteOffDetail\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":false,\"key\":\"id\",\"storage\":\"column\",\"sqlView\":\"c_write_off_detail\"}"
+    },
+    {
+      "question": "Transaction 实体 DepositApplication | DepositApplication",
+      "answer": "{\"name\":\"DepositApplication\",\"concept\":\"DepositApplication\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":false,\"key\":\"id\",\"storage\":\"column\",\"sqlView\":\"c_deposit_application\"}"
+    },
+    {
+      "question": "Transaction 实体 DepositPayment | DepositPayment",
+      "answer": "{\"name\":\"DepositPayment\",\"concept\":\"DepositPayment\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":false,\"key\":\"id\",\"storage\":\"column\",\"sqlView\":\"c_deposit_payment\"}"
+    },
+    {
+      "question": "Transaction 实体 DepositRelease | DepositRelease",
+      "answer": "{\"name\":\"DepositRelease\",\"concept\":\"DepositRelease\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":false,\"key\":\"id\",\"storage\":\"column\",\"sqlView\":\"c_deposit_release\"}"
+    },
+    {
+      "question": "Transaction 实体 PaymentAllocation | PaymentAllocation",
+      "answer": "{\"name\":\"PaymentAllocation\",\"concept\":\"PaymentAllocation\",\"domain\":\"Transaction\",\"domainName\":\"交易\",\"original\":true,\"sourceDomain\":\"D04\",\"key\":\"payment_allocation_id\",\"storage\":\"column\",\"sqlView\":\"c_payment_allocation\"}"
+    },
+    {
+      "question": "Usage 实体 DailyUsageSummary | UsageSummary",
+      "answer": "{\"name\":\"UsageSummary\",\"concept\":\"DailyUsageSummary\",\"domain\":\"Usage\",\"domainName\":\"用量\",\"original\":true,\"sourceDomain\":\"D06\",\"key\":\"usage_summary_id\",\"storage\":\"column\",\"sqlView\":\"c_usage_summary\"}"
+    },
+    {
+      "question": "Usage 实体 MonthlyRentalCharge | MonthlyRentalCharge",
+      "answer": "{\"name\":\"MonthlyRentalCharge\",\"concept\":\"MonthlyRentalCharge\",\"domain\":\"Usage\",\"domainName\":\"用量\",\"original\":false,\"key\":\"id\",\"storage\":\"column\",\"sqlView\":\"c_monthly_rental_charge\"}"
+    },
+    {
+      "question": "Usage 实体 ResourceDeduction | ResourceDeduction",
+      "answer": "{\"name\":\"ResourceDeduction\",\"concept\":\"ResourceDeduction\",\"domain\":\"Usage\",\"domainName\":\"用量\",\"original\":false,\"key\":\"id\",\"storage\":\"column\",\"sqlView\":\"c_resource_deduction\"}"
+    },
+    {
+      "question": "Usage 实体 OneTimeCharge | OneTimeCharge",
+      "answer": "{\"name\":\"OneTimeCharge\",\"concept\":\"OneTimeCharge\",\"domain\":\"Usage\",\"domainName\":\"用量\",\"original\":false,\"key\":\"id\",\"storage\":\"column\",\"sqlView\":\"c_one_time_charge\"}"
+    },
+    {
+      "question": "Usage 实体 AmountDeduction | AmountDeduction",
+      "answer": "{\"name\":\"AmountDeduction\",\"concept\":\"AmountDeduction\",\"domain\":\"Usage\",\"domainName\":\"用量\",\"original\":false,\"key\":\"id\",\"storage\":\"column\",\"sqlView\":\"c_amount_deduction\"}"
+    },
+    {
+      "question": "Usage 实体 RebateInstance | RebateInstance",
+      "answer": "{\"name\":\"RebateInstance\",\"concept\":\"RebateInstance\",\"domain\":\"Usage\",\"domainName\":\"用量\",\"original\":false,\"key\":\"id\",\"storage\":\"column\",\"sqlView\":\"c_rebate_instance\"}"
+    },
+    {
+      "question": "Usage 实体 RebateDetail | RebateDetail",
+      "answer": "{\"name\":\"RebateDetail\",\"concept\":\"RebateDetail\",\"domain\":\"Usage\",\"domainName\":\"用量\",\"original\":false,\"key\":\"id\",\"storage\":\"column\",\"sqlView\":\"c_rebate_detail\"}"
+    },
+    {
+      "question": "FreeResource 实体 FreeResourceInstance | FreeResourceInstance",
+      "answer": "{\"name\":\"FreeResourceInstance\",\"concept\":\"FreeResourceInstance\",\"domain\":\"FreeResource\",\"domainName\":\"免费资源\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_free_resource_instance\"}"
+    },
+    {
+      "question": "FreeResource 实体 FreeResourceType | FreeResourceType",
+      "answer": "{\"name\":\"FreeResourceType\",\"concept\":\"FreeResourceType\",\"domain\":\"FreeResource\",\"domainName\":\"免费资源\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_free_resource_type\"}"
+    },
+    {
+      "question": "FreeResource 实体 FreeResourceUsageRule | FreeResourceUsageRule",
+      "answer": "{\"name\":\"FreeResourceUsageRule\",\"concept\":\"FreeResourceUsageRule\",\"domain\":\"FreeResource\",\"domainName\":\"免费资源\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_free_resource_usage_rule\"}"
+    },
+    {
+      "question": "FreeResource 实体 ResourcePaymentDetail | ResourcePaymentDetail",
+      "answer": "{\"name\":\"ResourcePaymentDetail\",\"concept\":\"ResourcePaymentDetail\",\"domain\":\"FreeResource\",\"domainName\":\"免费资源\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_resource_payment_detail\"}"
+    },
+    {
+      "question": "FreeResource 实体 ResourceQuota | ResourceQuota",
+      "answer": "{\"name\":\"ResourceQuota\",\"concept\":\"ResourceQuota\",\"domain\":\"FreeResource\",\"domainName\":\"免费资源\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_resource_quota\"}"
+    },
+    {
+      "question": "FreeResource 实体 PlanGift | PlanGift",
+      "answer": "{\"name\":\"PlanGift\",\"concept\":\"PlanGift\",\"domain\":\"FreeResource\",\"domainName\":\"免费资源\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_plan_gift\"}"
+    },
+    {
+      "question": "FreeResource 实体 SharedPool | SharedPool",
+      "answer": "{\"name\":\"SharedPool\",\"concept\":\"SharedPool\",\"domain\":\"FreeResource\",\"domainName\":\"免费资源\",\"original\":true,\"sourceDomain\":\"D08\",\"key\":\"shared_pool_id\",\"storage\":\"graph\",\"sqlView\":\"g_shared_pool\"}"
+    },
+    {
+      "question": "FreeResource 实体 ResourceRelation | ResourceRelation",
+      "answer": "{\"name\":\"ResourceRelation\",\"concept\":\"ResourceRelation\",\"domain\":\"FreeResource\",\"domainName\":\"免费资源\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_resource_relation\"}"
+    },
+    {
+      "question": "FreeResource 实体 ResourceGift | ResourceGift",
+      "answer": "{\"name\":\"ResourceGift\",\"concept\":\"ResourceGift\",\"domain\":\"FreeResource\",\"domainName\":\"免费资源\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_resource_gift\"}"
+    },
+    {
+      "question": "FreeResource 实体 MoneyGift | MoneyGift",
+      "answer": "{\"name\":\"MoneyGift\",\"concept\":\"MoneyGift\",\"domain\":\"FreeResource\",\"domainName\":\"免费资源\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_money_gift\"}"
+    },
+    {
+      "question": "FreeResource 实体 ResourceAdjustment | ResourceAdjustment",
+      "answer": "{\"name\":\"ResourceAdjustment\",\"concept\":\"ResourceAdjustment\",\"domain\":\"FreeResource\",\"domainName\":\"免费资源\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_resource_adjustment\"}"
+    },
+    {
+      "question": "FreeResource 实体 ResourceTransfer | ResourceTransfer",
+      "answer": "{\"name\":\"ResourceTransfer\",\"concept\":\"ResourceTransfer\",\"domain\":\"FreeResource\",\"domainName\":\"免费资源\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_resource_transfer\"}"
+    },
+    {
+      "question": "Credit 实体 CreditProfile | CreditProfile",
+      "answer": "{\"name\":\"CreditProfile\",\"concept\":\"CreditProfile\",\"domain\":\"Credit\",\"domainName\":\"信用\",\"original\":true,\"sourceDomain\":\"D10\",\"key\":\"credit_profile_id\",\"storage\":\"graph\",\"sqlView\":\"g_credit_profile\"}"
+    },
+    {
+      "question": "Credit 实体 CreditLimitInstance | CreditLimit",
+      "answer": "{\"name\":\"CreditLimit\",\"concept\":\"CreditLimitInstance\",\"domain\":\"Credit\",\"domainName\":\"信用\",\"original\":true,\"sourceDomain\":\"D10\",\"key\":\"credit_limit_id\",\"storage\":\"graph\",\"sqlView\":\"g_credit_limit\"}"
+    },
+    {
+      "question": "Credit 实体 InitialCredit | InitialCredit",
+      "answer": "{\"name\":\"InitialCredit\",\"concept\":\"InitialCredit\",\"domain\":\"Credit\",\"domainName\":\"信用\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_initial_credit\"}"
+    },
+    {
+      "question": "Credit 实体 TemporaryCredit | TemporaryCredit",
+      "answer": "{\"name\":\"TemporaryCredit\",\"concept\":\"TemporaryCredit\",\"domain\":\"Credit\",\"domainName\":\"信用\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_temporary_credit\"}"
+    },
+    {
+      "question": "Credit 实体 CreditAdjustment | CreditAdjustment",
+      "answer": "{\"name\":\"CreditAdjustment\",\"concept\":\"CreditAdjustment\",\"domain\":\"Credit\",\"domainName\":\"信用\",\"original\":true,\"sourceDomain\":\"D10\",\"key\":\"credit_adjustment_id\",\"storage\":\"graph\",\"sqlView\":\"g_credit_adjustment\"}"
+    },
+    {
+      "question": "Dunning 实体 DunningInstance | DunningCase",
+      "answer": "{\"name\":\"DunningCase\",\"concept\":\"DunningInstance\",\"domain\":\"Dunning\",\"domainName\":\"催缴域\",\"original\":true,\"sourceDomain\":\"D11\",\"key\":\"dunning_case_id\",\"storage\":\"graph\",\"sqlView\":\"g_dunning_case\"}"
+    },
+    {
+      "question": "Dunning 实体 DunningTarget | DunningTarget",
+      "answer": "{\"name\":\"DunningTarget\",\"concept\":\"DunningTarget\",\"domain\":\"Dunning\",\"domainName\":\"催缴域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_dunning_target\"}"
+    },
+    {
+      "question": "Dunning 实体 PendingDunningOrderView | PendingDunningOrderView",
+      "answer": "{\"name\":\"PendingDunningOrderView\",\"concept\":\"PendingDunningOrderView\",\"domain\":\"Dunning\",\"domainName\":\"催缴域\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_pending_dunning_order_view\"}"
+    },
+    {
+      "question": "Dunning 实体 DunningActionLog | DunningActionLog",
+      "answer": "{\"name\":\"DunningActionLog\",\"concept\":\"DunningActionLog\",\"domain\":\"Dunning\",\"domainName\":\"催缴域\",\"original\":true,\"sourceDomain\":\"D11\",\"key\":\"dunning_action_log_id\",\"storage\":\"graph\",\"sqlView\":\"g_dunning_action_log\"}"
+    },
+    {
+      "question": "Dunning 实体 DunningStep | DunningStep",
+      "answer": "{\"name\":\"DunningStep\",\"concept\":\"DunningStep\",\"domain\":\"Dunning\",\"domainName\":\"催缴域\",\"original\":true,\"sourceDomain\":\"D11\",\"key\":\"dunning_step_id\",\"storage\":\"graph\",\"sqlView\":\"g_dunning_step\"}"
+    },
+    {
+      "question": "Milestone 实体 Contract | Contract",
+      "answer": "{\"name\":\"Contract\",\"concept\":\"Contract\",\"domain\":\"Milestone\",\"domainName\":\"里程碑与合同\",\"original\":true,\"sourceDomain\":\"D09\",\"key\":\"contract_id\",\"storage\":\"graph\",\"sqlView\":\"g_contract\"}"
+    },
+    {
+      "question": "Milestone 实体 Subscription | Subscription",
+      "answer": "{\"name\":\"Subscription\",\"concept\":\"Subscription\",\"domain\":\"Milestone\",\"domainName\":\"里程碑与合同\",\"original\":true,\"sourceDomain\":\"D09\",\"key\":\"subscription_id\",\"storage\":\"graph\",\"sqlView\":\"g_subscription\"}"
+    },
+    {
+      "question": "Milestone 实体 MilestoneNode | Milestone",
+      "answer": "{\"name\":\"Milestone\",\"concept\":\"MilestoneNode\",\"domain\":\"Milestone\",\"domainName\":\"里程碑与合同\",\"original\":true,\"sourceDomain\":\"D09\",\"key\":\"milestone_id\",\"storage\":\"graph\",\"sqlView\":\"g_milestone\"}"
+    },
+    {
+      "question": "Milestone 实体 MilestoneAgreement | MilestoneAgreement",
+      "answer": "{\"name\":\"MilestoneAgreement\",\"concept\":\"MilestoneAgreement\",\"domain\":\"Milestone\",\"domainName\":\"里程碑与合同\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_milestone_agreement\"}"
+    },
+    {
+      "question": "Milestone 实体 MilestoneDeliverable | MilestoneDeliverable",
+      "answer": "{\"name\":\"MilestoneDeliverable\",\"concept\":\"MilestoneDeliverable\",\"domain\":\"Milestone\",\"domainName\":\"里程碑与合同\",\"original\":false,\"key\":\"id\",\"storage\":\"graph\",\"sqlView\":\"g_milestone_deliverable\"}"
+    },
+    {
+      "question": "Milestone 实体 CommitmentSchedule | CommitmentSchedule",
+      "answer": "{\"name\":\"CommitmentSchedule\",\"concept\":\"CommitmentSchedule\",\"domain\":\"Milestone\",\"domainName\":\"里程碑与合同\",\"original\":true,\"sourceDomain\":\"D09\",\"key\":\"commitment_schedule_id\",\"storage\":\"graph\",\"sqlView\":\"g_commitment_schedule\"}"
+    },
+    {
+      "question": "关系 拥有账户 OWNS_ACCOUNT",
+      "answer": "{\"source\":\"Customer\",\"type\":\"OWNS_ACCOUNT\",\"target\":\"BillingAccount\",\"title\":\"拥有账户\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 支付方式 USES_PAYMENT_METHOD",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"USES_PAYMENT_METHOD\",\"target\":\"PaymentMethod\",\"title\":\"支付方式\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 税务档案 HAS_TAX_PROFILE",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"HAS_TAX_PROFILE\",\"target\":\"TaxProfile\",\"title\":\"税务档案\",\"cardinality\":\"1:1\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 所属账期 HAS_BILL_CYCLE",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"HAS_BILL_CYCLE\",\"target\":\"BillCycle\",\"title\":\"所属账期\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 产生账单 HAS_INVOICE",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"HAS_INVOICE\",\"target\":\"Invoice\",\"title\":\"产生账单\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":672}"
+    },
+    {
+      "question": "关系 账单明细行 HAS_LINE",
+      "answer": "{\"source\":\"Invoice\",\"type\":\"HAS_LINE\",\"target\":\"InvoiceLine\",\"title\":\"账单明细行\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":1008}"
+    },
+    {
+      "question": "关系 包含费用项 CONTAINS_CHARGE",
+      "answer": "{\"source\":\"InvoiceLine\",\"type\":\"CONTAINS_CHARGE\",\"target\":\"ChargeItem\",\"title\":\"包含费用项\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":1008}"
+    },
+    {
+      "question": "关系 税费行 HAS_TAX_LINE",
+      "answer": "{\"source\":\"Invoice\",\"type\":\"HAS_TAX_LINE\",\"target\":\"TaxLine\",\"title\":\"税费行\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":1008}"
+    },
+    {
+      "question": "关系 折扣分摊 HAS_DISCOUNT_ALLOC",
+      "answer": "{\"source\":\"Invoice\",\"type\":\"HAS_DISCOUNT_ALLOC\",\"target\":\"DiscountAllocation\",\"title\":\"折扣分摊\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 生成应收 GENERATES_RECEIVABLE",
+      "answer": "{\"source\":\"Invoice\",\"type\":\"GENERATES_RECEIVABLE\",\"target\":\"ReceivableItem\",\"title\":\"生成应收\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 未清项 HAS_OPEN_ITEM",
+      "answer": "{\"source\":\"ReceivableItem\",\"type\":\"HAS_OPEN_ITEM\",\"target\":\"OpenItem\",\"title\":\"未清项\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 账龄归属 IN_AGING_BUCKET",
+      "answer": "{\"source\":\"ReceivableItem\",\"type\":\"IN_AGING_BUCKET\",\"target\":\"AgingBucket\",\"title\":\"账龄归属\",\"cardinality\":\"N:1\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":59}"
+    },
+    {
+      "question": "关系 核销分摊 ALLOCATED_BY",
+      "answer": "{\"source\":\"ReceivableItem\",\"type\":\"ALLOCATED_BY\",\"target\":\"PaymentAllocation\",\"title\":\"核销分摊\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"SQL\",\"businessEdges\":132}"
+    },
+    {
+      "question": "关系 呆账核销 WRITTEN_OFF_BY",
+      "answer": "{\"source\":\"ReceivableItem\",\"type\":\"WRITTEN_OFF_BY\",\"target\":\"WriteOffRecord\",\"title\":\"呆账核销\",\"cardinality\":\"0:1\",\"original\":true,\"engine\":\"SQL\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 资费计划 HAS_RATE_PLAN",
+      "answer": "{\"source\":\"ProductOffering\",\"type\":\"HAS_RATE_PLAN\",\"target\":\"RatePlan\",\"title\":\"资费计划\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 定价组件 HAS_PRICE_COMPONENT",
+      "answer": "{\"source\":\"RatePlan\",\"type\":\"HAS_PRICE_COMPONENT\",\"target\":\"PriceComponent\",\"title\":\"定价组件\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 阶梯规则 HAS_TIER_RULE",
+      "answer": "{\"source\":\"PriceComponent\",\"type\":\"HAS_TIER_RULE\",\"target\":\"TieredPricingRule\",\"title\":\"阶梯规则\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 订购套餐 SUBSCRIBED_TO",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"SUBSCRIBED_TO\",\"target\":\"ProductOffering\",\"title\":\"订购套餐\",\"cardinality\":\"N:M\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 用量汇总 AGGREGATES_USAGE",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"AGGREGATES_USAGE\",\"target\":\"UsageSummary\",\"title\":\"用量汇总\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"SQL\",\"businessEdges\":4032}"
+    },
+    {
+      "question": "关系 代付号码 PAYS_FOR_SUBSCRIBER",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"PAYS_FOR_SUBSCRIBER\",\"target\":\"Subscriber\",\"title\":\"代付号码\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 资金交易 EXECUTES_TXN",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"EXECUTES_TXN\",\"target\":\"FinancialTransaction\",\"title\":\"资金交易\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"SQL\",\"businessEdges\":1008}"
+    },
+    {
+      "question": "关系 持有账本 HOLDS_BUCKET",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"HOLDS_BUCKET\",\"target\":\"BalanceBucket\",\"title\":\"持有账本\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 共享池归属 IN_SHARED_POOL",
+      "answer": "{\"source\":\"BalanceBucket\",\"type\":\"IN_SHARED_POOL\",\"target\":\"SharedPool\",\"title\":\"共享池归属\",\"cardinality\":\"N:M\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 合同约束 GOVERNED_BY_CONTRACT",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"GOVERNED_BY_CONTRACT\",\"target\":\"Contract\",\"title\":\"合同约束\",\"cardinality\":\"N:M\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 合同订购 HAS_SUBSCRIPTION",
+      "answer": "{\"source\":\"Contract\",\"type\":\"HAS_SUBSCRIPTION\",\"target\":\"Subscription\",\"title\":\"合同订购\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 合同里程碑 HAS_MILESTONE",
+      "answer": "{\"source\":\"Contract\",\"type\":\"HAS_MILESTONE\",\"target\":\"Milestone\",\"title\":\"合同里程碑\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 信用档案 HAS_CREDIT_PROFILE",
+      "answer": "{\"source\":\"Customer\",\"type\":\"HAS_CREDIT_PROFILE\",\"target\":\"CreditProfile\",\"title\":\"信用档案\",\"cardinality\":\"1:1\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 信用额度 HAS_CREDIT_LIMIT",
+      "answer": "{\"source\":\"CreditProfile\",\"type\":\"HAS_CREDIT_LIMIT\",\"target\":\"CreditLimit\",\"title\":\"信用额度\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 触发催缴 TRIGGERS_DUNNING",
+      "answer": "{\"source\":\"ReceivableItem\",\"type\":\"TRIGGERS_DUNNING\",\"target\":\"DunningCase\",\"title\":\"触发催缴\",\"cardinality\":\"N:M\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":85}"
+    },
+    {
+      "question": "关系 催缴步骤 HAS_DUNNING_STEP",
+      "answer": "{\"source\":\"DunningCase\",\"type\":\"HAS_DUNNING_STEP\",\"target\":\"DunningStep\",\"title\":\"催缴步骤\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":16}"
+    },
+    {
+      "question": "关系 争议账单 DISPUTES_INVOICE",
+      "answer": "{\"source\":\"DisputeCase\",\"type\":\"DISPUTES_INVOICE\",\"target\":\"Invoice\",\"title\":\"争议账单\",\"cardinality\":\"N:M\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":251}"
+    },
+    {
+      "question": "关系 争议明细 DISPUTES_LINE",
+      "answer": "{\"source\":\"DisputeCase\",\"type\":\"DISPUTES_LINE\",\"target\":\"DisputeLineItem\",\"title\":\"争议明细\",\"cardinality\":\"1:N\",\"original\":true,\"engine\":\"CYPHER\",\"businessEdges\":251}"
+    },
+    {
+      "question": "关系 Subscriber 关联 SubscriberIdentifier TO_SUBSCRIBER_IDENTIFIER",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"TO_SUBSCRIBER_IDENTIFIER\",\"target\":\"SubscriberIdentifier\",\"title\":\"Subscriber 关联 SubscriberIdentifier\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 Customer 关联 SubscriberGroup TO_SUBSCRIBER_GROUP",
+      "answer": "{\"source\":\"Customer\",\"type\":\"TO_SUBSCRIBER_GROUP\",\"target\":\"SubscriberGroup\",\"title\":\"Customer 关联 SubscriberGroup\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 SubscriberGroup 关联 SubscriberGroupMembership TO_SUBSCRIBER_GROUP_MEMBERSHIP",
+      "answer": "{\"source\":\"SubscriberGroup\",\"type\":\"TO_SUBSCRIBER_GROUP_MEMBERSHIP\",\"target\":\"SubscriberGroupMembership\",\"title\":\"SubscriberGroup 关联 SubscriberGroupMembership\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 Subscriber 关联 DeviceEnrollment TO_DEVICE_ENROLLMENT",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"TO_DEVICE_ENROLLMENT\",\"target\":\"DeviceEnrollment\",\"title\":\"Subscriber 关联 DeviceEnrollment\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 BillingAccount 关联 PayRelation TO_PAY_RELATION",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"TO_PAY_RELATION\",\"target\":\"PayRelation\",\"title\":\"BillingAccount 关联 PayRelation\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 BillingAccount 关联 AccountProperties TO_ACCOUNT_PROPERTIES",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"TO_ACCOUNT_PROPERTIES\",\"target\":\"AccountProperties\",\"title\":\"BillingAccount 关联 AccountProperties\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 BillingAccount 关联 BillCycleChangeHistory TO_BILL_CYCLE_CHANGE_HISTORY",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"TO_BILL_CYCLE_CHANGE_HISTORY\",\"target\":\"BillCycleChangeHistory\",\"title\":\"BillingAccount 关联 BillCycleChangeHistory\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":9}"
+    },
+    {
+      "question": "关系 ProductOffering 关联 OfferingVersion TO_OFFERING_VERSION",
+      "answer": "{\"source\":\"ProductOffering\",\"type\":\"TO_OFFERING_VERSION\",\"target\":\"OfferingVersion\",\"title\":\"ProductOffering 关联 OfferingVersion\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":468}"
+    },
+    {
+      "question": "关系 OfferingVersion 关联 OfferingPlan TO_OFFERING_PLAN",
+      "answer": "{\"source\":\"OfferingVersion\",\"type\":\"TO_OFFERING_PLAN\",\"target\":\"OfferingPlan\",\"title\":\"OfferingVersion 关联 OfferingPlan\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":402}"
+    },
+    {
+      "question": "关系 ProductOffering 关联 OfferingPropertyDefinition TO_OFFERING_PROPERTY_DEFINITION",
+      "answer": "{\"source\":\"ProductOffering\",\"type\":\"TO_OFFERING_PROPERTY_DEFINITION\",\"target\":\"OfferingPropertyDefinition\",\"title\":\"ProductOffering 关联 OfferingPropertyDefinition\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 OfferingPropertyDefinition 关联 OfferingPropertyValue TO_OFFERING_PROPERTY_VALUE",
+      "answer": "{\"source\":\"OfferingPropertyDefinition\",\"type\":\"TO_OFFERING_PROPERTY_VALUE\",\"target\":\"OfferingPropertyValue\",\"title\":\"OfferingPropertyDefinition 关联 OfferingPropertyValue\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 OfferingPlan 关联 MonthlyPricePlan TO_MONTHLY_PRICE_PLAN",
+      "answer": "{\"source\":\"OfferingPlan\",\"type\":\"TO_MONTHLY_PRICE_PLAN\",\"target\":\"MonthlyPricePlan\",\"title\":\"OfferingPlan 关联 MonthlyPricePlan\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 OfferingPlan 关联 UsagePricePlan TO_USAGE_PRICE_PLAN",
+      "answer": "{\"source\":\"OfferingPlan\",\"type\":\"TO_USAGE_PRICE_PLAN\",\"target\":\"UsagePricePlan\",\"title\":\"OfferingPlan 关联 UsagePricePlan\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 OfferingPlan 关联 FeeDiscountPlan TO_FEE_DISCOUNT_PLAN",
+      "answer": "{\"source\":\"OfferingPlan\",\"type\":\"TO_FEE_DISCOUNT_PLAN\",\"target\":\"FeeDiscountPlan\",\"title\":\"OfferingPlan 关联 FeeDiscountPlan\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 OfferingPlan 关联 TariffDiscountPlan TO_TARIFF_DISCOUNT_PLAN",
+      "answer": "{\"source\":\"OfferingPlan\",\"type\":\"TO_TARIFF_DISCOUNT_PLAN\",\"target\":\"TariffDiscountPlan\",\"title\":\"OfferingPlan 关联 TariffDiscountPlan\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 OfferingPlan 关联 GiftPricePlan TO_GIFT_PRICE_PLAN",
+      "answer": "{\"source\":\"OfferingPlan\",\"type\":\"TO_GIFT_PRICE_PLAN\",\"target\":\"GiftPricePlan\",\"title\":\"OfferingPlan 关联 GiftPricePlan\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 Invoice 关联 BillTaxSummary TO_BILL_TAX_SUMMARY",
+      "answer": "{\"source\":\"Invoice\",\"type\":\"TO_BILL_TAX_SUMMARY\",\"target\":\"BillTaxSummary\",\"title\":\"Invoice 关联 BillTaxSummary\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 Invoice 关联 BillDiscountSummary TO_BILL_DISCOUNT_SUMMARY",
+      "answer": "{\"source\":\"Invoice\",\"type\":\"TO_BILL_DISCOUNT_SUMMARY\",\"target\":\"BillDiscountSummary\",\"title\":\"Invoice 关联 BillDiscountSummary\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 Invoice 关联 TaxInvoice TO_TAX_INVOICE",
+      "answer": "{\"source\":\"Invoice\",\"type\":\"TO_TAX_INVOICE\",\"target\":\"TaxInvoice\",\"title\":\"Invoice 关联 TaxInvoice\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":27}"
+    },
+    {
+      "question": "关系 TaxInvoice 关联 InvoiceArrangement TO_INVOICE_ARRANGEMENT",
+      "answer": "{\"source\":\"TaxInvoice\",\"type\":\"TO_INVOICE_ARRANGEMENT\",\"target\":\"InvoiceArrangement\",\"title\":\"TaxInvoice 关联 InvoiceArrangement\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":27}"
+    },
+    {
+      "question": "关系 ReceivableItem 关联 ReceivableFeeDetail TO_RECEIVABLE_FEE_DETAIL",
+      "answer": "{\"source\":\"ReceivableItem\",\"type\":\"TO_RECEIVABLE_FEE_DETAIL\",\"target\":\"ReceivableFeeDetail\",\"title\":\"ReceivableItem 关联 ReceivableFeeDetail\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 ReceivableItem 关联 WrittenOffArrearDetail TO_WRITTEN_OFF_ARREAR_DETAIL",
+      "answer": "{\"source\":\"ReceivableItem\",\"type\":\"TO_WRITTEN_OFF_ARREAR_DETAIL\",\"target\":\"WrittenOffArrearDetail\",\"title\":\"ReceivableItem 关联 WrittenOffArrearDetail\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 ReceivableItem 关联 BusinessTransactionArrear TO_BUSINESS_TRANSACTION_ARREAR",
+      "answer": "{\"source\":\"ReceivableItem\",\"type\":\"TO_BUSINESS_TRANSACTION_ARREAR\",\"target\":\"BusinessTransactionArrear\",\"title\":\"ReceivableItem 关联 BusinessTransactionArrear\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 ReceivableItem 关联 DebitAdjustmentArrear TO_DEBIT_ADJUSTMENT_ARREAR",
+      "answer": "{\"source\":\"ReceivableItem\",\"type\":\"TO_DEBIT_ADJUSTMENT_ARREAR\",\"target\":\"DebitAdjustmentArrear\",\"title\":\"ReceivableItem 关联 DebitAdjustmentArrear\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 ReceivableItem 关联 DepositApplicationArrear TO_DEPOSIT_APPLICATION_ARREAR",
+      "answer": "{\"source\":\"ReceivableItem\",\"type\":\"TO_DEPOSIT_APPLICATION_ARREAR\",\"target\":\"DepositApplicationArrear\",\"title\":\"ReceivableItem 关联 DepositApplicationArrear\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":11}"
+    },
+    {
+      "question": "关系 DisputeCase 关联 DisputeArrear TO_DISPUTE_ARREAR",
+      "answer": "{\"source\":\"DisputeCase\",\"type\":\"TO_DISPUTE_ARREAR\",\"target\":\"DisputeArrear\",\"title\":\"DisputeCase 关联 DisputeArrear\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":14}"
+    },
+    {
+      "question": "关系 ReceivableItem 关联 LateFeeArrear TO_LATE_FEE_ARREAR",
+      "answer": "{\"source\":\"ReceivableItem\",\"type\":\"TO_LATE_FEE_ARREAR\",\"target\":\"LateFeeArrear\",\"title\":\"ReceivableItem 关联 LateFeeArrear\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 BalanceBucket 关联 MainMoneyLedger TO_MAIN_MONEY_LEDGER",
+      "answer": "{\"source\":\"BalanceBucket\",\"type\":\"TO_MAIN_MONEY_LEDGER\",\"target\":\"MainMoneyLedger\",\"title\":\"BalanceBucket 关联 MainMoneyLedger\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 BalanceBucket 关联 BonusMoneyLedger TO_BONUS_MONEY_LEDGER",
+      "answer": "{\"source\":\"BalanceBucket\",\"type\":\"TO_BONUS_MONEY_LEDGER\",\"target\":\"BonusMoneyLedger\",\"title\":\"BalanceBucket 关联 BonusMoneyLedger\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 MainMoneyLedger 关联 MainLedgerAdjustment TO_MAIN_LEDGER_ADJUSTMENT",
+      "answer": "{\"source\":\"MainMoneyLedger\",\"type\":\"TO_MAIN_LEDGER_ADJUSTMENT\",\"target\":\"MainLedgerAdjustment\",\"title\":\"MainMoneyLedger 关联 MainLedgerAdjustment\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":33}"
+    },
+    {
+      "question": "关系 BonusMoneyLedger 关联 BonusLedgerAdjustment TO_BONUS_LEDGER_ADJUSTMENT",
+      "answer": "{\"source\":\"BonusMoneyLedger\",\"type\":\"TO_BONUS_LEDGER_ADJUSTMENT\",\"target\":\"BonusLedgerAdjustment\",\"title\":\"BonusMoneyLedger 关联 BonusLedgerAdjustment\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":33}"
+    },
+    {
+      "question": "关系 MainMoneyLedger 关联 MainLedgerTransfer TO_MAIN_LEDGER_TRANSFER",
+      "answer": "{\"source\":\"MainMoneyLedger\",\"type\":\"TO_MAIN_LEDGER_TRANSFER\",\"target\":\"MainLedgerTransfer\",\"title\":\"MainMoneyLedger 关联 MainLedgerTransfer\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":33}"
+    },
+    {
+      "question": "关系 BonusMoneyLedger 关联 BonusLedgerTransfer TO_BONUS_LEDGER_TRANSFER",
+      "answer": "{\"source\":\"BonusMoneyLedger\",\"type\":\"TO_BONUS_LEDGER_TRANSFER\",\"target\":\"BonusLedgerTransfer\",\"title\":\"BonusMoneyLedger 关联 BonusLedgerTransfer\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":33}"
+    },
+    {
+      "question": "关系 BalanceBucket 关联 PaymentLimitAccumulator TO_PAYMENT_LIMIT_ACCUMULATOR",
+      "answer": "{\"source\":\"BalanceBucket\",\"type\":\"TO_PAYMENT_LIMIT_ACCUMULATOR\",\"target\":\"PaymentLimitAccumulator\",\"title\":\"BalanceBucket 关联 PaymentLimitAccumulator\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 BalanceBucket 关联 Loan TO_LOAN",
+      "answer": "{\"source\":\"BalanceBucket\",\"type\":\"TO_LOAN\",\"target\":\"Loan\",\"title\":\"BalanceBucket 关联 Loan\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":11}"
+    },
+    {
+      "question": "关系 PaymentTransaction 关联 PaymentDetail TO_PAYMENT_DETAIL",
+      "answer": "{\"source\":\"PaymentTransaction\",\"type\":\"TO_PAYMENT_DETAIL\",\"target\":\"PaymentDetail\",\"title\":\"PaymentTransaction 关联 PaymentDetail\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":1008}"
+    },
+    {
+      "question": "关系 RefundRecord 关联 RefundDetail TO_REFUND_DETAIL",
+      "answer": "{\"source\":\"RefundRecord\",\"type\":\"TO_REFUND_DETAIL\",\"target\":\"RefundDetail\",\"title\":\"RefundRecord 关联 RefundDetail\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":85}"
+    },
+    {
+      "question": "关系 FinancialTransaction 关联 Adjustment TO_ADJUSTMENT",
+      "answer": "{\"source\":\"FinancialTransaction\",\"type\":\"TO_ADJUSTMENT\",\"target\":\"Adjustment\",\"title\":\"FinancialTransaction 关联 Adjustment\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 Adjustment 关联 AdjustmentDetail TO_ADJUSTMENT_DETAIL",
+      "answer": "{\"source\":\"Adjustment\",\"type\":\"TO_ADJUSTMENT_DETAIL\",\"target\":\"AdjustmentDetail\",\"title\":\"Adjustment 关联 AdjustmentDetail\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 TransferRecord 关联 TransferDetail TO_TRANSFER_DETAIL",
+      "answer": "{\"source\":\"TransferRecord\",\"type\":\"TO_TRANSFER_DETAIL\",\"target\":\"TransferDetail\",\"title\":\"TransferRecord 关联 TransferDetail\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 WriteOffRecord 关联 WriteOffDetail TO_WRITE_OFF_DETAIL",
+      "answer": "{\"source\":\"WriteOffRecord\",\"type\":\"TO_WRITE_OFF_DETAIL\",\"target\":\"WriteOffDetail\",\"title\":\"WriteOffRecord 关联 WriteOffDetail\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 BillingAccount 关联 DepositApplication TO_DEPOSIT_APPLICATION",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"TO_DEPOSIT_APPLICATION\",\"target\":\"DepositApplication\",\"title\":\"BillingAccount 关联 DepositApplication\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":22}"
+    },
+    {
+      "question": "关系 DepositApplication 关联 DepositPayment TO_DEPOSIT_PAYMENT",
+      "answer": "{\"source\":\"DepositApplication\",\"type\":\"TO_DEPOSIT_PAYMENT\",\"target\":\"DepositPayment\",\"title\":\"DepositApplication 关联 DepositPayment\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":11}"
+    },
+    {
+      "question": "关系 DepositApplication 关联 DepositRelease TO_DEPOSIT_RELEASE",
+      "answer": "{\"source\":\"DepositApplication\",\"type\":\"TO_DEPOSIT_RELEASE\",\"target\":\"DepositRelease\",\"title\":\"DepositApplication 关联 DepositRelease\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":11}"
+    },
+    {
+      "question": "关系 Subscriber 关联 MonthlyRentalCharge TO_MONTHLY_RENTAL_CHARGE",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"TO_MONTHLY_RENTAL_CHARGE\",\"target\":\"MonthlyRentalCharge\",\"title\":\"Subscriber 关联 MonthlyRentalCharge\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 Subscriber 关联 OneTimeCharge TO_ONE_TIME_CHARGE",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"TO_ONE_TIME_CHARGE\",\"target\":\"OneTimeCharge\",\"title\":\"Subscriber 关联 OneTimeCharge\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 Subscriber 关联 AmountDeduction TO_AMOUNT_DEDUCTION",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"TO_AMOUNT_DEDUCTION\",\"target\":\"AmountDeduction\",\"title\":\"Subscriber 关联 AmountDeduction\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 Subscriber 关联 ResourceDeduction TO_RESOURCE_DEDUCTION",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"TO_RESOURCE_DEDUCTION\",\"target\":\"ResourceDeduction\",\"title\":\"Subscriber 关联 ResourceDeduction\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 Subscriber 关联 RebateInstance TO_REBATE_INSTANCE",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"TO_REBATE_INSTANCE\",\"target\":\"RebateInstance\",\"title\":\"Subscriber 关联 RebateInstance\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 RebateInstance 关联 RebateDetail TO_REBATE_DETAIL",
+      "answer": "{\"source\":\"RebateInstance\",\"type\":\"TO_REBATE_DETAIL\",\"target\":\"RebateDetail\",\"title\":\"RebateInstance 关联 RebateDetail\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 FreeResourceInstance 关联 FreeResourceType TO_FREE_RESOURCE_TYPE",
+      "answer": "{\"source\":\"FreeResourceInstance\",\"type\":\"TO_FREE_RESOURCE_TYPE\",\"target\":\"FreeResourceType\",\"title\":\"FreeResourceInstance 关联 FreeResourceType\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 FreeResourceInstance 关联 FreeResourceUsageRule TO_FREE_RESOURCE_USAGE_RULE",
+      "answer": "{\"source\":\"FreeResourceInstance\",\"type\":\"TO_FREE_RESOURCE_USAGE_RULE\",\"target\":\"FreeResourceUsageRule\",\"title\":\"FreeResourceInstance 关联 FreeResourceUsageRule\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 FreeResourceInstance 关联 ResourcePaymentDetail TO_RESOURCE_PAYMENT_DETAIL",
+      "answer": "{\"source\":\"FreeResourceInstance\",\"type\":\"TO_RESOURCE_PAYMENT_DETAIL\",\"target\":\"ResourcePaymentDetail\",\"title\":\"FreeResourceInstance 关联 ResourcePaymentDetail\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 FreeResourceInstance 关联 ResourceQuota TO_RESOURCE_QUOTA",
+      "answer": "{\"source\":\"FreeResourceInstance\",\"type\":\"TO_RESOURCE_QUOTA\",\"target\":\"ResourceQuota\",\"title\":\"FreeResourceInstance 关联 ResourceQuota\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 FreeResourceInstance 关联 ResourceRelation TO_RESOURCE_RELATION",
+      "answer": "{\"source\":\"FreeResourceInstance\",\"type\":\"TO_RESOURCE_RELATION\",\"target\":\"ResourceRelation\",\"title\":\"FreeResourceInstance 关联 ResourceRelation\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 FreeResourceInstance 关联 ResourceGift TO_RESOURCE_GIFT",
+      "answer": "{\"source\":\"FreeResourceInstance\",\"type\":\"TO_RESOURCE_GIFT\",\"target\":\"ResourceGift\",\"title\":\"FreeResourceInstance 关联 ResourceGift\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 FreeResourceInstance 关联 MoneyGift TO_MONEY_GIFT",
+      "answer": "{\"source\":\"FreeResourceInstance\",\"type\":\"TO_MONEY_GIFT\",\"target\":\"MoneyGift\",\"title\":\"FreeResourceInstance 关联 MoneyGift\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":22}"
+    },
+    {
+      "question": "关系 FreeResourceInstance 关联 ResourceAdjustment TO_RESOURCE_ADJUSTMENT",
+      "answer": "{\"source\":\"FreeResourceInstance\",\"type\":\"TO_RESOURCE_ADJUSTMENT\",\"target\":\"ResourceAdjustment\",\"title\":\"FreeResourceInstance 关联 ResourceAdjustment\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 FreeResourceInstance 关联 ResourceTransfer TO_RESOURCE_TRANSFER",
+      "answer": "{\"source\":\"FreeResourceInstance\",\"type\":\"TO_RESOURCE_TRANSFER\",\"target\":\"ResourceTransfer\",\"title\":\"FreeResourceInstance 关联 ResourceTransfer\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 FreeResourceInstance 关联 PlanGift TO_PLAN_GIFT",
+      "answer": "{\"source\":\"FreeResourceInstance\",\"type\":\"TO_PLAN_GIFT\",\"target\":\"PlanGift\",\"title\":\"FreeResourceInstance 关联 PlanGift\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 CreditLimit 关联 InitialCredit TO_INITIAL_CREDIT",
+      "answer": "{\"source\":\"CreditLimit\",\"type\":\"TO_INITIAL_CREDIT\",\"target\":\"InitialCredit\",\"title\":\"CreditLimit 关联 InitialCredit\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 CreditLimit 关联 TemporaryCredit TO_TEMPORARY_CREDIT",
+      "answer": "{\"source\":\"CreditLimit\",\"type\":\"TO_TEMPORARY_CREDIT\",\"target\":\"TemporaryCredit\",\"title\":\"CreditLimit 关联 TemporaryCredit\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 DunningCase 关联 DunningTarget TO_DUNNING_TARGET",
+      "answer": "{\"source\":\"DunningCase\",\"type\":\"TO_DUNNING_TARGET\",\"target\":\"DunningTarget\",\"title\":\"DunningCase 关联 DunningTarget\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":85}"
+    },
+    {
+      "question": "关系 DunningCase 关联 PendingDunningOrderView TO_PENDING_DUNNING_ORDER_VIEW",
+      "answer": "{\"source\":\"DunningCase\",\"type\":\"TO_PENDING_DUNNING_ORDER_VIEW\",\"target\":\"PendingDunningOrderView\",\"title\":\"DunningCase 关联 PendingDunningOrderView\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":10}"
+    },
+    {
+      "question": "关系 Contract 关联 MilestoneAgreement TO_MILESTONE_AGREEMENT",
+      "answer": "{\"source\":\"Contract\",\"type\":\"TO_MILESTONE_AGREEMENT\",\"target\":\"MilestoneAgreement\",\"title\":\"Contract 关联 MilestoneAgreement\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 Milestone 关联 MilestoneDeliverable TO_MILESTONE_DELIVERABLE",
+      "answer": "{\"source\":\"Milestone\",\"type\":\"TO_MILESTONE_DELIVERABLE\",\"target\":\"MilestoneDeliverable\",\"title\":\"Milestone 关联 MilestoneDeliverable\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 上级账户 PARENT_BILLING_ACCOUNT",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"PARENT_BILLING_ACCOUNT\",\"target\":\"BillingAccount\",\"title\":\"上级账户\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 上级群 PARENT_GROUP",
+      "answer": "{\"source\":\"SubscriberGroup\",\"type\":\"PARENT_GROUP\",\"target\":\"SubscriberGroup\",\"title\":\"上级群\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 上级组织视图 PARENT_OPV",
+      "answer": "{\"source\":\"OrganizationPerspectiveView\",\"type\":\"PARENT_OPV\",\"target\":\"OrganizationPerspectiveView\",\"title\":\"上级组织视图\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 群成员 INCLUDES_SUBSCRIBER",
+      "answer": "{\"source\":\"SubscriberGroupMembership\",\"type\":\"INCLUDES_SUBSCRIBER\",\"target\":\"Subscriber\",\"title\":\"群成员\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 组织视图成员 VIEW_SUBSCRIBER",
+      "answer": "{\"source\":\"OrganizationPerspectiveView\",\"type\":\"VIEW_SUBSCRIBER\",\"target\":\"Subscriber\",\"title\":\"组织视图成员\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 代付关系 PAYMENT_LINK",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"PAYMENT_LINK\",\"target\":\"PayRelation\",\"title\":\"代付关系\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 实际付费户 SETTLEMENT_ACCOUNT",
+      "answer": "{\"source\":\"PayRelation\",\"type\":\"SETTLEMENT_ACCOUNT\",\"target\":\"BillingAccount\",\"title\":\"实际付费户\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 依附 DEPENDS_ON_OFFER",
+      "answer": "{\"source\":\"ProductOffering\",\"type\":\"DEPENDS_ON_OFFER\",\"target\":\"ProductOffering\",\"title\":\"依附\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 互斥 EXCLUDES_OFFER",
+      "answer": "{\"source\":\"ProductOffering\",\"type\":\"EXCLUDES_OFFER\",\"target\":\"ProductOffering\",\"title\":\"互斥\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":132}"
+    },
+    {
+      "question": "关系 替换 REPLACES_OFFER",
+      "answer": "{\"source\":\"ProductOffering\",\"type\":\"REPLACES_OFFER\",\"target\":\"ProductOffering\",\"title\":\"替换\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 免费资源归属 USES_FREE_RESOURCE",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"USES_FREE_RESOURCE\",\"target\":\"FreeResourceInstance\",\"title\":\"免费资源归属\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 账户资源 ACCOUNT_RESOURCE",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_RESOURCE\",\"target\":\"FreeResourceInstance\",\"title\":\"账户资源\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 账户交易调整 ACCOUNT_ADJUSTMENT",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_ADJUSTMENT\",\"target\":\"Adjustment\",\"title\":\"账户交易调整\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 转账 ACCOUNT_TRANSFER",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_TRANSFER\",\"target\":\"TransferRecord\",\"title\":\"转账\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 核销 ACCOUNT_WRITEOFF",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_WRITEOFF\",\"target\":\"WriteOffRecord\",\"title\":\"核销\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 计费节点 AGREEMENT_NODE",
+      "answer": "{\"source\":\"MilestoneAgreement\",\"type\":\"AGREEMENT_NODE\",\"target\":\"Milestone\",\"title\":\"计费节点\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 催缴应收 DUNNING_AR",
+      "answer": "{\"source\":\"DunningTarget\",\"type\":\"DUNNING_AR\",\"target\":\"ReceivableItem\",\"title\":\"催缴应收\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":85}"
+    },
+    {
+      "question": "关系 开票对应账单 INVOICED_BILL",
+      "answer": "{\"source\":\"TaxInvoice\",\"type\":\"INVOICED_BILL\",\"target\":\"Invoice\",\"title\":\"开票对应账单\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":27}"
+    },
+    {
+      "question": "关系 管理客户负责的视图 MANAGES_VIEW",
+      "answer": "{\"source\":\"Customer\",\"type\":\"MANAGES_VIEW\",\"target\":\"OrganizationPerspectiveView\",\"title\":\"管理客户负责的视图\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 签约合同 CUSTOMER_SIGNED",
+      "answer": "{\"source\":\"Customer\",\"type\":\"CUSTOMER_SIGNED\",\"target\":\"Contract\",\"title\":\"签约合同\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 发起争议 CUSTOMER_SUBMITTED",
+      "answer": "{\"source\":\"Customer\",\"type\":\"CUSTOMER_SUBMITTED\",\"target\":\"DisputeCase\",\"title\":\"发起争议\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":251}"
+    },
+    {
+      "question": "关系 实名用户 CUSTOMER_SUBSCRIBER",
+      "answer": "{\"source\":\"Customer\",\"type\":\"CUSTOMER_SUBSCRIBER\",\"target\":\"Subscriber\",\"title\":\"实名用户\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 客户催收 CUSTOMER_DUNNING",
+      "answer": "{\"source\":\"Customer\",\"type\":\"CUSTOMER_DUNNING\",\"target\":\"DunningCase\",\"title\":\"客户催收\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":85}"
+    },
+    {
+      "question": "关系 使用号码 STAFF_SUBSCRIBER",
+      "answer": "{\"source\":\"Employee\",\"type\":\"STAFF_SUBSCRIBER\",\"target\":\"Subscriber\",\"title\":\"使用号码\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 结算账户 STAFF_ACCOUNT",
+      "answer": "{\"source\":\"Employee\",\"type\":\"STAFF_ACCOUNT\",\"target\":\"BillingAccount\",\"title\":\"结算账户\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 经办争议 STAFF_OPENED",
+      "answer": "{\"source\":\"Employee\",\"type\":\"STAFF_OPENED\",\"target\":\"DisputeCase\",\"title\":\"经办争议\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":251}"
+    },
+    {
+      "question": "关系 账务安排 ARRANGED_BY",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ARRANGED_BY\",\"target\":\"BillingArrangement\",\"title\":\"账务安排\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 变更历史 ACCOUNT_CHANGED",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_CHANGED\",\"target\":\"AccountStatusHistory\",\"title\":\"变更历史\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 合账规则 JOINT_BILL",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"JOINT_BILL\",\"target\":\"CoBillingRelation\",\"title\":\"合账规则\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 出账批次 ACCOUNT_RUN",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_RUN\",\"target\":\"BillRun\",\"title\":\"出账批次\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 月结汇总 ACCOUNT_SUMMARY",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_SUMMARY\",\"target\":\"StatementSummary\",\"title\":\"月结汇总\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 应收明细 ACCOUNT_AR",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_AR\",\"target\":\"ReceivableItem\",\"title\":\"应收明细\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 支付记录 ACCOUNT_PAYMENT",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_PAYMENT\",\"target\":\"PaymentTransaction\",\"title\":\"支付记录\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":1008}"
+    },
+    {
+      "question": "关系 退款记录 ACCOUNT_REFUND",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_REFUND\",\"target\":\"RefundRecord\",\"title\":\"退款记录\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":421}"
+    },
+    {
+      "question": "关系 用量汇总 ACCOUNT_USAGE",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_USAGE\",\"target\":\"UsageSummary\",\"title\":\"用量汇总\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":4032}"
+    },
+    {
+      "question": "关系 争议工单 ACCOUNT_DISPUTE",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_DISPUTE\",\"target\":\"DisputeCase\",\"title\":\"争议工单\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":251}"
+    },
+    {
+      "question": "关系 信用额度 ACCOUNT_LIMIT",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_LIMIT\",\"target\":\"CreditLimit\",\"title\":\"信用额度\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 催缴工单 ACCOUNT_COLLECTION",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_COLLECTION\",\"target\":\"DunningCase\",\"title\":\"催缴工单\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":85}"
+    },
+    {
+      "question": "关系 余额快照 ACCOUNT_BALANCE",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_BALANCE\",\"target\":\"BalanceSnapshot\",\"title\":\"余额快照\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 服务订购 ACCOUNT_SUBSCRIPTION",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_SUBSCRIPTION\",\"target\":\"Subscription\",\"title\":\"服务订购\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 税费明细 ACCOUNT_TAX",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_TAX\",\"target\":\"TaxLine\",\"title\":\"税费明细\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":198}"
+    },
+    {
+      "question": "关系 合同节点 ACCOUNT_MILESTONE",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"ACCOUNT_MILESTONE\",\"target\":\"Milestone\",\"title\":\"合同节点\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 账务周期 ARRANGEMENT_CYCLE",
+      "answer": "{\"source\":\"BillingArrangement\",\"type\":\"ARRANGEMENT_CYCLE\",\"target\":\"BillCycle\",\"title\":\"账务周期\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 主付费账户 PRIMARY_PAYER",
+      "answer": "{\"source\":\"CoBillingRelation\",\"type\":\"PRIMARY_PAYER\",\"target\":\"BillingAccount\",\"title\":\"主付费账户\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 分摊账户 SHARED_PAYER",
+      "answer": "{\"source\":\"CoBillingRelation\",\"type\":\"SHARED_PAYER\",\"target\":\"BillingAccount\",\"title\":\"分摊账户\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 周期批次 CYCLE_RUN",
+      "answer": "{\"source\":\"BillCycle\",\"type\":\"CYCLE_RUN\",\"target\":\"BillRun\",\"title\":\"周期批次\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 周期账单 CYCLE_INVOICE",
+      "answer": "{\"source\":\"BillCycle\",\"type\":\"CYCLE_INVOICE\",\"target\":\"Invoice\",\"title\":\"周期账单\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 生成账单 ISSUES_INVOICE",
+      "answer": "{\"source\":\"BillRun\",\"type\":\"ISSUES_INVOICE\",\"target\":\"Invoice\",\"title\":\"生成账单\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 出账汇总 RUN_SUMMARY",
+      "answer": "{\"source\":\"BillRun\",\"type\":\"RUN_SUMMARY\",\"target\":\"StatementSummary\",\"title\":\"出账汇总\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 所属账期 IN_CYCLE",
+      "answer": "{\"source\":\"Invoice\",\"type\":\"IN_CYCLE\",\"target\":\"BillCycle\",\"title\":\"所属账期\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 对账摘要 INVOICE_SUMMARY",
+      "answer": "{\"source\":\"Invoice\",\"type\":\"INVOICE_SUMMARY\",\"target\":\"StatementSummary\",\"title\":\"对账摘要\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 税类账项 HAS_TAX_BILL",
+      "answer": "{\"source\":\"Invoice\",\"type\":\"HAS_TAX_BILL\",\"target\":\"TaxBill\",\"title\":\"税类账项\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 账单核销 INVOICE_ALLOCATION",
+      "answer": "{\"source\":\"Invoice\",\"type\":\"INVOICE_ALLOCATION\",\"target\":\"PaymentAllocation\",\"title\":\"账单核销\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":132}"
+    },
+    {
+      "question": "关系 合同快照 INVOICE_CONTRACT",
+      "answer": "{\"source\":\"Invoice\",\"type\":\"INVOICE_CONTRACT\",\"target\":\"Contract\",\"title\":\"合同快照\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 号码归属 LINE_SUBSCRIBER",
+      "answer": "{\"source\":\"InvoiceLine\",\"type\":\"LINE_SUBSCRIBER\",\"target\":\"Subscriber\",\"title\":\"号码归属\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":198}"
+    },
+    {
+      "question": "关系 行税额 LINE_TAX",
+      "answer": "{\"source\":\"InvoiceLine\",\"type\":\"LINE_TAX\",\"target\":\"TaxLine\",\"title\":\"行税额\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":1008}"
+    },
+    {
+      "question": "关系 行优惠 LINE_DISCOUNT",
+      "answer": "{\"source\":\"InvoiceLine\",\"type\":\"LINE_DISCOUNT\",\"target\":\"DiscountAllocation\",\"title\":\"行优惠\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 按天折算 LINE_PRORATION",
+      "answer": "{\"source\":\"InvoiceLine\",\"type\":\"LINE_PRORATION\",\"target\":\"ProrationRule\",\"title\":\"按天折算\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 用量凭据 LINE_USAGE",
+      "answer": "{\"source\":\"InvoiceLine\",\"type\":\"LINE_USAGE\",\"target\":\"UsageSummary\",\"title\":\"用量凭据\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":792}"
+    },
+    {
+      "question": "关系 销售品 LINE_OFFER",
+      "answer": "{\"source\":\"InvoiceLine\",\"type\":\"LINE_OFFER\",\"target\":\"ProductOffering\",\"title\":\"销售品\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":198}"
+    },
+    {
+      "question": "关系 定价来源 CHARGE_COMPONENT",
+      "answer": "{\"source\":\"ChargeItem\",\"type\":\"CHARGE_COMPONENT\",\"target\":\"PriceComponent\",\"title\":\"定价来源\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 费用优惠 CHARGE_DISCOUNT",
+      "answer": "{\"source\":\"ChargeItem\",\"type\":\"CHARGE_DISCOUNT\",\"target\":\"DiscountAllocation\",\"title\":\"费用优惠\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 订购来源 CHARGE_SUBSCRIPTION",
+      "answer": "{\"source\":\"ChargeItem\",\"type\":\"CHARGE_SUBSCRIPTION\",\"target\":\"Subscription\",\"title\":\"订购来源\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":198}"
+    },
+    {
+      "question": "关系 税单明细 TAX_BILL_DETAIL",
+      "answer": "{\"source\":\"TaxBill\",\"type\":\"TAX_BILL_DETAIL\",\"target\":\"TaxLine\",\"title\":\"税单明细\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":1008}"
+    },
+    {
+      "question": "关系 退还溢收 AR_REFUND",
+      "answer": "{\"source\":\"ReceivableItem\",\"type\":\"AR_REFUND\",\"target\":\"RefundRecord\",\"title\":\"退还溢收\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":16}"
+    },
+    {
+      "question": "关系 账龄段 OPEN_AGING",
+      "answer": "{\"source\":\"OpenItem\",\"type\":\"OPEN_AGING\",\"target\":\"AgingBucket\",\"title\":\"账龄段\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":59}"
+    },
+    {
+      "question": "关系 未清项核销 OPEN_ALLOCATION",
+      "answer": "{\"source\":\"OpenItem\",\"type\":\"OPEN_ALLOCATION\",\"target\":\"PaymentAllocation\",\"title\":\"未清项核销\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":132}"
+    },
+    {
+      "question": "关系 催收跟进 OPEN_DUNNING",
+      "answer": "{\"source\":\"OpenItem\",\"type\":\"OPEN_DUNNING\",\"target\":\"DunningCase\",\"title\":\"催收跟进\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":16}"
+    },
+    {
+      "question": "关系 支付来源 FROM_PAYMENT",
+      "answer": "{\"source\":\"PaymentAllocation\",\"type\":\"FROM_PAYMENT\",\"target\":\"PaymentTransaction\",\"title\":\"支付来源\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":132}"
+    },
+    {
+      "question": "关系 核销冲回 ALLOCATION_REVERSED",
+      "answer": "{\"source\":\"PaymentAllocation\",\"type\":\"ALLOCATION_REVERSED\",\"target\":\"RefundRecord\",\"title\":\"核销冲回\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":16}"
+    },
+    {
+      "question": "关系 原始支付 REFUNDS_PAYMENT",
+      "answer": "{\"source\":\"RefundRecord\",\"type\":\"REFUNDS_PAYMENT\",\"target\":\"PaymentTransaction\",\"title\":\"原始支付\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":85}"
+    },
+    {
+      "question": "关系 退款履约 REFUND_PAID",
+      "answer": "{\"source\":\"RefundRecord\",\"type\":\"REFUND_PAID\",\"target\":\"RefundFulfillment\",\"title\":\"退款履约\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":85}"
+    },
+    {
+      "question": "关系 退款流水 REFUND_TXN",
+      "answer": "{\"source\":\"RefundRecord\",\"type\":\"REFUND_TXN\",\"target\":\"FinancialTransaction\",\"title\":\"退款流水\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":16}"
+    },
+    {
+      "question": "关系 准入条件 HAS_ELIGIBILITY",
+      "answer": "{\"source\":\"ProductOffering\",\"type\":\"HAS_ELIGIBILITY\",\"target\":\"EligibilityRule\",\"title\":\"准入条件\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 资费折算 PLAN_PRORATION",
+      "answer": "{\"source\":\"RatePlan\",\"type\":\"PLAN_PRORATION\",\"target\":\"ProrationRule\",\"title\":\"资费折算\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 订购履历 SUBSCRIPTION_LINK",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"SUBSCRIPTION_LINK\",\"target\":\"Subscription\",\"title\":\"订购履历\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 在网合同 SUBSCRIBER_CONTRACT",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"SUBSCRIBER_CONTRACT\",\"target\":\"Contract\",\"title\":\"在网合同\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 资源余额 SUBSCRIBER_BUCKET",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"SUBSCRIBER_BUCKET\",\"target\":\"BalanceBucket\",\"title\":\"资源余额\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 号码费用 SUBSCRIBER_CHARGE",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"SUBSCRIBER_CHARGE\",\"target\":\"ChargeItem\",\"title\":\"号码费用\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":1008}"
+    },
+    {
+      "question": "关系 支付事件 PAYMENT_EVENT",
+      "answer": "{\"source\":\"FinancialTransaction\",\"type\":\"PAYMENT_EVENT\",\"target\":\"PaymentTransaction\",\"title\":\"支付事件\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":1008}"
+    },
+    {
+      "question": "关系 支付渠道 PAYMENT_CHANNEL",
+      "answer": "{\"source\":\"PaymentTransaction\",\"type\":\"PAYMENT_CHANNEL\",\"target\":\"PaymentMethod\",\"title\":\"支付渠道\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":198}"
+    },
+    {
+      "question": "关系 余额快照 BUCKET_SNAPSHOT",
+      "answer": "{\"source\":\"BalanceBucket\",\"type\":\"BUCKET_SNAPSHOT\",\"target\":\"BalanceSnapshot\",\"title\":\"余额快照\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 转出记录 OUT_TRANSFER",
+      "answer": "{\"source\":\"BalanceBucket\",\"type\":\"OUT_TRANSFER\",\"target\":\"TransferRecord\",\"title\":\"转出记录\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 转入余额 TRANSFER_TARGET",
+      "answer": "{\"source\":\"TransferRecord\",\"type\":\"TRANSFER_TARGET\",\"target\":\"BalanceBucket\",\"title\":\"转入余额\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 共享合同 POOL_CONTRACT",
+      "answer": "{\"source\":\"SharedPool\",\"type\":\"POOL_CONTRACT\",\"target\":\"Contract\",\"title\":\"共享合同\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 承诺进度 CONTRACT_COMMITMENT",
+      "answer": "{\"source\":\"Contract\",\"type\":\"CONTRACT_COMMITMENT\",\"target\":\"CommitmentSchedule\",\"title\":\"承诺进度\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 订购产品 SUBSCRIBED_OFFER",
+      "answer": "{\"source\":\"Subscription\",\"type\":\"SUBSCRIBED_OFFER\",\"target\":\"ProductOffering\",\"title\":\"订购产品\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 订购资费 SUBSCRIBED_PLAN",
+      "answer": "{\"source\":\"Subscription\",\"type\":\"SUBSCRIBED_PLAN\",\"target\":\"RatePlan\",\"title\":\"订购资费\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 承诺节点 SCHEDULE_STEP",
+      "answer": "{\"source\":\"CommitmentSchedule\",\"type\":\"SCHEDULE_STEP\",\"target\":\"Milestone\",\"title\":\"承诺节点\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 里程碑结算 MILESTONE_INVOICE",
+      "answer": "{\"source\":\"Milestone\",\"type\":\"MILESTONE_INVOICE\",\"target\":\"Invoice\",\"title\":\"里程碑结算\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 授信调整 CREDIT_REVISED",
+      "answer": "{\"source\":\"CreditProfile\",\"type\":\"CREDIT_REVISED\",\"target\":\"CreditAdjustment\",\"title\":\"授信调整\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":33}"
+    },
+    {
+      "question": "关系 额度调整 LIMIT_ADJUSTMENT",
+      "answer": "{\"source\":\"CreditLimit\",\"type\":\"LIMIT_ADJUSTMENT\",\"target\":\"CreditAdjustment\",\"title\":\"额度调整\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":33}"
+    },
+    {
+      "question": "关系 执行动作 TAKES_ACTION",
+      "answer": "{\"source\":\"DunningStep\",\"type\":\"TAKES_ACTION\",\"target\":\"DunningActionLog\",\"title\":\"执行动作\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":6}"
+    },
+    {
+      "question": "关系 退费跟踪 DISPUTE_REFUND",
+      "answer": "{\"source\":\"DisputeCase\",\"type\":\"DISPUTE_REFUND\",\"target\":\"RefundFulfillment\",\"title\":\"退费跟踪\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 争议账项 CONTESTED_LINE",
+      "answer": "{\"source\":\"DisputeLineItem\",\"type\":\"CONTESTED_LINE\",\"target\":\"InvoiceLine\",\"title\":\"争议账项\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":50}"
+    },
+    {
+      "question": "关系 争议费用 CONTESTED_CHARGE",
+      "answer": "{\"source\":\"DisputeLineItem\",\"type\":\"CONTESTED_CHARGE\",\"target\":\"ChargeItem\",\"title\":\"争议费用\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":50}"
+    },
+    {
+      "question": "关系 争议用量 CONTESTED_USAGE",
+      "answer": "{\"source\":\"DisputeLineItem\",\"type\":\"CONTESTED_USAGE\",\"target\":\"UsageSummary\",\"title\":\"争议用量\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":50}"
+    },
+    {
+      "question": "关系 属性历史 CUSTOMER_PROPERTYHISTORY",
+      "answer": "{\"source\":\"Customer\",\"type\":\"CUSTOMER_PROPERTYHISTORY\",\"target\":\"PropertyHistory\",\"title\":\"属性历史\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 状态历史 CUSTOMER_STATUSHISTORY",
+      "answer": "{\"source\":\"Customer\",\"type\":\"CUSTOMER_STATUSHISTORY\",\"target\":\"StatusHistory\",\"title\":\"状态历史\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 属性历史 SUBSCRIBER_PROPERTYHISTORY",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"SUBSCRIBER_PROPERTYHISTORY\",\"target\":\"PropertyHistory\",\"title\":\"属性历史\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 状态历史 SUBSCRIBER_STATUSHISTORY",
+      "answer": "{\"source\":\"Subscriber\",\"type\":\"SUBSCRIBER_STATUSHISTORY\",\"target\":\"StatusHistory\",\"title\":\"状态历史\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 属性历史 SUBSCRIBERIDENTIFIER_PROPERTYHISTORY",
+      "answer": "{\"source\":\"SubscriberIdentifier\",\"type\":\"SUBSCRIBERIDENTIFIER_PROPERTYHISTORY\",\"target\":\"PropertyHistory\",\"title\":\"属性历史\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 状态历史 SUBSCRIBERIDENTIFIER_STATUSHISTORY",
+      "answer": "{\"source\":\"SubscriberIdentifier\",\"type\":\"SUBSCRIBERIDENTIFIER_STATUSHISTORY\",\"target\":\"StatusHistory\",\"title\":\"状态历史\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 属性历史 SUBSCRIBERGROUP_PROPERTYHISTORY",
+      "answer": "{\"source\":\"SubscriberGroup\",\"type\":\"SUBSCRIBERGROUP_PROPERTYHISTORY\",\"target\":\"PropertyHistory\",\"title\":\"属性历史\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 状态历史 SUBSCRIBERGROUP_STATUSHISTORY",
+      "answer": "{\"source\":\"SubscriberGroup\",\"type\":\"SUBSCRIBERGROUP_STATUSHISTORY\",\"target\":\"StatusHistory\",\"title\":\"状态历史\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 属性历史 SUBSCRIBERGROUPMEMBERSHIP_PROPERTYHISTORY",
+      "answer": "{\"source\":\"SubscriberGroupMembership\",\"type\":\"SUBSCRIBERGROUPMEMBERSHIP_PROPERTYHISTORY\",\"target\":\"PropertyHistory\",\"title\":\"属性历史\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 状态历史 SUBSCRIBERGROUPMEMBERSHIP_STATUSHISTORY",
+      "answer": "{\"source\":\"SubscriberGroupMembership\",\"type\":\"SUBSCRIBERGROUPMEMBERSHIP_STATUSHISTORY\",\"target\":\"StatusHistory\",\"title\":\"状态历史\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 属性历史 ORGANIZATIONPERSPECTIVEVIEW_PROPERTYHISTORY",
+      "answer": "{\"source\":\"OrganizationPerspectiveView\",\"type\":\"ORGANIZATIONPERSPECTIVEVIEW_PROPERTYHISTORY\",\"target\":\"PropertyHistory\",\"title\":\"属性历史\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 状态历史 ORGANIZATIONPERSPECTIVEVIEW_STATUSHISTORY",
+      "answer": "{\"source\":\"OrganizationPerspectiveView\",\"type\":\"ORGANIZATIONPERSPECTIVEVIEW_STATUSHISTORY\",\"target\":\"StatusHistory\",\"title\":\"状态历史\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 历史版本 PREVIOUS_VERSION",
+      "answer": "{\"source\":\"OfferingVersion\",\"type\":\"PREVIOUS_VERSION\",\"target\":\"OfferingVersion\",\"title\":\"历史版本\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 依赖方案 PLAN_REQUIRES",
+      "answer": "{\"source\":\"OfferingPlan\",\"type\":\"PLAN_REQUIRES\",\"target\":\"OfferingPlan\",\"title\":\"依赖方案\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 计价方案 PLAN_PRICE",
+      "answer": "{\"source\":\"OfferingPlan\",\"type\":\"PLAN_PRICE\",\"target\":\"RatePlan\",\"title\":\"计价方案\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 属性值的版本边界 VALUE_FOR_VERSION",
+      "answer": "{\"source\":\"OfferingPropertyValue\",\"type\":\"VALUE_FOR_VERSION\",\"target\":\"OfferingVersion\",\"title\":\"属性值的版本边界\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 订购版本 SUBSCRIPTION_VERSION",
+      "answer": "{\"source\":\"Subscription\",\"type\":\"SUBSCRIPTION_VERSION\",\"target\":\"OfferingVersion\",\"title\":\"订购版本\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 订购结算关系 BILL_TO",
+      "answer": "{\"source\":\"Subscription\",\"type\":\"BILL_TO\",\"target\":\"PayRelation\",\"title\":\"订购结算关系\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 群组代付规则 GROUP_PAYER",
+      "answer": "{\"source\":\"SubscriberGroupMembership\",\"type\":\"GROUP_PAYER\",\"target\":\"PayRelation\",\"title\":\"群组代付规则\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 关联群组 VIEW_GROUP",
+      "answer": "{\"source\":\"OrganizationPerspectiveView\",\"type\":\"VIEW_GROUP\",\"target\":\"SubscriberGroup\",\"title\":\"关联群组\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 设备登记责任人 ASSIGNED_EMPLOYEE",
+      "answer": "{\"source\":\"DeviceEnrollment\",\"type\":\"ASSIGNED_EMPLOYEE\",\"target\":\"Employee\",\"title\":\"设备登记责任人\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 当前账期 CURRENT_CYCLE",
+      "answer": "{\"source\":\"BillingAccount\",\"type\":\"CURRENT_CYCLE\",\"target\":\"BillCycle\",\"title\":\"当前账期\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 变更前账期 PREVIOUS_CYCLE",
+      "answer": "{\"source\":\"BillCycleChangeHistory\",\"type\":\"PREVIOUS_CYCLE\",\"target\":\"BillCycle\",\"title\":\"变更前账期\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":9}"
+    },
+    {
+      "question": "关系 变更后账期 NEXT_CYCLE",
+      "answer": "{\"source\":\"BillCycleChangeHistory\",\"type\":\"NEXT_CYCLE\",\"target\":\"BillCycle\",\"title\":\"变更后账期\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":9}"
+    },
+    {
+      "question": "关系 税额明细 TAX_SUMMARY_PART",
+      "answer": "{\"source\":\"BillTaxSummary\",\"type\":\"TAX_SUMMARY_PART\",\"target\":\"TaxLine\",\"title\":\"税额明细\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":198}"
+    },
+    {
+      "question": "关系 优惠明细 DISCOUNT_PART",
+      "answer": "{\"source\":\"BillDiscountSummary\",\"type\":\"DISCOUNT_PART\",\"target\":\"DiscountAllocation\",\"title\":\"优惠明细\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 开票对应行 INVOICE_LINE_REF",
+      "answer": "{\"source\":\"InvoiceArrangement\",\"type\":\"INVOICE_LINE_REF\",\"target\":\"InvoiceLine\",\"title\":\"开票对应行\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":81}"
+    },
+    {
+      "question": "关系 同步来源 RECEIVABLE_LINE",
+      "answer": "{\"source\":\"ReceivableFeeDetail\",\"type\":\"RECEIVABLE_LINE\",\"target\":\"InvoiceLine\",\"title\":\"同步来源\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":198}"
+    },
+    {
+      "question": "关系 核销流水 APPLIED_WRITEOFF",
+      "answer": "{\"source\":\"WrittenOffArrearDetail\",\"type\":\"APPLIED_WRITEOFF\",\"target\":\"WriteOffDetail\",\"title\":\"核销流水\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 争议冻结应收 AR_DISPUTE",
+      "answer": "{\"source\":\"DisputeArrear\",\"type\":\"AR_DISPUTE\",\"target\":\"ReceivableItem\",\"title\":\"争议冻结应收\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":14}"
+    },
+    {
+      "question": "关系 押金申请 DEPOSIT_AR_SOURCE",
+      "answer": "{\"source\":\"DepositApplicationArrear\",\"type\":\"DEPOSIT_AR_SOURCE\",\"target\":\"DepositApplication\",\"title\":\"押金申请\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":11}"
+    },
+    {
+      "question": "关系 交易来源 AR_TXN_SOURCE",
+      "answer": "{\"source\":\"BusinessTransactionArrear\",\"type\":\"AR_TXN_SOURCE\",\"target\":\"FinancialTransaction\",\"title\":\"交易来源\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 借项调整来源 AR_DEBIT_SOURCE",
+      "answer": "{\"source\":\"DebitAdjustmentArrear\",\"type\":\"AR_DEBIT_SOURCE\",\"target\":\"AdjustmentDetail\",\"title\":\"借项调整来源\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 退款匹配支付明细 ORIGINAL_PAYMENT_DETAIL",
+      "answer": "{\"source\":\"RefundDetail\",\"type\":\"ORIGINAL_PAYMENT_DETAIL\",\"target\":\"PaymentDetail\",\"title\":\"退款匹配支付明细\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":16}"
+    },
+    {
+      "question": "关系 调整账单明细 ADJUSTS_FEE",
+      "answer": "{\"source\":\"AdjustmentDetail\",\"type\":\"ADJUSTS_FEE\",\"target\":\"InvoiceLine\",\"title\":\"调整账单明细\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 支付对应未清项 PAYS_OPEN_ITEM",
+      "answer": "{\"source\":\"PaymentDetail\",\"type\":\"PAYS_OPEN_ITEM\",\"target\":\"OpenItem\",\"title\":\"支付对应未清项\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":132}"
+    },
+    {
+      "question": "关系 转入账户 CREDIT_ACCOUNT",
+      "answer": "{\"source\":\"TransferDetail\",\"type\":\"CREDIT_ACCOUNT\",\"target\":\"BillingAccount\",\"title\":\"转入账户\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 核销应收 CLOSES_AR",
+      "answer": "{\"source\":\"WriteOffDetail\",\"type\":\"CLOSES_AR\",\"target\":\"ReceivableItem\",\"title\":\"核销应收\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 原押金支付 RELEASES_DEPOSIT",
+      "answer": "{\"source\":\"DepositRelease\",\"type\":\"RELEASES_DEPOSIT\",\"target\":\"DepositPayment\",\"title\":\"原押金支付\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":11}"
+    },
+    {
+      "question": "关系 主账本调整交易 CASH_ADJUSTMENT",
+      "answer": "{\"source\":\"MainLedgerAdjustment\",\"type\":\"CASH_ADJUSTMENT\",\"target\":\"Adjustment\",\"title\":\"主账本调整交易\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":33}"
+    },
+    {
+      "question": "关系 赠款调整交易 GIFT_ADJUSTMENT",
+      "answer": "{\"source\":\"BonusLedgerAdjustment\",\"type\":\"GIFT_ADJUSTMENT\",\"target\":\"Adjustment\",\"title\":\"赠款调整交易\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":33}"
+    },
+    {
+      "question": "关系 主账本转移交易 CASH_MOVEMENT",
+      "answer": "{\"source\":\"MainLedgerTransfer\",\"type\":\"CASH_MOVEMENT\",\"target\":\"TransferRecord\",\"title\":\"主账本转移交易\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":33}"
+    },
+    {
+      "question": "关系 赠款转移交易 GIFT_MOVEMENT",
+      "answer": "{\"source\":\"BonusLedgerTransfer\",\"type\":\"GIFT_MOVEMENT\",\"target\":\"TransferRecord\",\"title\":\"赠款转移交易\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":33}"
+    },
+    {
+      "question": "关系 资源扣减来源 RESOURCE_SOURCE",
+      "answer": "{\"source\":\"ResourceDeduction\",\"type\":\"RESOURCE_SOURCE\",\"target\":\"FreeResourceInstance\",\"title\":\"资源扣减来源\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":336}"
+    },
+    {
+      "question": "关系 抵扣的用量 RESOURCE_COVERS",
+      "answer": "{\"source\":\"ResourcePaymentDetail\",\"type\":\"RESOURCE_COVERS\",\"target\":\"UsageSummary\",\"title\":\"抵扣的用量\",\"original\":false,\"engine\":\"SQL\",\"businessEdges\":247}"
+    },
+    {
+      "question": "关系 赠送规则 GIFT_ORIGIN",
+      "answer": "{\"source\":\"ResourceGift\",\"type\":\"GIFT_ORIGIN\",\"target\":\"GiftPricePlan\",\"title\":\"赠送规则\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 共享配额 QUOTA_SHARE",
+      "answer": "{\"source\":\"ResourceQuota\",\"type\":\"QUOTA_SHARE\",\"target\":\"SharedPool\",\"title\":\"共享配额\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 转入资源 TARGET_RESOURCE",
+      "answer": "{\"source\":\"ResourceTransfer\",\"type\":\"TARGET_RESOURCE\",\"target\":\"FreeResourceInstance\",\"title\":\"转入资源\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 套餐赠送来源 PLAN_GIFT_SOURCE",
+      "answer": "{\"source\":\"PlanGift\",\"type\":\"PLAN_GIFT_SOURCE\",\"target\":\"OfferingPlan\",\"title\":\"套餐赠送来源\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":66}"
+    },
+    {
+      "question": "关系 临时额度替换 TEMP_REPLACES",
+      "answer": "{\"source\":\"TemporaryCredit\",\"type\":\"TEMP_REPLACES\",\"target\":\"TemporaryCredit\",\"title\":\"临时额度替换\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 催缴账户 COLLECT_FROM",
+      "answer": "{\"source\":\"DunningTarget\",\"type\":\"COLLECT_FROM\",\"target\":\"BillingAccount\",\"title\":\"催缴账户\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":85}"
+    },
+    {
+      "question": "关系 待执行步骤 NEXT_STEP",
+      "answer": "{\"source\":\"PendingDunningOrderView\",\"type\":\"NEXT_STEP\",\"target\":\"DunningStep\",\"title\":\"待执行步骤\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":10}"
+    },
+    {
+      "question": "关系 执行日志 EXECUTED_AS",
+      "answer": "{\"source\":\"DunningStep\",\"type\":\"EXECUTED_AS\",\"target\":\"DunningActionLog\",\"title\":\"执行日志\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 后继计费节点 FOLLOWING_STAGE",
+      "answer": "{\"source\":\"Milestone\",\"type\":\"FOLLOWING_STAGE\",\"target\":\"Milestone\",\"title\":\"后继计费节点\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    },
+    {
+      "question": "关系 验收对应费用 ACCEPTED_LINE",
+      "answer": "{\"source\":\"MilestoneDeliverable\",\"type\":\"ACCEPTED_LINE\",\"target\":\"InvoiceLine\",\"title\":\"验收对应费用\",\"original\":false,\"engine\":\"CYPHER\",\"businessEdges\":0}"
+    }
+  ]
+}

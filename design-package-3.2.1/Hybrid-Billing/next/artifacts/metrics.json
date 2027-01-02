@@ -1,0 +1,1150 @@
+{
+  "bill": {
+    "label": "含税账单",
+    "unit": "元",
+    "kinds": [
+      "Invoice"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "base": {
+    "label": "固定月租",
+    "unit": "元",
+    "kinds": [
+      "InvoiceLine"
+    ],
+    "formula": "金额求和 · OK / BASE"
+  },
+  "out": {
+    "label": "套餐外费",
+    "unit": "元",
+    "kinds": [
+      "InvoiceLine"
+    ],
+    "formula": "金额求和 · OK / EXTRA"
+  },
+  "disc": {
+    "label": "账单优惠",
+    "unit": "元",
+    "kinds": [
+      "DiscountAllocation"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "tax": {
+    "label": "税额",
+    "unit": "元",
+    "kinds": [
+      "TaxBill"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "summary": {
+    "label": "汇总金额",
+    "unit": "元",
+    "kinds": [
+      "StatementSummary"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "void": {
+    "label": "作废单",
+    "unit": "张",
+    "kinds": [
+      "Invoice"
+    ],
+    "formula": "有效记录计数 · VOID"
+  },
+  "taxlines": {
+    "label": "税明细",
+    "unit": "元",
+    "kinds": [
+      "TaxLine"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "taxfield": {
+    "label": "明细行税",
+    "unit": "元",
+    "kinds": [
+      "InvoiceLine"
+    ],
+    "formula": "行税额求和 · OK"
+  },
+  "taxsum": {
+    "label": "汇总税额",
+    "unit": "元",
+    "kinds": [
+      "BillTaxSummary"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "taxbase": {
+    "label": "月租税",
+    "unit": "元",
+    "kinds": [
+      "InvoiceLine"
+    ],
+    "formula": "行税额求和 · OK / BASE"
+  },
+  "taxextra": {
+    "label": "超套税",
+    "unit": "元",
+    "kinds": [
+      "InvoiceLine"
+    ],
+    "formula": "行税额求和 · OK / EXTRA"
+  },
+  "taxdisc": {
+    "label": "优惠抵税",
+    "unit": "元",
+    "kinds": [
+      "InvoiceLine"
+    ],
+    "formula": "税额冲减取反后求和 · OK / REBATE"
+  },
+  "detail": {
+    "label": "明细含税",
+    "unit": "元",
+    "kinds": [
+      "InvoiceLine"
+    ],
+    "formula": "逐行金额与行税额之和 · OK"
+  },
+  "fees": {
+    "label": "计费项含税",
+    "unit": "元",
+    "kinds": [
+      "ChargeItem"
+    ],
+    "formula": "逐行金额与行税额之和 · OK"
+  },
+  "discfee": {
+    "label": "负向优惠额",
+    "unit": "元",
+    "kinds": [
+      "ChargeItem"
+    ],
+    "formula": "负向金额取反后求和 · OK / REBATE"
+  },
+  "disctotal": {
+    "label": "汇总优惠",
+    "unit": "元",
+    "kinds": [
+      "BillDiscountSummary"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "issued": {
+    "label": "已开票额",
+    "unit": "元",
+    "kinds": [
+      "TaxInvoice"
+    ],
+    "formula": "金额求和 · OK / ISSUED"
+  },
+  "issuedn": {
+    "label": "开票张数",
+    "unit": "张",
+    "kinds": [
+      "TaxInvoice"
+    ],
+    "formula": "有效记录计数 · OK / ISSUED"
+  },
+  "issuedtax": {
+    "label": "票载税额",
+    "unit": "元",
+    "kinds": [
+      "TaxInvoice"
+    ],
+    "formula": "行税额求和 · OK / ISSUED"
+  },
+  "paid": {
+    "label": "成功缴款",
+    "unit": "元",
+    "kinds": [
+      "PaymentTransaction"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "pays": {
+    "label": "成功笔数",
+    "unit": "笔",
+    "kinds": [
+      "PaymentTransaction"
+    ],
+    "formula": "有效记录计数 · OK"
+  },
+  "failed": {
+    "label": "失败次数",
+    "unit": "次",
+    "kinds": [
+      "PaymentTransaction"
+    ],
+    "formula": "有效记录计数 · FAILED"
+  },
+  "failedamt": {
+    "label": "失败尝试额",
+    "unit": "元",
+    "kinds": [
+      "PaymentTransaction"
+    ],
+    "formula": "金额求和 · FAILED"
+  },
+  "paydetail": {
+    "label": "支付明细",
+    "unit": "元",
+    "kinds": [
+      "PaymentDetail"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "payevent": {
+    "label": "支付流水",
+    "unit": "元",
+    "kinds": [
+      "FinancialTransaction"
+    ],
+    "formula": "金额求和 · OK / PAYMENT"
+  },
+  "refund": {
+    "label": "到账退款",
+    "unit": "元",
+    "kinds": [
+      "RefundRecord"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "refn": {
+    "label": "到账笔数",
+    "unit": "笔",
+    "kinds": [
+      "RefundRecord"
+    ],
+    "formula": "有效记录计数 · OK"
+  },
+  "refundrow": {
+    "label": "退款明细",
+    "unit": "元",
+    "kinds": [
+      "RefundDetail"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "wait": {
+    "label": "退款处理中",
+    "unit": "元",
+    "kinds": [
+      "RefundRecord"
+    ],
+    "formula": "金额求和 · PENDING"
+  },
+  "fulfilled": {
+    "label": "履约到账",
+    "unit": "元",
+    "kinds": [
+      "RefundFulfillment"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "allocated": {
+    "label": "已分配",
+    "unit": "元",
+    "kinds": [
+      "PaymentAllocation"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "write": {
+    "label": "交易核销",
+    "unit": "元",
+    "kinds": [
+      "WriteOffRecord"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "writerow": {
+    "label": "核销明细",
+    "unit": "元",
+    "kinds": [
+      "WriteOffDetail"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "adjust": {
+    "label": "调账净额",
+    "unit": "元",
+    "kinds": [
+      "Adjustment"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "adjustrow": {
+    "label": "调账明细",
+    "unit": "元",
+    "kinds": [
+      "AdjustmentDetail"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "transfer": {
+    "label": "转出额",
+    "unit": "元",
+    "kinds": [
+      "TransferRecord"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "transferrow": {
+    "label": "转出明细",
+    "unit": "元",
+    "kinds": [
+      "TransferDetail"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "depapply": {
+    "label": "押金申请",
+    "unit": "元",
+    "kinds": [
+      "DepositApplication"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "deppaid": {
+    "label": "押金实收",
+    "unit": "元",
+    "kinds": [
+      "DepositPayment"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "deprelease": {
+    "label": "押金释放",
+    "unit": "元",
+    "kinds": [
+      "DepositRelease"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "depdue": {
+    "label": "押金挂账",
+    "unit": "元",
+    "kinds": [
+      "DepositApplicationArrear"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "open": {
+    "label": "未清金额",
+    "unit": "元",
+    "kinds": [
+      "OpenItem"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "receivable": {
+    "label": "未结应收",
+    "unit": "元",
+    "kinds": [
+      "ReceivableItem"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "wrAR": {
+    "label": "应收侧核销",
+    "unit": "元",
+    "kinds": [
+      "WrittenOffArrearDetail"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "ardetail": {
+    "label": "应收未清明细",
+    "unit": "元",
+    "kinds": [
+      "ReceivableFeeDetail"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "disputed": {
+    "label": "异议总额",
+    "unit": "元",
+    "kinds": [
+      "DisputeCase"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "caseN": {
+    "label": "异议笔数",
+    "unit": "笔",
+    "kinds": [
+      "DisputeCase"
+    ],
+    "formula": "有效记录计数 · OK"
+  },
+  "pendingN": {
+    "label": "待处理笔数",
+    "unit": "笔",
+    "kinds": [
+      "DisputeCase"
+    ],
+    "formula": "有效记录计数 · OK / OPEN"
+  },
+  "pendingAmt": {
+    "label": "待处理异议款",
+    "unit": "元",
+    "kinds": [
+      "DisputeCase"
+    ],
+    "formula": "金额求和 · OK / OPEN"
+  },
+  "disputeline": {
+    "label": "异议明细",
+    "unit": "元",
+    "kinds": [
+      "DisputeLineItem"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "freeze": {
+    "label": "争议冻结额",
+    "unit": "元",
+    "kinds": [
+      "DisputeArrear"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "duns": {
+    "label": "催缴单数",
+    "unit": "单",
+    "kinds": [
+      "DunningCase"
+    ],
+    "formula": "有效记录计数 · OK"
+  },
+  "dun": {
+    "label": "催缴额",
+    "unit": "元",
+    "kinds": [
+      "DunningCase"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "targets": {
+    "label": "催缴户数",
+    "unit": "户",
+    "kinds": [
+      "DunningTarget"
+    ],
+    "formula": "账户去重计数 · OK"
+  },
+  "todo": {
+    "label": "待执行",
+    "unit": "单",
+    "kinds": [
+      "PendingDunningOrderView"
+    ],
+    "formula": "有效记录计数 · PENDING"
+  },
+  "notified": {
+    "label": "已发通知",
+    "unit": "条",
+    "kinds": [
+      "DunningActionLog"
+    ],
+    "formula": "有效记录计数 · OK / NOTICE_SENT"
+  },
+  "usage": {
+    "label": "总用量",
+    "unit": "MB",
+    "kinds": [
+      "UsageSummary"
+    ],
+    "formula": "用量求和 · OK"
+  },
+  "quota": {
+    "label": "免费配额",
+    "unit": "MB",
+    "kinds": [
+      "ResourceQuota"
+    ],
+    "formula": "用量求和 · OK"
+  },
+  "used": {
+    "label": "免费抵扣",
+    "unit": "MB",
+    "kinds": [
+      "ResourcePaymentDetail"
+    ],
+    "formula": "用量求和 · OK"
+  },
+  "debit": {
+    "label": "资源扣减",
+    "unit": "MB",
+    "kinds": [
+      "ResourceDeduction"
+    ],
+    "formula": "用量求和 · OK"
+  },
+  "free": {
+    "label": "剩余免费量",
+    "unit": "MB",
+    "kinds": [
+      "FreeResourceInstance"
+    ],
+    "formula": "用量求和 · OK"
+  },
+  "gift": {
+    "label": "发放量",
+    "unit": "MB",
+    "kinds": [
+      "ResourceGift"
+    ],
+    "formula": "用量求和 · OK"
+  },
+  "plangift": {
+    "label": "套餐赠量",
+    "unit": "MB",
+    "kinds": [
+      "PlanGift"
+    ],
+    "formula": "用量求和 · OK"
+  },
+  "giftprice": {
+    "label": "规则赠量",
+    "unit": "MB",
+    "kinds": [
+      "GiftPricePlan"
+    ],
+    "formula": "用量求和 · OK"
+  },
+  "monthly": {
+    "label": "方案月租",
+    "unit": "元",
+    "kinds": [
+      "MonthlyPricePlan"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "rent": {
+    "label": "计费月租",
+    "unit": "元",
+    "kinds": [
+      "MonthlyRentalCharge"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "plan": {
+    "label": "在用套餐原价",
+    "unit": "元",
+    "kinds": [
+      "ProductOffering"
+    ],
+    "formula": "金额求和 · OK / PRO,STD"
+  },
+  "pro": {
+    "label": "尊享份数",
+    "unit": "份",
+    "kinds": [
+      "ProductOffering"
+    ],
+    "formula": "有效记录计数 · OK / PRO"
+  },
+  "planoff": {
+    "label": "规则优惠",
+    "unit": "元",
+    "kinds": [
+      "FeeDiscountPlan"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "rebate": {
+    "label": "返利记录",
+    "unit": "元",
+    "kinds": [
+      "RebateInstance"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "rebatedetail": {
+    "label": "返利明细",
+    "unit": "元",
+    "kinds": [
+      "RebateDetail"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "stages": {
+    "label": "计费节点",
+    "unit": "个",
+    "kinds": [
+      "Milestone"
+    ],
+    "formula": "有效记录计数 · OK"
+  },
+  "late": {
+    "label": "延期节点",
+    "unit": "个",
+    "kinds": [
+      "Milestone"
+    ],
+    "formula": "有效记录计数 · OK / LATE"
+  },
+  "latefee": {
+    "label": "延期节点款",
+    "unit": "元",
+    "kinds": [
+      "Milestone"
+    ],
+    "formula": "金额求和 · OK / LATE"
+  },
+  "stageamt": {
+    "label": "节点款",
+    "unit": "元",
+    "kinds": [
+      "Milestone"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "deliver": {
+    "label": "交付项",
+    "unit": "项",
+    "kinds": [
+      "MilestoneDeliverable"
+    ],
+    "formula": "有效记录计数 · OK"
+  },
+  "delLate": {
+    "label": "延期交付项",
+    "unit": "项",
+    "kinds": [
+      "MilestoneDeliverable"
+    ],
+    "formula": "有效记录计数 · OK / LATE"
+  },
+  "balance": {
+    "label": "结余",
+    "unit": "元",
+    "kinds": [
+      "BalanceSnapshot"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "bucket": {
+    "label": "账本合计",
+    "unit": "元",
+    "kinds": [
+      "BalanceBucket"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "main": {
+    "label": "本金",
+    "unit": "元",
+    "kinds": [
+      "MainMoneyLedger"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "bonus": {
+    "label": "赠款结余",
+    "unit": "元",
+    "kinds": [
+      "BonusMoneyLedger"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "mainadj": {
+    "label": "本金调整",
+    "unit": "元",
+    "kinds": [
+      "MainLedgerAdjustment"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "bonusadj": {
+    "label": "赠款调整",
+    "unit": "元",
+    "kinds": [
+      "BonusLedgerAdjustment"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "mtransfer": {
+    "label": "本金转出",
+    "unit": "元",
+    "kinds": [
+      "MainLedgerTransfer"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "btransfer": {
+    "label": "赠款转出",
+    "unit": "元",
+    "kinds": [
+      "BonusLedgerTransfer"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "moneygift": {
+    "label": "赠款发放",
+    "unit": "元",
+    "kinds": [
+      "MoneyGift"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "initial": {
+    "label": "基础授信",
+    "unit": "元",
+    "kinds": [
+      "InitialCredit"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "temp": {
+    "label": "临时额度",
+    "unit": "元",
+    "kinds": [
+      "TemporaryCredit"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "limit": {
+    "label": "当前额度",
+    "unit": "元",
+    "kinds": [
+      "CreditLimit"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "creditadj": {
+    "label": "额度变更",
+    "unit": "元",
+    "kinds": [
+      "CreditAdjustment"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "capused": {
+    "label": "限额累计",
+    "unit": "元",
+    "kinds": [
+      "PaymentLimitAccumulator"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "amountded": {
+    "label": "资金扣减",
+    "unit": "元",
+    "kinds": [
+      "AmountDeduction"
+    ],
+    "formula": "金额求和 · OK"
+  },
+  "people": {
+    "label": "用号人数",
+    "unit": "人",
+    "kinds": [
+      "Employee",
+      "Subscriber"
+    ],
+    "formula": "企业有效用号员工按工号去重"
+  },
+  "lines": {
+    "label": "结算户数",
+    "unit": "户",
+    "kinds": [
+      "BillingAccount"
+    ],
+    "formula": "企业当期结算户去重"
+  },
+  "home": {
+    "label": "结算归属",
+    "unit": "",
+    "kinds": [
+      "BillingAccount"
+    ],
+    "formula": "按本期企业目录关联，展示同一员工全部匹配记录"
+  },
+  "groups": {
+    "label": "协作群",
+    "unit": "",
+    "kinds": [
+      "SubscriberGroup",
+      "SubscriberGroupMembership"
+    ],
+    "formula": "按本期企业目录关联，展示同一员工全部匹配记录"
+  },
+  "views": {
+    "label": "管理视图",
+    "unit": "",
+    "kinds": [
+      "OrganizationPerspectiveView"
+    ],
+    "formula": "按本期企业目录关联，展示同一员工全部匹配记录"
+  },
+  "device": {
+    "label": "设备登记",
+    "unit": "",
+    "kinds": [
+      "DeviceEnrollment"
+    ],
+    "formula": "按本期企业目录关联，展示同一员工全部匹配记录"
+  },
+  "channel": {
+    "label": "支付方式",
+    "unit": "",
+    "kinds": [
+      "PaymentMethod"
+    ],
+    "formula": "按结算户核对当期登记或规则，缺失只标未查到"
+  },
+  "aging": {
+    "label": "账龄标记",
+    "unit": "",
+    "kinds": [
+      "AgingBucket"
+    ],
+    "formula": "按结算户核对当期登记或规则，缺失只标未查到"
+  },
+  "step": {
+    "label": "催缴步骤",
+    "unit": "",
+    "kinds": [
+      "DunningStep"
+    ],
+    "formula": "按结算户核对当期登记或规则，缺失只标未查到"
+  },
+  "arrange": {
+    "label": "开票方式",
+    "unit": "",
+    "kinds": [
+      "InvoiceArrangement"
+    ],
+    "formula": "按结算户核对当期登记或规则，缺失只标未查到"
+  },
+  "taxkind": {
+    "label": "税务登记",
+    "unit": "",
+    "kinds": [
+      "TaxProfile"
+    ],
+    "formula": "按结算户核对当期登记或规则，缺失只标未查到"
+  },
+  "tariff": {
+    "label": "资费规则",
+    "unit": "",
+    "kinds": [
+      "TariffDiscountPlan"
+    ],
+    "formula": "按结算户核对当期登记或规则，缺失只标未查到"
+  },
+  "shared": {
+    "label": "共享登记",
+    "unit": "",
+    "kinds": [
+      "ResourceRelation",
+      "SharedPool"
+    ],
+    "formula": "按结算户核对当期登记或规则，缺失只标未查到"
+  },
+  "rule": {
+    "label": "用量规则",
+    "unit": "",
+    "kinds": [
+      "FreeResourceUsageRule",
+      "FreeResourceType"
+    ],
+    "formula": "按结算户核对当期登记或规则，缺失只标未查到"
+  },
+  "eligible": {
+    "label": "适用范围",
+    "unit": "",
+    "kinds": [
+      "EligibilityRule"
+    ],
+    "formula": "按结算户核对当期登记或规则，缺失只标未查到"
+  },
+  "priceunit": {
+    "label": "计价方式",
+    "unit": "",
+    "kinds": [
+      "UsagePricePlan",
+      "RatePlan",
+      "PriceComponent"
+    ],
+    "formula": "按结算户核对当期登记或规则，缺失只标未查到"
+  },
+  "tier": {
+    "label": "套餐档位",
+    "unit": "",
+    "kinds": [
+      "OfferingPropertyDefinition",
+      "OfferingPropertyValue"
+    ],
+    "formula": "按结算户核对当期登记或规则，缺失只标未查到"
+  },
+  "prorate": {
+    "label": "折算方式",
+    "unit": "",
+    "kinds": [
+      "ProrationRule"
+    ],
+    "formula": "按结算户核对当期登记或规则，缺失只标未查到"
+  },
+  "schedule": {
+    "label": "协议计划",
+    "unit": "",
+    "kinds": [
+      "CommitmentSchedule",
+      "MilestoneAgreement"
+    ],
+    "formula": "按结算户核对当期登记或规则，缺失只标未查到"
+  },
+  "level": {
+    "label": "档位门槛",
+    "unit": "MB",
+    "kinds": [
+      "TieredPricingRule"
+    ],
+    "formula": "单户计价档位的配置值"
+  },
+  "dependency": {
+    "label": "基础语音",
+    "unit": "",
+    "kinds": [
+      "ProductOffering",
+      "OfferingVersion",
+      "OfferingPlan",
+      "Subscription"
+    ],
+    "formula": "当期订购的有效产品沿 DEPENDS_ON_OFFER 检查对应目录项及其状态"
+  },
+  "conflict": {
+    "label": "独立流量包",
+    "unit": "",
+    "kinds": [
+      "ProductOffering",
+      "OfferingVersion",
+      "OfferingPlan",
+      "Subscription"
+    ],
+    "formula": "当期订购的有效产品沿 EXCLUDES_OFFER 检查对应目录项及其状态"
+  },
+  "retired": {
+    "label": "旧流量包",
+    "unit": "",
+    "kinds": [
+      "ProductOffering",
+      "OfferingVersion",
+      "OfferingPlan",
+      "Subscription"
+    ],
+    "formula": "当期订购的有效产品沿 REPLACES_OFFER 检查对应目录项及其状态"
+  },
+  "net": {
+    "label": "税前费用",
+    "unit": "元",
+    "kinds": [
+      "InvoiceLine"
+    ],
+    "formula": "含税明细合计 − 行税额"
+  },
+  "pre": {
+    "label": "税前原价",
+    "unit": "元",
+    "kinds": [
+      "InvoiceLine"
+    ],
+    "formula": "月租 + 套餐外费"
+  },
+  "per": {
+    "label": "人均费用",
+    "unit": "元/人",
+    "kinds": [
+      "Invoice",
+      "Employee",
+      "Subscriber"
+    ],
+    "formula": "含税总费用 ÷ 去重使用人数"
+  },
+  "avg": {
+    "label": "户均费用",
+    "unit": "元/户",
+    "kinds": [
+      "Invoice",
+      "BillingAccount"
+    ],
+    "formula": "含税总费用 ÷ 付费账户数"
+  },
+  "mbper": {
+    "label": "人均用量",
+    "unit": "MB/人",
+    "kinds": [
+      "UsageSummary",
+      "Employee",
+      "Subscriber"
+    ],
+    "formula": "总用量 ÷ 去重使用人数"
+  },
+  "gbcost": {
+    "label": "综合成本",
+    "unit": "元/GB",
+    "kinds": [
+      "Invoice",
+      "UsageSummary"
+    ],
+    "formula": "含税总费 × 1024 ÷ MB。含固定费，不代表合同单价"
+  },
+  "netpaid": {
+    "label": "净缴款",
+    "unit": "元",
+    "kinds": [
+      "PaymentTransaction",
+      "RefundRecord"
+    ],
+    "formula": "成功缴款 − 到账退款"
+  },
+  "gap": {
+    "label": "本金余缺",
+    "unit": "元",
+    "kinds": [
+      "MainMoneyLedger",
+      "OpenItem"
+    ],
+    "formula": "企业账面本金 − 未清金额，负数表示缺口"
+  },
+  "beyond": {
+    "label": "未抵扣量",
+    "unit": "MB",
+    "kinds": [
+      "UsageSummary",
+      "ResourcePaymentDetail"
+    ],
+    "formula": "总用量 − 免费量抵扣，不等于收费流量"
+  },
+  "taxpct": {
+    "label": "税占比",
+    "unit": "%",
+    "kinds": [
+      "TaxBill",
+      "Invoice"
+    ],
+    "formula": "税额 ÷ 含税账单 × 100%"
+  },
+  "basepct": {
+    "label": "月租占比",
+    "unit": "%",
+    "kinds": [
+      "InvoiceLine",
+      "Invoice"
+    ],
+    "formula": "固定月租 ÷ 含税账单 × 100%"
+  },
+  "outpct": {
+    "label": "超套占比",
+    "unit": "%",
+    "kinds": [
+      "InvoiceLine",
+      "Invoice"
+    ],
+    "formula": "套餐外费 ÷ 含税账单 × 100%"
+  },
+  "discpct": {
+    "label": "折扣力度",
+    "unit": "%",
+    "kinds": [
+      "DiscountAllocation",
+      "InvoiceLine"
+    ],
+    "formula": "账单优惠 ÷ 税前原价 × 100%"
+  },
+  "netpct": {
+    "label": "净缴覆盖率",
+    "unit": "%",
+    "kinds": [
+      "PaymentTransaction",
+      "RefundRecord",
+      "Invoice"
+    ],
+    "formula": "净缴款 ÷ 含税账单 × 100%"
+  },
+  "invpct": {
+    "label": "开票覆盖率",
+    "unit": "%",
+    "kinds": [
+      "TaxInvoice",
+      "Invoice"
+    ],
+    "formula": "已开票额 ÷ 含税账单 × 100%"
+  },
+  "usepct": {
+    "label": "免费量利用率",
+    "unit": "%",
+    "kinds": [
+      "ResourcePaymentDetail",
+      "ResourceQuota"
+    ],
+    "formula": "免费抵扣 ÷ 免费配额 × 100%"
+  },
+  "latepct": {
+    "label": "延期占比",
+    "unit": "%",
+    "kinds": [
+      "Milestone"
+    ],
+    "formula": "延期节点 ÷ 计费节点 × 100%"
+  },
+  "bonuspct": {
+    "label": "赠款占比",
+    "unit": "%",
+    "kinds": [
+      "BonusMoneyLedger",
+      "BalanceSnapshot"
+    ],
+    "formula": "赠款结余 ÷ 结余 × 100%"
+  },
+  "creditratio": {
+    "label": "未清占额度",
+    "unit": "%",
+    "kinds": [
+      "OpenItem",
+      "CreditLimit"
+    ],
+    "formula": "未清金额 ÷ 当前额度 × 100%"
+  },
+  "pct": {
+    "label": "占全司",
+    "unit": "%",
+    "kinds": [
+      "Invoice"
+    ],
+    "formula": "当前范围含税金额 ÷ 全司同月含税账单 × 100%"
+  },
+  "budget": {
+    "label": "预算余缺",
+    "unit": "元",
+    "kinds": [
+      "Invoice"
+    ],
+    "formula": "预算减含税金额，负数表示已超支"
+  },
+  "saving": {
+    "label": "假设节省",
+    "unit": "元",
+    "kinds": [
+      "InvoiceLine"
+    ],
+    "formula": "不调整税额，按指定比例削减超套费"
+  },
+  "usageLines": {
+    "label": "有用量记录的户数",
+    "unit": "户",
+    "kinds": [
+      "UsageSummary"
+    ],
+    "formula": "按当期数据用量记录的结算户去重，零量记录也纳入"
+  }
+}

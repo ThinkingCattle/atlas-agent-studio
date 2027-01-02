@@ -1,0 +1,11 @@
+[
+ {"id":"compare","label":"两期分组对账","route":"L4","tool":"atlas_query","query":"集团2026-11已封账总额，按东区和西区列出，与2026-10相比各收费项变化多少","cap":"bill.groupDelta","skills":["plan","reconcile"],"periods":["2026-10","2026-11"],"why":"分组、总额和变化共用同一组织集合，必须由专用能力一次核对。"},
+ {"id":"direct","label":"单期直达","route":"L1","tool":"atlas_query","query":"集团2026-11账单","cap":"bill.total","skills":["statement"],"periods":["2026-11"],"why":"一个总额，账期和范围明确。只需一个已审核的直达能力。"},
+ {"id":"rows","label":"跨对象明细","route":"L2","tool":"atlas_query","query":"集团2026-11已封账账单按金额降序列出账户和金额","cap":"bill.rows","skills":["graph"],"periods":["2026-11"],"why":"交付一张表。账户、账单和金额是这张表的列与条件。演示从合成投影取数。"},
+ {"id":"metric","label":"冲正指标","route":"L3","tool":"atlas_query","query":"集团2026-11已封账账单中的冲正净额是多少","cap":"bill.reversal","skills":["statement","reconcile"],"periods":["2026-11"],"why":"在全部已封账行上按有符号金额汇总冲正项，保留负号。"},
+ {"id":"plan","label":"并列两问","route":"L4","tool":"atlas_plan","query":"集团2026-11已封账总额，同时集团2026-11已封账账单有几张","cap":"bill.total + bill.count","mode":"separate","goals":[{"quote":"集团2026-11已封账总额","cap":"bill.total"},{"quote":"集团2026-11已封账账单有几张","cap":"bill.count"}],"skills":["plan","statement"],"periods":["2026-11"],"why":"金额和账单张数能分别交付。只读一次相同的已封账集合，逐目标验收。"},
+ {"id":"missing","label":"缺一份账单","route":"L1","tool":"atlas_query","query":"集团2026-09账单","cap":"bill.total","skills":["statement","evidence"],"periods":["2026-09"],"why":"应有两个账户，只有一份已封账记录。缺账不能补零，集团总额停止交付。"},
+ {"id":"clarify","label":"账期不明","route":"L5","tool":"none","query":"本月为什么贵了","skills":["conversation"],"periods":[],"terminal":"CLARIFY","message":"想比较哪两个已封账月份？","why":"当前月份可能未封账，比较期也没有确认。先问一个影响结论的问题。"},
+ {"id":"explain","label":"术语解释","route":"L0","tool":"none","query":"什么是未结清余额","skills":["statement"],"periods":[],"terminal":"EXPLAIN","message":"按演示口径，未结清余额指应收款在指定时点仍未结清的金额。部分付款也可能有余额。这里没有查询你的账户。","why":"只解释已审核定义，不查数，不要求提供组织。"},
+ {"id":"unsupported","label":"不支持的分组","route":"L5","tool":"none","query":"集团2026-11账单按子公司分组","skills":["evidence"],"periods":[],"terminal":"REVIEW","message":"缺少账期内的子公司归属和分摊规则，无法按子公司给出汇总。","why":"需求明确。东区、西区是区域，不能等同于子公司，也不能返回集团总数来替代。"}
+]

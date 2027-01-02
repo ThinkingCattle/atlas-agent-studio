@@ -1,0 +1,24 @@
+[
+  {
+    "task": "monthly",
+    "operation": "PERIOD",
+    "version": "v1",
+    "count": 3,
+    "matched": 3,
+    "distinct": 3,
+    "observedTokens": 470,
+    "netMs": 2546,
+    "action": "REPLAY_CANDIDATE"
+  },
+  {
+    "task": "tax",
+    "operation": "FORMULA",
+    "version": "v1",
+    "count": 1,
+    "matched": 0,
+    "distinct": 1,
+    "observedTokens": 0,
+    "netMs": 0,
+    "action": "CHECK_GAP"
+  }
+]

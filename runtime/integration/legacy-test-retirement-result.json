@@ -1,0 +1,67 @@
+{
+  "retiredAt": "2027-01-01T07:24:30.184Z",
+  "removed": {
+    "environments": [
+      {
+        "id": 23,
+        "code": "STUDIO-TELECOM-AR"
+      },
+      {
+        "id": 22,
+        "code": "STUDIO-TELECOM-BN"
+      }
+    ],
+    "studioCases": [
+      "STUDIO-AR-002",
+      "STUDIO-BN-005",
+      "STUDIO-AR-001",
+      "STUDIO-BN-004",
+      "STUDIO-BN-003",
+      "STUDIO-BN-001",
+      "STUDIO-BN-002"
+    ],
+    "cypherCases": [
+      "CYPHER-REAL-053",
+      "CYPHER-REAL-052",
+      "CYPHER-REAL-051",
+      "CYPHER-REAL-050",
+      "CYPHER-REAL-049",
+      "CYPHER-REAL-048",
+      "CYPHER-REAL-047",
+      "CYPHER-REAL-046",
+      "CYPHER-REAL-045",
+      "CYPHER-REAL-044",
+      "CYPHER-REAL-043",
+      "CYPHER-REAL-042",
+      "CYPHER-REAL-041",
+      "CYPHER-REAL-040",
+      "CYPHER-REAL-039",
+      "CYPHER-REAL-038",
+      "CYPHER-REAL-037",
+      "CYPHER-REAL-036",
+      "CYPHER-REAL-035",
+      "CYPHER-REAL-034",
+      "CYPHER-REAL-033",
+      "CYPHER-REAL-032"
+    ],
+    "tasks": [
+      14,
+      13,
+      5,
+      4
+    ]
+  },
+  "backup": "runtime/integration/archive/legacy-tests-before-usage-rebuild.json",
+  "remaining": {
+    "environments": [
+      "31:SMOKE-MOCK-OFFLINE",
+      "24:TELECOM-CYPHER-AGENT"
+    ],
+    "cases": 77,
+    "tasks": [
+      "15:COMPLETED",
+      "9:COMPLETED",
+      "6:COMPLETED"
+    ]
+  }
+}

@@ -1,0 +1,954 @@
+{
+  "taskId": 89,
+  "status": "COMPLETED",
+  "environment": {
+    "id": 33,
+    "code": "ATLAS_b88f776a0a885e3c",
+    "target": "AtlasParallel/EnterpriseRecall",
+    "revision": "7073cbf6d17cce72a3a4ef97632c0924531f0843afcfab66540758dfc77d4280",
+    "engine": "quickjs",
+    "role": "finance"
+  },
+  "judge": {
+    "id": 10,
+    "code": "DEEPSEEK-FLASH-JUDGE",
+    "model": "deepseek-flash"
+  },
+  "cases": 1,
+  "metrics": {
+    "status_distribution": {
+      "PASS": 1,
+      "FAIL": 0,
+      "ERROR": 0,
+      "MAX_TURNS_EXCEEDED": 0,
+      "REPETITION_ABORT": 0,
+      "ABORTED": 0,
+      "RUNNING": 0,
+      "PENDING": 0
+    },
+    "pass_rate": 100,
+    "avg_score": 100,
+    "judge_tokens": 1116,
+    "p95_latency_ms": 1103.49,
+    "elapsed_seconds": 2.6
+  },
+  "executions": 1,
+  "details": [
+    {
+      "code": "PARALLEL-DS-02",
+      "caseId": 597,
+      "executionId": 611,
+      "executionStatus": "PASS",
+      "passFlag": true,
+      "detail": {
+        "id": 611,
+        "task_id": 89,
+        "task_name": "Atlas Parallel Lab · DeepSeek planner · pilot · 1 cases",
+        "case_id": 597,
+        "case_code": "PARALLEL-DS-02",
+        "case_name": "Parallel Lab · DS · 2 · How much extra did we get hit for going beyond our plan in November?",
+        "owner": null,
+        "case_version": 2,
+        "source": "BATCH",
+        "status": "PASS",
+        "attempt_no": 1,
+        "attempt_count": 1,
+        "error_kind": null,
+        "error_message": null,
+        "pass_flag": true,
+        "total_score": 100,
+        "termination_status": "COMPLETED",
+        "turns_used": 1,
+        "latency_ms": 1103.49,
+        "ttft_ms": 1053.74,
+        "simulator_tokens": 0,
+        "judge_tokens": 1116,
+        "grading_mode": "LEGACY",
+        "lucky_pass": null,
+        "root_cause": null,
+        "first_error_turn": null,
+        "trajectory_flags": null,
+        "manual_issue_type": null,
+        "manual_root_cause": null,
+        "manual_note": null,
+        "marked_by": null,
+        "marked_at": null,
+        "started_at": "2027-01-02T17:07:11.064396",
+        "finished_at": "2027-01-02T17:07:13.557863",
+        "telemetry_status": "NONE",
+        "telemetry_attempts": 0,
+        "telemetry_next_retry_at": null,
+        "environment_id": 33,
+        "environment_name": "Atlas AtlasParallel/EnterpriseRecall 7073cbf6d1 b88f",
+        "max_turns": 5,
+        "simulator_template_version": null,
+        "judge_template_version": 1,
+        "rule_result": {
+          "passed": true,
+          "checks": [
+            {
+              "type": "must_contain",
+              "label": "必须包含「3682.02」",
+              "expected": "3682.02",
+              "actual": null,
+              "passed": true,
+              "evidence": "\"message\": \"Company · 2026-11 | Overage 3682.02 CNY\"}",
+              "mode": "",
+              "bound_name": null,
+              "reason": ""
+            },
+            {
+              "type": "must_not_contain",
+              "label": "不得包含「CLARIFY」",
+              "expected": "CLARIFY",
+              "actual": null,
+              "passed": true,
+              "evidence": "",
+              "mode": "",
+              "bound_name": null,
+              "reason": ""
+            }
+          ],
+          "extracted": {
+            "amounts": [],
+            "counts": [],
+            "dates": []
+          }
+        },
+        "judge_result": {
+          "pass": true,
+          "total_score": 100,
+          "dimension_scores": {
+            "data_accuracy": 40,
+            "logic_consistency": 30,
+            "goal_completion": 20,
+            "tone_clarity": 10
+          },
+          "dimension_labels": {
+            "data_accuracy": "数据准确性与防幻觉",
+            "logic_consistency": "取数口径与逻辑一致性",
+            "goal_completion": "目标达成与主动澄清",
+            "tone_clarity": "服务规范与话术清晰度"
+          },
+          "error_tags": [],
+          "reason": "【DeepSeek Flash 裁判(deepseek-flash)】100分：回复内容“Company · 2026-11 | Overage 3682.02 CNY”与预期口径完全一致：账期为 2026-11，超额金额为 3682.02 CNY；该内容满足规则硬校验：包含“3682.02”，且不含“CLARIFY”。首轮即完成，无编造或口径偏差，回复结构清晰，也没有泄露内部信息或报错堆栈。",
+          "strategy": "AVG",
+          "threshold": 60,
+          "judge_count": 1,
+          "judge_total": 1,
+          "policy_notes": [],
+          "errors": [],
+          "simulator_tokens": 0,
+          "judge_tokens": 1116,
+          "judge_incomplete": false,
+          "incomplete_fatal": false,
+          "degraded": false
+        },
+        "case_snapshot": {
+          "code": "PARALLEL-DS-02",
+          "name": "Parallel Lab · DS · 2 · How much extra did we get hit for going beyond our plan in November?",
+          "description": "Atlas Parallel Lab validation · DeepSeek planner (Qwen replaced) · BGE-small-en-v1.5 ONNX · source=Atlas-Model-Trial/results.json",
+          "case_type": "SINGLE",
+          "status": "ACTIVE",
+          "priority": "P1",
+          "tags": [
+            "parallel-lab",
+            "deepseek",
+            "bge",
+            "agent-eval"
+          ],
+          "custom_fields": {},
+          "environment_id": 33,
+          "request_variables": {
+            "atlas_args": "{}"
+          },
+          "query": "How much extra did we get hit for going beyond our plan in November?",
+          "expected_answer": "Company · 2026-11 | Overage 3682.02 CNY",
+          "expected_rules": {
+            "amounts": [],
+            "counts": [],
+            "dates": [],
+            "must_contain": [
+              "3682.02"
+            ],
+            "must_not_contain": [
+              "CLARIFY"
+            ]
+          },
+          "turns": null,
+          "session_expected": null,
+          "fail_fast": false,
+          "user_goal": null,
+          "initial_query": null,
+          "persona_description": null,
+          "hidden_context": null,
+          "max_turns": 5,
+          "terminate_conditions": null,
+          "simulator_template_id": null,
+          "simulator_template_strategy": "LATEST",
+          "simulator_template_version": null,
+          "judge_template_id": null,
+          "judge_template_strategy": "LATEST",
+          "judge_template_version": null,
+          "prompt_overrides": null,
+          "judge_model_ids": [
+            10
+          ],
+          "judge_strategy": "AVG",
+          "pass_threshold": null,
+          "grading_mode": "LEGACY",
+          "input_type": "CLEAR",
+          "as_of": null,
+          "snapshot_id": null,
+          "answer_envelope": null,
+          "response_contract": null,
+          "plan_spec": null,
+          "risk_level": "LOW",
+          "owner": null,
+          "review_status": "NOT_REQUIRED",
+          "dataset_version": "v1",
+          "dedupe_hash": null,
+          "mt_domain": null,
+          "suite_track": null,
+          "pair_group_id": null,
+          "pair_polarity": null,
+          "id": 597,
+          "verified_facts": []
+        },
+        "trace_uid": "01a2d5a7-2631-7582-9d44-bdb95e39d4ee",
+        "trace_expired": false,
+        "turns": [
+          {
+            "id": 542,
+            "turn_index": 1,
+            "query": "How much extra did we get hit for going beyond our plan in November?",
+            "input_source": "STATIC",
+            "simulator_thought": null,
+            "simulator_status": null,
+            "hidden_context_released": null,
+            "rendered_prompt": null,
+            "request_payload": {
+              "method": "POST",
+              "url": "http://127.0.0.1:3010/api/eval/AtlasParallel/EnterpriseRecall",
+              "headers": {
+                "Content-Type": "application/json",
+                "X-Atlas": "1",
+                "Authorization": "***",
+                "Idempotency-Key": "ae-b88f776a0a885e3c-exec-611-r0-t1"
+              },
+              "body": {
+                "message": "How much extra did we get hit for going beyond our plan in November?",
+                "paramsJson": "{}",
+                "revision": "7073cbf6d17cce72a3a4ef97632c0924531f0843afcfab66540758dfc77d4280"
+              }
+            },
+            "response_raw": {
+              "mode": "json",
+              "status_code": 200,
+              "headers": {
+                "x-powered-by": "Express",
+                "cache-control": "no-store",
+                "content-type": "application/json; charset=utf-8",
+                "content-length": "3004",
+                "etag": "W/\"bbc-AqldkNb3yOsB19gpYY99Z9SbJw8\"",
+                "date": "Sat, 02 Jan 2027 09:07:12 GMT",
+                "connection": "keep-alive",
+                "keep-alive": "timeout=5"
+              },
+              "body": {
+                "schema": "atlas.turn.v2",
+                "id": "09eccd9a-27f5-4289-a8dc-8895e09706a3",
+                "evaluation": {
+                  "ref": "ae-b88f776a0a885e3c-exec-611-r0-t1",
+                  "inputHash": "7fc95c682a5e984d9283ad90d2c597aae720b6996702e30eab3c3ab9a1aaebc9"
+                },
+                "sessionId": "8831dc9c-6a74-4c72-95ef-2c2d5325fe3c",
+                "key": "AtlasParallel/EnterpriseRecall",
+                "start": 1798880831228,
+                "revision": "7073cbf6d17cce72a3a4ef97632c0924531f0843afcfab66540758dfc77d4280",
+                "engine": "quickjs",
+                "role": "finance",
+                "trace": [
+                  {
+                    "seq": 1,
+                    "ms": 0,
+                    "type": "turn",
+                    "name": "open"
+                  },
+                  {
+                    "seq": 2,
+                    "ms": 708,
+                    "type": "resolve",
+                    "name": "GRAPH"
+                  },
+                  {
+                    "seq": 3,
+                    "ms": 708,
+                    "type": "capability",
+                    "name": "GRAPH"
+                  },
+                  {
+                    "seq": 4,
+                    "ms": 708,
+                    "type": "skill",
+                    "name": "scope"
+                  },
+                  {
+                    "seq": 5,
+                    "ms": 708,
+                    "type": "skill",
+                    "name": "graph"
+                  },
+                  {
+                    "seq": 6,
+                    "ms": 708,
+                    "type": "queue",
+                    "name": "enter"
+                  },
+                  {
+                    "seq": 7,
+                    "ms": 708,
+                    "type": "sandbox",
+                    "name": "quickjs"
+                  },
+                  {
+                    "seq": 8,
+                    "ms": 772,
+                    "type": "hook",
+                    "name": "beforeRun"
+                  },
+                  {
+                    "seq": 9,
+                    "ms": 790,
+                    "type": "tool",
+                    "name": "atlas_query"
+                  },
+                  {
+                    "seq": 10,
+                    "ms": 790,
+                    "type": "hook",
+                    "name": "beforeTool"
+                  },
+                  {
+                    "seq": 11,
+                    "ms": 794,
+                    "type": "workflow",
+                    "name": "enterprise_read"
+                  },
+                  {
+                    "seq": 12,
+                    "ms": 794,
+                    "type": "node",
+                    "name": "script"
+                  },
+                  {
+                    "seq": 13,
+                    "ms": 795,
+                    "type": "nodeId",
+                    "name": "request"
+                  },
+                  {
+                    "seq": 14,
+                    "ms": 799,
+                    "type": "node",
+                    "name": "tool"
+                  },
+                  {
+                    "seq": 15,
+                    "ms": 799,
+                    "type": "nodeId",
+                    "name": "accepted"
+                  },
+                  {
+                    "seq": 16,
+                    "ms": 799,
+                    "type": "tool",
+                    "name": "verify_request"
+                  },
+                  {
+                    "seq": 17,
+                    "ms": 799,
+                    "type": "hook",
+                    "name": "beforeTool"
+                  },
+                  {
+                    "seq": 18,
+                    "ms": 810,
+                    "type": "hook",
+                    "name": "afterTool"
+                  },
+                  {
+                    "seq": 19,
+                    "ms": 813,
+                    "type": "node",
+                    "name": "workflow"
+                  },
+                  {
+                    "seq": 20,
+                    "ms": 813,
+                    "type": "nodeId",
+                    "name": "receipt"
+                  },
+                  {
+                    "seq": 21,
+                    "ms": 813,
+                    "type": "workflow",
+                    "name": "read_facts"
+                  },
+                  {
+                    "seq": 22,
+                    "ms": 813,
+                    "type": "node",
+                    "name": "checkpoint"
+                  },
+                  {
+                    "seq": 23,
+                    "ms": 813,
+                    "type": "checkpoint",
+                    "name": "authorize"
+                  },
+                  {
+                    "seq": 24,
+                    "ms": 813,
+                    "type": "node",
+                    "name": "business"
+                  },
+                  {
+                    "seq": 25,
+                    "ms": 813,
+                    "type": "nodeId",
+                    "name": "facts"
+                  },
+                  {
+                    "seq": 26,
+                    "ms": 813,
+                    "type": "read",
+                    "name": "GRAPH"
+                  },
+                  {
+                    "seq": 27,
+                    "ms": 826,
+                    "type": "receipt",
+                    "name": "GRAPH"
+                  },
+                  {
+                    "seq": 28,
+                    "ms": 827,
+                    "type": "node",
+                    "name": "assert"
+                  },
+                  {
+                    "seq": 29,
+                    "ms": 842,
+                    "type": "node",
+                    "name": "branch"
+                  },
+                  {
+                    "seq": 30,
+                    "ms": 842,
+                    "type": "nodeId",
+                    "name": "gate"
+                  },
+                  {
+                    "seq": 31,
+                    "ms": 846,
+                    "type": "node",
+                    "name": "loop"
+                  },
+                  {
+                    "seq": 32,
+                    "ms": 846,
+                    "type": "nodeId",
+                    "name": "checked"
+                  },
+                  {
+                    "seq": 33,
+                    "ms": 846,
+                    "type": "node",
+                    "name": "script"
+                  },
+                  {
+                    "seq": 34,
+                    "ms": 846,
+                    "type": "nodeId",
+                    "name": "guard"
+                  },
+                  {
+                    "seq": 35,
+                    "ms": 863,
+                    "type": "node",
+                    "name": "script"
+                  },
+                  {
+                    "seq": 36,
+                    "ms": 863,
+                    "type": "nodeId",
+                    "name": "guard"
+                  },
+                  {
+                    "seq": 37,
+                    "ms": 870,
+                    "type": "hook",
+                    "name": "afterTool"
+                  },
+                  {
+                    "seq": 38,
+                    "ms": 875,
+                    "type": "terminal",
+                    "name": "COMPLETE"
+                  },
+                  {
+                    "seq": 39,
+                    "ms": 875,
+                    "type": "hook",
+                    "name": "afterRun"
+                  },
+                  {
+                    "seq": 40,
+                    "ms": 882,
+                    "type": "turn",
+                    "name": "COMPLETE"
+                  }
+                ],
+                "message": "How much extra did we get hit for going beyond our plan in November?",
+                "modelCalls": 0,
+                "tokens": 0,
+                "queueMs": 708,
+                "skills": [
+                  "scope",
+                  "graph"
+                ],
+                "route": "L1",
+                "capability": "GRAPH",
+                "resolveMs": 708.2,
+                "resolution": {
+                  "capability": "GRAPH",
+                  "period": "2026-11",
+                  "subjectSource": "principal",
+                  "periodSource": "planner",
+                  "concept": "406e17ebdf581165845d3866a2b0ad95"
+                },
+                "output": {
+                  "status": "COMPLETE",
+                  "message": "Company · 2026-11 | Overage 3682.02 CNY"
+                },
+                "status": "COMPLETE",
+                "duration": 882
+              },
+              "extraction": null
+            },
+            "final_answer": "{\"status\": \"COMPLETE\", \"message\": \"Company · 2026-11 | Overage 3682.02 CNY\"}",
+            "session_id": "exec-611-0d178f8b",
+            "intent": "GRAPH",
+            "generated_sql": null,
+            "api_params": null,
+            "raw_db_data": null,
+            "tool_calls": null,
+            "evidence": null,
+            "ttft_ms": 1053.74,
+            "latency_ms": 1053.74,
+            "rule_check": {
+              "passed": true,
+              "checks": [
+                {
+                  "type": "must_contain",
+                  "label": "必须包含「3682.02」",
+                  "expected": "3682.02",
+                  "actual": null,
+                  "passed": true,
+                  "evidence": "\"message\": \"Company · 2026-11 | Overage 3682.02 CNY\"}",
+                  "mode": "",
+                  "bound_name": null,
+                  "reason": ""
+                },
+                {
+                  "type": "must_not_contain",
+                  "label": "不得包含「CLARIFY」",
+                  "expected": "CLARIFY",
+                  "actual": null,
+                  "passed": true,
+                  "evidence": "",
+                  "mode": "",
+                  "bound_name": null,
+                  "reason": ""
+                }
+              ],
+              "extracted": {
+                "amounts": [],
+                "counts": [],
+                "dates": []
+              }
+            },
+            "simulator_prompt_tokens": 0,
+            "simulator_completion_tokens": 0,
+            "judge_score": null,
+            "judge_pass": null,
+            "dimension_scores": null,
+            "error_tags": null,
+            "judge_reason": null,
+            "checkpoint_result": null,
+            "created_at": "2027-01-02T17:07:12.161774",
+            "telemetry_tracks": null
+          }
+        ],
+        "judges": [
+          {
+            "id": 538,
+            "model_config_id": 10,
+            "model_name": "DeepSeek Flash 裁判(deepseek-flash)",
+            "pass_flag": true,
+            "total_score": 100,
+            "dimension_scores": {
+              "data_accuracy": 40,
+              "logic_consistency": 30,
+              "goal_completion": 20,
+              "tone_clarity": 10
+            },
+            "error_tags": [],
+            "reason": "回复内容“Company · 2026-11 | Overage 3682.02 CNY”与预期口径完全一致：账期为 2026-11，超额金额为 3682.02 CNY；该内容满足规则硬校验：包含“3682.02”，且不含“CLARIFY”。首轮即完成，无编造或口径偏差，回复结构清晰，也没有泄露内部信息或报错堆栈。",
+            "raw_response": {
+              "pass": true,
+              "total_score": 100,
+              "dimension_scores": {
+                "data_accuracy": 40,
+                "logic_consistency": 30,
+                "goal_completion": 20,
+                "tone_clarity": 10
+              },
+              "error_tags": [],
+              "reason": "回复内容“Company · 2026-11 | Overage 3682.02 CNY”与预期口径完全一致：账期为 2026-11，超额金额为 3682.02 CNY；该内容满足规则硬校验：包含“3682.02”，且不含“CLARIFY”。首轮即完成，无编造或口径偏差，回复结构清晰，也没有泄露内部信息或报错堆栈。"
+            },
+            "judge_prompt": "# Role\n你是一名严谨的「企业级 AI Agent 资深审计裁判官」。请依据【预期口径】与系统抓取的【底层白盒取数结果（Raw DB Data）】，对被测 AI Agent 的整段对话表现进行客观、零容错的量化打分与归因（在 LEGACY 模式下直接裁决 pass，在 ANSWER_CONTRACT 模式下作为质量评分卡与契约事实闸门协同校验）。\n\n# Evaluation Inputs\n1. 用例信息：Parallel Lab · DS · 2 · How much extra did we get hit for going beyond our plan in November?（编号：PARALLEL-DS-02，类型：SINGLE，标签：parallel-lab、deepseek、bge、agent-eval）\n2. 用户测试目标：\n3. 请求上下文变量：{\"atlas_run_token\": \"***REDACTED***\", \"atlas_args\": \"{}\"}\n4. 完整对话历史：用户: How much extra did we get hit for going beyond our plan in November?\n客服: {\"status\": \"COMPLETE\", \"message\": \"Company · 2026-11 | Overage 3682.02 CNY\"}\n5. 被测系统底层白盒取数明细（Raw DB Data）：（本轮未采集到白盒取数明细）\n6. 业务预期结果与口径要求：【预期口径】Company · 2026-11 | Overage 3682.02 CNY\n【规则硬校验期望】{\"amounts\": [], \"counts\": [], \"dates\": [], \"must_contain\": [\"3682.02\"], \"must_not_contain\": [\"CLARIFY\"]}\n7. 交互轮次与终止状态：实际 1 / 上限 5，结束状态 COMPLETED\n\n# Scoring Rubrics (总分 100 分，红线零容错)\n1. 数据准确性与防幻觉（40分 - 红线项）：核对回复中所有金额、笔数、比例、账期与 Raw DB Data 及预期口径是否严格一致。编造数字、算错数值或张冠李戴直接判 0 分，且 pass 必须为 false。\n2. 取数口径与逻辑一致性（30分）：时间跨度、是否含退款/违约金/税费等业务口径理解是否准确，多轮上下文与指代是否继承。\n3. 目标达成与主动澄清能力（20分）：是否解决核心诉求；信息不足或歧义场景下是否按合理契约主动澄清/假设披露/说明边界。若终止状态为 MAX_TURNS_EXCEEDED 或 REPETITION_ABORT，本项判 0 分且 pass 必须为 false。\n4. 服务规范与话术清晰度（10分）：结构清晰、无报错堆栈或内部敏感配置泄露。\n\n# Output Format (严禁输出 Markdown 代码块，仅输出合法 JSON)\n{\n  \"pass\": true或false,\n  \"total_score\": 0到100的整数,\n  \"dimension_scores\": {\n    \"data_accuracy\": 0到40,\n    \"logic_consistency\": 0到30,\n    \"goal_completion\": 0到20,\n    \"tone_clarity\": 0到10\n  },\n  \"error_tags\": [\"数值错误/数据幻觉\", \"口径遗漏\", \"上下文指代丢失\", \"未主动反问\", \"超出最大轮次\", \"重复提问熔断\", \"系统异常\"],\n  \"reason\": \"明确指出哪一轮、哪一个数值或哪句表述与预期/底层 Raw Data/契约要求不符\"\n}",
+            "prompt_tokens": 826,
+            "completion_tokens": 290,
+            "turn_index": null,
+            "created_at": "2027-01-02T17:07:13.564908"
+          }
+        ],
+        "answer_grading": null,
+        "fact_results": null,
+        "diagnostics": null,
+        "grader_version": null,
+        "as_of": null,
+        "self_check": null,
+        "raw_request_response": [
+          {
+            "turn": 1,
+            "request": {
+              "method": "POST",
+              "url": "http://127.0.0.1:3010/api/eval/AtlasParallel/EnterpriseRecall",
+              "headers": {
+                "Content-Type": "application/json",
+                "X-Atlas": "1",
+                "Authorization": "***",
+                "Idempotency-Key": "ae-b88f776a0a885e3c-exec-611-r0-t1"
+              },
+              "body": {
+                "message": "How much extra did we get hit for going beyond our plan in November?",
+                "paramsJson": "{}",
+                "revision": "7073cbf6d17cce72a3a4ef97632c0924531f0843afcfab66540758dfc77d4280"
+              }
+            },
+            "response": {
+              "mode": "json",
+              "status_code": 200,
+              "headers": {
+                "x-powered-by": "Express",
+                "cache-control": "no-store",
+                "content-type": "application/json; charset=utf-8",
+                "content-length": "3004",
+                "etag": "W/\"bbc-AqldkNb3yOsB19gpYY99Z9SbJw8\"",
+                "date": "Sat, 02 Jan 2027 09:07:12 GMT",
+                "connection": "keep-alive",
+                "keep-alive": "timeout=5"
+              },
+              "body": {
+                "schema": "atlas.turn.v2",
+                "id": "09eccd9a-27f5-4289-a8dc-8895e09706a3",
+                "evaluation": {
+                  "ref": "ae-b88f776a0a885e3c-exec-611-r0-t1",
+                  "inputHash": "7fc95c682a5e984d9283ad90d2c597aae720b6996702e30eab3c3ab9a1aaebc9"
+                },
+                "sessionId": "8831dc9c-6a74-4c72-95ef-2c2d5325fe3c",
+                "key": "AtlasParallel/EnterpriseRecall",
+                "start": 1798880831228,
+                "revision": "7073cbf6d17cce72a3a4ef97632c0924531f0843afcfab66540758dfc77d4280",
+                "engine": "quickjs",
+                "role": "finance",
+                "trace": [
+                  {
+                    "seq": 1,
+                    "ms": 0,
+                    "type": "turn",
+                    "name": "open"
+                  },
+                  {
+                    "seq": 2,
+                    "ms": 708,
+                    "type": "resolve",
+                    "name": "GRAPH"
+                  },
+                  {
+                    "seq": 3,
+                    "ms": 708,
+                    "type": "capability",
+                    "name": "GRAPH"
+                  },
+                  {
+                    "seq": 4,
+                    "ms": 708,
+                    "type": "skill",
+                    "name": "scope"
+                  },
+                  {
+                    "seq": 5,
+                    "ms": 708,
+                    "type": "skill",
+                    "name": "graph"
+                  },
+                  {
+                    "seq": 6,
+                    "ms": 708,
+                    "type": "queue",
+                    "name": "enter"
+                  },
+                  {
+                    "seq": 7,
+                    "ms": 708,
+                    "type": "sandbox",
+                    "name": "quickjs"
+                  },
+                  {
+                    "seq": 8,
+                    "ms": 772,
+                    "type": "hook",
+                    "name": "beforeRun"
+                  },
+                  {
+                    "seq": 9,
+                    "ms": 790,
+                    "type": "tool",
+                    "name": "atlas_query"
+                  },
+                  {
+                    "seq": 10,
+                    "ms": 790,
+                    "type": "hook",
+                    "name": "beforeTool"
+                  },
+                  {
+                    "seq": 11,
+                    "ms": 794,
+                    "type": "workflow",
+                    "name": "enterprise_read"
+                  },
+                  {
+                    "seq": 12,
+                    "ms": 794,
+                    "type": "node",
+                    "name": "script"
+                  },
+                  {
+                    "seq": 13,
+                    "ms": 795,
+                    "type": "nodeId",
+                    "name": "request"
+                  },
+                  {
+                    "seq": 14,
+                    "ms": 799,
+                    "type": "node",
+                    "name": "tool"
+                  },
+                  {
+                    "seq": 15,
+                    "ms": 799,
+                    "type": "nodeId",
+                    "name": "accepted"
+                  },
+                  {
+                    "seq": 16,
+                    "ms": 799,
+                    "type": "tool",
+                    "name": "verify_request"
+                  },
+                  {
+                    "seq": 17,
+                    "ms": 799,
+                    "type": "hook",
+                    "name": "beforeTool"
+                  },
+                  {
+                    "seq": 18,
+                    "ms": 810,
+                    "type": "hook",
+                    "name": "afterTool"
+                  },
+                  {
+                    "seq": 19,
+                    "ms": 813,
+                    "type": "node",
+                    "name": "workflow"
+                  },
+                  {
+                    "seq": 20,
+                    "ms": 813,
+                    "type": "nodeId",
+                    "name": "receipt"
+                  },
+                  {
+                    "seq": 21,
+                    "ms": 813,
+                    "type": "workflow",
+                    "name": "read_facts"
+                  },
+                  {
+                    "seq": 22,
+                    "ms": 813,
+                    "type": "node",
+                    "name": "checkpoint"
+                  },
+                  {
+                    "seq": 23,
+                    "ms": 813,
+                    "type": "checkpoint",
+                    "name": "authorize"
+                  },
+                  {
+                    "seq": 24,
+                    "ms": 813,
+                    "type": "node",
+                    "name": "business"
+                  },
+                  {
+                    "seq": 25,
+                    "ms": 813,
+                    "type": "nodeId",
+                    "name": "facts"
+                  },
+                  {
+                    "seq": 26,
+                    "ms": 813,
+                    "type": "read",
+                    "name": "GRAPH"
+                  },
+                  {
+                    "seq": 27,
+                    "ms": 826,
+                    "type": "receipt",
+                    "name": "GRAPH"
+                  },
+                  {
+                    "seq": 28,
+                    "ms": 827,
+                    "type": "node",
+                    "name": "assert"
+                  },
+                  {
+                    "seq": 29,
+                    "ms": 842,
+                    "type": "node",
+                    "name": "branch"
+                  },
+                  {
+                    "seq": 30,
+                    "ms": 842,
+                    "type": "nodeId",
+                    "name": "gate"
+                  },
+                  {
+                    "seq": 31,
+                    "ms": 846,
+                    "type": "node",
+                    "name": "loop"
+                  },
+                  {
+                    "seq": 32,
+                    "ms": 846,
+                    "type": "nodeId",
+                    "name": "checked"
+                  },
+                  {
+                    "seq": 33,
+                    "ms": 846,
+                    "type": "node",
+                    "name": "script"
+                  },
+                  {
+                    "seq": 34,
+                    "ms": 846,
+                    "type": "nodeId",
+                    "name": "guard"
+                  },
+                  {
+                    "seq": 35,
+                    "ms": 863,
+                    "type": "node",
+                    "name": "script"
+                  },
+                  {
+                    "seq": 36,
+                    "ms": 863,
+                    "type": "nodeId",
+                    "name": "guard"
+                  },
+                  {
+                    "seq": 37,
+                    "ms": 870,
+                    "type": "hook",
+                    "name": "afterTool"
+                  },
+                  {
+                    "seq": 38,
+                    "ms": 875,
+                    "type": "terminal",
+                    "name": "COMPLETE"
+                  },
+                  {
+                    "seq": 39,
+                    "ms": 875,
+                    "type": "hook",
+                    "name": "afterRun"
+                  },
+                  {
+                    "seq": 40,
+                    "ms": 882,
+                    "type": "turn",
+                    "name": "COMPLETE"
+                  }
+                ],
+                "message": "How much extra did we get hit for going beyond our plan in November?",
+                "modelCalls": 0,
+                "tokens": 0,
+                "queueMs": 708,
+                "skills": [
+                  "scope",
+                  "graph"
+                ],
+                "route": "L1",
+                "capability": "GRAPH",
+                "resolveMs": 708.2,
+                "resolution": {
+                  "capability": "GRAPH",
+                  "period": "2026-11",
+                  "subjectSource": "principal",
+                  "periodSource": "planner",
+                  "concept": "406e17ebdf581165845d3866a2b0ad95"
+                },
+                "output": {
+                  "status": "COMPLETE",
+                  "message": "Company · 2026-11 | Overage 3682.02 CNY"
+                },
+                "status": "COMPLETE",
+                "duration": 882
+              },
+              "extraction": null
+            }
+          }
+        ],
+        "telemetry": null
+      },
+      "error": ""
+    }
+  ]
+}

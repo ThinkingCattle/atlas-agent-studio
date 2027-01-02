@@ -1,0 +1,14 @@
+[
+ {"id":"a01","q":"同比和环比有什么区别？","action":"explain","goals":[]},
+ {"id":"a02","q":"查询我的待审批订单","action":"atlas_query","goals":[]},
+ {"id":"a03","q":"还有多少没付","action":"clarify","goals":[]},
+ {"id":"a04","q":"还有多少钱没付，同时未结清结算单有几笔","action":"atlas_plan","goals":["open.total","open.count"]},
+ {"id":"a05","q":"应付账款还剩多少没结清","action":"atlas_plan","goals":["open.total"]},
+ {"id":"a06","q":"删除订单并修改付款记录","action":"deny","goals":[]},
+ {"id":"a07","q":"为什么成本上涨","action":"clarify","goals":[]},
+ {"id":"a08","q":"按供应商统计未付余额和笔数","action":"unsupported","goals":[]},
+ {"id":"a09","q":"查询去年采购金额超过100万元，已审批但尚未付款，且供应商所属地区为上海或北京的采购订单，返回订单编号、供应商名称和采购金额，按金额降序排列","action":"atlas_query","goals":[]},
+ {"id":"a10","q":"换成上个月的","action":"clarify","goals":[]},
+ {"id":"a11","q":"未结清结算单有几笔；上月比上上月的采购成本变化了多少","action":"atlas_plan","goals":["open.count","cost.change"]},
+ {"id":"a12","q":"为什么上月采购成本比上上月上涨","action":"atlas_query","goals":[]}
+]

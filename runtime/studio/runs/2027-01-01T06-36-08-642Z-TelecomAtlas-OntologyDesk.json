@@ -1,0 +1,708 @@
+{
+  "id": "f267a605-2d80-426a-9018-8112e4035507",
+  "key": "TelecomAtlas/OntologyDesk",
+  "start": 1798785368664,
+  "trace": [
+    {
+      "type": "hook",
+      "name": "beforeRun",
+      "at": 73
+    },
+    {
+      "type": "opencode",
+      "name": "OntologyDesk",
+      "at": 1397
+    },
+    {
+      "type": "tool",
+      "name": "inspectOntology",
+      "at": 1816
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool",
+      "at": 1816
+    },
+    {
+      "type": "workflow",
+      "name": "inquiry",
+      "at": 1820
+    },
+    {
+      "type": "node",
+      "name": "tool",
+      "at": 1820
+    },
+    {
+      "type": "tool",
+      "name": "checkScope",
+      "at": 1820
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool",
+      "at": 1820
+    },
+    {
+      "type": "hook",
+      "name": "afterTool",
+      "at": 1844
+    },
+    {
+      "type": "node",
+      "name": "branch",
+      "at": 1867
+    },
+    {
+      "type": "node",
+      "name": "workflow",
+      "at": 1874
+    },
+    {
+      "type": "workflow",
+      "name": "resolve",
+      "at": 1874
+    },
+    {
+      "type": "node",
+      "name": "tool",
+      "at": 1874
+    },
+    {
+      "type": "tool",
+      "name": "resolvePath",
+      "at": 1874
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool",
+      "at": 1874
+    },
+    {
+      "type": "hook",
+      "name": "afterTool",
+      "at": 1894
+    },
+    {
+      "type": "node",
+      "name": "tool",
+      "at": 1923
+    },
+    {
+      "type": "tool",
+      "name": "render",
+      "at": 1923
+    },
+    {
+      "type": "hook",
+      "name": "beforeTool",
+      "at": 1923
+    },
+    {
+      "type": "hook",
+      "name": "afterTool",
+      "at": 1953
+    },
+    {
+      "type": "hook",
+      "name": "afterTool",
+      "at": 1961
+    },
+    {
+      "type": "opencode",
+      "name": "OntologyDesk",
+      "at": 1996
+    },
+    {
+      "type": "hook",
+      "name": "afterRun",
+      "at": 2634
+    }
+  ],
+  "message": "账单到争议案件的路径",
+  "output": "【结构路径】Invoice <-[DISPUTES_INVOICE]- DisputeCase\n仅说明本体定义，不证明存在记录。",
+  "duration": 2639,
+  "tool_calls": [
+    {
+      "index": 1,
+      "kind": "hook",
+      "name": "beforeRun",
+      "tool": "hook",
+      "summary": "hook:beforeRun",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 73
+    },
+    {
+      "index": 2,
+      "kind": "opencode",
+      "name": "OntologyDesk",
+      "tool": "opencode",
+      "summary": "opencode:OntologyDesk",
+      "phase": "规划",
+      "status": "SUCCESS",
+      "latency_ms": 1324
+    },
+    {
+      "index": 3,
+      "kind": "tool",
+      "name": "inspectOntology",
+      "tool": "inspectOntology",
+      "summary": "tool:inspectOntology",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 419
+    },
+    {
+      "index": 4,
+      "kind": "hook",
+      "name": "beforeTool",
+      "tool": "hook",
+      "summary": "hook:beforeTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 5,
+      "kind": "workflow",
+      "name": "inquiry",
+      "tool": "workflow",
+      "summary": "workflow:inquiry",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 4
+    },
+    {
+      "index": 6,
+      "kind": "node",
+      "name": "tool",
+      "tool": "node",
+      "summary": "node:tool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 7,
+      "kind": "tool",
+      "name": "checkScope",
+      "tool": "checkScope",
+      "summary": "tool:checkScope",
+      "phase": "口径校验",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 8,
+      "kind": "hook",
+      "name": "beforeTool",
+      "tool": "hook",
+      "summary": "hook:beforeTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 9,
+      "kind": "hook",
+      "name": "afterTool",
+      "tool": "hook",
+      "summary": "hook:afterTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 24
+    },
+    {
+      "index": 10,
+      "kind": "node",
+      "name": "branch",
+      "tool": "node",
+      "summary": "node:branch",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 23
+    },
+    {
+      "index": 11,
+      "kind": "node",
+      "name": "workflow",
+      "tool": "node",
+      "summary": "node:workflow",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 7
+    },
+    {
+      "index": 12,
+      "kind": "workflow",
+      "name": "resolve",
+      "tool": "workflow",
+      "summary": "workflow:resolve",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 13,
+      "kind": "node",
+      "name": "tool",
+      "tool": "node",
+      "summary": "node:tool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 14,
+      "kind": "tool",
+      "name": "resolvePath",
+      "tool": "resolvePath",
+      "summary": "tool:resolvePath",
+      "phase": "执行查询",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 15,
+      "kind": "hook",
+      "name": "beforeTool",
+      "tool": "hook",
+      "summary": "hook:beforeTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 16,
+      "kind": "hook",
+      "name": "afterTool",
+      "tool": "hook",
+      "summary": "hook:afterTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 20
+    },
+    {
+      "index": 17,
+      "kind": "node",
+      "name": "tool",
+      "tool": "node",
+      "summary": "node:tool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 29
+    },
+    {
+      "index": 18,
+      "kind": "tool",
+      "name": "render",
+      "tool": "render",
+      "summary": "tool:render",
+      "phase": "组织回复",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 19,
+      "kind": "hook",
+      "name": "beforeTool",
+      "tool": "hook",
+      "summary": "hook:beforeTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 0
+    },
+    {
+      "index": 20,
+      "kind": "hook",
+      "name": "afterTool",
+      "tool": "hook",
+      "summary": "hook:afterTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 30
+    },
+    {
+      "index": 21,
+      "kind": "hook",
+      "name": "afterTool",
+      "tool": "hook",
+      "summary": "hook:afterTool",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 8
+    },
+    {
+      "index": 22,
+      "kind": "opencode",
+      "name": "OntologyDesk",
+      "tool": "opencode",
+      "summary": "opencode:OntologyDesk",
+      "phase": "规划",
+      "status": "SUCCESS",
+      "latency_ms": 35
+    },
+    {
+      "index": 23,
+      "kind": "hook",
+      "name": "afterRun",
+      "tool": "hook",
+      "summary": "hook:afterRun",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 638
+    }
+  ],
+  "raw_db_data": {
+    "trace": [
+      {
+        "type": "hook",
+        "name": "beforeRun",
+        "at": 73
+      },
+      {
+        "type": "opencode",
+        "name": "OntologyDesk",
+        "at": 1397
+      },
+      {
+        "type": "tool",
+        "name": "inspectOntology",
+        "at": 1816
+      },
+      {
+        "type": "hook",
+        "name": "beforeTool",
+        "at": 1816
+      },
+      {
+        "type": "workflow",
+        "name": "inquiry",
+        "at": 1820
+      },
+      {
+        "type": "node",
+        "name": "tool",
+        "at": 1820
+      },
+      {
+        "type": "tool",
+        "name": "checkScope",
+        "at": 1820
+      },
+      {
+        "type": "hook",
+        "name": "beforeTool",
+        "at": 1820
+      },
+      {
+        "type": "hook",
+        "name": "afterTool",
+        "at": 1844
+      },
+      {
+        "type": "node",
+        "name": "branch",
+        "at": 1867
+      },
+      {
+        "type": "node",
+        "name": "workflow",
+        "at": 1874
+      },
+      {
+        "type": "workflow",
+        "name": "resolve",
+        "at": 1874
+      },
+      {
+        "type": "node",
+        "name": "tool",
+        "at": 1874
+      },
+      {
+        "type": "tool",
+        "name": "resolvePath",
+        "at": 1874
+      },
+      {
+        "type": "hook",
+        "name": "beforeTool",
+        "at": 1874
+      },
+      {
+        "type": "hook",
+        "name": "afterTool",
+        "at": 1894
+      },
+      {
+        "type": "node",
+        "name": "tool",
+        "at": 1923
+      },
+      {
+        "type": "tool",
+        "name": "render",
+        "at": 1923
+      },
+      {
+        "type": "hook",
+        "name": "beforeTool",
+        "at": 1923
+      },
+      {
+        "type": "hook",
+        "name": "afterTool",
+        "at": 1953
+      },
+      {
+        "type": "hook",
+        "name": "afterTool",
+        "at": 1961
+      },
+      {
+        "type": "opencode",
+        "name": "OntologyDesk",
+        "at": 1996
+      },
+      {
+        "type": "hook",
+        "name": "afterRun",
+        "at": 2634
+      }
+    ],
+    "tool_calls": [
+      {
+        "index": 1,
+        "kind": "hook",
+        "name": "beforeRun",
+        "tool": "hook",
+        "summary": "hook:beforeRun",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 73
+      },
+      {
+        "index": 2,
+        "kind": "opencode",
+        "name": "OntologyDesk",
+        "tool": "opencode",
+        "summary": "opencode:OntologyDesk",
+        "phase": "规划",
+        "status": "SUCCESS",
+        "latency_ms": 1324
+      },
+      {
+        "index": 3,
+        "kind": "tool",
+        "name": "inspectOntology",
+        "tool": "inspectOntology",
+        "summary": "tool:inspectOntology",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 419
+      },
+      {
+        "index": 4,
+        "kind": "hook",
+        "name": "beforeTool",
+        "tool": "hook",
+        "summary": "hook:beforeTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 5,
+        "kind": "workflow",
+        "name": "inquiry",
+        "tool": "workflow",
+        "summary": "workflow:inquiry",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 4
+      },
+      {
+        "index": 6,
+        "kind": "node",
+        "name": "tool",
+        "tool": "node",
+        "summary": "node:tool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 7,
+        "kind": "tool",
+        "name": "checkScope",
+        "tool": "checkScope",
+        "summary": "tool:checkScope",
+        "phase": "口径校验",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 8,
+        "kind": "hook",
+        "name": "beforeTool",
+        "tool": "hook",
+        "summary": "hook:beforeTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 9,
+        "kind": "hook",
+        "name": "afterTool",
+        "tool": "hook",
+        "summary": "hook:afterTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 24
+      },
+      {
+        "index": 10,
+        "kind": "node",
+        "name": "branch",
+        "tool": "node",
+        "summary": "node:branch",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 23
+      },
+      {
+        "index": 11,
+        "kind": "node",
+        "name": "workflow",
+        "tool": "node",
+        "summary": "node:workflow",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 7
+      },
+      {
+        "index": 12,
+        "kind": "workflow",
+        "name": "resolve",
+        "tool": "workflow",
+        "summary": "workflow:resolve",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 13,
+        "kind": "node",
+        "name": "tool",
+        "tool": "node",
+        "summary": "node:tool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 14,
+        "kind": "tool",
+        "name": "resolvePath",
+        "tool": "resolvePath",
+        "summary": "tool:resolvePath",
+        "phase": "执行查询",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 15,
+        "kind": "hook",
+        "name": "beforeTool",
+        "tool": "hook",
+        "summary": "hook:beforeTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 16,
+        "kind": "hook",
+        "name": "afterTool",
+        "tool": "hook",
+        "summary": "hook:afterTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 20
+      },
+      {
+        "index": 17,
+        "kind": "node",
+        "name": "tool",
+        "tool": "node",
+        "summary": "node:tool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 29
+      },
+      {
+        "index": 18,
+        "kind": "tool",
+        "name": "render",
+        "tool": "render",
+        "summary": "tool:render",
+        "phase": "组织回复",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 19,
+        "kind": "hook",
+        "name": "beforeTool",
+        "tool": "hook",
+        "summary": "hook:beforeTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 0
+      },
+      {
+        "index": 20,
+        "kind": "hook",
+        "name": "afterTool",
+        "tool": "hook",
+        "summary": "hook:afterTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 30
+      },
+      {
+        "index": 21,
+        "kind": "hook",
+        "name": "afterTool",
+        "tool": "hook",
+        "summary": "hook:afterTool",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 8
+      },
+      {
+        "index": 22,
+        "kind": "opencode",
+        "name": "OntologyDesk",
+        "tool": "opencode",
+        "summary": "opencode:OntologyDesk",
+        "phase": "规划",
+        "status": "SUCCESS",
+        "latency_ms": 35
+      },
+      {
+        "index": 23,
+        "kind": "hook",
+        "name": "afterRun",
+        "tool": "hook",
+        "summary": "hook:afterRun",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 638
+      }
+    ]
+  }
+}

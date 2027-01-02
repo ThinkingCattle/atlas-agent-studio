@@ -1,0 +1,14 @@
+{
+  "id": "49fe14e5-a403-4d23-985a-d8b0bf0a8807",
+  "key": "TelecomAtlas/BillingNavigator",
+  "start": 1798785236107,
+  "trace": [],
+  "message": "客户 CUS_001 的账单",
+  "error": "spawn EPERM",
+  "duration": 1,
+  "tool_calls": [],
+  "raw_db_data": {
+    "trace": [],
+    "tool_calls": []
+  }
+}

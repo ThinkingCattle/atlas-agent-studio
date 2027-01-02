@@ -1,0 +1,457 @@
+{
+  "size": 240,
+  "counts": {
+    "CHECK_EXTRA_COLUMNS": 70,
+    "CHECK_CLOCK_DEFAULT": 6
+  },
+  "families": 12,
+  "leaks": [],
+  "warnings": [
+    {
+      "id": "U002",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U004",
+      "tags": [
+        "CHECK_CLOCK_DEFAULT"
+      ]
+    },
+    {
+      "id": "U005",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U012",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U014",
+      "tags": [
+        "CHECK_CLOCK_DEFAULT",
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U016",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U020",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U021",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U022",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U024",
+      "tags": [
+        "CHECK_CLOCK_DEFAULT"
+      ]
+    },
+    {
+      "id": "U025",
+      "tags": [
+        "CHECK_CLOCK_DEFAULT"
+      ]
+    },
+    {
+      "id": "U030",
+      "tags": [
+        "CHECK_CLOCK_DEFAULT"
+      ]
+    },
+    {
+      "id": "U032",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U033",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U034",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U036",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U038",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U071",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U072",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U076",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U077",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U080",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U090",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U091",
+      "tags": [
+        "CHECK_CLOCK_DEFAULT",
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U092",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U096",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U101",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U102",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U103",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U104",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U105",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U110",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U111",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U113",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U114",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U116",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U118",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U120",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U121",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U123",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U125",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U126",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U127",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U130",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U136",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U137",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U140",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U141",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U145",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U146",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U152",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U158",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U161",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U165",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U169",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U170",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U171",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U172",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U178",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U180",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U181",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U185",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U186",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U188",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U189",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U191",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U195",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U196",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U198",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U201",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U207",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U215",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U217",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    },
+    {
+      "id": "U220",
+      "tags": [
+        "CHECK_EXTRA_COLUMNS"
+      ]
+    }
+  ]
+}

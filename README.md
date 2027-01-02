@@ -87,3 +87,7 @@ npm run test:ui
 ```
 
 单元与 API 测试使用本地兼容服务，覆盖密钥脱敏、ZIP、权限、工作流、Hook、向量检索等。后两组需要已构建镜像。UI 测试还需要生产构建和 Chromium，默认路径 `/usr/bin/chromium`，可用 `CHROME` 指定。测试使用独立的临时数据目录。Node.js 部分版本会打印 TypeScript 类型擦除的实验性提示。
+
+## Atlas Lab 交付
+
+本分支 `atlas-lab-3.2.1` 同时带入了 Atlas 3.2.1 的最新代码包、Agent 资产、Atlas-Optimizer-2.1、测试用例与评测数据、运行说明和全部报告。入口见 [ATLAS-LAB.md](ATLAS-LAB.md) 与 [Git 交付清单](reports/git-delivery-2027-01-02.md)。

@@ -1,0 +1,3751 @@
+{
+  "snapshot": "20261218-r2",
+  "domains": [
+    {
+      "id": "Customer",
+      "title": "客户域",
+      "storage": "graph",
+      "concepts": [
+        "Customer",
+        "Subscriber",
+        "Employee",
+        "SubscriberIdentifier",
+        "SubscriberGroup",
+        "SubscriberGroupMembership",
+        "OrganizationPerspectiveView",
+        "DeviceEnrollment",
+        "PropertyHistory",
+        "StatusHistory"
+      ]
+    },
+    {
+      "id": "Account",
+      "title": "账户域",
+      "storage": "graph",
+      "concepts": [
+        "Account",
+        "PayRelation",
+        "AccountStatusHistory",
+        "AccountProperties",
+        "BillCycleChangeHistory",
+        "PaymentMethod",
+        "TaxProfile",
+        "BillingArrangement",
+        "CoBillingRelation"
+      ]
+    },
+    {
+      "id": "Offering",
+      "title": "Offering",
+      "storage": "graph",
+      "concepts": [
+        "Offering",
+        "OfferingVersion",
+        "OfferingPlan",
+        "MonthlyPricePlan",
+        "PricePlan",
+        "PriceComponent",
+        "TieredPricingRule",
+        "EligibilityRule",
+        "OfferingPropertyDefinition",
+        "OfferingPropertyValue",
+        "UsagePricePlan",
+        "FeeDiscountPlan",
+        "TariffDiscountPlan",
+        "GiftPricePlan"
+      ]
+    },
+    {
+      "id": "Billing",
+      "title": "账单域",
+      "storage": "graph",
+      "concepts": [
+        "BillCycleDefinition",
+        "BillRun",
+        "Bill",
+        "BillFeeDetail",
+        "ChargeItem",
+        "BillFeeTaxDetail",
+        "BillFeeDiscountDetail",
+        "StatementSummary",
+        "TaxBill",
+        "BillTaxSummary",
+        "BillDiscountSummary",
+        "TaxInvoice",
+        "InvoiceArrangement",
+        "ProrationRule"
+      ]
+    },
+    {
+      "id": "AccountReceivable",
+      "title": "应收域",
+      "storage": "graph",
+      "concepts": [
+        "ReceivableItem",
+        "OpenItem",
+        "Dispute",
+        "DisputeLineItem",
+        "ReceivableFeeDetail",
+        "WrittenOffArrearDetail",
+        "BusinessTransactionArrear",
+        "DebitAdjustmentArrear",
+        "DepositApplicationArrear",
+        "DisputeArrear",
+        "LateFeeArrear",
+        "AgingBucket"
+      ]
+    },
+    {
+      "id": "Balance",
+      "title": "Balance",
+      "storage": "graph",
+      "concepts": [
+        "BalanceBucket",
+        "BalanceSnapshot",
+        "MainMoneyLedger",
+        "BonusMoneyLedger",
+        "MainLedgerAdjustment",
+        "BonusLedgerAdjustment",
+        "MainLedgerTransfer",
+        "BonusLedgerTransfer",
+        "PaymentLimitAccumulator",
+        "Loan"
+      ]
+    },
+    {
+      "id": "Transaction",
+      "title": "交易",
+      "storage": "column",
+      "concepts": [
+        "WriteOff",
+        "Refund",
+        "FinancialTransaction",
+        "Payment",
+        "Transfer",
+        "RefundFulfillment",
+        "PaymentDetail",
+        "RefundDetail",
+        "Adjustment",
+        "AdjustmentDetail",
+        "TransferDetail",
+        "WriteOffDetail",
+        "DepositApplication",
+        "DepositPayment",
+        "DepositRelease",
+        "PaymentAllocation"
+      ]
+    },
+    {
+      "id": "Usage",
+      "title": "用量",
+      "storage": "column",
+      "concepts": [
+        "DailyUsageSummary",
+        "MonthlyRentalCharge",
+        "ResourceDeduction",
+        "OneTimeCharge",
+        "AmountDeduction",
+        "RebateInstance",
+        "RebateDetail"
+      ]
+    },
+    {
+      "id": "FreeResource",
+      "title": "免费资源",
+      "storage": "graph",
+      "concepts": [
+        "FreeResourceInstance",
+        "FreeResourceType",
+        "FreeResourceUsageRule",
+        "ResourcePaymentDetail",
+        "ResourceQuota",
+        "PlanGift",
+        "SharedPool",
+        "ResourceRelation",
+        "ResourceGift",
+        "MoneyGift",
+        "ResourceAdjustment",
+        "ResourceTransfer"
+      ]
+    },
+    {
+      "id": "Credit",
+      "title": "信用",
+      "storage": "graph",
+      "concepts": [
+        "CreditProfile",
+        "CreditLimitInstance",
+        "InitialCredit",
+        "TemporaryCredit",
+        "CreditAdjustment"
+      ]
+    },
+    {
+      "id": "Dunning",
+      "title": "催缴域",
+      "storage": "graph",
+      "concepts": [
+        "DunningInstance",
+        "DunningTarget",
+        "PendingDunningOrderView",
+        "DunningActionLog",
+        "DunningStep"
+      ]
+    },
+    {
+      "id": "Milestone",
+      "title": "里程碑与合同",
+      "storage": "graph",
+      "concepts": [
+        "Contract",
+        "Subscription",
+        "MilestoneNode",
+        "MilestoneAgreement",
+        "MilestoneDeliverable",
+        "CommitmentSchedule"
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "domain": "Billing",
+      "concept": "BillArrears",
+      "enabled": false,
+      "reason": "账单侧欠费口径待确认，不以未结应收代填"
+    }
+  ],
+  "entities": [
+    {
+      "name": "Customer",
+      "concept": "Customer",
+      "domain": "Customer",
+      "domainName": "客户域",
+      "original": true,
+      "sourceDomain": "D01",
+      "key": "customer_id",
+      "storage": "graph",
+      "sqlView": "g_customer"
+    },
+    {
+      "name": "Subscriber",
+      "concept": "Subscriber",
+      "domain": "Customer",
+      "domainName": "客户域",
+      "original": true,
+      "sourceDomain": "D06",
+      "key": "subscriber_id",
+      "storage": "graph",
+      "sqlView": "g_subscriber"
+    },
+    {
+      "name": "Employee",
+      "concept": "Employee",
+      "domain": "Customer",
+      "domainName": "客户域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_employee"
+    },
+    {
+      "name": "SubscriberIdentifier",
+      "concept": "SubscriberIdentifier",
+      "domain": "Customer",
+      "domainName": "客户域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_subscriber_identifier"
+    },
+    {
+      "name": "SubscriberGroup",
+      "concept": "SubscriberGroup",
+      "domain": "Customer",
+      "domainName": "客户域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_subscriber_group"
+    },
+    {
+      "name": "SubscriberGroupMembership",
+      "concept": "SubscriberGroupMembership",
+      "domain": "Customer",
+      "domainName": "客户域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_subscriber_group_membership"
+    },
+    {
+      "name": "OrganizationPerspectiveView",
+      "concept": "OrganizationPerspectiveView",
+      "domain": "Customer",
+      "domainName": "客户域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_organization_perspective_view"
+    },
+    {
+      "name": "DeviceEnrollment",
+      "concept": "DeviceEnrollment",
+      "domain": "Customer",
+      "domainName": "客户域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_device_enrollment"
+    },
+    {
+      "name": "PropertyHistory",
+      "concept": "PropertyHistory",
+      "domain": "Customer",
+      "domainName": "客户域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_property_history"
+    },
+    {
+      "name": "StatusHistory",
+      "concept": "StatusHistory",
+      "domain": "Customer",
+      "domainName": "客户域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_status_history"
+    },
+    {
+      "name": "BillingAccount",
+      "concept": "Account",
+      "domain": "Account",
+      "domainName": "账户域",
+      "original": true,
+      "sourceDomain": "D02",
+      "key": "billing_account_id",
+      "storage": "graph",
+      "sqlView": "g_billing_account"
+    },
+    {
+      "name": "PayRelation",
+      "concept": "PayRelation",
+      "domain": "Account",
+      "domainName": "账户域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_pay_relation"
+    },
+    {
+      "name": "AccountStatusHistory",
+      "concept": "AccountStatusHistory",
+      "domain": "Account",
+      "domainName": "账户域",
+      "original": true,
+      "sourceDomain": "D02",
+      "key": "account_status_history_id",
+      "storage": "graph",
+      "sqlView": "g_account_status_history"
+    },
+    {
+      "name": "AccountProperties",
+      "concept": "AccountProperties",
+      "domain": "Account",
+      "domainName": "账户域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_account_properties"
+    },
+    {
+      "name": "BillCycleChangeHistory",
+      "concept": "BillCycleChangeHistory",
+      "domain": "Account",
+      "domainName": "账户域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_bill_cycle_change_history"
+    },
+    {
+      "name": "PaymentMethod",
+      "concept": "PaymentMethod",
+      "domain": "Account",
+      "domainName": "账户域",
+      "original": true,
+      "sourceDomain": "D02",
+      "key": "payment_method_id",
+      "storage": "graph",
+      "sqlView": "g_payment_method"
+    },
+    {
+      "name": "TaxProfile",
+      "concept": "TaxProfile",
+      "domain": "Account",
+      "domainName": "账户域",
+      "original": true,
+      "sourceDomain": "D02",
+      "key": "tax_profile_id",
+      "storage": "graph",
+      "sqlView": "g_tax_profile"
+    },
+    {
+      "name": "BillingArrangement",
+      "concept": "BillingArrangement",
+      "domain": "Account",
+      "domainName": "账户域",
+      "original": true,
+      "sourceDomain": "D02",
+      "key": "billing_arrangement_id",
+      "storage": "graph",
+      "sqlView": "g_billing_arrangement"
+    },
+    {
+      "name": "CoBillingRelation",
+      "concept": "CoBillingRelation",
+      "domain": "Account",
+      "domainName": "账户域",
+      "original": true,
+      "sourceDomain": "D02",
+      "key": "co_billing_relation_id",
+      "storage": "graph",
+      "sqlView": "g_co_billing_relation"
+    },
+    {
+      "name": "ProductOffering",
+      "concept": "Offering",
+      "domain": "Offering",
+      "domainName": "Offering",
+      "original": true,
+      "sourceDomain": "D05",
+      "key": "product_offering_id",
+      "storage": "graph",
+      "sqlView": "g_product_offering"
+    },
+    {
+      "name": "OfferingVersion",
+      "concept": "OfferingVersion",
+      "domain": "Offering",
+      "domainName": "Offering",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_offering_version"
+    },
+    {
+      "name": "OfferingPlan",
+      "concept": "OfferingPlan",
+      "domain": "Offering",
+      "domainName": "Offering",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_offering_plan"
+    },
+    {
+      "name": "MonthlyPricePlan",
+      "concept": "MonthlyPricePlan",
+      "domain": "Offering",
+      "domainName": "Offering",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_monthly_price_plan"
+    },
+    {
+      "name": "RatePlan",
+      "concept": "PricePlan",
+      "domain": "Offering",
+      "domainName": "Offering",
+      "original": true,
+      "sourceDomain": "D05",
+      "key": "rate_plan_id",
+      "storage": "graph",
+      "sqlView": "g_rate_plan"
+    },
+    {
+      "name": "PriceComponent",
+      "concept": "PriceComponent",
+      "domain": "Offering",
+      "domainName": "Offering",
+      "original": true,
+      "sourceDomain": "D05",
+      "key": "price_component_id",
+      "storage": "graph",
+      "sqlView": "g_price_component"
+    },
+    {
+      "name": "TieredPricingRule",
+      "concept": "TieredPricingRule",
+      "domain": "Offering",
+      "domainName": "Offering",
+      "original": true,
+      "sourceDomain": "D05",
+      "key": "tiered_pricing_rule_id",
+      "storage": "graph",
+      "sqlView": "g_tiered_pricing_rule"
+    },
+    {
+      "name": "EligibilityRule",
+      "concept": "EligibilityRule",
+      "domain": "Offering",
+      "domainName": "Offering",
+      "original": true,
+      "sourceDomain": "D05",
+      "key": "eligibility_rule_id",
+      "storage": "graph",
+      "sqlView": "g_eligibility_rule"
+    },
+    {
+      "name": "OfferingPropertyDefinition",
+      "concept": "OfferingPropertyDefinition",
+      "domain": "Offering",
+      "domainName": "Offering",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_offering_property_definition"
+    },
+    {
+      "name": "OfferingPropertyValue",
+      "concept": "OfferingPropertyValue",
+      "domain": "Offering",
+      "domainName": "Offering",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_offering_property_value"
+    },
+    {
+      "name": "UsagePricePlan",
+      "concept": "UsagePricePlan",
+      "domain": "Offering",
+      "domainName": "Offering",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_usage_price_plan"
+    },
+    {
+      "name": "FeeDiscountPlan",
+      "concept": "FeeDiscountPlan",
+      "domain": "Offering",
+      "domainName": "Offering",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_fee_discount_plan"
+    },
+    {
+      "name": "TariffDiscountPlan",
+      "concept": "TariffDiscountPlan",
+      "domain": "Offering",
+      "domainName": "Offering",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_tariff_discount_plan"
+    },
+    {
+      "name": "GiftPricePlan",
+      "concept": "GiftPricePlan",
+      "domain": "Offering",
+      "domainName": "Offering",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_gift_price_plan"
+    },
+    {
+      "name": "BillCycle",
+      "concept": "BillCycleDefinition",
+      "domain": "Billing",
+      "domainName": "账单域",
+      "original": true,
+      "sourceDomain": "D03",
+      "key": "bill_cycle_id",
+      "storage": "graph",
+      "sqlView": "g_bill_cycle"
+    },
+    {
+      "name": "BillRun",
+      "concept": "BillRun",
+      "domain": "Billing",
+      "domainName": "账单域",
+      "original": true,
+      "sourceDomain": "D03",
+      "key": "bill_run_id",
+      "storage": "graph",
+      "sqlView": "g_bill_run"
+    },
+    {
+      "name": "Invoice",
+      "concept": "Bill",
+      "domain": "Billing",
+      "domainName": "账单域",
+      "original": true,
+      "sourceDomain": "D03",
+      "key": "invoice_id",
+      "storage": "graph",
+      "sqlView": "g_invoice"
+    },
+    {
+      "name": "InvoiceLine",
+      "concept": "BillFeeDetail",
+      "domain": "Billing",
+      "domainName": "账单域",
+      "original": true,
+      "sourceDomain": "D03",
+      "key": "invoice_line_id",
+      "storage": "graph",
+      "sqlView": "g_invoice_line"
+    },
+    {
+      "name": "ChargeItem",
+      "concept": "ChargeItem",
+      "domain": "Billing",
+      "domainName": "账单域",
+      "original": true,
+      "sourceDomain": "D03",
+      "key": "charge_item_id",
+      "storage": "graph",
+      "sqlView": "g_charge_item"
+    },
+    {
+      "name": "TaxLine",
+      "concept": "BillFeeTaxDetail",
+      "domain": "Billing",
+      "domainName": "账单域",
+      "original": true,
+      "sourceDomain": "D03",
+      "key": "tax_line_id",
+      "storage": "graph",
+      "sqlView": "g_tax_line"
+    },
+    {
+      "name": "DiscountAllocation",
+      "concept": "BillFeeDiscountDetail",
+      "domain": "Billing",
+      "domainName": "账单域",
+      "original": true,
+      "sourceDomain": "D03",
+      "key": "discount_allocation_id",
+      "storage": "graph",
+      "sqlView": "g_discount_allocation"
+    },
+    {
+      "name": "StatementSummary",
+      "concept": "StatementSummary",
+      "domain": "Billing",
+      "domainName": "账单域",
+      "original": true,
+      "sourceDomain": "D03",
+      "key": "statement_summary_id",
+      "storage": "graph",
+      "sqlView": "g_statement_summary"
+    },
+    {
+      "name": "TaxBill",
+      "concept": "TaxBill",
+      "domain": "Billing",
+      "domainName": "账单域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_tax_bill"
+    },
+    {
+      "name": "BillTaxSummary",
+      "concept": "BillTaxSummary",
+      "domain": "Billing",
+      "domainName": "账单域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_bill_tax_summary"
+    },
+    {
+      "name": "BillDiscountSummary",
+      "concept": "BillDiscountSummary",
+      "domain": "Billing",
+      "domainName": "账单域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_bill_discount_summary"
+    },
+    {
+      "name": "TaxInvoice",
+      "concept": "TaxInvoice",
+      "domain": "Billing",
+      "domainName": "账单域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_tax_invoice"
+    },
+    {
+      "name": "InvoiceArrangement",
+      "concept": "InvoiceArrangement",
+      "domain": "Billing",
+      "domainName": "账单域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_invoice_arrangement"
+    },
+    {
+      "name": "ProrationRule",
+      "concept": "ProrationRule",
+      "domain": "Billing",
+      "domainName": "账单域",
+      "original": true,
+      "sourceDomain": "D03",
+      "key": "proration_rule_id",
+      "storage": "graph",
+      "sqlView": "g_proration_rule"
+    },
+    {
+      "name": "ReceivableItem",
+      "concept": "ReceivableItem",
+      "domain": "AccountReceivable",
+      "domainName": "应收域",
+      "original": true,
+      "sourceDomain": "D04",
+      "key": "receivable_item_id",
+      "storage": "graph",
+      "sqlView": "g_receivable_item"
+    },
+    {
+      "name": "OpenItem",
+      "concept": "OpenItem",
+      "domain": "AccountReceivable",
+      "domainName": "应收域",
+      "original": true,
+      "sourceDomain": "D04",
+      "key": "open_item_id",
+      "storage": "graph",
+      "sqlView": "g_open_item"
+    },
+    {
+      "name": "DisputeCase",
+      "concept": "Dispute",
+      "domain": "AccountReceivable",
+      "domainName": "应收域",
+      "original": true,
+      "sourceDomain": "D12",
+      "key": "dispute_case_id",
+      "storage": "graph",
+      "sqlView": "g_dispute_case"
+    },
+    {
+      "name": "DisputeLineItem",
+      "concept": "DisputeLineItem",
+      "domain": "AccountReceivable",
+      "domainName": "应收域",
+      "original": true,
+      "sourceDomain": "D12",
+      "key": "dispute_line_item_id",
+      "storage": "graph",
+      "sqlView": "g_dispute_line_item"
+    },
+    {
+      "name": "ReceivableFeeDetail",
+      "concept": "ReceivableFeeDetail",
+      "domain": "AccountReceivable",
+      "domainName": "应收域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_receivable_fee_detail"
+    },
+    {
+      "name": "WrittenOffArrearDetail",
+      "concept": "WrittenOffArrearDetail",
+      "domain": "AccountReceivable",
+      "domainName": "应收域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_written_off_arrear_detail"
+    },
+    {
+      "name": "BusinessTransactionArrear",
+      "concept": "BusinessTransactionArrear",
+      "domain": "AccountReceivable",
+      "domainName": "应收域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_business_transaction_arrear"
+    },
+    {
+      "name": "DebitAdjustmentArrear",
+      "concept": "DebitAdjustmentArrear",
+      "domain": "AccountReceivable",
+      "domainName": "应收域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_debit_adjustment_arrear"
+    },
+    {
+      "name": "DepositApplicationArrear",
+      "concept": "DepositApplicationArrear",
+      "domain": "AccountReceivable",
+      "domainName": "应收域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_deposit_application_arrear"
+    },
+    {
+      "name": "DisputeArrear",
+      "concept": "DisputeArrear",
+      "domain": "AccountReceivable",
+      "domainName": "应收域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_dispute_arrear"
+    },
+    {
+      "name": "LateFeeArrear",
+      "concept": "LateFeeArrear",
+      "domain": "AccountReceivable",
+      "domainName": "应收域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_late_fee_arrear"
+    },
+    {
+      "name": "AgingBucket",
+      "concept": "AgingBucket",
+      "domain": "AccountReceivable",
+      "domainName": "应收域",
+      "original": true,
+      "sourceDomain": "D04",
+      "key": "aging_bucket_id",
+      "storage": "graph",
+      "sqlView": "g_aging_bucket"
+    },
+    {
+      "name": "BalanceBucket",
+      "concept": "BalanceBucket",
+      "domain": "Balance",
+      "domainName": "Balance",
+      "original": true,
+      "sourceDomain": "D08",
+      "key": "balance_bucket_id",
+      "storage": "graph",
+      "sqlView": "g_balance_bucket"
+    },
+    {
+      "name": "BalanceSnapshot",
+      "concept": "BalanceSnapshot",
+      "domain": "Balance",
+      "domainName": "Balance",
+      "original": true,
+      "sourceDomain": "D08",
+      "key": "balance_snapshot_id",
+      "storage": "graph",
+      "sqlView": "g_balance_snapshot"
+    },
+    {
+      "name": "MainMoneyLedger",
+      "concept": "MainMoneyLedger",
+      "domain": "Balance",
+      "domainName": "Balance",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_main_money_ledger"
+    },
+    {
+      "name": "BonusMoneyLedger",
+      "concept": "BonusMoneyLedger",
+      "domain": "Balance",
+      "domainName": "Balance",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_bonus_money_ledger"
+    },
+    {
+      "name": "MainLedgerAdjustment",
+      "concept": "MainLedgerAdjustment",
+      "domain": "Balance",
+      "domainName": "Balance",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_main_ledger_adjustment"
+    },
+    {
+      "name": "BonusLedgerAdjustment",
+      "concept": "BonusLedgerAdjustment",
+      "domain": "Balance",
+      "domainName": "Balance",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_bonus_ledger_adjustment"
+    },
+    {
+      "name": "MainLedgerTransfer",
+      "concept": "MainLedgerTransfer",
+      "domain": "Balance",
+      "domainName": "Balance",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_main_ledger_transfer"
+    },
+    {
+      "name": "BonusLedgerTransfer",
+      "concept": "BonusLedgerTransfer",
+      "domain": "Balance",
+      "domainName": "Balance",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_bonus_ledger_transfer"
+    },
+    {
+      "name": "PaymentLimitAccumulator",
+      "concept": "PaymentLimitAccumulator",
+      "domain": "Balance",
+      "domainName": "Balance",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_payment_limit_accumulator"
+    },
+    {
+      "name": "Loan",
+      "concept": "Loan",
+      "domain": "Balance",
+      "domainName": "Balance",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_loan"
+    },
+    {
+      "name": "WriteOffRecord",
+      "concept": "WriteOff",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": true,
+      "sourceDomain": "D04",
+      "key": "write_off_record_id",
+      "storage": "column",
+      "sqlView": "c_write_off_record"
+    },
+    {
+      "name": "RefundRecord",
+      "concept": "Refund",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": true,
+      "sourceDomain": "D04",
+      "key": "refund_record_id",
+      "storage": "column",
+      "sqlView": "c_refund_record"
+    },
+    {
+      "name": "FinancialTransaction",
+      "concept": "FinancialTransaction",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": true,
+      "sourceDomain": "D07",
+      "key": "financial_transaction_id",
+      "storage": "column",
+      "sqlView": "c_financial_transaction"
+    },
+    {
+      "name": "PaymentTransaction",
+      "concept": "Payment",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": true,
+      "sourceDomain": "D07",
+      "key": "payment_transaction_id",
+      "storage": "column",
+      "sqlView": "c_payment_transaction"
+    },
+    {
+      "name": "TransferRecord",
+      "concept": "Transfer",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": true,
+      "sourceDomain": "D08",
+      "key": "transfer_record_id",
+      "storage": "column",
+      "sqlView": "c_transfer_record"
+    },
+    {
+      "name": "RefundFulfillment",
+      "concept": "RefundFulfillment",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": true,
+      "sourceDomain": "D12",
+      "key": "refund_fulfillment_id",
+      "storage": "column",
+      "sqlView": "c_refund_fulfillment"
+    },
+    {
+      "name": "PaymentDetail",
+      "concept": "PaymentDetail",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": false,
+      "key": "id",
+      "storage": "column",
+      "sqlView": "c_payment_detail"
+    },
+    {
+      "name": "RefundDetail",
+      "concept": "RefundDetail",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": false,
+      "key": "id",
+      "storage": "column",
+      "sqlView": "c_refund_detail"
+    },
+    {
+      "name": "Adjustment",
+      "concept": "Adjustment",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": false,
+      "key": "id",
+      "storage": "column",
+      "sqlView": "c_adjustment"
+    },
+    {
+      "name": "AdjustmentDetail",
+      "concept": "AdjustmentDetail",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": false,
+      "key": "id",
+      "storage": "column",
+      "sqlView": "c_adjustment_detail"
+    },
+    {
+      "name": "TransferDetail",
+      "concept": "TransferDetail",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": false,
+      "key": "id",
+      "storage": "column",
+      "sqlView": "c_transfer_detail"
+    },
+    {
+      "name": "WriteOffDetail",
+      "concept": "WriteOffDetail",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": false,
+      "key": "id",
+      "storage": "column",
+      "sqlView": "c_write_off_detail"
+    },
+    {
+      "name": "DepositApplication",
+      "concept": "DepositApplication",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": false,
+      "key": "id",
+      "storage": "column",
+      "sqlView": "c_deposit_application"
+    },
+    {
+      "name": "DepositPayment",
+      "concept": "DepositPayment",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": false,
+      "key": "id",
+      "storage": "column",
+      "sqlView": "c_deposit_payment"
+    },
+    {
+      "name": "DepositRelease",
+      "concept": "DepositRelease",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": false,
+      "key": "id",
+      "storage": "column",
+      "sqlView": "c_deposit_release"
+    },
+    {
+      "name": "PaymentAllocation",
+      "concept": "PaymentAllocation",
+      "domain": "Transaction",
+      "domainName": "交易",
+      "original": true,
+      "sourceDomain": "D04",
+      "key": "payment_allocation_id",
+      "storage": "column",
+      "sqlView": "c_payment_allocation"
+    },
+    {
+      "name": "UsageSummary",
+      "concept": "DailyUsageSummary",
+      "domain": "Usage",
+      "domainName": "用量",
+      "original": true,
+      "sourceDomain": "D06",
+      "key": "usage_summary_id",
+      "storage": "column",
+      "sqlView": "c_usage_summary"
+    },
+    {
+      "name": "MonthlyRentalCharge",
+      "concept": "MonthlyRentalCharge",
+      "domain": "Usage",
+      "domainName": "用量",
+      "original": false,
+      "key": "id",
+      "storage": "column",
+      "sqlView": "c_monthly_rental_charge"
+    },
+    {
+      "name": "ResourceDeduction",
+      "concept": "ResourceDeduction",
+      "domain": "Usage",
+      "domainName": "用量",
+      "original": false,
+      "key": "id",
+      "storage": "column",
+      "sqlView": "c_resource_deduction"
+    },
+    {
+      "name": "OneTimeCharge",
+      "concept": "OneTimeCharge",
+      "domain": "Usage",
+      "domainName": "用量",
+      "original": false,
+      "key": "id",
+      "storage": "column",
+      "sqlView": "c_one_time_charge"
+    },
+    {
+      "name": "AmountDeduction",
+      "concept": "AmountDeduction",
+      "domain": "Usage",
+      "domainName": "用量",
+      "original": false,
+      "key": "id",
+      "storage": "column",
+      "sqlView": "c_amount_deduction"
+    },
+    {
+      "name": "RebateInstance",
+      "concept": "RebateInstance",
+      "domain": "Usage",
+      "domainName": "用量",
+      "original": false,
+      "key": "id",
+      "storage": "column",
+      "sqlView": "c_rebate_instance"
+    },
+    {
+      "name": "RebateDetail",
+      "concept": "RebateDetail",
+      "domain": "Usage",
+      "domainName": "用量",
+      "original": false,
+      "key": "id",
+      "storage": "column",
+      "sqlView": "c_rebate_detail"
+    },
+    {
+      "name": "FreeResourceInstance",
+      "concept": "FreeResourceInstance",
+      "domain": "FreeResource",
+      "domainName": "免费资源",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_free_resource_instance"
+    },
+    {
+      "name": "FreeResourceType",
+      "concept": "FreeResourceType",
+      "domain": "FreeResource",
+      "domainName": "免费资源",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_free_resource_type"
+    },
+    {
+      "name": "FreeResourceUsageRule",
+      "concept": "FreeResourceUsageRule",
+      "domain": "FreeResource",
+      "domainName": "免费资源",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_free_resource_usage_rule"
+    },
+    {
+      "name": "ResourcePaymentDetail",
+      "concept": "ResourcePaymentDetail",
+      "domain": "FreeResource",
+      "domainName": "免费资源",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_resource_payment_detail"
+    },
+    {
+      "name": "ResourceQuota",
+      "concept": "ResourceQuota",
+      "domain": "FreeResource",
+      "domainName": "免费资源",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_resource_quota"
+    },
+    {
+      "name": "PlanGift",
+      "concept": "PlanGift",
+      "domain": "FreeResource",
+      "domainName": "免费资源",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_plan_gift"
+    },
+    {
+      "name": "SharedPool",
+      "concept": "SharedPool",
+      "domain": "FreeResource",
+      "domainName": "免费资源",
+      "original": true,
+      "sourceDomain": "D08",
+      "key": "shared_pool_id",
+      "storage": "graph",
+      "sqlView": "g_shared_pool"
+    },
+    {
+      "name": "ResourceRelation",
+      "concept": "ResourceRelation",
+      "domain": "FreeResource",
+      "domainName": "免费资源",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_resource_relation"
+    },
+    {
+      "name": "ResourceGift",
+      "concept": "ResourceGift",
+      "domain": "FreeResource",
+      "domainName": "免费资源",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_resource_gift"
+    },
+    {
+      "name": "MoneyGift",
+      "concept": "MoneyGift",
+      "domain": "FreeResource",
+      "domainName": "免费资源",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_money_gift"
+    },
+    {
+      "name": "ResourceAdjustment",
+      "concept": "ResourceAdjustment",
+      "domain": "FreeResource",
+      "domainName": "免费资源",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_resource_adjustment"
+    },
+    {
+      "name": "ResourceTransfer",
+      "concept": "ResourceTransfer",
+      "domain": "FreeResource",
+      "domainName": "免费资源",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_resource_transfer"
+    },
+    {
+      "name": "CreditProfile",
+      "concept": "CreditProfile",
+      "domain": "Credit",
+      "domainName": "信用",
+      "original": true,
+      "sourceDomain": "D10",
+      "key": "credit_profile_id",
+      "storage": "graph",
+      "sqlView": "g_credit_profile"
+    },
+    {
+      "name": "CreditLimit",
+      "concept": "CreditLimitInstance",
+      "domain": "Credit",
+      "domainName": "信用",
+      "original": true,
+      "sourceDomain": "D10",
+      "key": "credit_limit_id",
+      "storage": "graph",
+      "sqlView": "g_credit_limit"
+    },
+    {
+      "name": "InitialCredit",
+      "concept": "InitialCredit",
+      "domain": "Credit",
+      "domainName": "信用",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_initial_credit"
+    },
+    {
+      "name": "TemporaryCredit",
+      "concept": "TemporaryCredit",
+      "domain": "Credit",
+      "domainName": "信用",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_temporary_credit"
+    },
+    {
+      "name": "CreditAdjustment",
+      "concept": "CreditAdjustment",
+      "domain": "Credit",
+      "domainName": "信用",
+      "original": true,
+      "sourceDomain": "D10",
+      "key": "credit_adjustment_id",
+      "storage": "graph",
+      "sqlView": "g_credit_adjustment"
+    },
+    {
+      "name": "DunningCase",
+      "concept": "DunningInstance",
+      "domain": "Dunning",
+      "domainName": "催缴域",
+      "original": true,
+      "sourceDomain": "D11",
+      "key": "dunning_case_id",
+      "storage": "graph",
+      "sqlView": "g_dunning_case"
+    },
+    {
+      "name": "DunningTarget",
+      "concept": "DunningTarget",
+      "domain": "Dunning",
+      "domainName": "催缴域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_dunning_target"
+    },
+    {
+      "name": "PendingDunningOrderView",
+      "concept": "PendingDunningOrderView",
+      "domain": "Dunning",
+      "domainName": "催缴域",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_pending_dunning_order_view"
+    },
+    {
+      "name": "DunningActionLog",
+      "concept": "DunningActionLog",
+      "domain": "Dunning",
+      "domainName": "催缴域",
+      "original": true,
+      "sourceDomain": "D11",
+      "key": "dunning_action_log_id",
+      "storage": "graph",
+      "sqlView": "g_dunning_action_log"
+    },
+    {
+      "name": "DunningStep",
+      "concept": "DunningStep",
+      "domain": "Dunning",
+      "domainName": "催缴域",
+      "original": true,
+      "sourceDomain": "D11",
+      "key": "dunning_step_id",
+      "storage": "graph",
+      "sqlView": "g_dunning_step"
+    },
+    {
+      "name": "Contract",
+      "concept": "Contract",
+      "domain": "Milestone",
+      "domainName": "里程碑与合同",
+      "original": true,
+      "sourceDomain": "D09",
+      "key": "contract_id",
+      "storage": "graph",
+      "sqlView": "g_contract"
+    },
+    {
+      "name": "Subscription",
+      "concept": "Subscription",
+      "domain": "Milestone",
+      "domainName": "里程碑与合同",
+      "original": true,
+      "sourceDomain": "D09",
+      "key": "subscription_id",
+      "storage": "graph",
+      "sqlView": "g_subscription"
+    },
+    {
+      "name": "Milestone",
+      "concept": "MilestoneNode",
+      "domain": "Milestone",
+      "domainName": "里程碑与合同",
+      "original": true,
+      "sourceDomain": "D09",
+      "key": "milestone_id",
+      "storage": "graph",
+      "sqlView": "g_milestone"
+    },
+    {
+      "name": "MilestoneAgreement",
+      "concept": "MilestoneAgreement",
+      "domain": "Milestone",
+      "domainName": "里程碑与合同",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_milestone_agreement"
+    },
+    {
+      "name": "MilestoneDeliverable",
+      "concept": "MilestoneDeliverable",
+      "domain": "Milestone",
+      "domainName": "里程碑与合同",
+      "original": false,
+      "key": "id",
+      "storage": "graph",
+      "sqlView": "g_milestone_deliverable"
+    },
+    {
+      "name": "CommitmentSchedule",
+      "concept": "CommitmentSchedule",
+      "domain": "Milestone",
+      "domainName": "里程碑与合同",
+      "original": true,
+      "sourceDomain": "D09",
+      "key": "commitment_schedule_id",
+      "storage": "graph",
+      "sqlView": "g_commitment_schedule"
+    }
+  ],
+  "relations": [
+    {
+      "source": "Customer",
+      "type": "OWNS_ACCOUNT",
+      "target": "BillingAccount",
+      "title": "拥有账户",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "USES_PAYMENT_METHOD",
+      "target": "PaymentMethod",
+      "title": "支付方式",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "BillingAccount",
+      "type": "HAS_TAX_PROFILE",
+      "target": "TaxProfile",
+      "title": "税务档案",
+      "cardinality": "1:1",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "BillingAccount",
+      "type": "HAS_BILL_CYCLE",
+      "target": "BillCycle",
+      "title": "所属账期",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "HAS_INVOICE",
+      "target": "Invoice",
+      "title": "产生账单",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 672
+    },
+    {
+      "source": "Invoice",
+      "type": "HAS_LINE",
+      "target": "InvoiceLine",
+      "title": "账单明细行",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 1008
+    },
+    {
+      "source": "InvoiceLine",
+      "type": "CONTAINS_CHARGE",
+      "target": "ChargeItem",
+      "title": "包含费用项",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 1008
+    },
+    {
+      "source": "Invoice",
+      "type": "HAS_TAX_LINE",
+      "target": "TaxLine",
+      "title": "税费行",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 1008
+    },
+    {
+      "source": "Invoice",
+      "type": "HAS_DISCOUNT_ALLOC",
+      "target": "DiscountAllocation",
+      "title": "折扣分摊",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Invoice",
+      "type": "GENERATES_RECEIVABLE",
+      "target": "ReceivableItem",
+      "title": "生成应收",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "ReceivableItem",
+      "type": "HAS_OPEN_ITEM",
+      "target": "OpenItem",
+      "title": "未清项",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "ReceivableItem",
+      "type": "IN_AGING_BUCKET",
+      "target": "AgingBucket",
+      "title": "账龄归属",
+      "cardinality": "N:1",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 59
+    },
+    {
+      "source": "ReceivableItem",
+      "type": "ALLOCATED_BY",
+      "target": "PaymentAllocation",
+      "title": "核销分摊",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "SQL",
+      "businessEdges": 132
+    },
+    {
+      "source": "ReceivableItem",
+      "type": "WRITTEN_OFF_BY",
+      "target": "WriteOffRecord",
+      "title": "呆账核销",
+      "cardinality": "0:1",
+      "original": true,
+      "engine": "SQL",
+      "businessEdges": 66
+    },
+    {
+      "source": "ProductOffering",
+      "type": "HAS_RATE_PLAN",
+      "target": "RatePlan",
+      "title": "资费计划",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "RatePlan",
+      "type": "HAS_PRICE_COMPONENT",
+      "target": "PriceComponent",
+      "title": "定价组件",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "PriceComponent",
+      "type": "HAS_TIER_RULE",
+      "target": "TieredPricingRule",
+      "title": "阶梯规则",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Subscriber",
+      "type": "SUBSCRIBED_TO",
+      "target": "ProductOffering",
+      "title": "订购套餐",
+      "cardinality": "N:M",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Subscriber",
+      "type": "AGGREGATES_USAGE",
+      "target": "UsageSummary",
+      "title": "用量汇总",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "SQL",
+      "businessEdges": 4032
+    },
+    {
+      "source": "BillingAccount",
+      "type": "PAYS_FOR_SUBSCRIBER",
+      "target": "Subscriber",
+      "title": "代付号码",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "EXECUTES_TXN",
+      "target": "FinancialTransaction",
+      "title": "资金交易",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "SQL",
+      "businessEdges": 1008
+    },
+    {
+      "source": "BillingAccount",
+      "type": "HOLDS_BUCKET",
+      "target": "BalanceBucket",
+      "title": "持有账本",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BalanceBucket",
+      "type": "IN_SHARED_POOL",
+      "target": "SharedPool",
+      "title": "共享池归属",
+      "cardinality": "N:M",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "BillingAccount",
+      "type": "GOVERNED_BY_CONTRACT",
+      "target": "Contract",
+      "title": "合同约束",
+      "cardinality": "N:M",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Contract",
+      "type": "HAS_SUBSCRIPTION",
+      "target": "Subscription",
+      "title": "合同订购",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Contract",
+      "type": "HAS_MILESTONE",
+      "target": "Milestone",
+      "title": "合同里程碑",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Customer",
+      "type": "HAS_CREDIT_PROFILE",
+      "target": "CreditProfile",
+      "title": "信用档案",
+      "cardinality": "1:1",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "CreditProfile",
+      "type": "HAS_CREDIT_LIMIT",
+      "target": "CreditLimit",
+      "title": "信用额度",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "ReceivableItem",
+      "type": "TRIGGERS_DUNNING",
+      "target": "DunningCase",
+      "title": "触发催缴",
+      "cardinality": "N:M",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 85
+    },
+    {
+      "source": "DunningCase",
+      "type": "HAS_DUNNING_STEP",
+      "target": "DunningStep",
+      "title": "催缴步骤",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 16
+    },
+    {
+      "source": "DisputeCase",
+      "type": "DISPUTES_INVOICE",
+      "target": "Invoice",
+      "title": "争议账单",
+      "cardinality": "N:M",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 251
+    },
+    {
+      "source": "DisputeCase",
+      "type": "DISPUTES_LINE",
+      "target": "DisputeLineItem",
+      "title": "争议明细",
+      "cardinality": "1:N",
+      "original": true,
+      "engine": "CYPHER",
+      "businessEdges": 251
+    },
+    {
+      "source": "Subscriber",
+      "type": "TO_SUBSCRIBER_IDENTIFIER",
+      "target": "SubscriberIdentifier",
+      "title": "Subscriber 关联 SubscriberIdentifier",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Customer",
+      "type": "TO_SUBSCRIBER_GROUP",
+      "target": "SubscriberGroup",
+      "title": "Customer 关联 SubscriberGroup",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "SubscriberGroup",
+      "type": "TO_SUBSCRIBER_GROUP_MEMBERSHIP",
+      "target": "SubscriberGroupMembership",
+      "title": "SubscriberGroup 关联 SubscriberGroupMembership",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Subscriber",
+      "type": "TO_DEVICE_ENROLLMENT",
+      "target": "DeviceEnrollment",
+      "title": "Subscriber 关联 DeviceEnrollment",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "TO_PAY_RELATION",
+      "target": "PayRelation",
+      "title": "BillingAccount 关联 PayRelation",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "TO_ACCOUNT_PROPERTIES",
+      "target": "AccountProperties",
+      "title": "BillingAccount 关联 AccountProperties",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "BillingAccount",
+      "type": "TO_BILL_CYCLE_CHANGE_HISTORY",
+      "target": "BillCycleChangeHistory",
+      "title": "BillingAccount 关联 BillCycleChangeHistory",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 9
+    },
+    {
+      "source": "ProductOffering",
+      "type": "TO_OFFERING_VERSION",
+      "target": "OfferingVersion",
+      "title": "ProductOffering 关联 OfferingVersion",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 468
+    },
+    {
+      "source": "OfferingVersion",
+      "type": "TO_OFFERING_PLAN",
+      "target": "OfferingPlan",
+      "title": "OfferingVersion 关联 OfferingPlan",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 402
+    },
+    {
+      "source": "ProductOffering",
+      "type": "TO_OFFERING_PROPERTY_DEFINITION",
+      "target": "OfferingPropertyDefinition",
+      "title": "ProductOffering 关联 OfferingPropertyDefinition",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "OfferingPropertyDefinition",
+      "type": "TO_OFFERING_PROPERTY_VALUE",
+      "target": "OfferingPropertyValue",
+      "title": "OfferingPropertyDefinition 关联 OfferingPropertyValue",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "OfferingPlan",
+      "type": "TO_MONTHLY_PRICE_PLAN",
+      "target": "MonthlyPricePlan",
+      "title": "OfferingPlan 关联 MonthlyPricePlan",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "OfferingPlan",
+      "type": "TO_USAGE_PRICE_PLAN",
+      "target": "UsagePricePlan",
+      "title": "OfferingPlan 关联 UsagePricePlan",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "OfferingPlan",
+      "type": "TO_FEE_DISCOUNT_PLAN",
+      "target": "FeeDiscountPlan",
+      "title": "OfferingPlan 关联 FeeDiscountPlan",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "OfferingPlan",
+      "type": "TO_TARIFF_DISCOUNT_PLAN",
+      "target": "TariffDiscountPlan",
+      "title": "OfferingPlan 关联 TariffDiscountPlan",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "OfferingPlan",
+      "type": "TO_GIFT_PRICE_PLAN",
+      "target": "GiftPricePlan",
+      "title": "OfferingPlan 关联 GiftPricePlan",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Invoice",
+      "type": "TO_BILL_TAX_SUMMARY",
+      "target": "BillTaxSummary",
+      "title": "Invoice 关联 BillTaxSummary",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Invoice",
+      "type": "TO_BILL_DISCOUNT_SUMMARY",
+      "target": "BillDiscountSummary",
+      "title": "Invoice 关联 BillDiscountSummary",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Invoice",
+      "type": "TO_TAX_INVOICE",
+      "target": "TaxInvoice",
+      "title": "Invoice 关联 TaxInvoice",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 27
+    },
+    {
+      "source": "TaxInvoice",
+      "type": "TO_INVOICE_ARRANGEMENT",
+      "target": "InvoiceArrangement",
+      "title": "TaxInvoice 关联 InvoiceArrangement",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 27
+    },
+    {
+      "source": "ReceivableItem",
+      "type": "TO_RECEIVABLE_FEE_DETAIL",
+      "target": "ReceivableFeeDetail",
+      "title": "ReceivableItem 关联 ReceivableFeeDetail",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "ReceivableItem",
+      "type": "TO_WRITTEN_OFF_ARREAR_DETAIL",
+      "target": "WrittenOffArrearDetail",
+      "title": "ReceivableItem 关联 WrittenOffArrearDetail",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "ReceivableItem",
+      "type": "TO_BUSINESS_TRANSACTION_ARREAR",
+      "target": "BusinessTransactionArrear",
+      "title": "ReceivableItem 关联 BusinessTransactionArrear",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    },
+    {
+      "source": "ReceivableItem",
+      "type": "TO_DEBIT_ADJUSTMENT_ARREAR",
+      "target": "DebitAdjustmentArrear",
+      "title": "ReceivableItem 关联 DebitAdjustmentArrear",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    },
+    {
+      "source": "ReceivableItem",
+      "type": "TO_DEPOSIT_APPLICATION_ARREAR",
+      "target": "DepositApplicationArrear",
+      "title": "ReceivableItem 关联 DepositApplicationArrear",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 11
+    },
+    {
+      "source": "DisputeCase",
+      "type": "TO_DISPUTE_ARREAR",
+      "target": "DisputeArrear",
+      "title": "DisputeCase 关联 DisputeArrear",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 14
+    },
+    {
+      "source": "ReceivableItem",
+      "type": "TO_LATE_FEE_ARREAR",
+      "target": "LateFeeArrear",
+      "title": "ReceivableItem 关联 LateFeeArrear",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    },
+    {
+      "source": "BalanceBucket",
+      "type": "TO_MAIN_MONEY_LEDGER",
+      "target": "MainMoneyLedger",
+      "title": "BalanceBucket 关联 MainMoneyLedger",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BalanceBucket",
+      "type": "TO_BONUS_MONEY_LEDGER",
+      "target": "BonusMoneyLedger",
+      "title": "BalanceBucket 关联 BonusMoneyLedger",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "MainMoneyLedger",
+      "type": "TO_MAIN_LEDGER_ADJUSTMENT",
+      "target": "MainLedgerAdjustment",
+      "title": "MainMoneyLedger 关联 MainLedgerAdjustment",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 33
+    },
+    {
+      "source": "BonusMoneyLedger",
+      "type": "TO_BONUS_LEDGER_ADJUSTMENT",
+      "target": "BonusLedgerAdjustment",
+      "title": "BonusMoneyLedger 关联 BonusLedgerAdjustment",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 33
+    },
+    {
+      "source": "MainMoneyLedger",
+      "type": "TO_MAIN_LEDGER_TRANSFER",
+      "target": "MainLedgerTransfer",
+      "title": "MainMoneyLedger 关联 MainLedgerTransfer",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 33
+    },
+    {
+      "source": "BonusMoneyLedger",
+      "type": "TO_BONUS_LEDGER_TRANSFER",
+      "target": "BonusLedgerTransfer",
+      "title": "BonusMoneyLedger 关联 BonusLedgerTransfer",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 33
+    },
+    {
+      "source": "BalanceBucket",
+      "type": "TO_PAYMENT_LIMIT_ACCUMULATOR",
+      "target": "PaymentLimitAccumulator",
+      "title": "BalanceBucket 关联 PaymentLimitAccumulator",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "BalanceBucket",
+      "type": "TO_LOAN",
+      "target": "Loan",
+      "title": "BalanceBucket 关联 Loan",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 11
+    },
+    {
+      "source": "PaymentTransaction",
+      "type": "TO_PAYMENT_DETAIL",
+      "target": "PaymentDetail",
+      "title": "PaymentTransaction 关联 PaymentDetail",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 1008
+    },
+    {
+      "source": "RefundRecord",
+      "type": "TO_REFUND_DETAIL",
+      "target": "RefundDetail",
+      "title": "RefundRecord 关联 RefundDetail",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 85
+    },
+    {
+      "source": "FinancialTransaction",
+      "type": "TO_ADJUSTMENT",
+      "target": "Adjustment",
+      "title": "FinancialTransaction 关联 Adjustment",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 66
+    },
+    {
+      "source": "Adjustment",
+      "type": "TO_ADJUSTMENT_DETAIL",
+      "target": "AdjustmentDetail",
+      "title": "Adjustment 关联 AdjustmentDetail",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 336
+    },
+    {
+      "source": "TransferRecord",
+      "type": "TO_TRANSFER_DETAIL",
+      "target": "TransferDetail",
+      "title": "TransferRecord 关联 TransferDetail",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 336
+    },
+    {
+      "source": "WriteOffRecord",
+      "type": "TO_WRITE_OFF_DETAIL",
+      "target": "WriteOffDetail",
+      "title": "WriteOffRecord 关联 WriteOffDetail",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "TO_DEPOSIT_APPLICATION",
+      "target": "DepositApplication",
+      "title": "BillingAccount 关联 DepositApplication",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 22
+    },
+    {
+      "source": "DepositApplication",
+      "type": "TO_DEPOSIT_PAYMENT",
+      "target": "DepositPayment",
+      "title": "DepositApplication 关联 DepositPayment",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 11
+    },
+    {
+      "source": "DepositApplication",
+      "type": "TO_DEPOSIT_RELEASE",
+      "target": "DepositRelease",
+      "title": "DepositApplication 关联 DepositRelease",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 11
+    },
+    {
+      "source": "Subscriber",
+      "type": "TO_MONTHLY_RENTAL_CHARGE",
+      "target": "MonthlyRentalCharge",
+      "title": "Subscriber 关联 MonthlyRentalCharge",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 336
+    },
+    {
+      "source": "Subscriber",
+      "type": "TO_ONE_TIME_CHARGE",
+      "target": "OneTimeCharge",
+      "title": "Subscriber 关联 OneTimeCharge",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 0
+    },
+    {
+      "source": "Subscriber",
+      "type": "TO_AMOUNT_DEDUCTION",
+      "target": "AmountDeduction",
+      "title": "Subscriber 关联 AmountDeduction",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 66
+    },
+    {
+      "source": "Subscriber",
+      "type": "TO_RESOURCE_DEDUCTION",
+      "target": "ResourceDeduction",
+      "title": "Subscriber 关联 ResourceDeduction",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 336
+    },
+    {
+      "source": "Subscriber",
+      "type": "TO_REBATE_INSTANCE",
+      "target": "RebateInstance",
+      "title": "Subscriber 关联 RebateInstance",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 66
+    },
+    {
+      "source": "RebateInstance",
+      "type": "TO_REBATE_DETAIL",
+      "target": "RebateDetail",
+      "title": "RebateInstance 关联 RebateDetail",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 66
+    },
+    {
+      "source": "FreeResourceInstance",
+      "type": "TO_FREE_RESOURCE_TYPE",
+      "target": "FreeResourceType",
+      "title": "FreeResourceInstance 关联 FreeResourceType",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "FreeResourceInstance",
+      "type": "TO_FREE_RESOURCE_USAGE_RULE",
+      "target": "FreeResourceUsageRule",
+      "title": "FreeResourceInstance 关联 FreeResourceUsageRule",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "FreeResourceInstance",
+      "type": "TO_RESOURCE_PAYMENT_DETAIL",
+      "target": "ResourcePaymentDetail",
+      "title": "FreeResourceInstance 关联 ResourcePaymentDetail",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "FreeResourceInstance",
+      "type": "TO_RESOURCE_QUOTA",
+      "target": "ResourceQuota",
+      "title": "FreeResourceInstance 关联 ResourceQuota",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "FreeResourceInstance",
+      "type": "TO_RESOURCE_RELATION",
+      "target": "ResourceRelation",
+      "title": "FreeResourceInstance 关联 ResourceRelation",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "FreeResourceInstance",
+      "type": "TO_RESOURCE_GIFT",
+      "target": "ResourceGift",
+      "title": "FreeResourceInstance 关联 ResourceGift",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "FreeResourceInstance",
+      "type": "TO_MONEY_GIFT",
+      "target": "MoneyGift",
+      "title": "FreeResourceInstance 关联 MoneyGift",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 22
+    },
+    {
+      "source": "FreeResourceInstance",
+      "type": "TO_RESOURCE_ADJUSTMENT",
+      "target": "ResourceAdjustment",
+      "title": "FreeResourceInstance 关联 ResourceAdjustment",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    },
+    {
+      "source": "FreeResourceInstance",
+      "type": "TO_RESOURCE_TRANSFER",
+      "target": "ResourceTransfer",
+      "title": "FreeResourceInstance 关联 ResourceTransfer",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    },
+    {
+      "source": "FreeResourceInstance",
+      "type": "TO_PLAN_GIFT",
+      "target": "PlanGift",
+      "title": "FreeResourceInstance 关联 PlanGift",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "CreditLimit",
+      "type": "TO_INITIAL_CREDIT",
+      "target": "InitialCredit",
+      "title": "CreditLimit 关联 InitialCredit",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "CreditLimit",
+      "type": "TO_TEMPORARY_CREDIT",
+      "target": "TemporaryCredit",
+      "title": "CreditLimit 关联 TemporaryCredit",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "DunningCase",
+      "type": "TO_DUNNING_TARGET",
+      "target": "DunningTarget",
+      "title": "DunningCase 关联 DunningTarget",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 85
+    },
+    {
+      "source": "DunningCase",
+      "type": "TO_PENDING_DUNNING_ORDER_VIEW",
+      "target": "PendingDunningOrderView",
+      "title": "DunningCase 关联 PendingDunningOrderView",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 10
+    },
+    {
+      "source": "Contract",
+      "type": "TO_MILESTONE_AGREEMENT",
+      "target": "MilestoneAgreement",
+      "title": "Contract 关联 MilestoneAgreement",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Milestone",
+      "type": "TO_MILESTONE_DELIVERABLE",
+      "target": "MilestoneDeliverable",
+      "title": "Milestone 关联 MilestoneDeliverable",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "PARENT_BILLING_ACCOUNT",
+      "target": "BillingAccount",
+      "title": "上级账户",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    },
+    {
+      "source": "SubscriberGroup",
+      "type": "PARENT_GROUP",
+      "target": "SubscriberGroup",
+      "title": "上级群",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    },
+    {
+      "source": "OrganizationPerspectiveView",
+      "type": "PARENT_OPV",
+      "target": "OrganizationPerspectiveView",
+      "title": "上级组织视图",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    },
+    {
+      "source": "SubscriberGroupMembership",
+      "type": "INCLUDES_SUBSCRIBER",
+      "target": "Subscriber",
+      "title": "群成员",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "OrganizationPerspectiveView",
+      "type": "VIEW_SUBSCRIBER",
+      "target": "Subscriber",
+      "title": "组织视图成员",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Subscriber",
+      "type": "PAYMENT_LINK",
+      "target": "PayRelation",
+      "title": "代付关系",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "PayRelation",
+      "type": "SETTLEMENT_ACCOUNT",
+      "target": "BillingAccount",
+      "title": "实际付费户",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "ProductOffering",
+      "type": "DEPENDS_ON_OFFER",
+      "target": "ProductOffering",
+      "title": "依附",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "ProductOffering",
+      "type": "EXCLUDES_OFFER",
+      "target": "ProductOffering",
+      "title": "互斥",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 132
+    },
+    {
+      "source": "ProductOffering",
+      "type": "REPLACES_OFFER",
+      "target": "ProductOffering",
+      "title": "替换",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Subscriber",
+      "type": "USES_FREE_RESOURCE",
+      "target": "FreeResourceInstance",
+      "title": "免费资源归属",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_RESOURCE",
+      "target": "FreeResourceInstance",
+      "title": "账户资源",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_ADJUSTMENT",
+      "target": "Adjustment",
+      "title": "账户交易调整",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_TRANSFER",
+      "target": "TransferRecord",
+      "title": "转账",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_WRITEOFF",
+      "target": "WriteOffRecord",
+      "title": "核销",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 336
+    },
+    {
+      "source": "MilestoneAgreement",
+      "type": "AGREEMENT_NODE",
+      "target": "Milestone",
+      "title": "计费节点",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "DunningTarget",
+      "type": "DUNNING_AR",
+      "target": "ReceivableItem",
+      "title": "催缴应收",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 85
+    },
+    {
+      "source": "TaxInvoice",
+      "type": "INVOICED_BILL",
+      "target": "Invoice",
+      "title": "开票对应账单",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 27
+    },
+    {
+      "source": "Customer",
+      "type": "MANAGES_VIEW",
+      "target": "OrganizationPerspectiveView",
+      "title": "管理客户负责的视图",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Customer",
+      "type": "CUSTOMER_SIGNED",
+      "target": "Contract",
+      "title": "签约合同",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Customer",
+      "type": "CUSTOMER_SUBMITTED",
+      "target": "DisputeCase",
+      "title": "发起争议",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 251
+    },
+    {
+      "source": "Customer",
+      "type": "CUSTOMER_SUBSCRIBER",
+      "target": "Subscriber",
+      "title": "实名用户",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Customer",
+      "type": "CUSTOMER_DUNNING",
+      "target": "DunningCase",
+      "title": "客户催收",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 85
+    },
+    {
+      "source": "Employee",
+      "type": "STAFF_SUBSCRIBER",
+      "target": "Subscriber",
+      "title": "使用号码",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Employee",
+      "type": "STAFF_ACCOUNT",
+      "target": "BillingAccount",
+      "title": "结算账户",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Employee",
+      "type": "STAFF_OPENED",
+      "target": "DisputeCase",
+      "title": "经办争议",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 251
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ARRANGED_BY",
+      "target": "BillingArrangement",
+      "title": "账务安排",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_CHANGED",
+      "target": "AccountStatusHistory",
+      "title": "变更历史",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "BillingAccount",
+      "type": "JOINT_BILL",
+      "target": "CoBillingRelation",
+      "title": "合账规则",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_RUN",
+      "target": "BillRun",
+      "title": "出账批次",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_SUMMARY",
+      "target": "StatementSummary",
+      "title": "月结汇总",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_AR",
+      "target": "ReceivableItem",
+      "title": "应收明细",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_PAYMENT",
+      "target": "PaymentTransaction",
+      "title": "支付记录",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 1008
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_REFUND",
+      "target": "RefundRecord",
+      "title": "退款记录",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 421
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_USAGE",
+      "target": "UsageSummary",
+      "title": "用量汇总",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 4032
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_DISPUTE",
+      "target": "DisputeCase",
+      "title": "争议工单",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 251
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_LIMIT",
+      "target": "CreditLimit",
+      "title": "信用额度",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_COLLECTION",
+      "target": "DunningCase",
+      "title": "催缴工单",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 85
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_BALANCE",
+      "target": "BalanceSnapshot",
+      "title": "余额快照",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_SUBSCRIPTION",
+      "target": "Subscription",
+      "title": "服务订购",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_TAX",
+      "target": "TaxLine",
+      "title": "税费明细",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 198
+    },
+    {
+      "source": "BillingAccount",
+      "type": "ACCOUNT_MILESTONE",
+      "target": "Milestone",
+      "title": "合同节点",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingArrangement",
+      "type": "ARRANGEMENT_CYCLE",
+      "target": "BillCycle",
+      "title": "账务周期",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "CoBillingRelation",
+      "type": "PRIMARY_PAYER",
+      "target": "BillingAccount",
+      "title": "主付费账户",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    },
+    {
+      "source": "CoBillingRelation",
+      "type": "SHARED_PAYER",
+      "target": "BillingAccount",
+      "title": "分摊账户",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    },
+    {
+      "source": "BillCycle",
+      "type": "CYCLE_RUN",
+      "target": "BillRun",
+      "title": "周期批次",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillCycle",
+      "type": "CYCLE_INVOICE",
+      "target": "Invoice",
+      "title": "周期账单",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "BillRun",
+      "type": "ISSUES_INVOICE",
+      "target": "Invoice",
+      "title": "生成账单",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillRun",
+      "type": "RUN_SUMMARY",
+      "target": "StatementSummary",
+      "title": "出账汇总",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Invoice",
+      "type": "IN_CYCLE",
+      "target": "BillCycle",
+      "title": "所属账期",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Invoice",
+      "type": "INVOICE_SUMMARY",
+      "target": "StatementSummary",
+      "title": "对账摘要",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Invoice",
+      "type": "HAS_TAX_BILL",
+      "target": "TaxBill",
+      "title": "税类账项",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Invoice",
+      "type": "INVOICE_ALLOCATION",
+      "target": "PaymentAllocation",
+      "title": "账单核销",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 132
+    },
+    {
+      "source": "Invoice",
+      "type": "INVOICE_CONTRACT",
+      "target": "Contract",
+      "title": "合同快照",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "InvoiceLine",
+      "type": "LINE_SUBSCRIBER",
+      "target": "Subscriber",
+      "title": "号码归属",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 198
+    },
+    {
+      "source": "InvoiceLine",
+      "type": "LINE_TAX",
+      "target": "TaxLine",
+      "title": "行税额",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 1008
+    },
+    {
+      "source": "InvoiceLine",
+      "type": "LINE_DISCOUNT",
+      "target": "DiscountAllocation",
+      "title": "行优惠",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "InvoiceLine",
+      "type": "LINE_PRORATION",
+      "target": "ProrationRule",
+      "title": "按天折算",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "InvoiceLine",
+      "type": "LINE_USAGE",
+      "target": "UsageSummary",
+      "title": "用量凭据",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 792
+    },
+    {
+      "source": "InvoiceLine",
+      "type": "LINE_OFFER",
+      "target": "ProductOffering",
+      "title": "销售品",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 198
+    },
+    {
+      "source": "ChargeItem",
+      "type": "CHARGE_COMPONENT",
+      "target": "PriceComponent",
+      "title": "定价来源",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "ChargeItem",
+      "type": "CHARGE_DISCOUNT",
+      "target": "DiscountAllocation",
+      "title": "费用优惠",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "ChargeItem",
+      "type": "CHARGE_SUBSCRIPTION",
+      "target": "Subscription",
+      "title": "订购来源",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 198
+    },
+    {
+      "source": "TaxBill",
+      "type": "TAX_BILL_DETAIL",
+      "target": "TaxLine",
+      "title": "税单明细",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 1008
+    },
+    {
+      "source": "ReceivableItem",
+      "type": "AR_REFUND",
+      "target": "RefundRecord",
+      "title": "退还溢收",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 16
+    },
+    {
+      "source": "OpenItem",
+      "type": "OPEN_AGING",
+      "target": "AgingBucket",
+      "title": "账龄段",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 59
+    },
+    {
+      "source": "OpenItem",
+      "type": "OPEN_ALLOCATION",
+      "target": "PaymentAllocation",
+      "title": "未清项核销",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 132
+    },
+    {
+      "source": "OpenItem",
+      "type": "OPEN_DUNNING",
+      "target": "DunningCase",
+      "title": "催收跟进",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 16
+    },
+    {
+      "source": "PaymentAllocation",
+      "type": "FROM_PAYMENT",
+      "target": "PaymentTransaction",
+      "title": "支付来源",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 132
+    },
+    {
+      "source": "PaymentAllocation",
+      "type": "ALLOCATION_REVERSED",
+      "target": "RefundRecord",
+      "title": "核销冲回",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 16
+    },
+    {
+      "source": "RefundRecord",
+      "type": "REFUNDS_PAYMENT",
+      "target": "PaymentTransaction",
+      "title": "原始支付",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 85
+    },
+    {
+      "source": "RefundRecord",
+      "type": "REFUND_PAID",
+      "target": "RefundFulfillment",
+      "title": "退款履约",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 85
+    },
+    {
+      "source": "RefundRecord",
+      "type": "REFUND_TXN",
+      "target": "FinancialTransaction",
+      "title": "退款流水",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 16
+    },
+    {
+      "source": "ProductOffering",
+      "type": "HAS_ELIGIBILITY",
+      "target": "EligibilityRule",
+      "title": "准入条件",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "RatePlan",
+      "type": "PLAN_PRORATION",
+      "target": "ProrationRule",
+      "title": "资费折算",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Subscriber",
+      "type": "SUBSCRIPTION_LINK",
+      "target": "Subscription",
+      "title": "订购履历",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Subscriber",
+      "type": "SUBSCRIBER_CONTRACT",
+      "target": "Contract",
+      "title": "在网合同",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Subscriber",
+      "type": "SUBSCRIBER_BUCKET",
+      "target": "BalanceBucket",
+      "title": "资源余额",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Subscriber",
+      "type": "SUBSCRIBER_CHARGE",
+      "target": "ChargeItem",
+      "title": "号码费用",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 1008
+    },
+    {
+      "source": "FinancialTransaction",
+      "type": "PAYMENT_EVENT",
+      "target": "PaymentTransaction",
+      "title": "支付事件",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 1008
+    },
+    {
+      "source": "PaymentTransaction",
+      "type": "PAYMENT_CHANNEL",
+      "target": "PaymentMethod",
+      "title": "支付渠道",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 198
+    },
+    {
+      "source": "BalanceBucket",
+      "type": "BUCKET_SNAPSHOT",
+      "target": "BalanceSnapshot",
+      "title": "余额快照",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BalanceBucket",
+      "type": "OUT_TRANSFER",
+      "target": "TransferRecord",
+      "title": "转出记录",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 66
+    },
+    {
+      "source": "TransferRecord",
+      "type": "TRANSFER_TARGET",
+      "target": "BalanceBucket",
+      "title": "转入余额",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 0
+    },
+    {
+      "source": "SharedPool",
+      "type": "POOL_CONTRACT",
+      "target": "Contract",
+      "title": "共享合同",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Contract",
+      "type": "CONTRACT_COMMITMENT",
+      "target": "CommitmentSchedule",
+      "title": "承诺进度",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Subscription",
+      "type": "SUBSCRIBED_OFFER",
+      "target": "ProductOffering",
+      "title": "订购产品",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Subscription",
+      "type": "SUBSCRIBED_PLAN",
+      "target": "RatePlan",
+      "title": "订购资费",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "CommitmentSchedule",
+      "type": "SCHEDULE_STEP",
+      "target": "Milestone",
+      "title": "承诺节点",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Milestone",
+      "type": "MILESTONE_INVOICE",
+      "target": "Invoice",
+      "title": "里程碑结算",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "CreditProfile",
+      "type": "CREDIT_REVISED",
+      "target": "CreditAdjustment",
+      "title": "授信调整",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 33
+    },
+    {
+      "source": "CreditLimit",
+      "type": "LIMIT_ADJUSTMENT",
+      "target": "CreditAdjustment",
+      "title": "额度调整",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 33
+    },
+    {
+      "source": "DunningStep",
+      "type": "TAKES_ACTION",
+      "target": "DunningActionLog",
+      "title": "执行动作",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 6
+    },
+    {
+      "source": "DisputeCase",
+      "type": "DISPUTE_REFUND",
+      "target": "RefundFulfillment",
+      "title": "退费跟踪",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 0
+    },
+    {
+      "source": "DisputeLineItem",
+      "type": "CONTESTED_LINE",
+      "target": "InvoiceLine",
+      "title": "争议账项",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 50
+    },
+    {
+      "source": "DisputeLineItem",
+      "type": "CONTESTED_CHARGE",
+      "target": "ChargeItem",
+      "title": "争议费用",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 50
+    },
+    {
+      "source": "DisputeLineItem",
+      "type": "CONTESTED_USAGE",
+      "target": "UsageSummary",
+      "title": "争议用量",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 50
+    },
+    {
+      "source": "Customer",
+      "type": "CUSTOMER_PROPERTYHISTORY",
+      "target": "PropertyHistory",
+      "title": "属性历史",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Customer",
+      "type": "CUSTOMER_STATUSHISTORY",
+      "target": "StatusHistory",
+      "title": "状态历史",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Subscriber",
+      "type": "SUBSCRIBER_PROPERTYHISTORY",
+      "target": "PropertyHistory",
+      "title": "属性历史",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Subscriber",
+      "type": "SUBSCRIBER_STATUSHISTORY",
+      "target": "StatusHistory",
+      "title": "状态历史",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "SubscriberIdentifier",
+      "type": "SUBSCRIBERIDENTIFIER_PROPERTYHISTORY",
+      "target": "PropertyHistory",
+      "title": "属性历史",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "SubscriberIdentifier",
+      "type": "SUBSCRIBERIDENTIFIER_STATUSHISTORY",
+      "target": "StatusHistory",
+      "title": "状态历史",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "SubscriberGroup",
+      "type": "SUBSCRIBERGROUP_PROPERTYHISTORY",
+      "target": "PropertyHistory",
+      "title": "属性历史",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "SubscriberGroup",
+      "type": "SUBSCRIBERGROUP_STATUSHISTORY",
+      "target": "StatusHistory",
+      "title": "状态历史",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "SubscriberGroupMembership",
+      "type": "SUBSCRIBERGROUPMEMBERSHIP_PROPERTYHISTORY",
+      "target": "PropertyHistory",
+      "title": "属性历史",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "SubscriberGroupMembership",
+      "type": "SUBSCRIBERGROUPMEMBERSHIP_STATUSHISTORY",
+      "target": "StatusHistory",
+      "title": "状态历史",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "OrganizationPerspectiveView",
+      "type": "ORGANIZATIONPERSPECTIVEVIEW_PROPERTYHISTORY",
+      "target": "PropertyHistory",
+      "title": "属性历史",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "OrganizationPerspectiveView",
+      "type": "ORGANIZATIONPERSPECTIVEVIEW_STATUSHISTORY",
+      "target": "StatusHistory",
+      "title": "状态历史",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "OfferingVersion",
+      "type": "PREVIOUS_VERSION",
+      "target": "OfferingVersion",
+      "title": "历史版本",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "OfferingPlan",
+      "type": "PLAN_REQUIRES",
+      "target": "OfferingPlan",
+      "title": "依赖方案",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "OfferingPlan",
+      "type": "PLAN_PRICE",
+      "target": "RatePlan",
+      "title": "计价方案",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "OfferingPropertyValue",
+      "type": "VALUE_FOR_VERSION",
+      "target": "OfferingVersion",
+      "title": "属性值的版本边界",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "Subscription",
+      "type": "SUBSCRIPTION_VERSION",
+      "target": "OfferingVersion",
+      "title": "订购版本",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "Subscription",
+      "type": "BILL_TO",
+      "target": "PayRelation",
+      "title": "订购结算关系",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "SubscriberGroupMembership",
+      "type": "GROUP_PAYER",
+      "target": "PayRelation",
+      "title": "群组代付规则",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "OrganizationPerspectiveView",
+      "type": "VIEW_GROUP",
+      "target": "SubscriberGroup",
+      "title": "关联群组",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "DeviceEnrollment",
+      "type": "ASSIGNED_EMPLOYEE",
+      "target": "Employee",
+      "title": "设备登记责任人",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillingAccount",
+      "type": "CURRENT_CYCLE",
+      "target": "BillCycle",
+      "title": "当前账期",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 336
+    },
+    {
+      "source": "BillCycleChangeHistory",
+      "type": "PREVIOUS_CYCLE",
+      "target": "BillCycle",
+      "title": "变更前账期",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 9
+    },
+    {
+      "source": "BillCycleChangeHistory",
+      "type": "NEXT_CYCLE",
+      "target": "BillCycle",
+      "title": "变更后账期",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 9
+    },
+    {
+      "source": "BillTaxSummary",
+      "type": "TAX_SUMMARY_PART",
+      "target": "TaxLine",
+      "title": "税额明细",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 198
+    },
+    {
+      "source": "BillDiscountSummary",
+      "type": "DISCOUNT_PART",
+      "target": "DiscountAllocation",
+      "title": "优惠明细",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "InvoiceArrangement",
+      "type": "INVOICE_LINE_REF",
+      "target": "InvoiceLine",
+      "title": "开票对应行",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 81
+    },
+    {
+      "source": "ReceivableFeeDetail",
+      "type": "RECEIVABLE_LINE",
+      "target": "InvoiceLine",
+      "title": "同步来源",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 198
+    },
+    {
+      "source": "WrittenOffArrearDetail",
+      "type": "APPLIED_WRITEOFF",
+      "target": "WriteOffDetail",
+      "title": "核销流水",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 66
+    },
+    {
+      "source": "DisputeArrear",
+      "type": "AR_DISPUTE",
+      "target": "ReceivableItem",
+      "title": "争议冻结应收",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 14
+    },
+    {
+      "source": "DepositApplicationArrear",
+      "type": "DEPOSIT_AR_SOURCE",
+      "target": "DepositApplication",
+      "title": "押金申请",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 11
+    },
+    {
+      "source": "BusinessTransactionArrear",
+      "type": "AR_TXN_SOURCE",
+      "target": "FinancialTransaction",
+      "title": "交易来源",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 0
+    },
+    {
+      "source": "DebitAdjustmentArrear",
+      "type": "AR_DEBIT_SOURCE",
+      "target": "AdjustmentDetail",
+      "title": "借项调整来源",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 0
+    },
+    {
+      "source": "RefundDetail",
+      "type": "ORIGINAL_PAYMENT_DETAIL",
+      "target": "PaymentDetail",
+      "title": "退款匹配支付明细",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 16
+    },
+    {
+      "source": "AdjustmentDetail",
+      "type": "ADJUSTS_FEE",
+      "target": "InvoiceLine",
+      "title": "调整账单明细",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 66
+    },
+    {
+      "source": "PaymentDetail",
+      "type": "PAYS_OPEN_ITEM",
+      "target": "OpenItem",
+      "title": "支付对应未清项",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 132
+    },
+    {
+      "source": "TransferDetail",
+      "type": "CREDIT_ACCOUNT",
+      "target": "BillingAccount",
+      "title": "转入账户",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 0
+    },
+    {
+      "source": "WriteOffDetail",
+      "type": "CLOSES_AR",
+      "target": "ReceivableItem",
+      "title": "核销应收",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 66
+    },
+    {
+      "source": "DepositRelease",
+      "type": "RELEASES_DEPOSIT",
+      "target": "DepositPayment",
+      "title": "原押金支付",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 11
+    },
+    {
+      "source": "MainLedgerAdjustment",
+      "type": "CASH_ADJUSTMENT",
+      "target": "Adjustment",
+      "title": "主账本调整交易",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 33
+    },
+    {
+      "source": "BonusLedgerAdjustment",
+      "type": "GIFT_ADJUSTMENT",
+      "target": "Adjustment",
+      "title": "赠款调整交易",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 33
+    },
+    {
+      "source": "MainLedgerTransfer",
+      "type": "CASH_MOVEMENT",
+      "target": "TransferRecord",
+      "title": "主账本转移交易",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 33
+    },
+    {
+      "source": "BonusLedgerTransfer",
+      "type": "GIFT_MOVEMENT",
+      "target": "TransferRecord",
+      "title": "赠款转移交易",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 33
+    },
+    {
+      "source": "ResourceDeduction",
+      "type": "RESOURCE_SOURCE",
+      "target": "FreeResourceInstance",
+      "title": "资源扣减来源",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 336
+    },
+    {
+      "source": "ResourcePaymentDetail",
+      "type": "RESOURCE_COVERS",
+      "target": "UsageSummary",
+      "title": "抵扣的用量",
+      "original": false,
+      "engine": "SQL",
+      "businessEdges": 247
+    },
+    {
+      "source": "ResourceGift",
+      "type": "GIFT_ORIGIN",
+      "target": "GiftPricePlan",
+      "title": "赠送规则",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "ResourceQuota",
+      "type": "QUOTA_SHARE",
+      "target": "SharedPool",
+      "title": "共享配额",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "ResourceTransfer",
+      "type": "TARGET_RESOURCE",
+      "target": "FreeResourceInstance",
+      "title": "转入资源",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    },
+    {
+      "source": "PlanGift",
+      "type": "PLAN_GIFT_SOURCE",
+      "target": "OfferingPlan",
+      "title": "套餐赠送来源",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 66
+    },
+    {
+      "source": "TemporaryCredit",
+      "type": "TEMP_REPLACES",
+      "target": "TemporaryCredit",
+      "title": "临时额度替换",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    },
+    {
+      "source": "DunningTarget",
+      "type": "COLLECT_FROM",
+      "target": "BillingAccount",
+      "title": "催缴账户",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 85
+    },
+    {
+      "source": "PendingDunningOrderView",
+      "type": "NEXT_STEP",
+      "target": "DunningStep",
+      "title": "待执行步骤",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 10
+    },
+    {
+      "source": "DunningStep",
+      "type": "EXECUTED_AS",
+      "target": "DunningActionLog",
+      "title": "执行日志",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    },
+    {
+      "source": "Milestone",
+      "type": "FOLLOWING_STAGE",
+      "target": "Milestone",
+      "title": "后继计费节点",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    },
+    {
+      "source": "MilestoneDeliverable",
+      "type": "ACCEPTED_LINE",
+      "target": "InvoiceLine",
+      "title": "验收对应费用",
+      "original": false,
+      "engine": "CYPHER",
+      "businessEdges": 0
+    }
+  ]
+}

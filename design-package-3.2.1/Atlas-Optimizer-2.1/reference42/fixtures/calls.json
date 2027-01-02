@@ -1,0 +1,6 @@
+[
+{"trace":"t1","call":"a","task":"monthly","operation":"PERIOD","version":"v1","confirmed":true,"localMatchesGold":true,"modelMs":900,"localMs":1,"tokens":170},
+{"trace":"t2","call":"b","task":"monthly","operation":"PERIOD","version":"v1","confirmed":true,"localMatchesGold":true,"modelMs":800,"localMs":2,"tokens":160},
+{"trace":"t3","call":"c","task":"monthly","operation":"PERIOD","version":"v1","confirmed":true,"localMatchesGold":true,"modelMs":850,"localMs":1,"tokens":140},
+{"trace":"t4","call":"d","task":"tax","operation":"FORMULA","version":"v1","confirmed":true,"localMatchesGold":false,"modelMs":1000,"localMs":1,"tokens":240}
+]

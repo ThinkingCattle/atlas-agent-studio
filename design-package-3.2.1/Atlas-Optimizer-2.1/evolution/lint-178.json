@@ -1,0 +1,22 @@
+{
+  "size": 178,
+  "counts": {
+    "CHECK_ORDER": 2
+  },
+  "families": 60,
+  "leaks": [],
+  "warnings": [
+    {
+      "id": "F027",
+      "tags": [
+        "CHECK_ORDER"
+      ]
+    },
+    {
+      "id": "X035",
+      "tags": [
+        "CHECK_ORDER"
+      ]
+    }
+  ]
+}

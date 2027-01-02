@@ -1,0 +1,87 @@
+{
+  "ok": false,
+  "trace": [
+    {
+      "q": "查询已审批且未付款且总额超过10万元的采购单",
+      "mode": "ok",
+      "entity": {
+        "candidates": [
+          {
+            "id": "PO",
+            "score": 0.3232142857142857,
+            "scoped": {
+              "pos": 4,
+              "neg": 0
+            }
+          },
+          {
+            "id": "PR",
+            "score": -0.2200892857142857,
+            "scoped": {
+              "pos": 0,
+              "neg": 4
+            }
+          }
+        ],
+        "margin": 0.5433035714285714,
+        "suggested": "PO",
+        "requiresVerification": true
+      },
+      "attr": {
+        "candidates": [
+          {
+            "id": "PO.amount",
+            "score": 0.3541666666666667,
+            "scoped": {
+              "pos": 5,
+              "neg": 0
+            }
+          },
+          {
+            "id": "PO.paid",
+            "score": -0.24583333333333335,
+            "scoped": {
+              "pos": 0,
+              "neg": 5
+            }
+          }
+        ],
+        "margin": 0.6000000000000001,
+        "suggested": "PO.amount",
+        "requiresVerification": true
+      },
+      "normalized": "查询已审批且未付款且金额超过10万元的采购订单",
+      "cmd": {
+        "text": "MATCH (o:PurchaseOrder) WHERE o.tenantId = $tenant AND o.approvalStatus = $v0 AND o.paymentStatus = $v1 AND o.amountCny = $v2 RETURN o.id AS orderId, o.amountCny AS amountCny ORDER BY orderId LIMIT $cap",
+        "params": {
+          "tenant": "demo",
+          "cap": 101,
+          "v0": "APPROVED",
+          "v1": "UNPAID",
+          "v2": 100000
+        }
+      },
+      "out": {
+        "status": "COMPLETE",
+        "route": "L2",
+        "grain": "orderId",
+        "count": 1,
+        "rows": [
+          {
+            "orderId": "B",
+            "amountCny": 100000
+          }
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "s": "COMPLETE",
+    "rows": [
+      {
+        "orderId": "A",
+        "amountCny": 100001
+      }
+    ]
+  }
+}

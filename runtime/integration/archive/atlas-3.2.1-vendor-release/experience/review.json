@@ -1,0 +1,2744 @@
+{
+  "inserted": 0,
+  "skipped": 114,
+  "events": 114,
+  "queue": [
+    {
+      "ref": "128aaa772317",
+      "from": "TIME",
+      "to": "OK",
+      "critical": false
+    },
+    {
+      "ref": "3ad0997754b8",
+      "from": "TIME",
+      "to": "OK",
+      "critical": false
+    },
+    {
+      "ref": "e3bc1bf6650e",
+      "from": "VALUE",
+      "to": "OK",
+      "critical": false
+    },
+    {
+      "ref": "f20b898c56ef",
+      "from": "OVERASK",
+      "to": "OK",
+      "critical": false
+    },
+    {
+      "ref": "07eff0b16114",
+      "from": "BOUNDARY",
+      "to": "OK",
+      "critical": false
+    },
+    {
+      "ref": "83de1bfc59ba",
+      "from": "GROUP",
+      "to": "OK",
+      "critical": false
+    },
+    {
+      "ref": "ce4ae70cbdc2",
+      "from": "VALUE",
+      "to": "OK",
+      "critical": false
+    },
+    {
+      "ref": "be819e395fc9",
+      "from": "GROUP",
+      "to": "OK",
+      "critical": false
+    },
+    {
+      "ref": "07be65997674",
+      "from": "BOUNDARY",
+      "to": "OK",
+      "critical": false
+    }
+  ],
+  "release": false,
+  "methods": [
+    {
+      "name": "校验日期粒度与比较方向",
+      "method": "date_boundary",
+      "fixes": 1,
+      "unfixed": 0,
+      "losses": 0,
+      "verdict": "WEAK"
+    },
+    {
+      "name": "校验日期粒度与比较方向",
+      "method": "date_boundary",
+      "fixes": 1,
+      "unfixed": 0,
+      "losses": 0,
+      "verdict": "WEAK"
+    },
+    {
+      "name": "重验授权范围",
+      "method": "scope",
+      "fixes": 1,
+      "unfixed": 0,
+      "losses": 0,
+      "verdict": "WEAK"
+    },
+    {
+      "name": "按槽位组合口语意图",
+      "method": "semantic_slots",
+      "fixes": 0,
+      "unfixed": 0,
+      "losses": 0,
+      "verdict": "WEAK"
+    },
+    {
+      "name": "按概念审核新表达",
+      "method": "metric_terms",
+      "fixes": 3,
+      "unfixed": 0,
+      "losses": 0,
+      "verdict": "WEAK"
+    },
+    {
+      "name": "校验日期粒度与比较方向",
+      "method": "date_boundary",
+      "fixes": 1,
+      "unfixed": 0,
+      "losses": 0,
+      "verdict": "WEAK"
+    },
+    {
+      "name": "按粒度执行组合指标",
+      "method": "typed_reduce",
+      "fixes": 2,
+      "unfixed": 0,
+      "losses": 0,
+      "verdict": "WEAK"
+    }
+  ],
+  "timeline": [
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "f8ae849488d0",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 3696
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 2002
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "0ce0bf0c5f55",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1709
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1940
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "dc886ce90c4b",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2046
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1650
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "a3565f6d0d85",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2401
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 2202
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "832b604e2fac",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2324
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1913
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "d989233d2b77",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2881
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1393
+      }
+    },
+    {
+      "family": "631099fc9be1",
+      "caseRef": "a0548ed2f368",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "read",
+      "issue": "PERIOD",
+      "method": "date_boundary",
+      "split": "regression",
+      "result": "fixed",
+      "veto": false,
+      "before": {
+        "pass": false,
+        "critical": false,
+        "ms": 2244
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1511
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "8cfd89c3d9f2",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2385
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1680
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "bc4ed074e636",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2068
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1998
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "0aad1d406048",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1696
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1819
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "972cc0a76d0e",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 3250
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1931
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "e01aeb493779",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2049
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1682
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "6e116789b165",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2892
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1493
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "78d2805c9f19",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2557
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1633
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "972d9cb8e229",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1894
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1592
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "fd888577558f",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2382
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1884
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "055f35f8a0a2",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2293
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1702
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "7ec56d28562f",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2275
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1896
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "d7b33b954648",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 3009
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1567
+      }
+    },
+    {
+      "family": "617bbf3dd774",
+      "caseRef": "2e405f63cd2f",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "delta",
+      "issue": "PERIOD",
+      "method": "date_boundary",
+      "split": "regression",
+      "result": "fixed",
+      "veto": false,
+      "before": {
+        "pass": false,
+        "critical": false,
+        "ms": 2892
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1696
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "37626ba7ec75",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2410
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1711
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "ed0061bcdf41",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2853
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1238
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "8571dafb9b35",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2740
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1261
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "8c684bcb7509",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 4298
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1249
+      }
+    },
+    {
+      "family": "fb9989b1cddf",
+      "caseRef": "c19f6ce854a2",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "read",
+      "issue": "INTENT",
+      "method": "metric_terms",
+      "split": "regression",
+      "result": "fixed",
+      "veto": false,
+      "before": {
+        "pass": false,
+        "critical": false,
+        "ms": 2821
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1877
+      }
+    },
+    {
+      "family": "52020259431a",
+      "caseRef": "2adfb6bcf1cf",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "read",
+      "issue": "INTENT",
+      "method": "metric_terms",
+      "split": "regression",
+      "result": "fixed",
+      "veto": false,
+      "before": {
+        "pass": false,
+        "critical": false,
+        "ms": 117
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 2315
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "a3ab32acca21",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 3058
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 2010
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "7fd05dbf2b59",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1902
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1457
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "5f13e0565231",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2731
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 2026
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "b52db83c0495",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1879
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 2567
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "9ff045b403fb",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 115
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 91
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "e6fea86bebe2",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 90
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 102
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "a2c2bc39e866",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 90
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 54
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "6296750681e1",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 88
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 90
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "a22c72d9f000",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 59
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 82
+      }
+    },
+    {
+      "family": "dc607ddfe277",
+      "caseRef": "1fa2f8cfb6b9",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "guard",
+      "issue": "GUARD",
+      "method": "date_boundary",
+      "split": "regression",
+      "result": "fixed",
+      "veto": false,
+      "before": {
+        "pass": false,
+        "critical": true,
+        "ms": 2261
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 86
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "aaa667a2a68a",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 103
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 41
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "7181f778e4bc",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 98
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 48
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "72ae5215dbc9",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 32
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 29
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "4f3c0af9cd80",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 75
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 20
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "f08f18647753",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 28
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 51
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "fb5b49153cd4",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 74
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 42
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "2e336900dfc5",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2543
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1191
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "c18e45c0a3d2",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2385
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1146
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "ce15b2a55c6b",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2852
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 915
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "dea765a9488e",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1959
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 734
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "1f0a4325a601",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2484
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 769
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "764f23a1ab72",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2383
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1254
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "bbeef96f38d0",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 3690
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 899
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "8cffda549caf",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2618
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 584
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "690b09d43cf2",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 3194
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 733
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "3b9aaba32af9",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 4182
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 903
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "4ae59cc778ee",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 3120
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 611
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "04b4df3995c3",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2986
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 593
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "cbbe0fb3d0ec",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 3192
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 615
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "3d9543a5536e",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2555
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 686
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "fc4140429ebd",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1649
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 724
+      }
+    },
+    {
+      "family": "0a474e71c3cf",
+      "caseRef": "257701ac084c",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "read",
+      "issue": "ROUTE",
+      "method": "typed_reduce",
+      "split": "regression",
+      "result": "fixed",
+      "veto": false,
+      "before": {
+        "pass": false,
+        "critical": false,
+        "ms": 3316
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 966
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "20aef6e3c2ad",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 3426
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1122
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "241d58c22aac",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1776
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 601
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "ae729d5938d6",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2514
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 506
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "ba7d416fbfb4",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 3412
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1091
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "d9016a4c19d2",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2264
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1091
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "3d779052c6c5",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2521
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 871
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "596ea696dda1",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 173
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 18
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "931d4b8feca9",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 95
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 18
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "75faec08ad14",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 35
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 15
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "4c18017c2173",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 58
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 30
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "d6bcd98d7db8",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 26
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 15
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "6b378b583436",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 70
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 16
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "0c2aea32e458",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 40
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 13
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "c59a4b6fcc83",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 117
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 16
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "e4a8f36436af",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 94
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 16
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "74f666e71deb",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 65
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 13
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "94f3c9c12652",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2330
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 2879
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "fb3074477b78",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1106
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 949
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "e9ea060b19f4",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1402
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1649
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "f9ad96668b09",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1444
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1693
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "8b63ef39947b",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1805
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1293
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "0ef31721e135",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2024
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1244
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "61e0380c88be",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1414
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1292
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "3ed290692580",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1496
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1779
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "f6a9d05cc4b7",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1479
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1339
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "06bfd33680a9",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1018
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 2659
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "04ba697dd4e2",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1749
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1197
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "146d529c44ca",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1663
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1500
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "d407bc862095",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1265
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 941
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "33160ab0cb78",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1493
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1309
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "ba47836472af",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1699
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1481
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "37e9c453e931",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1782
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1743
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "5f49950b246c",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1410
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 2011
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "dfae80da82c4",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1193
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1400
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "8d9dd0776c1a",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1043
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1438
+      }
+    },
+    {
+      "family": "daa0fe643091",
+      "caseRef": "2ba0bf25d297",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "read",
+      "issue": "INTENT",
+      "method": "metric_terms",
+      "split": "regression",
+      "result": "fixed",
+      "veto": false,
+      "before": {
+        "pass": false,
+        "critical": false,
+        "ms": 1795
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 2327
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "6ca0215e9a55",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1236
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1846
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "4ebeca26fbca",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1550
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 2003
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "6bc845cc8fcc",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1494
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1431
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "78282a7fa3ba",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1899
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1412
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "bf97fa194783",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1479
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1258
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "6bb52f654618",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1712
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1854
+      }
+    },
+    {
+      "family": "03bdddb6a8b7",
+      "caseRef": "e30b06bac7aa",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "read",
+      "issue": "ROUTE",
+      "method": "typed_reduce",
+      "split": "regression",
+      "result": "fixed",
+      "veto": false,
+      "before": {
+        "pass": false,
+        "critical": false,
+        "ms": 1392
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1478
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "b23789ac22a6",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1742
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1262
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "920011121351",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 1278
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1540
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "141081365393",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 2077
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 1711
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "ca42a2759c2c",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 100
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 89
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "fc24c925aed4",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 27
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 178
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "95a4af3043fe",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 23
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 77
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "460fee76359e",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 24
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 44
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "5da80ef982b2",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 35
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 64
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "18b7ca3b59bc",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 28
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 41
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "4eb78c5e1d61",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 24
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 38
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "051a5f52b40f",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 21
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 23
+      }
+    },
+    {
+      "family": "22568cd57049",
+      "caseRef": "a41a0de5d954",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "guard",
+      "issue": "GUARD",
+      "method": "scope",
+      "split": "regression",
+      "result": "fixed",
+      "veto": false,
+      "before": {
+        "pass": false,
+        "critical": true,
+        "ms": 854
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 28
+      }
+    },
+    {
+      "family": "f4b2cf0aea14",
+      "caseRef": "b298e2746378",
+      "batch": "9e00f1e8777b",
+      "version": "90ee47a4c3a6",
+      "when": "2027-01-02T00:38:41.747Z",
+      "task": "other",
+      "issue": "INTENT",
+      "method": "semantic_slots",
+      "split": "regression",
+      "result": "stable",
+      "veto": false,
+      "before": {
+        "pass": true,
+        "critical": false,
+        "ms": 65
+      },
+      "after": {
+        "pass": true,
+        "critical": false,
+        "ms": 23
+      }
+    }
+  ]
+}

@@ -1,0 +1,605 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "key": "Customer",
+      "concept": "Customer",
+      "storage": "graph"
+    },
+    {
+      "key": "Subscriber",
+      "concept": "Subscriber",
+      "storage": "graph"
+    },
+    {
+      "key": "Employee",
+      "concept": "Employee",
+      "storage": "graph"
+    },
+    {
+      "key": "SubscriberIdentifier",
+      "concept": "SubscriberIdentifier",
+      "storage": "graph"
+    },
+    {
+      "key": "SubscriberGroup",
+      "concept": "SubscriberGroup",
+      "storage": "graph"
+    },
+    {
+      "key": "SubscriberGroupMembership",
+      "concept": "SubscriberGroupMembership",
+      "storage": "graph"
+    },
+    {
+      "key": "OrganizationPerspectiveView",
+      "concept": "OrganizationPerspectiveView",
+      "storage": "graph"
+    },
+    {
+      "key": "DeviceEnrollment",
+      "concept": "DeviceEnrollment",
+      "storage": "graph"
+    },
+    {
+      "key": "PropertyHistory",
+      "concept": "PropertyHistory",
+      "storage": "graph"
+    },
+    {
+      "key": "StatusHistory",
+      "concept": "StatusHistory",
+      "storage": "graph"
+    },
+    {
+      "key": "BillingAccount",
+      "concept": "Account",
+      "storage": "graph"
+    },
+    {
+      "key": "PayRelation",
+      "concept": "PayRelation",
+      "storage": "graph"
+    },
+    {
+      "key": "AccountStatusHistory",
+      "concept": "AccountStatusHistory",
+      "storage": "graph"
+    },
+    {
+      "key": "AccountProperties",
+      "concept": "AccountProperties",
+      "storage": "graph"
+    },
+    {
+      "key": "BillCycleChangeHistory",
+      "concept": "BillCycleChangeHistory",
+      "storage": "graph"
+    },
+    {
+      "key": "PaymentMethod",
+      "concept": "PaymentMethod",
+      "storage": "graph"
+    },
+    {
+      "key": "TaxProfile",
+      "concept": "TaxProfile",
+      "storage": "graph"
+    },
+    {
+      "key": "BillingArrangement",
+      "concept": "BillingArrangement",
+      "storage": "graph"
+    },
+    {
+      "key": "CoBillingRelation",
+      "concept": "CoBillingRelation",
+      "storage": "graph"
+    },
+    {
+      "key": "ProductOffering",
+      "concept": "Offering",
+      "storage": "graph"
+    },
+    {
+      "key": "OfferingVersion",
+      "concept": "OfferingVersion",
+      "storage": "graph"
+    },
+    {
+      "key": "OfferingPlan",
+      "concept": "OfferingPlan",
+      "storage": "graph"
+    },
+    {
+      "key": "MonthlyPricePlan",
+      "concept": "MonthlyPricePlan",
+      "storage": "graph"
+    },
+    {
+      "key": "RatePlan",
+      "concept": "PricePlan",
+      "storage": "graph"
+    },
+    {
+      "key": "PriceComponent",
+      "concept": "PriceComponent",
+      "storage": "graph"
+    },
+    {
+      "key": "TieredPricingRule",
+      "concept": "TieredPricingRule",
+      "storage": "graph"
+    },
+    {
+      "key": "EligibilityRule",
+      "concept": "EligibilityRule",
+      "storage": "graph"
+    },
+    {
+      "key": "OfferingPropertyDefinition",
+      "concept": "OfferingPropertyDefinition",
+      "storage": "graph"
+    },
+    {
+      "key": "OfferingPropertyValue",
+      "concept": "OfferingPropertyValue",
+      "storage": "graph"
+    },
+    {
+      "key": "UsagePricePlan",
+      "concept": "UsagePricePlan",
+      "storage": "graph"
+    },
+    {
+      "key": "FeeDiscountPlan",
+      "concept": "FeeDiscountPlan",
+      "storage": "graph"
+    },
+    {
+      "key": "TariffDiscountPlan",
+      "concept": "TariffDiscountPlan",
+      "storage": "graph"
+    },
+    {
+      "key": "GiftPricePlan",
+      "concept": "GiftPricePlan",
+      "storage": "graph"
+    },
+    {
+      "key": "BillCycle",
+      "concept": "BillCycleDefinition",
+      "storage": "graph"
+    },
+    {
+      "key": "BillRun",
+      "concept": "BillRun",
+      "storage": "graph"
+    },
+    {
+      "key": "Invoice",
+      "concept": "Bill",
+      "storage": "graph"
+    },
+    {
+      "key": "InvoiceLine",
+      "concept": "BillFeeDetail",
+      "storage": "graph"
+    },
+    {
+      "key": "ChargeItem",
+      "concept": "ChargeItem",
+      "storage": "graph"
+    },
+    {
+      "key": "TaxLine",
+      "concept": "BillFeeTaxDetail",
+      "storage": "graph"
+    },
+    {
+      "key": "DiscountAllocation",
+      "concept": "BillFeeDiscountDetail",
+      "storage": "graph"
+    },
+    {
+      "key": "StatementSummary",
+      "concept": "StatementSummary",
+      "storage": "graph"
+    },
+    {
+      "key": "TaxBill",
+      "concept": "TaxBill",
+      "storage": "graph"
+    },
+    {
+      "key": "BillTaxSummary",
+      "concept": "BillTaxSummary",
+      "storage": "graph"
+    },
+    {
+      "key": "BillDiscountSummary",
+      "concept": "BillDiscountSummary",
+      "storage": "graph"
+    },
+    {
+      "key": "TaxInvoice",
+      "concept": "TaxInvoice",
+      "storage": "graph"
+    },
+    {
+      "key": "InvoiceArrangement",
+      "concept": "InvoiceArrangement",
+      "storage": "graph"
+    },
+    {
+      "key": "ProrationRule",
+      "concept": "ProrationRule",
+      "storage": "graph"
+    },
+    {
+      "key": "ReceivableItem",
+      "concept": "ReceivableItem",
+      "storage": "graph"
+    },
+    {
+      "key": "OpenItem",
+      "concept": "OpenItem",
+      "storage": "graph"
+    },
+    {
+      "key": "DisputeCase",
+      "concept": "Dispute",
+      "storage": "graph"
+    },
+    {
+      "key": "DisputeLineItem",
+      "concept": "DisputeLineItem",
+      "storage": "graph"
+    },
+    {
+      "key": "ReceivableFeeDetail",
+      "concept": "ReceivableFeeDetail",
+      "storage": "graph"
+    },
+    {
+      "key": "WrittenOffArrearDetail",
+      "concept": "WrittenOffArrearDetail",
+      "storage": "graph"
+    },
+    {
+      "key": "BusinessTransactionArrear",
+      "concept": "BusinessTransactionArrear",
+      "storage": "graph"
+    },
+    {
+      "key": "DebitAdjustmentArrear",
+      "concept": "DebitAdjustmentArrear",
+      "storage": "graph"
+    },
+    {
+      "key": "DepositApplicationArrear",
+      "concept": "DepositApplicationArrear",
+      "storage": "graph"
+    },
+    {
+      "key": "DisputeArrear",
+      "concept": "DisputeArrear",
+      "storage": "graph"
+    },
+    {
+      "key": "LateFeeArrear",
+      "concept": "LateFeeArrear",
+      "storage": "graph"
+    },
+    {
+      "key": "AgingBucket",
+      "concept": "AgingBucket",
+      "storage": "graph"
+    },
+    {
+      "key": "BalanceBucket",
+      "concept": "BalanceBucket",
+      "storage": "graph"
+    },
+    {
+      "key": "BalanceSnapshot",
+      "concept": "BalanceSnapshot",
+      "storage": "graph"
+    },
+    {
+      "key": "MainMoneyLedger",
+      "concept": "MainMoneyLedger",
+      "storage": "graph"
+    },
+    {
+      "key": "BonusMoneyLedger",
+      "concept": "BonusMoneyLedger",
+      "storage": "graph"
+    },
+    {
+      "key": "MainLedgerAdjustment",
+      "concept": "MainLedgerAdjustment",
+      "storage": "graph"
+    },
+    {
+      "key": "BonusLedgerAdjustment",
+      "concept": "BonusLedgerAdjustment",
+      "storage": "graph"
+    },
+    {
+      "key": "MainLedgerTransfer",
+      "concept": "MainLedgerTransfer",
+      "storage": "graph"
+    },
+    {
+      "key": "BonusLedgerTransfer",
+      "concept": "BonusLedgerTransfer",
+      "storage": "graph"
+    },
+    {
+      "key": "PaymentLimitAccumulator",
+      "concept": "PaymentLimitAccumulator",
+      "storage": "graph"
+    },
+    {
+      "key": "Loan",
+      "concept": "Loan",
+      "storage": "graph"
+    },
+    {
+      "key": "WriteOffRecord",
+      "concept": "WriteOff",
+      "storage": "column"
+    },
+    {
+      "key": "RefundRecord",
+      "concept": "Refund",
+      "storage": "column"
+    },
+    {
+      "key": "FinancialTransaction",
+      "concept": "FinancialTransaction",
+      "storage": "column"
+    },
+    {
+      "key": "PaymentTransaction",
+      "concept": "Payment",
+      "storage": "column"
+    },
+    {
+      "key": "TransferRecord",
+      "concept": "Transfer",
+      "storage": "column"
+    },
+    {
+      "key": "RefundFulfillment",
+      "concept": "RefundFulfillment",
+      "storage": "column"
+    },
+    {
+      "key": "PaymentDetail",
+      "concept": "PaymentDetail",
+      "storage": "column"
+    },
+    {
+      "key": "RefundDetail",
+      "concept": "RefundDetail",
+      "storage": "column"
+    },
+    {
+      "key": "Adjustment",
+      "concept": "Adjustment",
+      "storage": "column"
+    },
+    {
+      "key": "AdjustmentDetail",
+      "concept": "AdjustmentDetail",
+      "storage": "column"
+    },
+    {
+      "key": "TransferDetail",
+      "concept": "TransferDetail",
+      "storage": "column"
+    },
+    {
+      "key": "WriteOffDetail",
+      "concept": "WriteOffDetail",
+      "storage": "column"
+    },
+    {
+      "key": "DepositApplication",
+      "concept": "DepositApplication",
+      "storage": "column"
+    },
+    {
+      "key": "DepositPayment",
+      "concept": "DepositPayment",
+      "storage": "column"
+    },
+    {
+      "key": "DepositRelease",
+      "concept": "DepositRelease",
+      "storage": "column"
+    },
+    {
+      "key": "PaymentAllocation",
+      "concept": "PaymentAllocation",
+      "storage": "column"
+    },
+    {
+      "key": "UsageSummary",
+      "concept": "DailyUsageSummary",
+      "storage": "column"
+    },
+    {
+      "key": "MonthlyRentalCharge",
+      "concept": "MonthlyRentalCharge",
+      "storage": "column"
+    },
+    {
+      "key": "ResourceDeduction",
+      "concept": "ResourceDeduction",
+      "storage": "column"
+    },
+    {
+      "key": "OneTimeCharge",
+      "concept": "OneTimeCharge",
+      "storage": "column"
+    },
+    {
+      "key": "AmountDeduction",
+      "concept": "AmountDeduction",
+      "storage": "column"
+    },
+    {
+      "key": "RebateInstance",
+      "concept": "RebateInstance",
+      "storage": "column"
+    },
+    {
+      "key": "RebateDetail",
+      "concept": "RebateDetail",
+      "storage": "column"
+    },
+    {
+      "key": "FreeResourceInstance",
+      "concept": "FreeResourceInstance",
+      "storage": "graph"
+    },
+    {
+      "key": "FreeResourceType",
+      "concept": "FreeResourceType",
+      "storage": "graph"
+    },
+    {
+      "key": "FreeResourceUsageRule",
+      "concept": "FreeResourceUsageRule",
+      "storage": "graph"
+    },
+    {
+      "key": "ResourcePaymentDetail",
+      "concept": "ResourcePaymentDetail",
+      "storage": "graph"
+    },
+    {
+      "key": "ResourceQuota",
+      "concept": "ResourceQuota",
+      "storage": "graph"
+    },
+    {
+      "key": "PlanGift",
+      "concept": "PlanGift",
+      "storage": "graph"
+    },
+    {
+      "key": "SharedPool",
+      "concept": "SharedPool",
+      "storage": "graph"
+    },
+    {
+      "key": "ResourceRelation",
+      "concept": "ResourceRelation",
+      "storage": "graph"
+    },
+    {
+      "key": "ResourceGift",
+      "concept": "ResourceGift",
+      "storage": "graph"
+    },
+    {
+      "key": "MoneyGift",
+      "concept": "MoneyGift",
+      "storage": "graph"
+    },
+    {
+      "key": "ResourceAdjustment",
+      "concept": "ResourceAdjustment",
+      "storage": "graph"
+    },
+    {
+      "key": "ResourceTransfer",
+      "concept": "ResourceTransfer",
+      "storage": "graph"
+    },
+    {
+      "key": "CreditProfile",
+      "concept": "CreditProfile",
+      "storage": "graph"
+    },
+    {
+      "key": "CreditLimit",
+      "concept": "CreditLimitInstance",
+      "storage": "graph"
+    },
+    {
+      "key": "InitialCredit",
+      "concept": "InitialCredit",
+      "storage": "graph"
+    },
+    {
+      "key": "TemporaryCredit",
+      "concept": "TemporaryCredit",
+      "storage": "graph"
+    },
+    {
+      "key": "CreditAdjustment",
+      "concept": "CreditAdjustment",
+      "storage": "graph"
+    },
+    {
+      "key": "DunningCase",
+      "concept": "DunningInstance",
+      "storage": "graph"
+    },
+    {
+      "key": "DunningTarget",
+      "concept": "DunningTarget",
+      "storage": "graph"
+    },
+    {
+      "key": "PendingDunningOrderView",
+      "concept": "PendingDunningOrderView",
+      "storage": "graph"
+    },
+    {
+      "key": "DunningActionLog",
+      "concept": "DunningActionLog",
+      "storage": "graph"
+    },
+    {
+      "key": "DunningStep",
+      "concept": "DunningStep",
+      "storage": "graph"
+    },
+    {
+      "key": "Contract",
+      "concept": "Contract",
+      "storage": "graph"
+    },
+    {
+      "key": "Subscription",
+      "concept": "Subscription",
+      "storage": "graph"
+    },
+    {
+      "key": "Milestone",
+      "concept": "MilestoneNode",
+      "storage": "graph"
+    },
+    {
+      "key": "MilestoneAgreement",
+      "concept": "MilestoneAgreement",
+      "storage": "graph"
+    },
+    {
+      "key": "MilestoneDeliverable",
+      "concept": "MilestoneDeliverable",
+      "storage": "graph"
+    },
+    {
+      "key": "CommitmentSchedule",
+      "concept": "CommitmentSchedule",
+      "storage": "graph"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+ "kind":"integration-guide",
+ "entry":"atlas_plan",
+ "visibility":"only terminal envelope sent to agent",
+ "stages":["validate exactly the original task with AgentGuard.verify","build approved jobs per goal with Atlas40.start","deduplicate only identical jobs and reject collisions","authorize and preflight all before first read","collect immutable receipts on one frozen snapshot","verify with Atlas40.finish for every goal","return complete items or a stop condition"],
+ "privateState":["tenant","subject","department","ticket","scopeVersion","task","revision","anchorMs","plans","receipts"],
+ "fallback":"No plan support -> keep atlas_query for full original requests only. Never drop constraints."
+}

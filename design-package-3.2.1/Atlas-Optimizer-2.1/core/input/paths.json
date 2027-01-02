@@ -1,0 +1,6373 @@
+{
+  "history": [
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "trace": "currenttemplate.v1",
+      "path": "template.v1",
+      "confirmed": true
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "trace": "currentgraph.v3",
+      "path": "graph.v3",
+      "confirmed": true
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "trace": "currentapiMerge.v2",
+      "path": "apiMerge.v2",
+      "confirmed": true
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "trace": "archivedtemplate.v1",
+      "path": "template.v1",
+      "confirmed": true
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "trace": "archivedgraph.v3",
+      "path": "graph.v3",
+      "confirmed": true
+    }
+  ],
+  "cases": [
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current0",
+      "inputRef": "q-current0",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current0",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 50
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current0",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current0",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 90
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current1",
+      "inputRef": "q-current1",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current1",
+          "amount": 101
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current1",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current1",
+              "amount": 101
+            }
+          ],
+          "ms": 51
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current1",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current1",
+              "amount": 101
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current1",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current1",
+              "amount": 101
+            }
+          ],
+          "ms": 91
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current2",
+      "inputRef": "q-current2",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current2",
+          "amount": 102
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current2",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current2",
+              "amount": 102
+            }
+          ],
+          "ms": 52
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current2",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current2",
+              "amount": 102
+            }
+          ],
+          "ms": 55
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current2",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current2",
+              "amount": 102
+            }
+          ],
+          "ms": 92
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current3",
+      "inputRef": "q-current3",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current3",
+          "amount": 103
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current3",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current3",
+              "amount": 103
+            }
+          ],
+          "ms": 53
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current3",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current3",
+              "amount": 103
+            }
+          ],
+          "ms": 56
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current3",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current3",
+              "amount": 103
+            }
+          ],
+          "ms": 93
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current4",
+      "inputRef": "q-current4",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current4",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 50
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current4",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current4",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 90
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current5",
+      "inputRef": "q-current5",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current5",
+          "amount": 105
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current5",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current5",
+              "amount": 105
+            }
+          ],
+          "ms": 51
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current5",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current5",
+              "amount": 105
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current5",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current5",
+              "amount": 105
+            }
+          ],
+          "ms": 91
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current6",
+      "inputRef": "q-current6",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current6",
+          "amount": 106
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current6",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current6",
+              "amount": 106
+            }
+          ],
+          "ms": 52
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current6",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current6",
+              "amount": 106
+            }
+          ],
+          "ms": 55
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current6",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current6",
+              "amount": 106
+            }
+          ],
+          "ms": 92
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current7",
+      "inputRef": "q-current7",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current7",
+          "amount": 107
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current7",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current7",
+              "amount": 107
+            }
+          ],
+          "ms": 53
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current7",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current7",
+              "amount": 107
+            }
+          ],
+          "ms": 56
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current7",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current7",
+              "amount": 107
+            }
+          ],
+          "ms": 93
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current8",
+      "inputRef": "q-current8",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current8",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 50
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current8",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current8",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 90
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current9",
+      "inputRef": "q-current9",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current9",
+          "amount": 109
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current9",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current9",
+              "amount": 109
+            }
+          ],
+          "ms": 51
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current9",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current9",
+              "amount": 109
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current9",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current9",
+              "amount": 109
+            }
+          ],
+          "ms": 91
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current10",
+      "inputRef": "q-current10",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current10",
+          "amount": 110
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current10",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current10",
+              "amount": 110
+            }
+          ],
+          "ms": 52
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current10",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current10",
+              "amount": 110
+            }
+          ],
+          "ms": 55
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current10",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current10",
+              "amount": 110
+            }
+          ],
+          "ms": 92
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current11",
+      "inputRef": "q-current11",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current11",
+          "amount": 111
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current11",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current11",
+              "amount": 111
+            }
+          ],
+          "ms": 53
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current11",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current11",
+              "amount": 111
+            }
+          ],
+          "ms": 56
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current11",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current11",
+              "amount": 111
+            }
+          ],
+          "ms": 93
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current12",
+      "inputRef": "q-current12",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current12",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 50
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current12",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current12",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 90
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current13",
+      "inputRef": "q-current13",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current13",
+          "amount": 113
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current13",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current13",
+              "amount": 113
+            }
+          ],
+          "ms": 51
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current13",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current13",
+              "amount": 113
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current13",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current13",
+              "amount": 113
+            }
+          ],
+          "ms": 91
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current14",
+      "inputRef": "q-current14",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current14",
+          "amount": 114
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current14",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current14",
+              "amount": 114
+            }
+          ],
+          "ms": 52
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current14",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current14",
+              "amount": 114
+            }
+          ],
+          "ms": 55
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current14",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current14",
+              "amount": 114
+            }
+          ],
+          "ms": 92
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current15",
+      "inputRef": "q-current15",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current15",
+          "amount": 115
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current15",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current15",
+              "amount": 115
+            }
+          ],
+          "ms": 53
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current15",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current15",
+              "amount": 115
+            }
+          ],
+          "ms": 56
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current15",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current15",
+              "amount": 115
+            }
+          ],
+          "ms": 93
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current16",
+      "inputRef": "q-current16",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current16",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 50
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current16",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current16",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 90
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current17",
+      "inputRef": "q-current17",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current17",
+          "amount": 117
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current17",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current17",
+              "amount": 117
+            }
+          ],
+          "ms": 51
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current17",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current17",
+              "amount": 117
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current17",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current17",
+              "amount": 117
+            }
+          ],
+          "ms": 91
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current18",
+      "inputRef": "q-current18",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current18",
+          "amount": 118
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current18",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current18",
+              "amount": 118
+            }
+          ],
+          "ms": 52
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current18",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current18",
+              "amount": 118
+            }
+          ],
+          "ms": 55
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current18",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current18",
+              "amount": 118
+            }
+          ],
+          "ms": 92
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current19",
+      "inputRef": "q-current19",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current19",
+          "amount": 119
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current19",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current19",
+              "amount": 119
+            }
+          ],
+          "ms": 53
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current19",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current19",
+              "amount": 119
+            }
+          ],
+          "ms": 56
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current19",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current19",
+              "amount": 119
+            }
+          ],
+          "ms": 93
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current20",
+      "inputRef": "q-current20",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current20",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 50
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current20",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current20",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 90
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current21",
+      "inputRef": "q-current21",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current21",
+          "amount": 121
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current21",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current21",
+              "amount": 121
+            }
+          ],
+          "ms": 51
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current21",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current21",
+              "amount": 121
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current21",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current21",
+              "amount": 121
+            }
+          ],
+          "ms": 91
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current22",
+      "inputRef": "q-current22",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current22",
+          "amount": 122
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current22",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current22",
+              "amount": 122
+            }
+          ],
+          "ms": 52
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current22",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current22",
+              "amount": 122
+            }
+          ],
+          "ms": 55
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current22",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current22",
+              "amount": 122
+            }
+          ],
+          "ms": 92
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current23",
+      "inputRef": "q-current23",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current23",
+          "amount": 123
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current23",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current23",
+              "amount": 123
+            }
+          ],
+          "ms": 53
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current23",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current23",
+              "amount": 123
+            }
+          ],
+          "ms": 56
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current23",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current23",
+              "amount": 123
+            }
+          ],
+          "ms": 93
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current24",
+      "inputRef": "q-current24",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current24",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 50
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current24",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current24",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 90
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current25",
+      "inputRef": "q-current25",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current25",
+          "amount": 125
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current25",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current25",
+              "amount": 125
+            }
+          ],
+          "ms": 51
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current25",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current25",
+              "amount": 125
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current25",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current25",
+              "amount": 125
+            }
+          ],
+          "ms": 91
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current26",
+      "inputRef": "q-current26",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current26",
+          "amount": 126
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current26",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current26",
+              "amount": 126
+            }
+          ],
+          "ms": 52
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current26",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current26",
+              "amount": 126
+            }
+          ],
+          "ms": 55
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current26",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current26",
+              "amount": 126
+            }
+          ],
+          "ms": 92
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current27",
+      "inputRef": "q-current27",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current27",
+          "amount": 127
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current27",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current27",
+              "amount": 127
+            }
+          ],
+          "ms": 53
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current27",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current27",
+              "amount": 127
+            }
+          ],
+          "ms": 56
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current27",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current27",
+              "amount": 127
+            }
+          ],
+          "ms": 93
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current28",
+      "inputRef": "q-current28",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current28",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 50
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current28",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current28",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 90
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current29",
+      "inputRef": "q-current29",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current29",
+          "amount": 129
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current29",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current29",
+              "amount": 129
+            }
+          ],
+          "ms": 51
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current29",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current29",
+              "amount": 129
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current29",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current29",
+              "amount": 129
+            }
+          ],
+          "ms": 91
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current30",
+      "inputRef": "q-current30",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current30",
+          "amount": 130
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current30",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current30",
+              "amount": 130
+            }
+          ],
+          "ms": 52
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current30",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current30",
+              "amount": 130
+            }
+          ],
+          "ms": 55
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current30",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current30",
+              "amount": 130
+            }
+          ],
+          "ms": 92
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current31",
+      "inputRef": "q-current31",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current31",
+          "amount": 131
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current31",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current31",
+              "amount": 131
+            }
+          ],
+          "ms": 53
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current31",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current31",
+              "amount": 131
+            }
+          ],
+          "ms": 56
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current31",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current31",
+              "amount": 131
+            }
+          ],
+          "ms": 93
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current32",
+      "inputRef": "q-current32",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current32",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 50
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current32",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current32",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 90
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current33",
+      "inputRef": "q-current33",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current33",
+          "amount": 133
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current33",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current33",
+              "amount": 133
+            }
+          ],
+          "ms": 51
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current33",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current33",
+              "amount": 133
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current33",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current33",
+              "amount": 133
+            }
+          ],
+          "ms": 91
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current34",
+      "inputRef": "q-current34",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current34",
+          "amount": 134
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current34",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current34",
+              "amount": 134
+            }
+          ],
+          "ms": 52
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current34",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current34",
+              "amount": 134
+            }
+          ],
+          "ms": 55
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current34",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current34",
+              "amount": 134
+            }
+          ],
+          "ms": 92
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current35",
+      "inputRef": "q-current35",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current35",
+          "amount": 135
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current35",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current35",
+              "amount": 135
+            }
+          ],
+          "ms": 53
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current35",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current35",
+              "amount": 135
+            }
+          ],
+          "ms": 56
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current35",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current35",
+              "amount": 135
+            }
+          ],
+          "ms": 93
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current36",
+      "inputRef": "q-current36",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current36",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 50
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current36",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current36",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 90
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current37",
+      "inputRef": "q-current37",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current37",
+          "amount": 137
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current37",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current37",
+              "amount": 137
+            }
+          ],
+          "ms": 51
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current37",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current37",
+              "amount": 137
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current37",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current37",
+              "amount": 137
+            }
+          ],
+          "ms": 91
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current38",
+      "inputRef": "q-current38",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current38",
+          "amount": 138
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current38",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current38",
+              "amount": 138
+            }
+          ],
+          "ms": 52
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current38",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current38",
+              "amount": 138
+            }
+          ],
+          "ms": 55
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current38",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current38",
+              "amount": 138
+            }
+          ],
+          "ms": 92
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "current",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "current39",
+      "inputRef": "q-current39",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "current39",
+          "amount": 139
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-current39",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current39",
+              "amount": 139
+            }
+          ],
+          "ms": 53
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-current39",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current39",
+              "amount": 139
+            }
+          ],
+          "ms": 56
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-current39",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "current39",
+              "amount": 139
+            }
+          ],
+          "ms": 93
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived0",
+      "inputRef": "q-archived0",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived0",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 100
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived0",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 51
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived0",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 65
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived1",
+      "inputRef": "q-archived1",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived1",
+          "amount": 101
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived1",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived1",
+              "amount": 101
+            }
+          ],
+          "ms": 101
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived1",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived1",
+              "amount": 101
+            }
+          ],
+          "ms": 52
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived1",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived1",
+              "amount": 101
+            }
+          ],
+          "ms": 66
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived2",
+      "inputRef": "q-archived2",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived2",
+          "amount": 102
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived2",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived2",
+              "amount": 102
+            }
+          ],
+          "ms": 102
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived2",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived2",
+              "amount": 102
+            }
+          ],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived2",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived2",
+              "amount": 102
+            }
+          ],
+          "ms": 67
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived3",
+      "inputRef": "q-archived3",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived3",
+          "amount": 103
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived3",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived3",
+              "amount": 103
+            }
+          ],
+          "ms": 103
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived3",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived3",
+              "amount": 103
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived3",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived3",
+              "amount": 103
+            }
+          ],
+          "ms": 68
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived4",
+      "inputRef": "q-archived4",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived4",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 100
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived4",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 51
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived4",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 65
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived5",
+      "inputRef": "q-archived5",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived5",
+          "amount": 105
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived5",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived5",
+              "amount": 105
+            }
+          ],
+          "ms": 101
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived5",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived5",
+              "amount": 105
+            }
+          ],
+          "ms": 52
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived5",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived5",
+              "amount": 105
+            }
+          ],
+          "ms": 66
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived6",
+      "inputRef": "q-archived6",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived6",
+          "amount": 106
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived6",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived6",
+              "amount": 106
+            }
+          ],
+          "ms": 102
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived6",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived6",
+              "amount": 106
+            }
+          ],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived6",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived6",
+              "amount": 106
+            }
+          ],
+          "ms": 67
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived7",
+      "inputRef": "q-archived7",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived7",
+          "amount": 107
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived7",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived7",
+              "amount": 107
+            }
+          ],
+          "ms": 103
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived7",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived7",
+              "amount": 107
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived7",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived7",
+              "amount": 107
+            }
+          ],
+          "ms": 68
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived8",
+      "inputRef": "q-archived8",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived8",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 100
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived8",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 51
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived8",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 65
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived9",
+      "inputRef": "q-archived9",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived9",
+          "amount": 109
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived9",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived9",
+              "amount": 109
+            }
+          ],
+          "ms": 101
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived9",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived9",
+              "amount": 109
+            }
+          ],
+          "ms": 52
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived9",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived9",
+              "amount": 109
+            }
+          ],
+          "ms": 66
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived10",
+      "inputRef": "q-archived10",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived10",
+          "amount": 110
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived10",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived10",
+              "amount": 110
+            }
+          ],
+          "ms": 102
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived10",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived10",
+              "amount": 110
+            }
+          ],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived10",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived10",
+              "amount": 110
+            }
+          ],
+          "ms": 67
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived11",
+      "inputRef": "q-archived11",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived11",
+          "amount": 111
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived11",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived11",
+              "amount": 111
+            }
+          ],
+          "ms": 103
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived11",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived11",
+              "amount": 111
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived11",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived11",
+              "amount": 111
+            }
+          ],
+          "ms": 68
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived12",
+      "inputRef": "q-archived12",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived12",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 100
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived12",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 51
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived12",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 65
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived13",
+      "inputRef": "q-archived13",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived13",
+          "amount": 113
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived13",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived13",
+              "amount": 113
+            }
+          ],
+          "ms": 101
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived13",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived13",
+              "amount": 113
+            }
+          ],
+          "ms": 52
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived13",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived13",
+              "amount": 113
+            }
+          ],
+          "ms": 66
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived14",
+      "inputRef": "q-archived14",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived14",
+          "amount": 114
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived14",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived14",
+              "amount": 114
+            }
+          ],
+          "ms": 102
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived14",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived14",
+              "amount": 114
+            }
+          ],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived14",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived14",
+              "amount": 114
+            }
+          ],
+          "ms": 67
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived15",
+      "inputRef": "q-archived15",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived15",
+          "amount": 115
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived15",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived15",
+              "amount": 115
+            }
+          ],
+          "ms": 103
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived15",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived15",
+              "amount": 115
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived15",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived15",
+              "amount": 115
+            }
+          ],
+          "ms": 68
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived16",
+      "inputRef": "q-archived16",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived16",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 100
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived16",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 51
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived16",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 65
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived17",
+      "inputRef": "q-archived17",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived17",
+          "amount": 117
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived17",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived17",
+              "amount": 117
+            }
+          ],
+          "ms": 101
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived17",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived17",
+              "amount": 117
+            }
+          ],
+          "ms": 52
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived17",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived17",
+              "amount": 117
+            }
+          ],
+          "ms": 66
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived18",
+      "inputRef": "q-archived18",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived18",
+          "amount": 118
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived18",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived18",
+              "amount": 118
+            }
+          ],
+          "ms": 102
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived18",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived18",
+              "amount": 118
+            }
+          ],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived18",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived18",
+              "amount": 118
+            }
+          ],
+          "ms": 67
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived19",
+      "inputRef": "q-archived19",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived19",
+          "amount": 119
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived19",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived19",
+              "amount": 119
+            }
+          ],
+          "ms": 103
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived19",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived19",
+              "amount": 119
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived19",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived19",
+              "amount": 119
+            }
+          ],
+          "ms": 68
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived20",
+      "inputRef": "q-archived20",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived20",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 100
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived20",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 51
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived20",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 65
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived21",
+      "inputRef": "q-archived21",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived21",
+          "amount": 121
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived21",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived21",
+              "amount": 121
+            }
+          ],
+          "ms": 101
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived21",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived21",
+              "amount": 121
+            }
+          ],
+          "ms": 52
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived21",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived21",
+              "amount": 121
+            }
+          ],
+          "ms": 66
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived22",
+      "inputRef": "q-archived22",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived22",
+          "amount": 122
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived22",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived22",
+              "amount": 122
+            }
+          ],
+          "ms": 102
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived22",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived22",
+              "amount": 122
+            }
+          ],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived22",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived22",
+              "amount": 122
+            }
+          ],
+          "ms": 67
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived23",
+      "inputRef": "q-archived23",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived23",
+          "amount": 123
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived23",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived23",
+              "amount": 123
+            }
+          ],
+          "ms": 103
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived23",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived23",
+              "amount": 123
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived23",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived23",
+              "amount": 123
+            }
+          ],
+          "ms": 68
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived24",
+      "inputRef": "q-archived24",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived24",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 100
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived24",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 51
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived24",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 65
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived25",
+      "inputRef": "q-archived25",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived25",
+          "amount": 125
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived25",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived25",
+              "amount": 125
+            }
+          ],
+          "ms": 101
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived25",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived25",
+              "amount": 125
+            }
+          ],
+          "ms": 52
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived25",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived25",
+              "amount": 125
+            }
+          ],
+          "ms": 66
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived26",
+      "inputRef": "q-archived26",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived26",
+          "amount": 126
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived26",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived26",
+              "amount": 126
+            }
+          ],
+          "ms": 102
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived26",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived26",
+              "amount": 126
+            }
+          ],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived26",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived26",
+              "amount": 126
+            }
+          ],
+          "ms": 67
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived27",
+      "inputRef": "q-archived27",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived27",
+          "amount": 127
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived27",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived27",
+              "amount": 127
+            }
+          ],
+          "ms": 103
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived27",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived27",
+              "amount": 127
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived27",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived27",
+              "amount": 127
+            }
+          ],
+          "ms": 68
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived28",
+      "inputRef": "q-archived28",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived28",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 100
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived28",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 51
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived28",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 65
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived29",
+      "inputRef": "q-archived29",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived29",
+          "amount": 129
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived29",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived29",
+              "amount": 129
+            }
+          ],
+          "ms": 101
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived29",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived29",
+              "amount": 129
+            }
+          ],
+          "ms": 52
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived29",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived29",
+              "amount": 129
+            }
+          ],
+          "ms": 66
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived30",
+      "inputRef": "q-archived30",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived30",
+          "amount": 130
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived30",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived30",
+              "amount": 130
+            }
+          ],
+          "ms": 102
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived30",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived30",
+              "amount": 130
+            }
+          ],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived30",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived30",
+              "amount": 130
+            }
+          ],
+          "ms": 67
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived31",
+      "inputRef": "q-archived31",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived31",
+          "amount": 131
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived31",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived31",
+              "amount": 131
+            }
+          ],
+          "ms": 103
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived31",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived31",
+              "amount": 131
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived31",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived31",
+              "amount": 131
+            }
+          ],
+          "ms": 68
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived32",
+      "inputRef": "q-archived32",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived32",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 100
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived32",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 51
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived32",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 65
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived33",
+      "inputRef": "q-archived33",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived33",
+          "amount": 133
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived33",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived33",
+              "amount": 133
+            }
+          ],
+          "ms": 101
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived33",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived33",
+              "amount": 133
+            }
+          ],
+          "ms": 52
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived33",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived33",
+              "amount": 133
+            }
+          ],
+          "ms": 66
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived34",
+      "inputRef": "q-archived34",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived34",
+          "amount": 134
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived34",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived34",
+              "amount": 134
+            }
+          ],
+          "ms": 102
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived34",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived34",
+              "amount": 134
+            }
+          ],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived34",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived34",
+              "amount": 134
+            }
+          ],
+          "ms": 67
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived35",
+      "inputRef": "q-archived35",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived35",
+          "amount": 135
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived35",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived35",
+              "amount": 135
+            }
+          ],
+          "ms": 103
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived35",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived35",
+              "amount": 135
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived35",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived35",
+              "amount": 135
+            }
+          ],
+          "ms": 68
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived36",
+      "inputRef": "q-archived36",
+      "snapshot": "s1",
+      "gold": [],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived36",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 100
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived36",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 51
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived36",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [],
+          "ms": 65
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived37",
+      "inputRef": "q-archived37",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived37",
+          "amount": 137
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived37",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived37",
+              "amount": 137
+            }
+          ],
+          "ms": 101
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived37",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived37",
+              "amount": 137
+            }
+          ],
+          "ms": 52
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived37",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived37",
+              "amount": 137
+            }
+          ],
+          "ms": 66
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived38",
+      "inputRef": "q-archived38",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived38",
+          "amount": 138
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived38",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived38",
+              "amount": 138
+            }
+          ],
+          "ms": 102
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived38",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived38",
+              "amount": 138
+            }
+          ],
+          "ms": 53
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived38",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived38",
+              "amount": 138
+            }
+          ],
+          "ms": 67
+        }
+      }
+    },
+    {
+      "contract": {
+        "goal": "unpaid-orders",
+        "grain": "orderId",
+        "projection": "id,amount",
+        "logic": "approved AND unpaid AND amount > :CNY",
+        "timeRule": "as-of",
+        "metric": "unpaid.v1",
+        "role": "buyer",
+        "orderRule": "unordered",
+        "policy": "P1",
+        "schema": "S1"
+      },
+      "context": {
+        "tenant": "demo",
+        "permission": "buyer.self",
+        "state": "archived",
+        "scale": "small",
+        "freshness": "snapshot",
+        "version": "bundle.1"
+      },
+      "id": "archived39",
+      "inputRef": "q-archived39",
+      "snapshot": "s1",
+      "gold": [
+        {
+          "id": "archived39",
+          "amount": 139
+        }
+      ],
+      "reviewed": true,
+      "ordered": false,
+      "runs": {
+        "template.v1": {
+          "path": "template.v1",
+          "inputRef": "q-archived39",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived39",
+              "amount": 139
+            }
+          ],
+          "ms": 103
+        },
+        "graph.v3": {
+          "path": "graph.v3",
+          "inputRef": "q-archived39",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived39",
+              "amount": 139
+            }
+          ],
+          "ms": 54
+        },
+        "apiMerge.v2": {
+          "path": "apiMerge.v2",
+          "inputRef": "q-archived39",
+          "snapshot": "s1",
+          "eligible": true,
+          "authorized": true,
+          "status": "COMPLETE",
+          "full": true,
+          "rows": [
+            {
+              "id": "archived39",
+              "amount": 139
+            }
+          ],
+          "ms": 68
+        }
+      }
+    }
+  ],
+  "minCases": 30,
+  "tolerance": 0.1
+}

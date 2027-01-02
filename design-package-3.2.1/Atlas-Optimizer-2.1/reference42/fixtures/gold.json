@@ -1,0 +1,9 @@
+{
+ "ir":{"root":"PurchaseOrder","grain":"orderId","scope":"department","logic":"AND","createdDay":{"start":"2025-01-01","endExclusive":"2026-01-01"},"amount":{"op":"GT","fen":100000000},"approval":"APPROVED","payment":"UNPAID","role":"orderSupplier","areaIn":["BJ","SH"],"select":["orderNo","supplierName","amountFen"],"order":["amountFen","DESC","orderId ASC"]},
+ "common":{"entities":["PurchaseOrder","Supplier"],"attributes":["PurchaseOrder.id","PurchaseOrder.orderNo","PurchaseOrder.createdDay","PurchaseOrder.amountFen","PurchaseOrder.approvalStatus","PurchaseOrder.paymentStatus","Supplier.name"],"edges":["PurchaseOrder>BELONGS_TO>Supplier:1"],"values":["PurchaseOrder.approvalStatus=APPROVED","PurchaseOrder.paymentStatus=UNPAID"]},
+ "alternatives":[
+  {"id":"REGION_FIELD","entities":[],"attributes":["Supplier.regionCode"],"edges":[],"values":["Supplier.regionCode=SH","Supplier.regionCode=BJ"]},
+  {"id":"REGION_NODE","entities":["Region"],"attributes":["Region.code"],"edges":["Supplier>LOCATED_IN>Region:1"],"values":["Region.code=SH","Region.code=BJ"]}
+ ],
+ "rows":[{"orderNo":"PO-B","supplierName":"乙","amountCny":"1900000.00"},{"orderNo":"PO-A","supplierName":"甲","amountCny":"1100000.00"}]
+}

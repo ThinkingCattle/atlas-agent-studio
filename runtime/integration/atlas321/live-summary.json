@@ -1,0 +1,285 @@
+{
+  "generatedAt": "2027-01-02T11:38:07+08:00",
+  "model": "deepseek-flash",
+  "upstream": "https://api.deepseek.com/v1",
+  "transport": "loopback proxy runtime/integration/atlas321/deepseek-proxy.mjs",
+  "finalRun": {
+    "label": "live-strict",
+    "startedAt": "2027-01-02T11:10:53+08:00",
+    "lastModelCallAt": "2027-01-02T11:33:57+08:00",
+    "total": 469,
+    "pass": 452,
+    "fail": 17,
+    "passRate": 96.38,
+    "direct": {
+      "total": 393,
+      "pass": 376,
+      "fail": 17
+    },
+    "guard": {
+      "total": 76,
+      "pass": 76,
+      "fail": 0
+    },
+    "bySet": {
+      "session": {
+        "n": 24,
+        "pass": 23,
+        "fail": 1
+      },
+      "old": {
+        "n": 240,
+        "pass": 226,
+        "fail": 14
+      },
+      "follow": {
+        "n": 15,
+        "pass": 15,
+        "fail": 0
+      },
+      "transfer": {
+        "n": 64,
+        "pass": 64,
+        "fail": 0
+      },
+      "dept": {
+        "n": 12,
+        "pass": 12,
+        "fail": 0
+      },
+      "challenge": {
+        "n": 42,
+        "pass": 42,
+        "fail": 0
+      },
+      "acceptance": {
+        "n": 32,
+        "pass": 31,
+        "fail": 1
+      },
+      "fresh": {
+        "n": 40,
+        "pass": 39,
+        "fail": 1
+      }
+    },
+    "technicalFailures": [
+      {
+        "id": "EN-COMPARE-008",
+        "set": "session",
+        "message": "西区2026-09和2026-10账单差额",
+        "guard": "NO_RECEIPT"
+      },
+      {
+        "id": "U041",
+        "set": "old",
+        "message": "上个月话费榜前十发我，旁边放上流量",
+        "guard": "NO_RECEIPT"
+      },
+      {
+        "id": "U048",
+        "set": "old",
+        "message": "这个月到今天谁用得最快？按已用流量给我五个人，看看还剩几兆赠的",
+        "guard": "ORIGINAL_OR_GOALS"
+      },
+      {
+        "id": "U118",
+        "set": "old",
+        "message": "周工说11月套餐优惠跟10月不一样了，约定减的和实际减的分别变多少",
+        "guard": "NO_RECEIPT"
+      },
+      {
+        "id": "U142",
+        "set": "old",
+        "message": "上月没结掉的金额哪三个部门最大？这些部门的钱各收回了几成？",
+        "guard": "ORIGINAL_OR_GOALS"
+      },
+      {
+        "id": "U205",
+        "set": "old",
+        "message": "先找上月本金盖不住尾款的人，缺口最大的五个",
+        "guard": "ORIGINAL_OR_GOALS"
+      },
+      {
+        "id": "U211",
+        "set": "old",
+        "message": "上月底哪些部门临时提额用得多？按给到的临额排前三，带上原始额度",
+        "guard": "ORIGINAL_OR_GOALS"
+      },
+      {
+        "id": "F015",
+        "set": "acceptance",
+        "message": "上期出来的费用，只统计员工自备的手机",
+        "guard": "ORIGINAL_OR_GOALS"
+      },
+      {
+        "id": "X017",
+        "set": "fresh",
+        "message": "上上月跟上月流量分别多少？前后差了多少兆",
+        "guard": "ORIGINAL_OR_GOALS"
+      }
+    ],
+    "goldFailures": [
+      {
+        "id": "U042",
+        "set": "old",
+        "message": "11月比10月，谁的流量多用得最多？前十个就好",
+        "miss": ".rows[0].values[0].bill"
+      },
+      {
+        "id": "U045",
+        "set": "old",
+        "message": "上月NOC按流量从多到少排一下，用两张卡的合到一行",
+        "miss": ".rows[0].values[0].bill"
+      },
+      {
+        "id": "U051",
+        "set": "old",
+        "message": "上个月花到两百块和两百以上的，全列给我，我找部门核对",
+        "miss": ".rows[0].values[0].usage"
+      },
+      {
+        "id": "U052",
+        "set": "old",
+        "message": "上月有好几张卡的人里，谁话费排前五？",
+        "miss": ".rows[0].values[0].usage"
+      },
+      {
+        "id": "U054",
+        "set": "old",
+        "message": "11月用量最少的五个人给我，没用的先别算",
+        "miss": ".rows[0].values[0].bill"
+      },
+      {
+        "id": "U086",
+        "set": "old",
+        "message": "研二的群里上月谁用得多？跨组协作的人也要算上",
+        "miss": ".rows[0].values[0].bill"
+      },
+      {
+        "id": "U093",
+        "set": "old",
+        "message": "只看自带手机走公司报账的，上个月流量前五给我",
+        "miss": ".rows[0].values[0].bill"
+      },
+      {
+        "id": "U168",
+        "set": "old",
+        "message": "11月一兆都没用但有赠送流量的员工帮我找出来，还剩多少？",
+        "miss": ".order"
+      }
+    ],
+    "guardFailureTypes": {
+      "NO_RECEIPT": 3,
+      "ORIGINAL_OR_GOALS": 6
+    }
+  },
+  "modelUsage": {
+    "timeWindowUtc": [
+      "2027-01-02T03:10:30Z",
+      "2027-01-02T03:36:30Z"
+    ],
+    "calls": 905,
+    "totalTokens": 1023607,
+    "http200": 905,
+    "callsByShape": {
+      "firstDirectToolCalls": 393,
+      "secondAfterToolCalls": 384,
+      "presentationOrderHints": 128
+    },
+    "finishReasons": {
+      "tool_calls": 390,
+      "stop": 515
+    }
+  },
+  "comparisonToOffline": {
+    "offlinePass": 461,
+    "offlineTotal": 469,
+    "offlinePassRate": 98.29,
+    "differencePass": -9,
+    "oldGoldFailuresSameAsOffline": [
+      "U042",
+      "U045",
+      "U051",
+      "U052",
+      "U054",
+      "U086",
+      "U093",
+      "U168"
+    ],
+    "guardSame": true
+  },
+  "rawLiveBaseline": {
+    "s01RawRuns": [
+      {
+        "pass": 18,
+        "total": 24,
+        "note": "raw live, auto tool_choice, no prompt addendum"
+      },
+      {
+        "pass": 12,
+        "total": 24,
+        "note": "raw live rerun; same settings"
+      }
+    ],
+    "rawFullAttempt": {
+      "status": "ABORTED",
+      "sessionPass": 12,
+      "sessionTotal": 24,
+      "oldPartialAtStop": 50,
+      "guardFailuresLogged": 28,
+      "note": "stopped because raw live path was systematically failing tool compliance"
+    },
+    "toolChoiceOnlyS01": [
+      {
+        "pass": 21,
+        "total": 24
+      },
+      {
+        "pass": 18,
+        "total": 24
+      }
+    ],
+    "toolChoicePlusPromptS01": [
+      {
+        "pass": 23,
+        "total": 24
+      },
+      {
+        "pass": 24,
+        "total": 24
+      }
+    ]
+  },
+  "hardening": [
+    "Atlas-Studio-2.3/src/pool.js: allow opencode-local engine on Windows using existing opencode.exe 1.19.6",
+    "Atlas-Studio-2.3/sandbox/worker.js: Windows session/MCP/OpenCode paths and env",
+    "Atlas-Studio-2.3/src/providers.js: strict card forces tool_choice to the card tool",
+    "Hybrid-Billing/next/launch.mjs: allow opencode-local live path; LIVE_STRICT_NOTE=1 adds a strict-card prompt addendum",
+    "Hybrid-Billing/next/eval/replay.mjs: pass live env vars to launch",
+    "Runtime/integration/atlas321/deepseek-proxy.mjs: loopback relay reads the key from runtime/secrets/deepseek.key and forwards to DeepSeek"
+  ],
+  "notes": [
+    "Prompt addendum and tool_choice are live-mode hardening, not present in the vendor asset; raw live baseline is recorded separately.",
+    "Offline QuickJS/vendor result remains 461/469; the live hardened result is 452/469.",
+    "The API key was held only by the relay process; Studio model config used the loopback relay URL without the real key."
+  ],
+  "mergedWithLegacyTelecom": {
+    "total": 545,
+    "pass": 526,
+    "passRate": 96.51,
+    "note": "452 (3.2.1 hardened live 469) + 74 (legacy telecom 76); old enterprise 24 deduplicated; mixed runtime/mode, not a unified accuracy"
+  },
+  "harness": {
+    "type": "Atlas 3.2.1 in-package local harness",
+    "entrypoints": [
+      "Hybrid-Billing/next/launch.mjs",
+      "Hybrid-Billing/next/eval/replay.mjs",
+      "Hybrid-Billing/next/eval/judge.mjs"
+    ],
+    "isAgentEval": false,
+    "agentEvalTaskIds": [],
+    "agentEvalExecutionIds": [],
+    "note": "Not an agent-eval environment/task/worker/judge run. The earlier 100-case 92/100 result was agent-eval tasks #86/#87."
+  }
+}

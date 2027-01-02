@@ -1,0 +1,1 @@
+ontology-eval-adapter http://127.0.0.1:8005 fixtures=alias-lab,amounts,broken,clean,fanout,hop-lab,sparse entities=120 relations=47

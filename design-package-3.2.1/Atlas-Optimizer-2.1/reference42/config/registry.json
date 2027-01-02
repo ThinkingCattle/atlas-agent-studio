@@ -1,0 +1,19 @@
+{
+ "exampleOnly":true,
+ "schema":"po.v1",
+ "capability":"dept.po.sum.v1",
+ "id":"approved-cny.v1",
+ "role":"department",
+ "currency":"CNY",
+ "timeField":"createdDay",
+ "metric":"approvedUnpaidTotal",
+ "grain":"orderId",
+ "formula":"GROWTH_RATE",
+ "scale":2,
+ "rounding":"HALF_UP",
+ "nonPositiveBase":"REVIEW",
+ "maxRows":100,
+ "calendar":"natural",
+ "source":"PurchaseOrder",
+ "dateStorage":"LOCAL_ISO_DAY"
+}

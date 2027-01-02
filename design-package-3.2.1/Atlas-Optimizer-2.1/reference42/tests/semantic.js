@@ -1,0 +1,32 @@
+const A=require('node:assert/strict'),run=require('../try'),base=require('../fixtures/business.json'),model=require('../config/semantic.json');
+const bal='还有多少钱没付',cost='为什么上月采购成本比上上月上涨',cases=[];
+function t(q,status,fields={},opt={},n=0){
+ const r=run(q,opt);A.equal(r.answer.status,status,q);A.equal(r.calls.length,n,q);
+ for(const k in fields)A.deepEqual(r.answer[k],fields[k],q);
+ cases.push({q,expected:status,answer:r.answer,calls:r.calls});
+}
+for(const q of [bal,'请问本部门未付款余额是多少？','还欠供应商多少钱','帮我查询我们部门应付未付总额'])t(q,'COMPLETE',{amount:'1600.00'}, {},2);
+t('还有多少笔结算单没付清','COMPLETE',{count:2},{},2);
+t(cost,'COMPLETE',{current:'12000.00',previous:'11000.00',delta:'1000.00',components:{goods:'1200.00',freight:'-200.00'},premise:true},{},2);
+t('上个月比上上月采购成本为什么下降','COMPLETE',{premise:false,direction:'UP'},{},2);
+t(cost,'COMPLETE',{premise:false,direction:'DOWN'},{data:{...base,PurchaseLine:[['1','2026-10-12',500000],['2','2026-11-12',300000]]}},2);
+t('为什么成本上涨','CLARIFY');t('还有多少没付','CLARIFY');
+t('全公司还有多少钱没付','REVIEW');t(bal+'只看华东','REVIEW');t('删除采购订单','DENY');
+t(bal,'DENY',{},{auth:{deptRead:false}});t(bal,'DENY',{},{forbid:'netPayments.v1'});
+t(bal,'REVIEW',{reason:'ADJUSTMENT'},{data:{...base,Payment:[['p','s1',200000,'POSTED']]}},2);
+t(bal,'REVIEW',{reason:'UNMATCHED_PAYMENT'},{data:{...base,Payment:[['p','s99',1,'POSTED']]}},2);
+t(bal,'REVIEW',{reason:'GRAIN'},{data:{...base,Settlement:[...base.Settlement,base.Settlement[0]]}},2);
+t(bal,'COMPLETE',{amount:'0.00'},{data:{Settlement:[],Payment:[]}},2);
+t(bal,'REVIEW',{reason:'RECEIPT'},{edit:(a,j)=>({...a,snapshot:j.id})},2);
+t(cost,'REVIEW',{reason:'RECEIPT'},{edit:a=>({...a,full:false})},2);
+t(cost,'FAILED',{},{timeout:true},1);
+let cyclic=structuredClone(model);cyclic.concepts.payable={needs:['openBalance']};
+t(bal,'REVIEW',{reason:'CYCLE'},{model:cyclic});
+let bad=structuredClone(model);bad.bindings.approvedSettlements.entity='Other';
+t(bal,'REVIEW',{reason:'PREFLIGHT'},{model:bad});
+let dup=structuredClone(model);dup.models.push(dup.models[0]);
+t(bal,'CLARIFY',{},{model:dup});
+t('查询我的待审批订单','COMPLETE',{count:1},{},1);
+t('查询有问题的订单','CLARIFY');
+const ab=[bal,cost,'还有多少笔结算单没付清','查询我的待审批订单','为什么成本上涨','全公司还有多少钱没付'].map(q=>({q,before:run(q,{baseline:true}).answer,after:run(q).answer}));
+console.log(JSON.stringify({passed:cases.length,ab,cases},null,2));

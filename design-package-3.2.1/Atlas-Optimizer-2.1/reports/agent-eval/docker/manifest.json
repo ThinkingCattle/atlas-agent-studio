@@ -1,0 +1,81 @@
+{
+  "batch": "34709082-ddcf-45b7-9e6d-dbde76c89018",
+  "scorer": 2,
+  "target": {
+    "via": "agent-eval",
+    "origin": "http://127.0.0.1:3332",
+    "key": "Atlas43Lab/EnterpriseCare43",
+    "engine": "docker",
+    "role": "finance",
+    "revision": "7b8ee4484c3f0085671cbecda438d318074c1a82e8d5e92d28637ff4f848d135",
+    "evalUrl": "http://127.0.0.1:8380",
+    "project": "ask-bill-dev",
+    "judge": 10
+  },
+  "suite": "bae7888bf14346fa8961919bfe42588108f26e5b184481a429c8ae56329ab247",
+  "fingerprint": "dfdc723594b92e1c19dccb3e6816ea9b48e5fc2b2b7bdf77938dd9734eb2d0fc",
+  "total": 9,
+  "environment": 24,
+  "concurrency": 2,
+  "retries": 0,
+  "qps": 5,
+  "started": "2026-12-30T02:39:32.032Z",
+  "timeout": 180000,
+  "mapping": [
+    {
+      "id": "B01",
+      "caseId": 171,
+      "version": 1
+    },
+    {
+      "id": "B02",
+      "caseId": 172,
+      "version": 1
+    },
+    {
+      "id": "B03",
+      "caseId": 173,
+      "version": 1
+    },
+    {
+      "id": "B04",
+      "caseId": 174,
+      "version": 1
+    },
+    {
+      "id": "B05",
+      "caseId": 175,
+      "version": 1
+    },
+    {
+      "id": "B06",
+      "caseId": 176,
+      "version": 1
+    },
+    {
+      "id": "B07",
+      "caseId": 177,
+      "version": 1
+    },
+    {
+      "id": "B08",
+      "caseId": 178,
+      "version": 1
+    },
+    {
+      "id": "B09",
+      "caseId": 179,
+      "version": 1
+    }
+  ],
+  "submitting": true,
+  "taskId": 7,
+  "platform": {
+    "taskId": 7,
+    "status": "COMPLETED",
+    "finished": 9,
+    "passed": 9,
+    "failed": 0,
+    "errors": 0
+  }
+}

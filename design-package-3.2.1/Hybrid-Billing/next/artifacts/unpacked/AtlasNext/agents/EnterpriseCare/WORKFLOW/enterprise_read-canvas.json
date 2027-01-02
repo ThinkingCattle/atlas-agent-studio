@@ -1,0 +1,217 @@
+{
+  "schema": "atlas.canvas.v1",
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "start",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "steps.0",
+      "kind": "script",
+      "x": 292,
+      "y": 0,
+      "result": "request",
+      "input": "$start.query"
+    },
+    {
+      "id": "steps.1",
+      "kind": "tool",
+      "x": 584,
+      "y": 0,
+      "result": "accepted",
+      "ref": "verify_request",
+      "input": "$request"
+    },
+    {
+      "id": "steps.2",
+      "kind": "workflow",
+      "x": 876,
+      "y": 0,
+      "result": "receipt",
+      "ref": "read_facts",
+      "input": "$accepted"
+    },
+    {
+      "id": "steps.3",
+      "kind": "branch",
+      "x": 1168,
+      "y": 0,
+      "result": "gate",
+      "input": "$receipt"
+    },
+    {
+      "id": "steps.3.then.0",
+      "kind": "loop",
+      "x": 1460,
+      "y": -101,
+      "result": "checked"
+    },
+    {
+      "id": "steps.3.then.0.body.0",
+      "kind": "script",
+      "x": 1752,
+      "y": -161.60000000000002,
+      "result": "verifyField",
+      "input": "{\"tree\":\"$receipt.tree\",\"status\":\"$receipt.status\",\"metric\":\"$receipt.metric\",\"mode\":\"$receipt.mode\",\"periods\":\"$receipt.periods\"}"
+    },
+    {
+      "id": "steps.3.then.0.join",
+      "kind": "repeat",
+      "x": 2044,
+      "y": -101
+    },
+    {
+      "id": "steps.3.then.1",
+      "kind": "branch",
+      "x": 2336,
+      "y": -101,
+      "result": "multi",
+      "input": "$receipt"
+    },
+    {
+      "id": "steps.3.then.1.then.0",
+      "kind": "llm",
+      "x": 2628,
+      "y": -202,
+      "result": "hint",
+      "input": "$receipt.metric"
+    },
+    {
+      "id": "steps.3.then.1.else.0",
+      "kind": "checkpoint",
+      "x": 2628,
+      "y": 0
+    },
+    {
+      "id": "steps.3.then.1.join",
+      "kind": "join",
+      "x": 2920,
+      "y": -101
+    },
+    {
+      "id": "steps.3.else.0",
+      "kind": "checkpoint",
+      "x": 1460,
+      "y": 202
+    },
+    {
+      "id": "steps.3.join",
+      "kind": "join",
+      "x": 3212,
+      "y": 0
+    },
+    {
+      "id": "end",
+      "kind": "end",
+      "x": 3504,
+      "y": 0,
+      "input": "$receipt"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "sourceHandle": "out",
+      "target": "steps.0",
+      "targetHandle": "in"
+    },
+    {
+      "source": "steps.0",
+      "sourceHandle": "out",
+      "target": "steps.1",
+      "targetHandle": "in"
+    },
+    {
+      "source": "steps.1",
+      "sourceHandle": "out",
+      "target": "steps.2",
+      "targetHandle": "in"
+    },
+    {
+      "source": "steps.2",
+      "sourceHandle": "out",
+      "target": "steps.3",
+      "targetHandle": "in"
+    },
+    {
+      "source": "steps.3",
+      "sourceHandle": "then",
+      "target": "steps.3.then.0",
+      "targetHandle": "in"
+    },
+    {
+      "source": "steps.3.then.0",
+      "sourceHandle": "body",
+      "target": "steps.3.then.0.body.0",
+      "targetHandle": "in"
+    },
+    {
+      "source": "steps.3.then.0.body.0",
+      "sourceHandle": "out",
+      "target": "steps.3.then.0.join",
+      "targetHandle": "in"
+    },
+    {
+      "source": "steps.3.then.0.join",
+      "sourceHandle": "back",
+      "target": "steps.3.then.0",
+      "targetHandle": "back"
+    },
+    {
+      "source": "steps.3.then.0.join",
+      "sourceHandle": "out",
+      "target": "steps.3.then.1",
+      "targetHandle": "in"
+    },
+    {
+      "source": "steps.3.then.1",
+      "sourceHandle": "then",
+      "target": "steps.3.then.1.then.0",
+      "targetHandle": "in"
+    },
+    {
+      "source": "steps.3.then.1",
+      "sourceHandle": "else",
+      "target": "steps.3.then.1.else.0",
+      "targetHandle": "in"
+    },
+    {
+      "source": "steps.3.then.1.then.0",
+      "sourceHandle": "out",
+      "target": "steps.3.then.1.join",
+      "targetHandle": "yes"
+    },
+    {
+      "source": "steps.3.then.1.else.0",
+      "sourceHandle": "out",
+      "target": "steps.3.then.1.join",
+      "targetHandle": "no"
+    },
+    {
+      "source": "steps.3",
+      "sourceHandle": "else",
+      "target": "steps.3.else.0",
+      "targetHandle": "in"
+    },
+    {
+      "source": "steps.3.then.1.join",
+      "sourceHandle": "out",
+      "target": "steps.3.join",
+      "targetHandle": "yes"
+    },
+    {
+      "source": "steps.3.else.0",
+      "sourceHandle": "out",
+      "target": "steps.3.join",
+      "targetHandle": "no"
+    },
+    {
+      "source": "steps.3.join",
+      "sourceHandle": "out",
+      "target": "end",
+      "targetHandle": "in"
+    }
+  ]
+}

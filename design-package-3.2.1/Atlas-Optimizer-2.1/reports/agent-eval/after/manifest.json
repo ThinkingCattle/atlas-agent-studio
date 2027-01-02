@@ -1,0 +1,81 @@
+{
+  "batch": "d01f182a-76c0-475e-9bcc-7355a6f71db0",
+  "scorer": 2,
+  "target": {
+    "via": "agent-eval",
+    "origin": "http://127.0.0.1:3333",
+    "key": "Atlas43Lab/EnterpriseCare43",
+    "engine": "quickjs",
+    "role": "finance",
+    "revision": "7f598723d1eebddf322c0a8fdadeb5d14587db5e183249b0e53b615cb8d6d33f",
+    "evalUrl": "http://127.0.0.1:8380",
+    "project": "ask-bill-dev",
+    "judge": 10
+  },
+  "suite": "bae7888bf14346fa8961919bfe42588108f26e5b184481a429c8ae56329ab247",
+  "fingerprint": "238164d69152fd808326c99511f86d99cdbd312a02ef21c17533f8aabf314b21",
+  "total": 9,
+  "environment": 25,
+  "concurrency": 3,
+  "retries": 0,
+  "qps": 5,
+  "started": "2026-12-30T02:40:35.484Z",
+  "timeout": 180000,
+  "mapping": [
+    {
+      "id": "B01",
+      "caseId": 171,
+      "version": 1
+    },
+    {
+      "id": "B02",
+      "caseId": 172,
+      "version": 1
+    },
+    {
+      "id": "B03",
+      "caseId": 173,
+      "version": 1
+    },
+    {
+      "id": "B04",
+      "caseId": 174,
+      "version": 1
+    },
+    {
+      "id": "B05",
+      "caseId": 175,
+      "version": 1
+    },
+    {
+      "id": "B06",
+      "caseId": 176,
+      "version": 1
+    },
+    {
+      "id": "B07",
+      "caseId": 177,
+      "version": 1
+    },
+    {
+      "id": "B08",
+      "caseId": 178,
+      "version": 1
+    },
+    {
+      "id": "B09",
+      "caseId": 179,
+      "version": 1
+    }
+  ],
+  "submitting": true,
+  "taskId": 9,
+  "platform": {
+    "taskId": 9,
+    "status": "COMPLETED",
+    "finished": 9,
+    "passed": 9,
+    "failed": 0,
+    "errors": 0
+  }
+}

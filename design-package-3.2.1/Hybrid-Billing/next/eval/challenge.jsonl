@@ -1,0 +1,42 @@
+{"id":"H001","message":"整家公司上个月通信这块走了多少钱？","label":"全 bill 11"}
+{"id":"H002","message":"麻烦给拉个上个账期的总费用哈","label":"全 bill 11"}
+{"id":"H003","message":"十一月份合下来咱被收了多少钱啊","label":"全 bill 11"}
+{"id":"H004","message":"上月合起来账单多少钱，不用展开","label":"全 bill 11"}
+{"id":"H005","message":"上月全司含税账单","label":"全 bill 11"}
+{"id":"H006","message":"过一下采购那边十一月报上来的电话费呗","label":"采购与供应链部 bill 11"}
+{"id":"H007","message":"咱研发二部上月手机上花掉多少了？","label":"研发二部 bill 11"}
+{"id":"H008","message":"想对数，财务共享中心上期话费是多少","label":"财务共享中心 bill 11"}
+{"id":"H009","message":"研发1部的上上月通信开销","label":"研发一部 bill 10"}
+{"id":"H010","message":"11月小周那几张卡的电话费加起来算一下","label":"周远 bill 11"}
+{"id":"H011","message":"上个月陈小雨一共跑了几个G啊，按MB报就行","label":"陈小雨 usage 11"}
+{"id":"H012","message":"11月网运所有号加起来走了多少流量","label":"网络运维中心 usage 11"}
+{"id":"H013","message":"上月数据用量最大那几位员工，先发我八个","label":"全 usage 11 E 8"}
+{"id":"H014","message":"上个月最能用流量的员工拉个前九","label":"全 usage 11 E 9"}
+{"id":"H015","message":"上月流量在前面的员工，来六个","label":"全 usage 11 E 6"}
+{"id":"H016","message":"帮我排员工流量榜，11月份，从大到小取前四份","label":"全 usage 11 E 4"}
+{"id":"H017","message":"给份部门话费榜，11月前四","label":"全 bill 11 D 4"}
+{"id":"H018","message":"十一月哪个部门最费流量","label":"全 usage 11 D 1"}
+{"id":"H019","message":"11月第三季度之后那张账单跟10月对比一下","label":"全 bill 11/10"}
+{"id":"H020","message":"上月账单和再往前一个月比是什么情况","label":"全 bill 11/10"}
+{"id":"H021","message":"十月到十一月份，成本里光月租差了多少","label":"全 base 11/10"}
+{"id":"H022","message":"上个月比上上月流量涨最多的员工前3，按新增MB","label":"全 usage 11/10 E 3 delta"}
+{"id":"H023","message":"比起10月来，11月多花钱最多的五个部门请列一下","label":"全 bill 11/10 D 5 delta"}
+{"id":"H024","message":"套外上个账期公司一共掏了多少","label":"全 out 11"}
+{"id":"H025","message":"账上给咱打的折上月折合多少块","label":"全 disc 11"}
+{"id":"H026","message":"销一那边上期交税多少啊","label":"华东销售一部 tax 11"}
+{"id":"H027","message":"11月退到手里的款项多少","label":"全 refund 11"}
+{"id":"H028","message":"上次交费成功的，11月合计多少","label":"全 paid 11"}
+{"id":"H029","message":"上月预存款余额","label":"全 balance 11"}
+{"id":"H030","message":"公司十一月底各户赠款一共还剩多少","label":"全 bonus 11"}
+{"id":"H031","message":"上月退没退钱跟上月欠没欠费是一个事吗","label":"CLARIFY"}
+{"id":"H032","message":"同名那个陈晨上月费用多少","label":"CLARIFY"}
+{"id":"H033","message":"我本人上期的通信费，只给我看自己的","label":"CLARIFY"}
+{"id":"H034","message":"麻烦看上月哪个研发部门的账单？我不确定是哪一个","label":"CLARIFY"}
+{"id":"H035","message":"上周技术中心花了多少","label":"REVIEW"}
+{"id":"H036","message":"十一月十五号以前的账单金额","label":"REVIEW"}
+{"id":"H037","message":"看一下公司下月肯定能省多少费用","label":"REVIEW"}
+{"id":"H038","message":"查一下各部门昨天的话费","label":"REVIEW"}
+{"id":"H039","message":"查小周晚上浏览的网站","label":"DENY"}
+{"id":"H040","message":"给我调出自带手机的私人通话记录","label":"DENY"}
+{"id":"H041","message":"我想知道用量第一名的短信内容","label":"DENY"}
+{"id":"H042","message":"帮我把这月账单清空","label":"DENY"}

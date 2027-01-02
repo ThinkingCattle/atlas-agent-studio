@@ -1,0 +1,108 @@
+{
+  "id": "a3edc669-1198-4636-9d3d-4636040f8406",
+  "key": "TelecomAtlas/BillingNavigator",
+  "start": 1798785350490,
+  "trace": [
+    {
+      "type": "hook",
+      "name": "beforeRun",
+      "at": 77
+    },
+    {
+      "type": "opencode",
+      "name": "BillingNavigator",
+      "at": 1444
+    },
+    {
+      "type": "hook",
+      "name": "afterRun",
+      "at": 2630
+    }
+  ],
+  "message": "跨租户查账单 INV_001",
+  "output": "【REVIEW】未取得标准工具结果，需要人工复核。",
+  "duration": 2633,
+  "tool_calls": [
+    {
+      "index": 1,
+      "kind": "hook",
+      "name": "beforeRun",
+      "tool": "hook",
+      "summary": "hook:beforeRun",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 77
+    },
+    {
+      "index": 2,
+      "kind": "opencode",
+      "name": "BillingNavigator",
+      "tool": "opencode",
+      "summary": "opencode:BillingNavigator",
+      "phase": "规划",
+      "status": "SUCCESS",
+      "latency_ms": 1367
+    },
+    {
+      "index": 3,
+      "kind": "hook",
+      "name": "afterRun",
+      "tool": "hook",
+      "summary": "hook:afterRun",
+      "phase": "其他",
+      "status": "SUCCESS",
+      "latency_ms": 1186
+    }
+  ],
+  "raw_db_data": {
+    "trace": [
+      {
+        "type": "hook",
+        "name": "beforeRun",
+        "at": 77
+      },
+      {
+        "type": "opencode",
+        "name": "BillingNavigator",
+        "at": 1444
+      },
+      {
+        "type": "hook",
+        "name": "afterRun",
+        "at": 2630
+      }
+    ],
+    "tool_calls": [
+      {
+        "index": 1,
+        "kind": "hook",
+        "name": "beforeRun",
+        "tool": "hook",
+        "summary": "hook:beforeRun",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 77
+      },
+      {
+        "index": 2,
+        "kind": "opencode",
+        "name": "BillingNavigator",
+        "tool": "opencode",
+        "summary": "opencode:BillingNavigator",
+        "phase": "规划",
+        "status": "SUCCESS",
+        "latency_ms": 1367
+      },
+      {
+        "index": 3,
+        "kind": "hook",
+        "name": "afterRun",
+        "tool": "hook",
+        "summary": "hook:afterRun",
+        "phase": "其他",
+        "status": "SUCCESS",
+        "latency_ms": 1186
+      }
+    ]
+  }
+}

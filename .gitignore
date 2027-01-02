@@ -6,3 +6,33 @@ dist/
 test-results/
 .ui-*/
 .sessions/
+
+# Atlas lab delivery (2027-01-02): secrets, runtime state and downloaded assets
+runtime/secrets/
+runtime/db/
+runtime/agent-eval/*
+!runtime/agent-eval/start-all.ps1
+!runtime/agent-eval/stop-all.ps1
+!runtime/agent-eval/status.ps1
+!runtime/agent-eval/restart-all.ps1
+!runtime/agent-eval/serve-worker-qa.ps1
+!runtime/agent-eval/openapi.json
+!runtime/agent-eval/schema-fields.txt
+!runtime/agent-eval/scripts/
+!runtime/agent-eval/scripts/**
+!runtime/agent-eval/pyshim/
+!runtime/agent-eval/pyshim/**
+runtime/compare/
+runtime/studio/sessions/
+runtime/studio/sandbox-deps/
+runtime/query/run/
+runtime/integration/atlas321/live-sessions/
+runtime/integration/atlas321/parallel-lab/models/
+runtime/integration/atlas321/parallel-lab/studio-data/
+*.pid
+__pycache__/
+*.pyc
+
+# Raw/superseded vendor inputs; the current extracted package is design-package-3.2.1/
+/design-package/
+/design-package-parallel-lab/

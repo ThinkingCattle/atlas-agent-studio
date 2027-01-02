@@ -1,0 +1,206 @@
+[
+  {
+    "id": "Customer",
+    "title": "客户域",
+    "storage": "graph",
+    "labels": {
+      "Customer": "Customer",
+      "Subscriber": "Subscriber",
+      "Employee": "Employee",
+      "SubscriberIdentifier": "SubscriberIdentifier",
+      "SubscriberGroup": "SubscriberGroup",
+      "SubscriberGroupMembership": "SubscriberGroupMembership",
+      "OrganizationPerspectiveView": "OrganizationPerspectiveView",
+      "DeviceEnrollment": "DeviceEnrollment",
+      "PropertyHistory": "PropertyHistory",
+      "StatusHistory": "StatusHistory"
+    }
+  },
+  {
+    "id": "Account",
+    "title": "账户域",
+    "storage": "graph",
+    "labels": {
+      "BillingAccount": "Account",
+      "PayRelation": "PayRelation",
+      "AccountStatusHistory": "AccountStatusHistory",
+      "AccountProperties": "AccountProperties",
+      "BillCycleChangeHistory": "BillCycleChangeHistory",
+      "PaymentMethod": "PaymentMethod",
+      "TaxProfile": "TaxProfile",
+      "BillingArrangement": "BillingArrangement",
+      "CoBillingRelation": "CoBillingRelation"
+    }
+  },
+  {
+    "id": "Offering",
+    "title": "Offering",
+    "storage": "graph",
+    "labels": {
+      "ProductOffering": "Offering",
+      "OfferingVersion": "OfferingVersion",
+      "OfferingPlan": "OfferingPlan",
+      "MonthlyPricePlan": "MonthlyPricePlan",
+      "RatePlan": "PricePlan",
+      "PriceComponent": "PriceComponent",
+      "TieredPricingRule": "TieredPricingRule",
+      "EligibilityRule": "EligibilityRule",
+      "OfferingPropertyDefinition": "OfferingPropertyDefinition",
+      "OfferingPropertyValue": "OfferingPropertyValue",
+      "UsagePricePlan": "UsagePricePlan",
+      "FeeDiscountPlan": "FeeDiscountPlan",
+      "TariffDiscountPlan": "TariffDiscountPlan",
+      "GiftPricePlan": "GiftPricePlan"
+    }
+  },
+  {
+    "id": "Billing",
+    "title": "账单域",
+    "storage": "graph",
+    "labels": {
+      "BillCycle": "BillCycleDefinition",
+      "BillRun": "BillRun",
+      "Invoice": "Bill",
+      "InvoiceLine": "BillFeeDetail",
+      "ChargeItem": "ChargeItem",
+      "TaxLine": "BillFeeTaxDetail",
+      "DiscountAllocation": "BillFeeDiscountDetail",
+      "StatementSummary": "StatementSummary",
+      "TaxBill": "TaxBill",
+      "BillTaxSummary": "BillTaxSummary",
+      "BillDiscountSummary": "BillDiscountSummary",
+      "TaxInvoice": "TaxInvoice",
+      "InvoiceArrangement": "InvoiceArrangement",
+      "ProrationRule": "ProrationRule"
+    }
+  },
+  {
+    "id": "AccountReceivable",
+    "title": "应收域",
+    "storage": "graph",
+    "labels": {
+      "ReceivableItem": "ReceivableItem",
+      "OpenItem": "OpenItem",
+      "DisputeCase": "Dispute",
+      "DisputeLineItem": "DisputeLineItem",
+      "ReceivableFeeDetail": "ReceivableFeeDetail",
+      "WrittenOffArrearDetail": "WrittenOffArrearDetail",
+      "BusinessTransactionArrear": "BusinessTransactionArrear",
+      "DebitAdjustmentArrear": "DebitAdjustmentArrear",
+      "DepositApplicationArrear": "DepositApplicationArrear",
+      "DisputeArrear": "DisputeArrear",
+      "LateFeeArrear": "LateFeeArrear",
+      "AgingBucket": "AgingBucket"
+    }
+  },
+  {
+    "id": "Balance",
+    "title": "Balance",
+    "storage": "graph",
+    "labels": {
+      "BalanceBucket": "BalanceBucket",
+      "BalanceSnapshot": "BalanceSnapshot",
+      "MainMoneyLedger": "MainMoneyLedger",
+      "BonusMoneyLedger": "BonusMoneyLedger",
+      "MainLedgerAdjustment": "MainLedgerAdjustment",
+      "BonusLedgerAdjustment": "BonusLedgerAdjustment",
+      "MainLedgerTransfer": "MainLedgerTransfer",
+      "BonusLedgerTransfer": "BonusLedgerTransfer",
+      "PaymentLimitAccumulator": "PaymentLimitAccumulator",
+      "Loan": "Loan"
+    }
+  },
+  {
+    "id": "Transaction",
+    "title": "交易",
+    "storage": "column",
+    "labels": {
+      "WriteOffRecord": "WriteOff",
+      "RefundRecord": "Refund",
+      "FinancialTransaction": "FinancialTransaction",
+      "PaymentTransaction": "Payment",
+      "TransferRecord": "Transfer",
+      "RefundFulfillment": "RefundFulfillment",
+      "PaymentDetail": "PaymentDetail",
+      "RefundDetail": "RefundDetail",
+      "Adjustment": "Adjustment",
+      "AdjustmentDetail": "AdjustmentDetail",
+      "TransferDetail": "TransferDetail",
+      "WriteOffDetail": "WriteOffDetail",
+      "DepositApplication": "DepositApplication",
+      "DepositPayment": "DepositPayment",
+      "DepositRelease": "DepositRelease",
+      "PaymentAllocation": "PaymentAllocation"
+    }
+  },
+  {
+    "id": "Usage",
+    "title": "用量",
+    "storage": "column",
+    "labels": {
+      "UsageSummary": "DailyUsageSummary",
+      "MonthlyRentalCharge": "MonthlyRentalCharge",
+      "ResourceDeduction": "ResourceDeduction",
+      "OneTimeCharge": "OneTimeCharge",
+      "AmountDeduction": "AmountDeduction",
+      "RebateInstance": "RebateInstance",
+      "RebateDetail": "RebateDetail"
+    }
+  },
+  {
+    "id": "FreeResource",
+    "title": "免费资源",
+    "storage": "graph",
+    "labels": {
+      "FreeResourceInstance": "FreeResourceInstance",
+      "FreeResourceType": "FreeResourceType",
+      "FreeResourceUsageRule": "FreeResourceUsageRule",
+      "ResourcePaymentDetail": "ResourcePaymentDetail",
+      "ResourceQuota": "ResourceQuota",
+      "PlanGift": "PlanGift",
+      "SharedPool": "SharedPool",
+      "ResourceRelation": "ResourceRelation",
+      "ResourceGift": "ResourceGift",
+      "MoneyGift": "MoneyGift",
+      "ResourceAdjustment": "ResourceAdjustment",
+      "ResourceTransfer": "ResourceTransfer"
+    }
+  },
+  {
+    "id": "Credit",
+    "title": "信用",
+    "storage": "graph",
+    "labels": {
+      "CreditProfile": "CreditProfile",
+      "CreditLimit": "CreditLimitInstance",
+      "InitialCredit": "InitialCredit",
+      "TemporaryCredit": "TemporaryCredit",
+      "CreditAdjustment": "CreditAdjustment"
+    }
+  },
+  {
+    "id": "Dunning",
+    "title": "催缴域",
+    "storage": "graph",
+    "labels": {
+      "DunningCase": "DunningInstance",
+      "DunningTarget": "DunningTarget",
+      "PendingDunningOrderView": "PendingDunningOrderView",
+      "DunningActionLog": "DunningActionLog",
+      "DunningStep": "DunningStep"
+    }
+  },
+  {
+    "id": "Milestone",
+    "title": "里程碑与合同",
+    "storage": "graph",
+    "labels": {
+      "Contract": "Contract",
+      "Subscription": "Subscription",
+      "Milestone": "MilestoneNode",
+      "MilestoneAgreement": "MilestoneAgreement",
+      "MilestoneDeliverable": "MilestoneDeliverable",
+      "CommitmentSchedule": "CommitmentSchedule"
+    }
+  }
+]

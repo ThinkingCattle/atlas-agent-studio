@@ -1,0 +1,10 @@
+[
+  {
+    "name": "atlas_query",
+    "description": "提交完整原问，取回同范围签收的账务结果。"
+  },
+  {
+    "name": "verify_request",
+    "description": "校验输入完整性，不在脚本内执行数据库访问。"
+  }
+]

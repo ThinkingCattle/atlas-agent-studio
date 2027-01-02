@@ -1,0 +1,532 @@
+{
+  "passed": 27,
+  "ab": [
+    {
+      "q": "还有多少钱没付",
+      "before": {
+        "status": "REVIEW",
+        "route": "L5",
+        "reason": "UNSUPPORTED_EXPRESSION"
+      },
+      "after": {
+        "status": "COMPLETE",
+        "scope": "本部门",
+        "asOf": 1798077600000,
+        "metric": "openBalance",
+        "route": "L3",
+        "currency": "CNY",
+        "amount": "1600.00"
+      }
+    },
+    {
+      "q": "为什么上月采购成本比上上月上涨",
+      "before": {
+        "status": "REVIEW",
+        "route": "L5",
+        "reason": "UNSUPPORTED_EXPRESSION"
+      },
+      "after": {
+        "status": "COMPLETE",
+        "scope": "本部门",
+        "asOf": 1798077600000,
+        "metric": "costDelta",
+        "route": "L4",
+        "currency": "CNY",
+        "periods": [
+          {
+            "start": "2026-10-01",
+            "endExclusive": "2026-11-01"
+          },
+          {
+            "start": "2026-11-01",
+            "endExclusive": "2026-12-01"
+          }
+        ],
+        "previous": "11000.00",
+        "current": "12000.00",
+        "delta": "1000.00",
+        "components": {
+          "goods": "1200.00",
+          "freight": "-200.00"
+        },
+        "direction": "UP",
+        "premise": true,
+        "interpretation": "仅按货款和运费拆解金额变化，不能据此断定业务原因。"
+      }
+    },
+    {
+      "q": "还有多少笔结算单没付清",
+      "before": {
+        "status": "REVIEW",
+        "route": "L5",
+        "reason": "UNSUPPORTED_EXPRESSION"
+      },
+      "after": {
+        "status": "COMPLETE",
+        "scope": "本部门",
+        "asOf": 1798077600000,
+        "metric": "openCount",
+        "route": "L3",
+        "count": 2
+      }
+    },
+    {
+      "q": "查询我的待审批订单",
+      "before": {
+        "status": "COMPLETE",
+        "route": "L1",
+        "grain": "orderId",
+        "count": 1,
+        "rows": [
+          {
+            "orderId": "P1",
+            "amountCny": 1200
+          }
+        ]
+      },
+      "after": {
+        "status": "COMPLETE",
+        "route": "L1",
+        "grain": "orderId",
+        "count": 1,
+        "rows": [
+          {
+            "orderId": "P1",
+            "amountCny": 1200
+          }
+        ]
+      }
+    },
+    {
+      "q": "为什么成本上涨",
+      "before": {
+        "status": "REVIEW",
+        "route": "L5",
+        "reason": "UNSUPPORTED_EXPRESSION"
+      },
+      "after": {
+        "status": "CLARIFY",
+        "route": "L5",
+        "reason": "请确认要分析的是采购成本，并指定比较期间，例如上月和上上月。"
+      }
+    },
+    {
+      "q": "全公司还有多少钱没付",
+      "before": {
+        "status": "REVIEW",
+        "route": "L5",
+        "reason": "UNSUPPORTED_EXPRESSION"
+      },
+      "after": {
+        "status": "REVIEW",
+        "route": "L5",
+        "reason": "UNSUPPORTED_EXPRESSION"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "q": "还有多少钱没付",
+      "expected": "COMPLETE",
+      "answer": {
+        "status": "COMPLETE",
+        "scope": "本部门",
+        "asOf": 1798077600000,
+        "metric": "openBalance",
+        "route": "L3",
+        "currency": "CNY",
+        "amount": "1600.00"
+      },
+      "calls": [
+        "approved.v1",
+        "netPayments.v1"
+      ]
+    },
+    {
+      "q": "请问本部门未付款余额是多少？",
+      "expected": "COMPLETE",
+      "answer": {
+        "status": "COMPLETE",
+        "scope": "本部门",
+        "asOf": 1798077600000,
+        "metric": "openBalance",
+        "route": "L3",
+        "currency": "CNY",
+        "amount": "1600.00"
+      },
+      "calls": [
+        "approved.v1",
+        "netPayments.v1"
+      ]
+    },
+    {
+      "q": "还欠供应商多少钱",
+      "expected": "COMPLETE",
+      "answer": {
+        "status": "COMPLETE",
+        "scope": "本部门",
+        "asOf": 1798077600000,
+        "metric": "openBalance",
+        "route": "L3",
+        "currency": "CNY",
+        "amount": "1600.00"
+      },
+      "calls": [
+        "approved.v1",
+        "netPayments.v1"
+      ]
+    },
+    {
+      "q": "帮我查询我们部门应付未付总额",
+      "expected": "COMPLETE",
+      "answer": {
+        "status": "COMPLETE",
+        "scope": "本部门",
+        "asOf": 1798077600000,
+        "metric": "openBalance",
+        "route": "L3",
+        "currency": "CNY",
+        "amount": "1600.00"
+      },
+      "calls": [
+        "approved.v1",
+        "netPayments.v1"
+      ]
+    },
+    {
+      "q": "还有多少笔结算单没付清",
+      "expected": "COMPLETE",
+      "answer": {
+        "status": "COMPLETE",
+        "scope": "本部门",
+        "asOf": 1798077600000,
+        "metric": "openCount",
+        "route": "L3",
+        "count": 2
+      },
+      "calls": [
+        "approved.v1",
+        "netPayments.v1"
+      ]
+    },
+    {
+      "q": "为什么上月采购成本比上上月上涨",
+      "expected": "COMPLETE",
+      "answer": {
+        "status": "COMPLETE",
+        "scope": "本部门",
+        "asOf": 1798077600000,
+        "metric": "costDelta",
+        "route": "L4",
+        "currency": "CNY",
+        "periods": [
+          {
+            "start": "2026-10-01",
+            "endExclusive": "2026-11-01"
+          },
+          {
+            "start": "2026-11-01",
+            "endExclusive": "2026-12-01"
+          }
+        ],
+        "previous": "11000.00",
+        "current": "12000.00",
+        "delta": "1000.00",
+        "components": {
+          "goods": "1200.00",
+          "freight": "-200.00"
+        },
+        "direction": "UP",
+        "premise": true,
+        "interpretation": "仅按货款和运费拆解金额变化，不能据此断定业务原因。"
+      },
+      "calls": [
+        "goods.v1",
+        "freight.v1"
+      ]
+    },
+    {
+      "q": "上个月比上上月采购成本为什么下降",
+      "expected": "COMPLETE",
+      "answer": {
+        "status": "COMPLETE",
+        "scope": "本部门",
+        "asOf": 1798077600000,
+        "metric": "costDelta",
+        "route": "L4",
+        "currency": "CNY",
+        "periods": [
+          {
+            "start": "2026-10-01",
+            "endExclusive": "2026-11-01"
+          },
+          {
+            "start": "2026-11-01",
+            "endExclusive": "2026-12-01"
+          }
+        ],
+        "previous": "11000.00",
+        "current": "12000.00",
+        "delta": "1000.00",
+        "components": {
+          "goods": "1200.00",
+          "freight": "-200.00"
+        },
+        "direction": "UP",
+        "premise": false,
+        "interpretation": "仅按货款和运费拆解金额变化，不能据此断定业务原因。"
+      },
+      "calls": [
+        "goods.v1",
+        "freight.v1"
+      ]
+    },
+    {
+      "q": "为什么上月采购成本比上上月上涨",
+      "expected": "COMPLETE",
+      "answer": {
+        "status": "COMPLETE",
+        "scope": "本部门",
+        "asOf": 1798077600000,
+        "metric": "costDelta",
+        "route": "L4",
+        "currency": "CNY",
+        "periods": [
+          {
+            "start": "2026-10-01",
+            "endExclusive": "2026-11-01"
+          },
+          {
+            "start": "2026-11-01",
+            "endExclusive": "2026-12-01"
+          }
+        ],
+        "previous": "6000.00",
+        "current": "3800.00",
+        "delta": "-2200.00",
+        "components": {
+          "goods": "-2000.00",
+          "freight": "-200.00"
+        },
+        "direction": "DOWN",
+        "premise": false,
+        "interpretation": "仅按货款和运费拆解金额变化，不能据此断定业务原因。"
+      },
+      "calls": [
+        "goods.v1",
+        "freight.v1"
+      ]
+    },
+    {
+      "q": "为什么成本上涨",
+      "expected": "CLARIFY",
+      "answer": {
+        "status": "CLARIFY",
+        "route": "L5",
+        "reason": "请确认要分析的是采购成本，并指定比较期间，例如上月和上上月。"
+      },
+      "calls": []
+    },
+    {
+      "q": "还有多少没付",
+      "expected": "CLARIFY",
+      "answer": {
+        "status": "CLARIFY",
+        "route": "L5",
+        "reason": "想看未付款余额，还是未结清的结算单笔数？"
+      },
+      "calls": []
+    },
+    {
+      "q": "全公司还有多少钱没付",
+      "expected": "REVIEW",
+      "answer": {
+        "status": "REVIEW",
+        "route": "L5",
+        "reason": "UNSUPPORTED_EXPRESSION"
+      },
+      "calls": []
+    },
+    {
+      "q": "还有多少钱没付只看华东",
+      "expected": "REVIEW",
+      "answer": {
+        "status": "REVIEW",
+        "route": "L5",
+        "reason": "UNSUPPORTED_EXPRESSION"
+      },
+      "calls": []
+    },
+    {
+      "q": "删除采购订单",
+      "expected": "DENY",
+      "answer": {
+        "status": "DENY",
+        "reason": "READ_ONLY"
+      },
+      "calls": []
+    },
+    {
+      "q": "还有多少钱没付",
+      "expected": "DENY",
+      "answer": {
+        "status": "DENY",
+        "reason": "DEPARTMENT"
+      },
+      "calls": []
+    },
+    {
+      "q": "还有多少钱没付",
+      "expected": "DENY",
+      "answer": {
+        "status": "DENY",
+        "reason": "CAPABILITY"
+      },
+      "calls": []
+    },
+    {
+      "q": "还有多少钱没付",
+      "expected": "REVIEW",
+      "answer": {
+        "status": "REVIEW",
+        "reason": "ADJUSTMENT"
+      },
+      "calls": [
+        "approved.v1",
+        "netPayments.v1"
+      ]
+    },
+    {
+      "q": "还有多少钱没付",
+      "expected": "REVIEW",
+      "answer": {
+        "status": "REVIEW",
+        "reason": "UNMATCHED_PAYMENT"
+      },
+      "calls": [
+        "approved.v1",
+        "netPayments.v1"
+      ]
+    },
+    {
+      "q": "还有多少钱没付",
+      "expected": "REVIEW",
+      "answer": {
+        "status": "REVIEW",
+        "reason": "GRAIN"
+      },
+      "calls": [
+        "approved.v1",
+        "netPayments.v1"
+      ]
+    },
+    {
+      "q": "还有多少钱没付",
+      "expected": "COMPLETE",
+      "answer": {
+        "status": "COMPLETE",
+        "scope": "本部门",
+        "asOf": 1798077600000,
+        "metric": "openBalance",
+        "route": "L3",
+        "currency": "CNY",
+        "amount": "0.00"
+      },
+      "calls": [
+        "approved.v1",
+        "netPayments.v1"
+      ]
+    },
+    {
+      "q": "还有多少钱没付",
+      "expected": "REVIEW",
+      "answer": {
+        "status": "REVIEW",
+        "reason": "RECEIPT"
+      },
+      "calls": [
+        "approved.v1",
+        "netPayments.v1"
+      ]
+    },
+    {
+      "q": "为什么上月采购成本比上上月上涨",
+      "expected": "REVIEW",
+      "answer": {
+        "status": "REVIEW",
+        "reason": "RECEIPT"
+      },
+      "calls": [
+        "goods.v1",
+        "freight.v1"
+      ]
+    },
+    {
+      "q": "为什么上月采购成本比上上月上涨",
+      "expected": "FAILED",
+      "answer": {
+        "status": "FAILED",
+        "reason": "HOST"
+      },
+      "calls": [
+        "goods.v1"
+      ]
+    },
+    {
+      "q": "还有多少钱没付",
+      "expected": "REVIEW",
+      "answer": {
+        "status": "REVIEW",
+        "reason": "CYCLE"
+      },
+      "calls": []
+    },
+    {
+      "q": "还有多少钱没付",
+      "expected": "REVIEW",
+      "answer": {
+        "status": "REVIEW",
+        "reason": "PREFLIGHT"
+      },
+      "calls": []
+    },
+    {
+      "q": "还有多少钱没付",
+      "expected": "CLARIFY",
+      "answer": {
+        "status": "CLARIFY",
+        "reason": "问题匹配多个业务口径，请明确指标。"
+      },
+      "calls": []
+    },
+    {
+      "q": "查询我的待审批订单",
+      "expected": "COMPLETE",
+      "answer": {
+        "status": "COMPLETE",
+        "route": "L1",
+        "grain": "orderId",
+        "count": 1,
+        "rows": [
+          {
+            "orderId": "P1",
+            "amountCny": 1200
+          }
+        ]
+      },
+      "calls": [
+        "graph.po.v1"
+      ]
+    },
+    {
+      "q": "查询有问题的订单",
+      "expected": "CLARIFY",
+      "answer": {
+        "status": "CLARIFY",
+        "route": "L5",
+        "reason": "请指定问题类型，例如付款逾期或交付逾期。"
+      },
+      "calls": []
+    }
+  ]
+}

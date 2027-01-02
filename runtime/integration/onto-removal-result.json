@@ -1,0 +1,73 @@
+{
+  "removedAt": "2027-01-01T07:12:29.035Z",
+  "removed": {
+    "environments": [
+      {
+        "id": 25,
+        "code": "ONTO-CLEAN-QUERY"
+      },
+      {
+        "id": 26,
+        "code": "ONTO-HOP-LAB-QUERY"
+      },
+      {
+        "id": 27,
+        "code": "ONTO-SPARSE-QUERY"
+      },
+      {
+        "id": 28,
+        "code": "ONTO-BROKEN-QUERY"
+      },
+      {
+        "id": 29,
+        "code": "ONTO-FANOUT-QUERY"
+      },
+      {
+        "id": 30,
+        "code": "ONTO-AMOUNTS-VERIFY"
+      }
+    ],
+    "cases": 297,
+    "tasks": [
+      85,
+      52,
+      20,
+      19,
+      18,
+      17,
+      16,
+      12,
+      11,
+      10,
+      8,
+      7
+    ]
+  },
+  "taskErrors": [],
+  "envErrors": [],
+  "remaining": {
+    "environments": [
+      "31:SMOKE-MOCK-OFFLINE",
+      "24:TELECOM-CYPHER-AGENT",
+      "23:STUDIO-TELECOM-AR",
+      "22:STUDIO-TELECOM-BN"
+    ],
+    "cases": 106,
+    "casesByEnv": {
+      "SMOKE-MOCK-OFFLINE": 1,
+      "TELECOM-CYPHER-AGENT": 98,
+      "STUDIO-TELECOM-AR": 2,
+      "STUDIO-TELECOM-BN": 5
+    },
+    "tasks": [
+      "15:COMPLETED",
+      "14:COMPLETED",
+      "13:COMPLETED",
+      "9:COMPLETED",
+      "6:COMPLETED",
+      "5:COMPLETED",
+      "4:COMPLETED"
+    ]
+  },
+  "backup": "runtime/integration/archive/onto-removed-backup.json"
+}
