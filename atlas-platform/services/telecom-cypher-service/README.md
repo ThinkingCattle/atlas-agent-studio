@@ -1,16 +1,21 @@
 # Telecom Cypher 模拟查询服务
 
-本地只读 Cypher 模拟执行服务，加载 `D:\Atlas\telecom_billing_ontology_neo4j` 的样例图数据（12 域、120 实体类型 / 360 节点、47 关系类型 / 94 条边），提供与 agent-eval `CypherToolExecutor` 一致的 HTTP 契约，用于数据查询模拟与 GoldQuery 交叉取证。
+本地只读 Cypher 模拟执行服务，加载仓库内真实本体样例 `atlas-platform/agent-assets/ontology`（12 域、120 实体类型 / 360 节点、47 关系类型 / 94 条边；与 `agent-assets/source-zips/telecom_billing_ontology_neo4j.zip` 同源），提供与 agent-eval `CypherToolExecutor` 一致的 HTTP 契约，用于数据查询模拟与 GoldQuery 交叉取证。
+
+> 历史版本默认读取 `D:/Atlas/telecom_billing_ontology_neo4j`（本机不存在）。现已改为仓库相对路径作为默认值，仍可用 `ONTOLOGY_ROOT` 覆盖。
 
 ## 启动
 
 ```powershell
+# 需要 Node.js 24；默认加载仓库内 agent-assets/ontology
 node server.mjs                                  # 默认 127.0.0.1:8004
-# 或使用随包 Node：
-& "D:\Atlas\Atlas-Optimizer-1.0\AtlasOptimizer\runtime\node.exe" server.mjs
+# 或使用仓库运行脚本（后台运行 + PID/日志 + 健康检查）：
+powershell -NoProfile -ExecutionPolicy Bypass -File ..\..\..\..\runtime\query\start-cypher.ps1
 ```
 
-环境变量：`PORT`（默认 8004）、`HOST`（默认 127.0.0.1）、`ONTOLOGY_ROOT`（默认 `D:/Atlas/telecom_billing_ontology_neo4j`）。
+环境变量：`PORT`（默认 8004）、`HOST`（默认 127.0.0.1）、`ONTOLOGY_ROOT`（默认相对本目录的 `../../agent-assets/ontology`，即仓库内真实样例）。启动时若 `ONTOLOGY_ROOT/manifest.json` 不存在会直接退出并提示。
+
+数据规模：`GET /health` 返回 `nodes=360, edges=94`；`GET /meta` 返回 120 个 `labels`、47 个 `relationship_types`、`dataset.source` 与 `source_kind`。
 
 ## 接口（契约 v0.1）
 
@@ -60,3 +65,19 @@ curl -s http://127.0.0.1:8004/execute -H "Content-Type: application/json" -d '{
 
 - 数据源：`TELECOM-CYPHER-LOCAL`（id=1，`kind=CYPHER_TOOL`，`endpoint_url=http://127.0.0.1:8004`），探活通过（360 节点 / 94 边，`telecom-cypher-v1.0`）。
 - 能力：`telecom.customer_billing_accounts`（id=1，`kind=CYPHER`，查询客户计费账户），参数 `customer_id`。
+
+## 实测（2027-01-01，仓库内真实样例）
+
+可重复测试脚本：`runtime/query/smoke-cypher.mjs`（同时覆盖 8005）与 `runtime/query/smoke-agent.mjs`（8006 真实模型链路）。已验证：
+
+- 1 跳：`CUS_001 -[:OWNS_ACCOUNT]-> BIL_001`；
+- 2 跳（反向再正向）：`INV_001 <-[:DISPUTES_INVOICE]- DIS_001 -[:HAS_ROOT_CAUSE]-> ROO_001`；
+- 4 跳：`CUS_001 → BIL_001 → INV_001 → REC_001 → DUN_001`；
+- 参数化 `$id=CUS_002` → `PENDING / ENTERPRISE`；缺参 → 422 `PARAM_MISSING`；
+- 中文条件 `name CONTAINS '示例' AND category='ENTERPRISE'` → `CUS_002`；
+- 聚合 `count(*)` → `PENDING` 账单 1 条；
+- 写操作 `DETACH DELETE`、`SET` → 403 `QUERY_FORBIDDEN`；
+- 语法错误 → 422 `QUERY_SYNTAX`；故障注入 `params.__error=TIMEOUT` → 504 `TIMEOUT`；
+- `/logs` 按 `session_id` 记录成功/拒绝日志。
+
+详细结果见 `reports/query-services.md`。注意本服务是**自有 Cypher 子集解析器**，不是 Neo4j：不支持 `OPTIONAL MATCH`、`WITH`、`UNWIND`、`CALL`、`EXISTS` 子查询等；`(a)-[:R]-(b)` 无向关系、`count(DISTINCT x)`、`collect`、`ORDER BY`、`LIMIT`、`CONTAINS/STARTS WITH/ENDS WITH/IN/IS NULL` 等按上方子集说明。若需要完整 Cypher 语义请接真实 Neo4j；本地仿真与 SQL 仿真（8007 `sql-simulator`）互补。

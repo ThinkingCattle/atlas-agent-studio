@@ -2,26 +2,65 @@
 // 真实 Cypher Agent 链路：自然语言 -> DeepSeek 生成 Cypher -> 8004 执行 -> DeepSeek 总结成一句话。
 // 全链路日志落盘 logs/runs.jsonl，并提供 /logs 查询。
 import { createServer } from "node:http";
-import { readFileSync, appendFileSync, mkdirSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { readFileSync, appendFileSync, mkdirSync, existsSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { homedir } from "node:os";
 import { randomUUID } from "node:crypto";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 8006;
 const HOST = process.env.HOST || "127.0.0.1";
-const ROOT = "D:/Atlas/telecom_billing_ontology_neo4j";
-const ZH_PATH = "D:/Atlas/Atlas-Optimizer-1.0/AtlasOptimizer/source/zh.txt";
-const EXEC_URL = "http://127.0.0.1:8004/execute";
+// 默认读取仓库内真实本体样例与中文实体名，可用环境变量覆盖。
+const ROOT =
+  process.env.ONTOLOGY_ROOT || resolve(HERE, "../../agent-assets/ontology");
+const ZH_PATH =
+  process.env.ZH_PATH ||
+  resolve(HERE, "../../optimizer/atlas-optimizer-1.0/source/zh.txt");
+const EXEC_URL = process.env.CYPHER_EXEC_URL || "http://127.0.0.1:8004/execute";
 const MODEL = process.env.DEEPSEEK_MODEL || "deepseek-flash";
-const BASE = process.env.DEEPSEEK_BASE_URL || "https://api.deepseek.com";
+const BASE = (
+  process.env.DEEPSEEK_BASE_URL || "https://api.deepseek.com/v1"
+).replace(/\/+$/, "");
+// 密钥来源优先级：环境变量 > DEEPSEEK_API_KEY_FILE > OpenCode auth.json。
+// 默认密钥文件为仓库 runtime/secrets/deepseek.key（不入库），任何日志都不输出密钥。
+const AUTH_FILE =
+  process.env.OPENCODE_AUTH_PATH ||
+  join(homedir(), ".local/share/opencode/auth.json");
+const KEY_FILE =
+  process.env.DEEPSEEK_API_KEY_FILE ||
+  resolve(HERE, "../../../../runtime/secrets/deepseek.key");
 const LOG_DIR = join(HERE, "logs");
 mkdirSync(LOG_DIR, { recursive: true });
 const RUNS_FILE = join(LOG_DIR, "runs.jsonl");
 
-const auth = JSON.parse(readFileSync("C:/Users/Administrator/.local/share/opencode/auth.json", "utf8"));
-const API_KEY = process.env.DEEPSEEK_API_KEY || auth?.deepseek?.key || auth?.["alibaba-cn"]?.key;
-if (!API_KEY) throw new Error("missing deepseek api key");
+function loadApiKey() {
+  const fromEnv = String(process.env.DEEPSEEK_API_KEY || "").trim();
+  if (fromEnv) return fromEnv;
+  try {
+    if (KEY_FILE && existsSync(KEY_FILE)) {
+      const key = readFileSync(KEY_FILE, "utf8")
+        .replace(/^\uFEFF/, "")
+        .trim();
+      if (key) return key;
+    }
+  } catch {}
+  try {
+    if (AUTH_FILE && existsSync(AUTH_FILE)) {
+      const auth = JSON.parse(readFileSync(AUTH_FILE, "utf8"));
+      const key = auth?.deepseek?.key || auth?.["alibaba-cn"]?.key;
+      if (key) return String(key).trim();
+    }
+  } catch {}
+  return "";
+}
+const API_KEY = loadApiKey();
+if (!API_KEY)
+  throw new Error(
+    "missing deepseek api key: set DEEPSEEK_API_KEY or DEEPSEEK_API_KEY_FILE (default runtime/secrets/deepseek.key)",
+  );
+if (!existsSync(join(ROOT, "manifest.json")))
+  throw new Error("ontology root not found: " + join(ROOT, "manifest.json"));
 
 function buildSchemaText() {
   const manifest = JSON.parse(readFileSync(join(ROOT, "manifest.json"), "utf8"));
@@ -315,7 +354,7 @@ const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url || "/", "http://" + HOST + ":" + PORT);
     if (req.method === "GET" && url.pathname === "/health") {
-      return send(res, 200, { status: "ok", service: "cypher-agent-service", model: MODEL, executor: EXEC_URL, logs: RUNS_FILE });
+      return send(res, 200, { status: "ok", service: "cypher-agent-service", model: MODEL, base_url: BASE, executor: EXEC_URL, ontology_root: ROOT, key_source: process.env.DEEPSEEK_API_KEY ? "env" : KEY_FILE && existsSync(KEY_FILE) ? "key_file" : "opencode_auth", logs: RUNS_FILE });
     }
     if (req.method === "GET" && url.pathname === "/logs") {
       const limit = Number(url.searchParams.get("limit")) || 20;

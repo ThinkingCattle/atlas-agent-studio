@@ -3,13 +3,23 @@
 // 提供 agent-eval CypherToolExecutor 契约：POST /execute, GET /logs, /health, /meta。
 import { createServer } from "node:http";
 import { readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 
+const HERE = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 8004;
 const HOST = process.env.HOST || "127.0.0.1";
+// 默认加载仓库内真实本体样例（atlas-platform/agent-assets/ontology），
+// 可用 ONTOLOGY_ROOT 覆盖为任意含 manifest.json / ontology/ / test_data/ 的目录。
 const DATA_ROOT =
-  process.env.ONTOLOGY_ROOT || "D:/Atlas/telecom_billing_ontology_neo4j";
+  process.env.ONTOLOGY_ROOT || resolve(HERE, "../../agent-assets/ontology");
+if (!existsSync(join(DATA_ROOT, "manifest.json"))) {
+  console.error(
+    `[telecom-cypher-service] 未找到本体样例数据: ${join(DATA_ROOT, "manifest.json")}；请设置 ONTOLOGY_ROOT 指向含 manifest.json 的目录。`,
+  );
+  process.exit(1);
+}
 const TOOL_VERSION = "telecom-cypher-v1.0";
 const MAX_ROWS = 200;
 const MAX_QUERY_CHARS = 32 * 1024;
@@ -559,7 +569,14 @@ const server = createServer(async (req, res) => {
         timeout_ms: 10000,
         labels: [...graph.labels.keys()].sort(),
         relationship_types: [...graph.relTypes.keys()].sort(),
-        dataset: { source: DATA_ROOT, nodes: graph.nodes.length, edges: graph.edges.length },
+        dataset: {
+          source: DATA_ROOT,
+          nodes: graph.nodes.length,
+          edges: graph.edges.length,
+          entities: graph.manifest.entities.length,
+          relationships: graph.manifest.relationships.length,
+          source_kind: "repo-ontology-sample (12 domains, 120 entities, 47 relations)",
+        },
       });
     }
     if (req.method === "GET" && url.pathname === "/logs") {

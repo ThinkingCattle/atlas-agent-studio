@@ -2,15 +2,43 @@
 // 将 ontology-test-suite 的 581 条可执行用例暴露为 HTTP 被测服务，供 agent-eval 批量接入。
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
-import { loadOntology } from "file:///D:/Atlas/Atlas-4.3/ontology-test-suite/src/ontology.mjs";
-import { buildAllFixtures } from "file:///D:/Atlas/Atlas-4.3/ontology-test-suite/src/fixtures.mjs";
-import { engineAnswer } from "file:///D:/Atlas/Atlas-4.3/ontology-test-suite/src/runner.mjs";
-import { normalizeResult } from "file:///D:/Atlas/Atlas-4.3/ontology-test-suite/src/reference.mjs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { renderSentence } from "./sentence.mjs";
 
+const HERE = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 8005;
 const HOST = process.env.HOST || "127.0.0.1";
-const onto = loadOntology({});
+// 默认使用仓库内 581 条本体用例套件、本体 zip 与中文实体名表；均可用环境变量覆盖。
+const SUITE_ROOT =
+  process.env.ONTOLOGY_SUITE_ROOT ||
+  resolve(HERE, "../../test-suite/ontology-test-suite");
+const ONTOLOGY_ZIP =
+  process.env.ONTOLOGY_ZIP ||
+  resolve(HERE, "../../agent-assets/source-zips/telecom_billing_ontology_neo4j.zip");
+const ZH_PATH =
+  process.env.ZH_PATH ||
+  resolve(HERE, "../../optimizer/atlas-optimizer-1.0/source/zh.txt");
+// 引擎实际位置与套件 util.mjs 中按旧目录布局推导的 ENGINE_PATH 不同；
+// 这里直接加载仓库内真实 engine.mjs，避免修改 test-suite，并保持与 runner.engineAnswer 完全相同的四步调用。
+const ENGINE_ROOT =
+  process.env.ONTOLOGY_ENGINE_ROOT ||
+  resolve(HERE, "../../optimizer/atlas-optimizer-1.0");
+const suiteModule = (name) =>
+  import(pathToFileURL(join(SUITE_ROOT, "src", name)).href);
+const { loadOntology } = await suiteModule("ontology.mjs");
+const { buildAllFixtures } = await suiteModule("fixtures.mjs");
+const { normalizeResult } = await suiteModule("reference.mjs");
+const engine = await import(
+  pathToFileURL(join(ENGINE_ROOT, "engine.mjs")).href
+);
+function engineAnswer(onto, snapshot, query, mode, learned = {}) {
+  const guarded = engine.guard({ query }, mode);
+  const prepared = engine.plan(guarded, onto.schema, learned, engine.defaults);
+  return engine.verify(engine.lookup(prepared, snapshot));
+}
+
+const onto = loadOntology({ zipPath: ONTOLOGY_ZIP, zhPath: ZH_PATH });
 const { fixtures } = buildAllFixtures(onto);
 const fixtureNames = Object.keys(fixtures).sort();
 const modes = ["query", "catalog", "verify"];

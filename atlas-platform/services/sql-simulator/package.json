@@ -1,0 +1,13 @@
+{
+  "name": "telecom-sql-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地只读 SQL 仿真服务（8007，Node 24 内置 node:sqlite），加载 telecom 本体样例，HTTP 契约对齐 telecom-cypher-service",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
