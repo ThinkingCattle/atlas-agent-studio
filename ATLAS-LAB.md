@@ -4,7 +4,7 @@
 > 位置：`D:\GitSpace\Atlas` · Windows x64 · 无 Docker/WSL · Node 24 + Python 3.14  
 > 原则：**资产、本体、数据是仿真；模型调用、Agent 执行、工具/工作流、数据库、队列、裁判、批跑全部真实运行。**
 
-> **Git 交付（2027-01-02）：** 最新代码、Agent 资产、Atlas-Optimizer-2.1、测试用例与真实数据、全部报告已并入 `ThinkingCattle/atlas-agent-studio` 的 **`atlas-lab-3.2.1`** 分支。该分支以 `main`（`57db1ad`）为基线，先包含查询服务与 SQL 模拟器提交 `fb259ac`，再加入本交付；**不修改 `main`**。交付共 905 个文件（约 78 MB），详见 [Git 交付清单](reports/git-delivery-2027-01-02.md)。
+> **Git 交付（2027-01-02）：** 最新代码、Agent 资产、Atlas-Optimizer-2.1、测试用例与真实数据、全部报告已推送到 [`ThinkingCattle/atlas-agent-studio` 的 `atlas-lab-3.2.1` 分支](https://github.com/ThinkingCattle/atlas-agent-studio/tree/atlas-lab-3.2.1)。该分支以 `main`（`57db1ad`）为基线，先包含查询服务与 SQL 模拟器提交 `fb259ac`，再加入交付提交 `078b81a`；**不修改 `main`**。交付共 905 个文件（约 78 MB），详见 [Git 交付清单](reports/git-delivery-2027-01-02.md)。
 >
 > **最新变更（2027-01-02 17:09）：** 按“Qwen3-4B 先用 DeepSeek 验证”的要求，已把 Parallel Lab 规划器接到 `deepseek-flash`，并用本地真实 BGE-small-en-v1.5（ONNX fp32）补齐向量通道。已注册 agent-eval 环境 **#33**（`AtlasParallel/EnterpriseRecall`，12 条用例 596–607），真实平台任务 **#90** 完成：**11 PASS / 1 FAIL / 0 ERROR = 91.67%**，平均分 92.42；计划与答案的严格核对也是 **11/12**。失败题为第 1 题，shortlist 缺少 `bill`，模型按守卫返回 `CLARIFY`。批跑 12 次规划调用全部 HTTP 200，规划 6,645 tokens + DeepSeek 裁判 13,711 tokens。详见 [Parallel Lab · DeepSeek + agent-eval 验证报告](reports/atlas-parallel-lab-agent-eval.md)。
 >

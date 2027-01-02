@@ -3,7 +3,7 @@
 - 整理时间：2027-01-02（Asia/Shanghai）
 - 源快照：`D:\GitSpace\Atlas` 根目录，本地分支 `main`，提交 `8b92a24`（905 个文件，约 78.4 MB）
 - 交付目标：`ThinkingCattle/atlas-agent-studio` 仓库的新分支 **`atlas-lab-3.2.1`**（以 `57db1ad` 为基线，包含服务改动 `fb259ac` 与本次 3.2.1 交付；不修改 `main`）
-- 推送状态：**尚未完成**。本机 Git 认证在最终检查时仍未生效，详见第 6 节；认证可用后推送该分支。
+- 推送状态：**已推送**到 `ThinkingCattle/atlas-agent-studio` 的 `atlas-lab-3.2.1` 分支，首笔交付提交 `078b81a83fe43d0c5c9cd39afaa9f95ffc554766`；`main` 保持 `57db1ad` 未动。详见第 6 节。
 
 ## 1. 交付范围
 
@@ -73,7 +73,7 @@
 | `runtime/integration/atlas321/live-sessions/`（4,913 文件，约 2.2 GB） | 模型运行临时沙箱与会话缓存 |
 | `runtime/integration/atlas321/parallel-lab/studio-data/` | 含运行 sqlite 的本地 Studio 状态；结果已另存 JSON |
 | 所有 `node_modules/`、`.pnpm-store/`、`.runtime/`、`.data/`、`__pycache__/`、`*.pyc` | 依赖、构建/运行缓存 |
-| `/agent-eval/`、`/atlas-agent-studio/` 整个目录 | 独立 Git 仓库，应由各自仓库提交 |
+| 第三方 `agent-eval` 仓库本身 | 独立上游仓库；本交付只包含其运行脚本、平台数据快照与结果，不复制其源码 |
 | `/design-package/`（旧 3.1 设计包）与 `/design-package-parallel-lab/`（最新实验原始解压副本） | 旧版本或与 `design-package-3.2.1/` 重复的输入副本 |
 | `runtime/compare/`（约 38 MB，旧设计对照环境） | 旧对照环境，报告与最终结果已保留 |
 | `runtime/studio/studio.pid`、`runtime/query/run/` | 运行 PID 状态 |
@@ -86,20 +86,12 @@
 - 暂存区不含 `runtime/secrets`、数据库、模型权重、会话缓存或外部仓库。
 - 仓库仍包含 local 演示默认口令 `admin` / `admin123`（README、历史报告、平台启动/冒烟脚本、旧的 `eval-client.mjs`）。它是仅绑定回环地址的本地演示账号，不是生产密钥；**若仓库要公开，请先改密并清理历史，或保持私有**。生产凭据和 DeepSeek Key 从未写入任何报告或提交对象。
 
-## 6. 推送状态与下一步
+## 6. 推送结果与校验
 
-本机现状：
-
-- 根目录已 `git init -b main` 并形成源快照提交 `8b92a24`；同一组 905 个文件已并入 `atlas-agent-studio` 的 `atlas-lab-3.2.1` 分支（服务提交 `fb259ac` 之后）。
-- `atlas-agent-studio` 远程为 `https://github.com/ThinkingCattle/atlas-agent-studio.git`，远端 main 为 `57db1ad`，尚无 `atlas-lab-3.2.1` 分支。
-- 最新检查仍未发现可用的 GitHub 认证：没有 SSH key；Credential Manager 无 GitHub 项；`git push --dry-run` 与 `git credential fill` 均因 `could not read Username` / 交互被禁而失败。
-- 因此本文件所在的本地分支提交已准备好，但**尚未发生任何远端推送**。
-
-取得可写远端与认证后：
-
-```powershell
-# 推送到既有仓库的新分支（不修改 main）
-git -C D:\GitSpace\Atlas\atlas-agent-studio push -u origin atlas-lab-3.2.1
-```
-
-推送到 `atlas-lab-3.2.1` 后，可在 GitHub 上按分支评审/合并，不会直接改动 `main`。根目录快照仓库与 `D:\GitSpace\Atlas-delivery-2027-01-02.bundle` 作为附加本地备份保留。
+- **远端地址**：`git@github.com:ThinkingCattle/atlas-agent-studio.git`（HTTPS fetch 仍为 `https://github.com/ThinkingCattle/atlas-agent-studio.git`）。
+- **目标分支**：`atlas-lab-3.2.1`（新分支，不改 `main`）。
+- **推送结果**：成功；`git ls-remote` 返回 `078b81a83fe43d0c5c9cd39afaa9f95ffc554766 refs/heads/atlas-lab-3.2.1`，与本地交付提交一致；`refs/heads/main` 仍为 `57db1ad75f0b65d344acb5b8b472d07026244b46`。
+- **SSH 认证**：使用本机专用 Ed25519 key `C:\Users\WIN\.ssh\id_ed25519_atlas`，公钥已添加到 GitHub 账号；私钥未进入仓库或日志。`ssh -T git@github.com` 返回 `Hi ThinkingCattle! You've successfully authenticated`。
+- **分支内容**：`57db1ad` → `fb259ac`（查询服务与 SQL 模拟器）→ `078b81a`（3.2.1 交付），本清单随后另有仅更新推送状态的文档提交。
+- **本地备份**：根目录快照仓库提交 `8b92a24`（`D:\GitSpace\Atlas`，905 文件）与 `D:\GitSpace\Atlas-delivery-2027-01-02.bundle` 仍保留。
+- **后续操作**：可在 GitHub 上对 `atlas-lab-3.2.1` 发起 PR 评审后合并；本次没有改动 `main`，也没有创建 GitHub Release。根目录快照与 bundle 是附加本地备份，不替代远端分支。
